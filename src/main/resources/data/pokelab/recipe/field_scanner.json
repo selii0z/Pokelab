@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " CG",
+    " R ",
+    " I "
+  ],
+  "key": {
+    "C": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "pokelab:field_scanner",
+    "count": 1
+  }
+}

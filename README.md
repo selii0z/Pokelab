@@ -1,4 +1,4 @@
-# PokéLab 0.1.0-alpha — socle expérimental
+# PokéLab 0.1.1-alpha — socle expérimental
 Projet NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3 requis au lancement. Aucun code PokéSafari importé.
 
 ## État
@@ -18,3 +18,6 @@ Installer Java 21 et Gradle 8.12.1, puis `gradle build`. Le workflow GitHub incl
 
 ## Équilibrage
 Voir DESIGN.md. Les coûts sont provisoires et codés en dur dans ce prototype ; externalisation des paramètres avant la première version jouable.
+
+## Build 2 — Field research
+Six contenus enregistrés : scanner, tablette, établi, terminal, circuit, fiole. Recettes et modèles provisoires utilisant des textures vanilla. Scanner sur un Pokémon : 25 PR/XP par espèce unique et par joueur, contrôle serveur de distance, visibilité et cooldown. Les observations sont sauvegardées dans les mêmes données NBT. Tablette, établi et terminal affichent des informations dans le chat ; pas encore de GUI ou de traitement de machine. Les modifications génétiques et les essaims restent à implémenter. Cobblemon 1.7.3 est la cible, pas 1.8.x.

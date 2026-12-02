@@ -1,0 +1,74 @@
+package io.github.selii0z.pokelab;
+
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import io.github.selii0z.pokelab.research.ResearchData;
+import io.github.selii0z.pokelab.research.Technology;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class LabContent {
+    public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("pokelab");
+    public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("pokelab");
+    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> BENCH=BLOCKS.registerSimpleBlock("scientific_bench",BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops());
+    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> TERMINAL=BLOCKS.registerSimpleBlock("research_terminal",BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops());
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> BENCH_ITEM=ITEMS.registerSimpleBlockItem(BENCH);
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> TERMINAL_ITEM=ITEMS.registerSimpleBlockItem(TERMINAL);
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> CIRCUIT=ITEMS.registerSimpleItem("scientific_circuit");
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> SAMPLE=ITEMS.registerSimpleItem("sample_vial");
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> SCANNER=ITEMS.registerSimpleItem("field_scanner",new Item.Properties().stacksTo(1));
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> TABLET=ITEMS.registerSimpleItem("research_tablet",new Item.Properties().stacksTo(1));
+    private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"pokelab");
+    static {
+        TABS.register("scientific",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.pokelab")).icon(()->new ItemStack(SCANNER.get())).displayItems((params,out)->{
+            out.accept(BENCH_ITEM.get());out.accept(TERMINAL_ITEM.get());out.accept(CIRCUIT.get());out.accept(SAMPLE.get());out.accept(SCANNER.get());out.accept(TABLET.get());
+        }).build());
+    }
+    private LabContent(){}
+    public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);TABS.register(bus);}
+    public static void scan(PlayerInteractEvent.EntityInteract event){
+        if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;
+        event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
+        if(!(event.getEntity() instanceof ServerPlayer player))return;
+        if(player.distanceToSqr(target)>25 || !player.hasLineOfSight(target) || player.getCooldowns().isOnCooldown(SCANNER.get()))return;
+        player.getCooldowns().addCooldown(SCANNER.get(),20);
+        var pokemon=target.getPokemon();
+        String id=pokemon.getSpecies().getResourceIdentifier().toString();
+        var research=ResearchData.get(player.serverLevel().getServer());
+        boolean first=research.observe(player.getUUID(),id);
+        player.sendSystemMessage(Component.translatable("pokelab.scan.result",id,pokemon.getLevel(),first?Component.translatable("pokelab.scan.new"):Component.translatable("pokelab.scan.known")));
+    }
+    public static void openTablet(PlayerInteractEvent.RightClickItem event){
+        if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(TABLET.get()))return;
+        if(event.getEntity() instanceof ServerPlayer player)showProfile(player);
+        event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
+    }
+    public static void openStation(PlayerInteractEvent.RightClickBlock event){
+        if(event.getHand()!=InteractionHand.MAIN_HAND || event.getEntity().isShiftKeyDown())return;
+        var state=event.getLevel().getBlockState(event.getPos());
+        if(!state.is(BENCH.get())&&!state.is(TERMINAL.get()))return;
+        if(event.getEntity() instanceof ServerPlayer player){
+            showProfile(player);
+            if(state.is(TERMINAL.get())){
+                var profile=ResearchData.get(player.serverLevel().getServer()).read(player.getUUID());
+                for(Technology t:Technology.values())if(!profile.unlocked().contains(t)&&profile.unlocked().containsAll(t.prerequisites))
+                    player.sendSystemMessage(Component.translatable("pokelab.research.line",t.name(),t.cost,t.minXp,Component.translatable("pokelab.locked")));
+            }
+        }
+        event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
+    }
+    private static void showProfile(ServerPlayer player){
+        var data=ResearchData.get(player.serverLevel().getServer());var p=data.read(player.getUUID());
+        player.sendSystemMessage(Component.translatable("pokelab.profile",p.level(),p.xp(),p.points()));
+        player.sendSystemMessage(Component.translatable("pokelab.observations",data.observedCount(player.getUUID())));
+        player.sendSystemMessage(Component.translatable("pokelab.commands.hint"));
+    }
+}

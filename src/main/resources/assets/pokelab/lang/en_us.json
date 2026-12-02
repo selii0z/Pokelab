@@ -8,5 +8,17 @@
   "pokelab.unlock.missing_prerequisites": "Missing prerequisites: %s",
   "pokelab.unlock.insufficient_xp": "Not enough XP: %s",
   "pokelab.unlock.insufficient_points": "Not enough RP: %s",
-  "pokelab.test_award": "TEST: %s points awarded to %s"
+  "pokelab.test_award": "TEST: %s points awarded to %s",
+  "block.pokelab.scientific_bench": "Scientific bench",
+  "block.pokelab.research_terminal": "Research terminal",
+  "item.pokelab.scientific_circuit": "Scientific circuit",
+  "item.pokelab.sample_vial": "Sample vial",
+  "item.pokelab.field_scanner": "Field scanner",
+  "item.pokelab.research_tablet": "Research tablet",
+  "itemGroup.pokelab": "PokéLab — Science",
+  "pokelab.scan.result": "Scan: %s | Level %s | %s",
+  "pokelab.scan.new": "New species: +25 RP",
+  "pokelab.scan.known": "Species already studied",
+  "pokelab.observations": "Species observed: %s",
+  "pokelab.commands.hint": "Research: /pokelab research | Unlock: /pokelab unlock <technology>"
 }
