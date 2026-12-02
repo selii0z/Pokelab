@@ -26,14 +26,19 @@ public final class LabContent {
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> SAMPLE=ITEMS.registerSimpleItem("sample_vial");
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> SCANNER=ITEMS.registerSimpleItem("field_scanner",new Item.Properties().stacksTo(1));
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> TABLET=ITEMS.registerSimpleItem("research_tablet",new Item.Properties().stacksTo(1));
+    public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.selii0z.pokelab.machine.SynthesizerBlock> SYNTHESIZER=BLOCKS.register("thermal_synthesizer",()->new io.github.selii0z.pokelab.machine.SynthesizerBlock(BlockBehaviour.Properties.of().strength(4.0f).requiresCorrectToolForDrops().lightLevel(s->s.getValue(io.github.selii0z.pokelab.machine.SynthesizerBlock.ACTIVE)?7:0)));
+    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> SYNTHESIZER_ITEM=ITEMS.registerSimpleBlockItem(SYNTHESIZER);
+    public static final net.neoforged.neoforge.registries.DeferredItem<Item> THERMAL_CATALYST=ITEMS.registerSimpleItem("thermal_catalyst");
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"pokelab");
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,net.minecraft.world.level.block.entity.BlockEntityType<io.github.selii0z.pokelab.machine.SynthesizerEntity>> SYNTHESIZER_ENTITY=ENTITIES.register("thermal_synthesizer",()->net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(io.github.selii0z.pokelab.machine.SynthesizerEntity::new,SYNTHESIZER.get()).build(null));
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"pokelab");
     static {
         TABS.register("scientific",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.pokelab")).icon(()->new ItemStack(SCANNER.get())).displayItems((params,out)->{
-            out.accept(BENCH_ITEM.get());out.accept(TERMINAL_ITEM.get());out.accept(CIRCUIT.get());out.accept(SAMPLE.get());out.accept(SCANNER.get());out.accept(TABLET.get());
+            out.accept(BENCH_ITEM.get());out.accept(TERMINAL_ITEM.get());out.accept(CIRCUIT.get());out.accept(SAMPLE.get());out.accept(SCANNER.get());out.accept(TABLET.get());out.accept(SYNTHESIZER_ITEM.get());out.accept(THERMAL_CATALYST.get());
         }).build());
     }
     private LabContent(){}
-    public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);TABS.register(bus);}
+    public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);}
     public static void scan(PlayerInteractEvent.EntityInteract event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);

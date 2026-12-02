@@ -1,4 +1,4 @@
-# PokéLab 0.1.1-alpha — socle expérimental
+# PokéLab 0.1.2-alpha — socle expérimental
 Projet NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3 requis au lancement. Aucun code PokéSafari importé.
 
 ## État
@@ -21,3 +21,6 @@ Voir DESIGN.md. Les coûts sont provisoires et codés en dur dans ce prototype ;
 
 ## Build 2 — Field research
 Six contenus enregistrés : scanner, tablette, établi, terminal, circuit, fiole. Recettes et modèles provisoires utilisant des textures vanilla. Scanner sur un Pokémon : 25 PR/XP par espèce unique et par joueur, contrôle serveur de distance, visibilité et cooldown. Les observations sont sauvegardées dans les mêmes données NBT. Tablette, établi et terminal affichent des informations dans le chat ; pas encore de GUI ou de traitement de machine. Les modifications génétiques et les essaims restent à implémenter. Cobblemon 1.7.3 est la cible, pas 1.8.x.
+
+## Build 3 — Thermal synthesis
+Prototype de synthétiseur : fabrication sur l'établi vanilla, clic droit pour ouvrir l'inventaire 9 cases. En partant de la gauche : fiole de prélèvement (case 1), poudre de blaze (case 2), redstone (case 3). La case 9 reçoit le catalyseur thermique après 200 ticks (10 s à 20 TPS). Les cases 4 à 8 sont du stockage libre ; aucun automatisme de tri. Le traitement se met à zéro si les ingrédients ou la place de sortie manquent. Inventaire et progression NBT, modèle 3D original en textures vanilla et état lumineux. Pas encore d'énergie FE, de verrouillage de recherche, de GUI personnalisée ni de connexion à un incubateur. Ne pas utiliser ce catalyseur pour modifier des IV. Les deux tests Java purs ne constituent pas une validation du comportement en jeu.

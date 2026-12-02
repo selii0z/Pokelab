@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'net.neoforged.moddev' version '2.0.148' }
 group = 'io.github.selii0z.pokelab'
-version = '0.1.1-alpha'
+version = '0.1.2-alpha'
 base { archivesName = 'pokelab' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 neoForge {

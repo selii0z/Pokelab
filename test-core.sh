@@ -5,3 +5,5 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/research/{Technology,ResearchProfile}.java tests/ResearchTest.java
 java -cp "$out" ResearchTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/machine/ProcessingCycle.java tests/ProcessingTest.java
+java -cp "$out" ProcessingTest

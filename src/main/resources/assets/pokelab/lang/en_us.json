@@ -20,5 +20,7 @@
   "pokelab.scan.new": "New species: +25 RP",
   "pokelab.scan.known": "Species already studied",
   "pokelab.observations": "Species observed: %s",
-  "pokelab.commands.hint": "Research: /pokelab research | Unlock: /pokelab unlock <technology>"
+  "pokelab.commands.hint": "Research: /pokelab research | Unlock: /pokelab unlock <technology>",
+  "block.pokelab.thermal_synthesizer": "Thermal synthesizer",
+  "item.pokelab.thermal_catalyst": "Thermal catalyst"
 }

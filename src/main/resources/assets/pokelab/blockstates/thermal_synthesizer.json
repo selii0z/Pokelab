@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/thermal_synthesizer"
+    },
+    "active=true": {
+      "model": "pokelab:block/thermal_synthesizer_active"
+    }
+  }
+}
