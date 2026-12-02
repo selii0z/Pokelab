@@ -1,0 +1,12 @@
+{
+  "pokelab.profile": "Niveau %s | XP scientifique : %s | PR : %s",
+  "pokelab.research.line": "%s : %s PR / %s XP — %s",
+  "pokelab.known": "Débloqué",
+  "pokelab.locked": "Verrouillé",
+  "pokelab.unlock.unlocked": "Recherche débloquée : %s",
+  "pokelab.unlock.already_unlocked": "Recherche déjà connue : %s",
+  "pokelab.unlock.missing_prerequisites": "Prérequis manquants : %s",
+  "pokelab.unlock.insufficient_xp": "XP insuffisante : %s",
+  "pokelab.unlock.insufficient_points": "PR insuffisants : %s",
+  "pokelab.test_award": "TEST : %s points attribués à %s"
+}

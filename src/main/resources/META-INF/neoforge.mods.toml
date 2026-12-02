@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="pokelab"
+version="0.1.0-alpha"
+displayName="PokéLab"
+description="Independent scientific research for Cobblemon. Foundation prototype."
+[[dependencies.pokelab]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.pokelab]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.pokelab]]
+modId="cobblemon"
+type="required"
+versionRange="[1.7.3,1.8)"
+ordering="AFTER"
+side="BOTH"
