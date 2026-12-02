@@ -1,0 +1,20 @@
+# PokéLab 0.1.0-alpha — socle expérimental
+Projet NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3 requis au lancement. Aucun code PokéSafari importé.
+
+## État
+- Noyau Java : XP, PR, niveaux, technologies, prérequis, dépenses uniques.
+- Intégration NeoForge écrite mais non compilée : commandes, sauvegarde NBT par UUID dans les données de l'Overworld, textes FR/EN.
+- Les machines, événements Cobblemon, essaims, textures, recettes et GUI ne sont PAS implémentés. Les déblocages ne donnent aucun objet pour le moment.
+- Seul un opérateur peut attribuer les points de test. À supprimer ou désactiver dans la version publique.
+
+## Compiler
+Installer Java 21 et Gradle 8.12.1, puis `gradle build`. Le workflow GitHub inclus fait la compilation et fournit le JAR si le workflow réussit. Pas de wrapper fourni. `bash test-core.sh` teste uniquement le cœur Java sans dépendances. Aucun test Minecraft ou serveur n'a été exécuté.
+
+## Commandes prévues (après compilation et validation)
+- `/pokelab profile`
+- `/pokelab research`
+- `/pokelab unlock field_scanner`
+- `/pokelab test_award <joueur> <points>` (OP niveau 2)
+
+## Équilibrage
+Voir DESIGN.md. Les coûts sont provisoires et codés en dur dans ce prototype ; externalisation des paramètres avant la première version jouable.
