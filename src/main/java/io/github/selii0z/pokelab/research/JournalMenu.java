@@ -12,14 +12,16 @@ import io.github.selii0z.pokelab.paleontology.*;
 import io.github.selii0z.pokelab.chromatology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+5+CraftingPlan.ROWS*2);
+    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+8+CraftingPlan.ROWS*2+CraftingTree.STOCK_LIMIT*2);
     private final Player viewer;
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
     private int page,tab=LabApplication.HOME_TAB,result,observationPage,chromaticPage,planQuantity=1;
     private int harvestQuantity=100,resourceReturn;
-    private boolean harvestDeep;
+    private boolean harvestDeep,treeComponents=true;
+    private int treePage;
+    private static final int TREE=JournalRules.FIELDS+5+CraftingPlan.ROWS*2;
     private static final int HARVEST=JournalRules.FIELDS+3+CraftingPlan.ROWS*2;
     private String chromaticSpecies="";
     private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
@@ -59,14 +61,22 @@ public final class JournalMenu extends AbstractContainerMenu {
         FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:tab==7||tab==9?chromaticRows.size():tab==8?ChromaticMilestone.values().length:1;
-        page=tab==ResourceEntry.TAB?ResourceEntry.at(page).ordinal():tab==WikiEntry.TAB||tab==CraftingPlan.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
-        data.set(JournalRules.FIELDS+2,tab==CraftingPlan.TAB?planQuantity:1);
+        page=tab==ResourceEntry.TAB?ResourceEntry.at(page).ordinal():tab==WikiEntry.TAB||tab==CraftingPlan.TAB||tab==CraftingTree.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        data.set(JournalRules.FIELDS+2,tab==CraftingPlan.TAB||tab==CraftingTree.TAB?planQuantity:1);
         for(int i=0;i<CraftingPlan.ROWS;i++)put32(JournalRules.FIELDS+3+i*2,0);
         if(tab==CraftingPlan.TAB){
             var rows=CraftingPlan.requirements(WikiEntry.at(page),planQuantity,this::inventoryCount);
             for(int i=0;i<rows.size();i++)put32(JournalRules.FIELDS+3+i*2,rows.get(i).owned());
         }
         data.set(HARVEST,harvestQuantity);data.set(HARVEST+1,harvestDeep?1:0);
+        for(int i=0;i<CraftingTree.STOCK_LIMIT;i++)put32(TREE+3+i*2,0);
+        if(tab==CraftingTree.TAB){
+            var entry=WikiEntry.at(page);var items=CraftingTree.stockItems(entry);var stocks=new HashMap<String,Integer>();
+            for(int i=0;i<items.size();i++){int owned=inventoryCount(items.get(i));stocks.put(items.get(i),owned);put32(TREE+3+i*2,owned);}
+            var tree=CraftingTree.plan(entry,planQuantity,k->stocks.getOrDefault(k,0));
+            treePage=CraftingTree.page(treePage,tree.rows(treeComponents).size());
+        }
+        data.set(TREE,tab==CraftingTree.TAB?treePage:0);data.set(TREE+1,treeComponents?1:0);data.set(TREE+2,0);
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
@@ -215,6 +225,17 @@ public final class JournalMenu extends AbstractContainerMenu {
             refresh();return true;
         }
         if(tab==WikiEntry.TAB&&id==CraftingPlan.OPEN){tab=CraftingPlan.TAB;planQuantity=1;refresh();return true;}
+        if(tab==CraftingPlan.TAB&&id==CraftingTree.OPEN){tab=CraftingTree.TAB;treePage=0;treeComponents=true;refresh();return true;}
+        if(tab==CraftingTree.TAB&&id!=LabApplication.HOME_BUTTON){
+            switch(id){
+                case CraftingTree.BACK->tab=CraftingPlan.TAB;
+                case CraftingTree.VIEW->{treeComponents=!treeComponents;treePage=0;}
+                case CraftingTree.PREV->treePage=Math.max(0,treePage-1);
+                case CraftingTree.NEXT->treePage=Math.min(CraftingTree.STOCK_LIMIT,treePage+1);
+                default->{return false;}
+            }
+            refresh();return true;
+        }
         if(tab==CraftingPlan.TAB&&id!=LabApplication.HOME_BUTTON){
             switch(id){
                 case CraftingPlan.BACK->tab=WikiEntry.TAB;
@@ -353,6 +374,14 @@ public final class JournalMenu extends AbstractContainerMenu {
     }
     public int harvestQuantity(){return HarvestEstimate.quantity(data.get(HARVEST));}
     public boolean harvestDeep(){return data.get(HARVEST+1)!=0;}
+    public boolean treeComponents(){return data.get(TREE+1)!=0;}
+    public int treePage(){return Math.max(0,data.get(TREE));}
+    public CraftingTree.Plan treePlan(){
+        if(tab()!=CraftingTree.TAB)return CraftingTree.plan(null,1,k->0);
+        var entry=WikiEntry.at(page());var items=CraftingTree.stockItems(entry);var stocks=new HashMap<String,Integer>();
+        for(int i=0;i<items.size();i++)stocks.put(items.get(i),Math.max(0,get32(TREE+3+i*2)));
+        return CraftingTree.plan(entry,planQuantity(),k->stocks.getOrDefault(k,0));
+    }
     public int planQuantity(){return CraftingPlan.quantity(data.get(JournalRules.FIELDS+2));}
     public java.util.List<CraftingPlan.Requirement> planRequirements(){
         if(tab()!=CraftingPlan.TAB)return java.util.List.of();

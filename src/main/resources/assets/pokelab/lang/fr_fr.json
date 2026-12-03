@@ -667,5 +667,17 @@
   "pokelab.resource.thermal_catalyst.1": "+ 1 poudre de blaze + 1 redstone.",
   "pokelab.resource.thermal_catalyst.2": "Résultat : 1 catalyseur ; 10 s ; 4 000 FE.",
   "pokelab.resource.thermal_catalyst.3": "",
-  "pokelab.resource.thermal_catalyst.4": ""
+  "pokelab.resource.thermal_catalyst.4": "",
+  "pokelab.tree.open": "Arbre de craft",
+  "pokelab.tree.back": "Recette directe",
+  "pokelab.tree.components": "Composants (changer)",
+  "pokelab.tree.materials": "Matériaux (changer)",
+  "pokelab.tree.component_header": "Composants en ordre de craft",
+  "pokelab.tree.material_header": "Ingrédients de base",
+  "pokelab.tree.used": "Utilisé",
+  "pokelab.tree.make": "Craft",
+  "pokelab.tree.empty": "Aucun besoin dans cette catégorie.",
+  "pokelab.tree.ready": "Tous les ingrédients de base disponibles",
+  "pokelab.tree.missing": "Ingrédients de base manquants : %s",
+  "pokelab.tree.note": "Recettes d'origine | Inventaire inchangé"
 }
