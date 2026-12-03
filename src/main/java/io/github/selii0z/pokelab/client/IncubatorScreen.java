@@ -9,15 +9,13 @@ public final class IncubatorScreen extends AbstractContainerScreen<IncubatorMenu
     @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent);
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent,19);
         LabUi.panel(g,x+5,y+20,121,89,UiStyle.SECURITY.accent);
         LabUi.panel(g,x+130,y+20,73,65,UiStyle.ENERGY);
         LabUi.panel(g,x+5,y+111,198,90,0xff526f7c);
         g.fill(x+130,y+86,x+203,y+108,0xff172832);
-        for(int i=0;i<menu.tier().eggs;i++)slot(g,x+menu.eggX(i),y+menu.eggY(i));
-        slot(g,x+158,y+32);
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)slot(g,x+24+col*18,y+124+row*18);
-        for(int col=0;col<9;col++)slot(g,x+8+col*18,y+182);
+        // Draw at the authoritative menu coordinates, including the hotbar.
+        for(var slot:menu.slots)LabUi.socket(g,x+slot.x,y+slot.y,0xff385765);
         LabUi.bar(g,x+12,y+101,184,5,menu.energy(),menu.tier().capacity,UiStyle.ENERGY);
     }
     private static void slot(GuiGraphics g,int x,int y){LabUi.socket(g,x,y,0xff385765);}

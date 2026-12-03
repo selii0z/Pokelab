@@ -16,11 +16,14 @@ public final class LabUi {
     }
     /** Dark instrument housing; local coordinates are translated by each screen. */
     public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent){
+        housing(g,x,y,w,h,accent,26);
+    }
+    public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent,int header){
         g.fill(x,y,x+w,y+h,0xff08131a);
         g.fill(x+1,y+1,x+w-1,y+h-1,0xff334a54);
         g.fill(x+3,y+3,x+w-3,y+h-3,0xff101f29);
-        g.fill(x+4,y+4,x+w-4,y+26,0xff1a303b);
-        g.fill(x+4,y+25,x+w-4,y+26,accent);
+        g.fill(x+4,y+4,x+w-4,y+header,0xff1a303b);
+        g.fill(x+4,y+header-1,x+w-4,y+header,accent);
         frame(g,x,y,w,h,accent);
     }
     public static void panel(GuiGraphics g,int x,int y,int w,int h,int accent){
@@ -44,6 +47,23 @@ public final class LabUi {
         g.fill(x,y,x+w,y+h,UiStyle.TRACK);
         int n=UiStyle.fillWidth(w,value,maximum);
         if(n>0){g.fill(x,y,x+n,y+h,color);if(h>=4)g.fill(x,y,x+n,y+1,0x55ffffff);}
+    }
+    /** Whole-tile button: icon and status are part of the actual interactive widget. */
+    public static Button application(int x,int y,int w,int h,Component name,Component status,int glyph,int accent,Button.OnPress press){
+        return new Button(x,y,w,h,name,press,supplier->supplier.get()){
+            @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
+                boolean focus=active&&isHoveredOrFocused();
+                int a=active?accent:0xff74838c;
+                g.fill(getX(),getY(),getX()+w,getY()+h,focus?a:0xff334954);
+                g.fill(getX()+1,getY()+1,getX()+w-1,getY()+h-1,focus?0xff304550:0xff192a35);
+                g.fill(getX()+4,getY()+5,getX()+24,getY()+h-5,0xff0c1821);
+                g.fill(getX()+4,getY()+5,getX()+24,getY()+6,a);
+                LabGlyph.draw(g,glyph,getX()+6,getY()+8,a);
+                var font=Minecraft.getInstance().font;
+                LabUi.text(g,font,getMessage(),getX()+27,getY()+7,w-30,active?UiStyle.TEXT:UiStyle.MUTED);
+                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),getX()+27,getY()+19,w-30,a);
+            }
+        };
     }
     public static Builder button(UiStyle style,Component text,Button.OnPress press){return new Builder(style,text,press);}
     public static final class Builder{

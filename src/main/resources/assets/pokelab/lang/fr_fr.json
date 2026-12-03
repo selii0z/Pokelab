@@ -704,5 +704,11 @@
   "pokelab.ui.tech_count": "Technologies : %s / %s",
   "pokelab.ui.radar_wait": "Alimentation requise",
   "pokelab.ui.radar_search": "Zone surveillée",
-  "pokelab.ui.radar_local": "Détection locale"
+  "pokelab.ui.radar_local": "Détection locale",
+  "pokelab.ui.process_tab": "Recettes",
+  "pokelab.ui.config_tab": "Réglages",
+  "pokelab.ui.recipe_book": "Guide de production",
+  "pokelab.ui.purification": "Purification",
+  "pokelab.ui.thermal_recipe": "Catalyseur thermique",
+  "pokelab.ui.cycle_auto": "Mode de production"
 }

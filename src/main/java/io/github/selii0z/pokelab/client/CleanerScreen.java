@@ -25,7 +25,7 @@ public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
     private static void slot(GuiGraphics g,int x,int y){LabUi.socket(g,x,y,0xff385765);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.PALEONTOLOGY.accent);
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.PALEONTOLOGY.accent,19);
         LabUi.panel(g,x+5,y+20,169,86,UiStyle.PALEONTOLOGY.accent);
         LabUi.panel(g,x+5,y+109,169,imageHeight-114,0xff526f7c);
         LabUi.panel(g,x+180,y+5,135,imageHeight-10,UiStyle.PALEONTOLOGY.accent);

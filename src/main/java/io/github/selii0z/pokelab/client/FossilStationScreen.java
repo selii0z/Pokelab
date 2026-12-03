@@ -19,7 +19,7 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.PALEONTOLOGY.accent);
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.PALEONTOLOGY.accent,19);
         LabUi.panel(g,x+5,y+20,169,86,UiStyle.PALEONTOLOGY.accent);
         LabUi.panel(g,x+5,y+109,169,92,0xff526f7c);
         LabUi.panel(g,x+184,y+20,146,148,UiStyle.PALEONTOLOGY.accent);
@@ -32,7 +32,7 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
     private void label(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        label(g,title.getString(),8,8,UiStyle.TEXT,320);label(g,menu.energy()+" / 20000 FE",8,22,UiStyle.ENERGY,160);
+        label(g,title.getString(),8,8,UiStyle.TEXT,320);label(g,menu.energy()+" / 20000 FE",10,22,UiStyle.ENERGY,160);
         label(g,menu.status()==2?tr("pokelab.fossil.paused"):menu.progress()+"%",104,54,UiStyle.TEXT,48);
         label(g,menu.allowed()?tr("pokelab.fossil.result."+menu.result()):tr("pokelab.fossil.locked"),190,30,0xffd5e8e4,134);
         if(menu.result()==FossilReport.COMPLETE){

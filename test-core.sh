@@ -126,3 +126,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/machine/
 java -cp "$out" SynthesizerLayoutTest
 
 python3 tests/test_lab_models.py
+
+python3 tests/test_ui_rc5.py
