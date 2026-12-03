@@ -33,5 +33,11 @@
   "pokelab.direction.north": "North",
   "pokelab.direction.south": "South",
   "pokelab.direction.east": "East",
-  "pokelab.direction.west": "West"
+  "pokelab.direction.west": "West",
+  "block.pokelab.incubator_mk1": "Incubator MK-I",
+  "pokelab.incubator.egg": "Egg",
+  "pokelab.incubator.catalyst": "Catalyst",
+  "pokelab.incubator.wait": "Insert compatible egg",
+  "pokelab.incubator.ready": "Ready — take egg",
+  "pokelab.incubator.remaining": "Base time: %s s"
 }
