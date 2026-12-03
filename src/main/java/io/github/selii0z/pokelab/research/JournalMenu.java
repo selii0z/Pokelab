@@ -15,7 +15,8 @@ public final class JournalMenu extends AbstractContainerMenu {
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
-    private int page,tab;
+    private int page,tab,result;
+    private Technology selected=Technology.FOUNDATIONS;
     private long refreshed=Long.MIN_VALUE;
     public JournalMenu(int id,Inventory inventory){this(id,inventory,null,ContainerLevelAccess.NULL,true);}
     private JournalMenu(int id,Inventory inventory,ServerPlayer server,ContainerLevelAccess access,boolean portable){
@@ -30,22 +31,17 @@ public final class JournalMenu extends AbstractContainerMenu {
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         List<String> species=tab==0?research.observedSpecies(id):List.of();
-        int count=tab==0?species.size():Technology.values().length;
-        page=JournalRules.page(page,count);
-        data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));
+        int count=tab==0?species.size():ResearchBranch.values().length;
+        page=tab==0?JournalRules.page(page,count):ResearchBranch.at(page).ordinal();
+        if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
+        data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
-            if(index>=count)continue;
-            String name;
-            if(tab==0){
-                name=JournalRules.bounded(species.get(index));Observation o=research.observation(id,species.get(index));
-                put32(offset+JournalRules.TEXT,o.count());data.set(offset+JournalRules.TEXT+2,o.minimum());data.set(offset+JournalRules.TEXT+3,o.maximum());
-                data.set(offset+JournalRules.TEXT+4,o.count()==0?0:1);
-            }else{
-                Technology t=Technology.values()[index];name=t.name();
-                data.set(offset+JournalRules.TEXT+4,profile.unlocked().contains(t)?2:profile.unlocked().containsAll(t.prerequisites)&&profile.xp()>=t.minXp&&profile.points()>=t.cost?3:4);
-            }
+            if(tab!=0||index>=count)continue;
+            String name=JournalRules.bounded(species.get(index));Observation o=research.observation(id,species.get(index));
+            put32(offset+JournalRules.TEXT,o.count());data.set(offset+JournalRules.TEXT+2,o.minimum());data.set(offset+JournalRules.TEXT+3,o.maximum());
+            data.set(offset+JournalRules.TEXT+4,o.count()==0?0:1);
             for(int j=0;j<name.length();j++)data.set(offset+j,name.charAt(j));
         }
         refreshed=server.serverLevel().getGameTime();
@@ -56,7 +52,28 @@ public final class JournalMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
-        switch(id){case 0->page=Math.max(0,page-1);case 1->page=Math.min(JournalRules.pages(count())-1,page+1);case 2->{tab=0;page=0;}case 3->{tab=1;page=0;}default->{return false;}}
+        if(player.isSpectator())return false;
+        int maximum=tab==0?JournalRules.pages(count())-1:ResearchBranch.values().length-1;
+        switch(id){
+            case 0->{page=Math.max(0,page-1);result=0;}
+            case 1->{page=Math.min(maximum,page+1);result=0;}
+            case 2->{tab=0;page=0;result=0;}
+            case 3->{tab=1;page=0;result=0;}
+            default->{
+                if(tab!=1)return false;
+                if(id>=JournalRules.SELECT_BASE&&id<JournalRules.UNLOCK_BASE){
+                    Technology t=JournalRules.technology(id-JournalRules.SELECT_BASE);
+                    if(t==null||!ResearchBranch.at(page).contains(t))return false;
+                    selected=t;result=0;
+                }else if(id>=JournalRules.UNLOCK_BASE){
+                    Technology t=JournalRules.technology(id-JournalRules.UNLOCK_BASE);
+                    if(t==null||t!=selected||!ResearchBranch.at(page).contains(t))return false;
+                    // Authoritative profile verifies costs, prerequisites, XP and duplicate requests.
+                    var outcome=ResearchData.get(server.serverLevel().getServer()).unlock(server.getUUID(),t);
+                    result=outcome.ordinal()+1;
+                }else return false;
+            }
+        }
         refresh();return true;
     }
     public int tab(){return data.get(0);}
@@ -65,7 +82,11 @@ public final class JournalMenu extends AbstractContainerMenu {
     public int level(){return data.get(5);}
     public int xp(){return get32(6);}
     public int points(){return get32(8);}
-    public int known(){return Integer.bitCount(get32(10));}
+    public int known(){return Integer.bitCount(mask());}
+    public int mask(){return get32(10);}
+    public Technology selected(){var t=JournalRules.technology(data.get(12));return t==null?Technology.FOUNDATIONS:t;}
+    public ResearchProfile.Result result(){int i=data.get(13)-1;return i>=0&&i<ResearchProfile.Result.values().length?ResearchProfile.Result.values()[i]:null;}
+    public ResearchProfile.Result eligibility(Technology t){return JournalRules.eligibility(mask(),xp(),points(),t);}
     private int offset(int row){return JournalRules.HEADER+row*JournalRules.STRIDE;}
     public String name(int row){
         StringBuilder s=new StringBuilder();int offset=offset(row);for(int i=0;i<JournalRules.TEXT;i++){int c=data.get(offset+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();
