@@ -79,3 +79,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/automati
 java -cp "$out" RecipeFilterTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/energy/ControlTokens.java tests/ControlTokensTest.java
 java -cp "$out" ControlTokensTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/energy/{ProductionGroups,BulkPlan}.java tests/ProductionGroupsTest.java
+java -cp "$out" ProductionGroupsTest
