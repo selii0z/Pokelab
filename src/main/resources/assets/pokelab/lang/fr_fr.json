@@ -710,5 +710,11 @@
   "pokelab.ui.recipe_book": "Guide de production",
   "pokelab.ui.purification": "Purification",
   "pokelab.ui.thermal_recipe": "Catalyseur thermique",
-  "pokelab.ui.cycle_auto": "Mode de production"
+  "pokelab.ui.cycle_auto": "Mode de production",
+  "pokelab.ui.samples": "Analysés",
+  "pokelab.ui.scanning": "Analyse en cours",
+  "pokelab.ui.report_empty": "Rapport en attente",
+  "pokelab.ui.report_hint1": "Insérer les œufs et analyser.",
+  "pokelab.ui.report_hint2": "Puis sélectionner un œuf.",
+  "pokelab.ui.fossil_hint": "Insérer les fossiles."
 }

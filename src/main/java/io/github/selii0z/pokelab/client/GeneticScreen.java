@@ -33,9 +33,16 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.GENETICS.accent);
         LabUi.panel(g,x+7,y+47,294,15,0xff526f7c);
         LabUi.panel(g,x+7,y+198,294,17,UiStyle.GENETICS.accent);
+        AnalysisDisplay.budget(g,x+264,y+51,menu.used(),UiStyle.ENERGY);
         if(showingHistory){for(int i=0;i<3;i++)LabUi.panel(g,x+10,y+66+i*34,288,30,UiStyle.GENETICS.accent);return;}
         for(int i=0;i<6;i++){
-            int sy=y+68+i*19;int v=Math.max(0,Math.min(31,menu.iv(i)));LabUi.bar(g,x+110,sy,154,10,v,31,menu.stat()==i?UiStyle.ENERGY:UiStyle.GENETICS.accent);
+            int sy=y+69+i*19;
+            g.fill(x+108,sy-4,x+300,sy+11,menu.stat()==i?0xff304550:0xff142631);
+            AnalysisDisplay.stat(g,x+111,sy,151,menu.iv(i),menu.stat()==i?UiStyle.ENERGY:UiStyle.GENETICS.accent);
+            if(menu.stat()==i&&menu.iv(i)>=0&&menu.iv(i)<31){
+                int px=x+111+151*(menu.iv(i)+1)/31;
+                g.fill(px-1,sy-2,px,sy+8,UiStyle.ENERGY);
+            }
         }
     }
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
@@ -44,7 +51,7 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         line(g,title.getString(),10,9,0xffd6eeea,200);
         String species=menu.species(),path=species.contains(":")?species.substring(species.indexOf(':')+1):species,key="cobblemon.species."+path+".name";
         line(g,species.isEmpty()?tr("pokelab.genetic.choose"):net.minecraft.client.resources.language.I18n.exists(key)?tr(key):species,10,50,0xffd6eeea,155);
-        line(g,tr("pokelab.genetic.used",menu.used()),172,50,0xffe6c46a,126);
+        line(g,tr("pokelab.genetic.used",menu.used()),172,50,0xffe6c46a,88);
         if(showingHistory){
             for(int i=0;i<3;i++){
                 int stat=menu.historyStat(i),before=menu.historyBefore(i),status=menu.historyStatus(i),y=72+i*34;
@@ -56,6 +63,6 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         }
         for(int i=0;i<6;i++)line(g,menu.iv(i)<0?"—":menu.iv(i)+"/31",269,68+i*19,0xffe5f1ed,29);
         String status=menu.confirming()?tr("pokelab.genetic.warning"):menu.result()!=0?tr("pokelab.genetic.result."+menu.result()):menu.ready()?tr("pokelab.genetic.cost"):tr("pokelab.genetic.requirements");
-        line(g,status,10,202,0xffd6eeea,288);
+        line(g,status,10,202,menu.confirming()?UiStyle.ENERGY:UiStyle.TEXT,288);
     }
 }

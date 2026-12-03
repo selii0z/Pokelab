@@ -28,8 +28,12 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
         LabUi.panel(g,x+7,y+47,294,15,0xff526f7c);
         LabUi.panel(g,x+7,y+198,294,21,UiStyle.CHROMATIC.accent);
         LabUi.panel(g,x+10,y+65,140,82,UiStyle.RESEARCH.accent);LabUi.panel(g,x+158,y+65,140,82,UiStyle.CHROMATIC.accent);
+        AnalysisDisplay.chamber(g,x+17,y+84,126,56,UiStyle.RESEARCH.accent);
+        AnalysisDisplay.chamber(g,x+165,y+84,126,56,UiStyle.CHROMATIC.accent);
+        if(menu.species().isEmpty())LabGlyph.draw(g,1,x+72,y+103,0xff536f89);
+        if(!menu.shiny())LabGlyph.draw(g,4,x+220,y+103,0xff675883);
         LabUi.bar(g,x+10,y+157,288,7,menu.progress(),ChromaticLog.TICKS,UiStyle.CHROMATIC.accent);
-        if(menu.running()){int beam=menu.progress()%20*52/20;g.fill(x+165,y+89+beam,x+291,y+90+beam,0xffcfb3ed);}
+        if(menu.running())AnalysisDisplay.scan(g,x+165,y+84,126,56,menu.progress(),0xffcfb3ed);
     }
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
@@ -40,8 +44,8 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
         String form=VariantLog.STANDARD.equals(menu.form())?"":menu.form();
         line(g,form.isEmpty()?tr("pokelab.biology.standard"):form,163,50,0xffa5d6cb,135);
         line(g,tr("pokelab.chromatic.normal"),17,72,0xffb7cfd5,126);line(g,tr("pokelab.chromatic.shiny"),165,72,0xffd6b8ee,126);
-        if(!species.isEmpty()){normal.render(g,species,form,"","false",60,95);if(menu.shiny())shiny.render(g,species,form,"","true",208,95);}
-        line(g,menu.running()?tr("pokelab.chromatic.scanning"):menu.result()!=0?tr("pokelab.chromatic.result."+menu.result()):menu.known()?tr("pokelab.chromatic.result.3"):menu.shiny()?tr("pokelab.chromatic.ready"):tr("pokelab.chromatic.need_shiny"),10,167,0xffd6eeea,288);
+        if(!species.isEmpty()){normal.render(g,species,form,"","false",60,91);if(menu.shiny())shiny.render(g,species,form,"","true",208,91);}
+        line(g,menu.running()?tr("pokelab.chromatic.scanning")+" "+(100*menu.progress()/ChromaticLog.TICKS)+"%":menu.result()!=0?tr("pokelab.chromatic.result."+menu.result()):menu.known()?tr("pokelab.chromatic.result.3"):menu.shiny()?tr("pokelab.chromatic.ready"):tr("pokelab.chromatic.need_shiny"),10,167,0xffd6eeea,288);
         line(g,tr("pokelab.chromatic.collection",menu.speciesCount(),menu.formCount()),10,207,0xffd6b8ee,288);
     }
 }

@@ -710,5 +710,11 @@
   "pokelab.ui.recipe_book": "Production guide",
   "pokelab.ui.purification": "Purification",
   "pokelab.ui.thermal_recipe": "Thermal catalyst",
-  "pokelab.ui.cycle_auto": "Production mode"
+  "pokelab.ui.cycle_auto": "Production mode",
+  "pokelab.ui.samples": "Scanned",
+  "pokelab.ui.scanning": "Analysis running",
+  "pokelab.ui.report_empty": "Awaiting report",
+  "pokelab.ui.report_hint1": "Insert eggs and analyze.",
+  "pokelab.ui.report_hint2": "Then select an egg.",
+  "pokelab.ui.fossil_hint": "Insert fossils."
 }

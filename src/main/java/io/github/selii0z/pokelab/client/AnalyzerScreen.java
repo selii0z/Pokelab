@@ -5,13 +5,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.Util;
 
 public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     private Button analyze;
     private final EmbryoPreview preview=new EmbryoPreview();
     private static final String[] STATS={"hp","attack","defence","sp_attack","sp_defence","speed"};
-    public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=352;imageHeight=239;inventoryLabelY=122;}
+    public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=352;imageHeight=252;inventoryLabelY=122;}
     @Override protected void init(){
         super.init();analyze=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.translatable("pokelab.analyzer.start"),b->send(0)).bounds(leftPos+8,topPos+87,108,20).build());
     }
@@ -25,33 +24,44 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(analyze!=null)analyze.active=menu.status()!=1&&menu.status()!=3&&menu.reportStatus()!=3;
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+        if(menu.reportStatus()==1&&mx>=leftPos+242&&mx<leftPos+342&&my>=topPos+52&&my<topPos+90){
+            String value=my<topPos+64?field(1)+" / "+field(4):my<topPos+76?tr("pokelab.analyzer.nature")+": "+localized(field(2),"cobblemon.nature.",""):tr("pokelab.analyzer.ability")+": "+localized(field(3),"cobblemon.ability.","");
+            g.renderTooltip(font,Component.literal(value),mx,my);
+        }
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent);
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent,19);
         LabUi.panel(g,x+5,y+20,116,63,UiStyle.SECURITY.accent);
         LabUi.panel(g,x+123,y+20,49,96,UiStyle.ENERGY);
         LabUi.panel(g,x+5,y+120,166,89,0xff526f7c);
-        LabUi.panel(g,x+5,y+210,166,24,UiStyle.SECURITY.accent);
-        LabUi.panel(g,x+178,y+20,168,213,UiStyle.SECURITY.accent);
+        LabUi.panel(g,x+5,y+210,166,36,UiStyle.SECURITY.accent);
+        LabUi.panel(g,x+178,y+20,168,226,UiStyle.SECURITY.accent);
         g.fill(x+183,y+37,x+341,y+38,0xff344b56);
-        g.fill(x+183,y+86,x+341,y+87,0xff344b56);
+        if(menu.reportStatus()==1){
+            AnalysisDisplay.chamber(g,x+184,y+52,54,49,UiStyle.SECURITY.accent);
+            g.fill(x+242,y+52,x+341,y+101,0xff101f29);
+            g.fill(x+183,y+104,x+341,y+105,0xff344b56);
+            LabUi.panel(g,x+183,y+181,158,29,0xff79d8bc);
+        }else{
+            AnalysisDisplay.chamber(g,x+209,y+62,106,82,UiStyle.SECURITY.accent);
+            AnalysisDisplay.egg(g,x+262,y+103,0xff536f89);
+            if(menu.status()==1&&menu.reportStatus()!=3)AnalysisDisplay.scan(g,x+209,y+62,106,82,menu.progress(),0xff79d8bc);
+        }
         for(int i=0;i<AnalysisRules.SLOTS;i++){
             int sx=x+8+i%6*18,sy=y+28+i/6*18;slot(g,sx,sy);
             if(menu.analyzed(i))g.fill(sx,sy+14,sx+16,sy+16,0xff55cba8);
             if(menu.selected()==i){g.fill(sx-1,sy-1,sx+17,sy,0xfff0cc69);g.fill(sx-1,sy+16,sx+17,sy+17,0xfff0cc69);}
         }
         if(menu.status()==1){
-            int scan=menu.progress()%24*54/24;
-            g.fill(x+7,y+27+scan,x+117,y+29+scan,0x8069f4d0);
+            AnalysisDisplay.scan(g,x+7,y+26,111,55,menu.progress(),0xff79d8bc);
         }
         g.fill(x+8,y+111,x+116,y+116,0xff425861);
         g.fill(x+8,y+111,x+8+108*Math.max(0,Math.min(100,menu.progress()))/100,y+116,0xff37b59c);
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)slot(g,x+8+c*18,y+133+r*18);
         for(int c=0;c<9;c++)slot(g,x+8+c*18,y+191);
         if(menu.reportStatus()==1)for(int i=0;i<6;i++){
-            int sy=y+92+i*12;g.fill(x+235,sy+3,x+318,sy+7,0xff14272d);
-            int iv=menu.iv(i);if(iv>=0)g.fill(x+235,sy+3,x+235+83*iv/31,sy+7,iv==31?0xff61dca6:0xff83b1c8);
+            AnalysisDisplay.stat(g,x+237,y+110+i*11,81,menu.iv(i),UiStyle.SECURITY.accent);
         }
     }
     private static void slot(GuiGraphics g,int x,int y){LabUi.socket(g,x,y,0xff385765);}
@@ -60,40 +70,53 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     private String localized(String raw,String prefix,String suffix){if(raw.isEmpty()||raw.equals("?"))return "?";String id=raw.contains(":")?raw.substring(raw.indexOf(':')+1):raw;String key=prefix+id.toLowerCase(java.util.Locale.ROOT)+suffix;return net.minecraft.client.resources.language.I18n.exists(key)?tr(key):raw;}
     private String field(int n){String value=menu.text(n);return value.isEmpty()?"?":value;}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        g.drawString(font,title,8,7,UiStyle.TEXT,false);
+        LabUi.text(g,font,title,8,7,336,UiStyle.TEXT);
         g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,UiStyle.TEXT,false);
         line(g,"FE",127,27,UiStyle.ENERGY,41);
         line(g,Integer.toString(menu.energy()),127,39,UiStyle.TEXT,41);
         LabUi.bar(g,127,51,41,4,menu.energy(),AnalysisRules.CAPACITY,UiStyle.ENERGY);
+        int occupied=0,scanned=0;
+        for(int i=0;i<AnalysisRules.SLOTS;i++){if(menu.getSlot(i).hasItem())occupied++;if(menu.analyzed(i))scanned++;}
+        line(g,scanned+"/"+occupied,127,83,UiStyle.TEXT,41);
+        line(g,tr("pokelab.ui.samples"),127,95,UiStyle.MUTED,41);
         if(menu.status()==3)line(g,tr("pokelab.analyzer.paused"),127,60,UiStyle.ENERGY,41);
         else if(menu.status()==1)line(g,menu.progress()+"%",127,60,UiStyle.TEXT,41);
         line(g,tr("pokelab.analyzer.report"),183,26,0xffa7e4d4,122);
         int status=menu.reportStatus();
-        if(status!=1){line(g,tr(status==3?"pokelab.analyzer.locked":status==2?"pokelab.analyzer.unavailable":"pokelab.analyzer.select"),183,45,0xffe6eef1,157);return;}
-        line(g,localized(field(0),"cobblemon.species.",".name"),183,40,0xfff0f7f8,106);
-        line(g,field(1)+" / "+field(4),183,52,0xffb7ced5,122);
-        line(g,tr("pokelab.analyzer.nature")+": "+localized(field(2),"cobblemon.nature.",""),183,64,0xffb7ced5,107);
-        line(g,tr("pokelab.analyzer.ability")+": "+localized(field(3),"cobblemon.ability.",""),183,76,0xffb7ced5,107);
+        if(status!=1){
+            String key=status==3?"pokelab.analyzer.locked":status==2?"pokelab.analyzer.unavailable":"pokelab.analyzer.select";
+            line(g,tr(key),183,45,UiStyle.TEXT,157);
+            if(status==0){
+                LabUi.centered(g,font,Component.translatable(menu.status()==1?"pokelab.ui.scanning":"pokelab.ui.report_empty"),262,154,151,UiStyle.SECURITY.accent);
+                LabUi.centered(g,font,Component.translatable("pokelab.ui.report_hint1"),262,171,151,UiStyle.MUTED);
+                LabUi.centered(g,font,Component.translatable("pokelab.ui.report_hint2"),262,183,151,UiStyle.MUTED);
+            }
+            return;
+        }
+        line(g,localized(field(0),"cobblemon.species.",".name"),184,41,UiStyle.TEXT,151);
+        preview.render(g,menu.text(0),menu.text(1),menu.text(10),menu.text(5),191,56);
+        line(g,field(1)+" / "+field(4),245,55,0xffb7ced5,94);
+        line(g,tr("pokelab.analyzer.nature")+": "+localized(field(2),"cobblemon.nature.",""),245,67,0xffb7ced5,94);
+        line(g,tr("pokelab.analyzer.ability")+": "+localized(field(3),"cobblemon.ability.",""),245,79,0xffb7ced5,94);
+        line(g,"Shiny: "+(field(5).equals("true")?tr("pokelab.analyzer.yes"):field(5).equals("false")?tr("pokelab.analyzer.no"):"?"),245,91,field(5).equals("true")?UiStyle.ENERGY:UiStyle.MUTED,94);
         int[] ivs=new int[6];
         for(int i=0;i<6;i++){
             int iv=menu.iv(i);ivs[i]=iv;
-            line(g,tr("pokelab.analyzer.stat."+STATS[i]),183,92+i*12,0xffd3e6ea,48);
-            line(g,iv<0?"?":Integer.toString(iv),323,92+i*12,0xffe7f2ef,14);
+            line(g,tr("pokelab.analyzer.stat."+STATS[i]),184,109+i*11,UiStyle.TEXT,50);
+            line(g,iv<0?"?":Integer.toString(iv),323,109+i*11,iv==31?0xff79d8bc:UiStyle.TEXT,16);
         }
         int total=AnalysisRules.total(ivs);
-        line(g,total<0?"IV: ?":String.format(java.util.Locale.ROOT,"IV: %d/186 (%.1f%%)",total,total*100/186.0),183,168,0xff78dcb2,157);
-        line(g,tr("pokelab.analyzer.perfect")+": "+(total<0?"?":AnalysisRules.perfect(ivs)+"/6"),183,180,0xff78dcb2,157);
-        line(g,"Shiny: "+(field(5).equals("true")?tr("pokelab.analyzer.yes"):field(5).equals("false")?tr("pokelab.analyzer.no"):"?"),183,192,0xffd3e6ea,157);
-        preview.render(g,menu.text(0),menu.text(1),menu.text(10),menu.text(5),296,43);
+        line(g,total<0?"IV: ?":String.format(java.util.Locale.ROOT,"IV: %d/186 (%.1f%%)",total,total*100/186.0),190,185,0xff79d8bc,146);
+        line(g,tr("pokelab.analyzer.perfect")+": "+(total<0?"?":AnalysisRules.perfect(ivs)+"/6"),190,197,UiStyle.TEXT,146);
         StringBuilder moves=new StringBuilder();for(int i=6;i<10;i++){String move=menu.text(i);if(!move.isEmpty()){if(moves.length()>0)moves.append(" / ");moves.append(localized(move,"cobblemon.move.",""));}}
-        line(g,tr("pokelab.analyzer.moves"),9,212,UiStyle.MUTED,158);
-        line(g,moves.length()==0?"?":moves.toString(),9,223,UiStyle.TEXT,158);
-        if(mx>=leftPos+8&&mx<leftPos+172&&my>=topPos+211&&my<topPos+236&&moves.length()>0){g.pose().pushPose();g.pose().translate(-leftPos,-topPos,0);g.renderTooltip(font,Component.literal(moves.toString()),mx,my);g.pose().popPose();}
-        line(g,tr("pokelab.analyzer.hidden")+": "+(menu.text(11).equals("hidden")?tr("pokelab.analyzer.yes"):menu.text(11).equals("normal")?tr("pokelab.analyzer.no"):"?"),183,216,menu.text(11).equals("hidden")?0xffe6c46a:0xffd3e6ea,157);
+        line(g,tr("pokelab.analyzer.moves"),9,213,UiStyle.MUTED,158);
+        line(g,moves.length()==0?"?":moves.toString(),9,226,UiStyle.TEXT,158);
+        if(mx>=leftPos+8&&mx<leftPos+172&&my>=topPos+211&&my<topPos+246&&moves.length()>0){g.pose().pushPose();g.pose().translate(-leftPos,-topPos,0);g.renderTooltip(font,Component.literal(moves.toString()),mx,my);g.pose().popPose();}
+        line(g,tr("pokelab.analyzer.hidden")+": "+(menu.text(11).equals("hidden")?tr("pokelab.analyzer.yes"):menu.text(11).equals("normal")?tr("pokelab.analyzer.no"):"?"),183,232,menu.text(11).equals("hidden")?0xffe6c46a:0xffd3e6ea,157);
         int selected=menu.selected();
         if(AnalysisRules.validSlot(selected)){
             int timer=io.github.selii0z.pokelab.incubation.EggTimer.remaining(menu.getSlot(selected).getItem());
-            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+((timer+19L)/20L)+"s",183,204,0xffd3e6ea,157);
+            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+((timer+19L)/20L)+"s",183,218,0xffd3e6ea,157);
         }
     }
 }

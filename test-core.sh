@@ -128,3 +128,5 @@ java -cp "$out" SynthesizerLayoutTest
 python3 tests/test_lab_models.py
 
 python3 tests/test_ui_rc5.py
+
+python3 tests/test_analysis_ui.py

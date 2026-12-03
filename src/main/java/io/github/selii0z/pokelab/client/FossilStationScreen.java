@@ -27,7 +27,14 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)LabUi.socket(g,x+8+c*18,y+124+r*18,0xff385765);
         for(int c=0;c<9;c++)LabUi.socket(g,x+8+c*18,y+182,0xff385765);
         LabUi.bar(g,x+8,y+94,132,7,menu.progress(),100,UiStyle.PALEONTOLOGY.accent);
-        if(menu.status()==1){int beam=menu.progress()%20*72/20;g.fill(x+17,y+27+beam/5,x+101,y+28+beam/5,0xff64e0c3);}
+        AnalysisDisplay.chamber(g,x+202,y+58,108,58,UiStyle.PALEONTOLOGY.accent);
+        if(menu.status()==1){
+            AnalysisDisplay.scan(g,x+202,y+58,108,58,menu.progress(),0xffe6c46a);
+        }
+        if(menu.result()!=FossilReport.COMPLETE){
+            LabGlyph.draw(g,5,x+248,y+79,UiStyle.PALEONTOLOGY.accent);
+        }
+        LabUi.bar(g,x+104,y+43,58,4,menu.energy(),20000,UiStyle.ENERGY);
     }
     private void label(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
@@ -39,8 +46,11 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
             String species=menu.text(0),path=species.contains(":")?species.substring(species.indexOf(':')+1):species;
             String key="cobblemon.species."+path+".name";
             label(g,net.minecraft.client.resources.language.I18n.exists(key)?tr(key):species,190,45,0xffd5e8e4,134);
-            preview.render(g,species,menu.text(1),"","false",236,60);
-            label(g,menu.registered()?tr("pokelab.fossil.known"):tr("pokelab.fossil.reward"),190,112,0xffe6c46a,134);
+            preview.render(g,species,menu.text(1),"","false",236,67);
+            label(g,menu.registered()?tr("pokelab.fossil.known"):tr("pokelab.fossil.reward"),190,123,0xffe6c46a,134);
+        }
+        if(menu.result()!=FossilReport.COMPLETE&&menu.allowed()){
+            LabUi.centered(g,font,Component.translatable(menu.status()==1?"pokelab.ui.scanning":"pokelab.ui.fossil_hint"),256,123,133,UiStyle.MUTED);
         }
         label(g,tr("pokelab.fossil.native"),190,148,0xffb0c9cc,134);
         label(g,playerInventoryTitle.getString(),8,112,UiStyle.TEXT,144);
