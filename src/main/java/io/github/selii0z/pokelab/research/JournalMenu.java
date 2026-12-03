@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import java.util.*;
 import io.github.selii0z.pokelab.paleontology.*;
+import io.github.selii0z.pokelab.chromatology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
     private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS);
@@ -16,7 +17,8 @@ public final class JournalMenu extends AbstractContainerMenu {
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
-    private int page,tab,result,observationPage;
+    private int page,tab,result,observationPage,chromaticPage;
+    private String chromaticSpecies="";
     private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
     private Technology selected=Technology.FOUNDATIONS;
     private long refreshed=Long.MIN_VALUE;
@@ -34,15 +36,26 @@ public final class JournalMenu extends AbstractContainerMenu {
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         if((tab==3||tab==4)&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
         if((tab==5||tab==6)&&!profile.unlocked().contains(Technology.PALEONTOLOGY)){tab=0;page=0;}
+        if(tab>=7&&tab<=9&&!profile.unlocked().contains(Technology.CHROMATOLOGY)){tab=0;page=0;}
+        ChromaticLog chromatic=tab>=7&&tab<=9?research.chromatic(id):null;
+        List<String> chromaticRows=tab==7?chromatic.species():tab==9?chromatic.forms(chromaticSpecies):List.of();
         Set<String> fossilDiscoveries=tab==5||tab==6?research.fossilDiscoveries(id):Set.of();
         FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
-        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:1;
-        page=tab==0||tab==5?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:tab==7||tab==9?chromaticRows.size():tab==8?ChromaticMilestone.values().length:1;
+        page=tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
         for(int i=JournalRules.VARIANT;i<JournalRules.FIELDS;i++)data.set(i,0);
+        // Reuse catalogue-only fields; no additional menu data packets.
+        if(chromatic!=null){
+            put32(JournalRules.FOSSIL,chromatic.speciesCount());put32(JournalRules.FOSSIL+2,chromatic.formCount());
+            if(tab==9){
+                String name=JournalRules.bounded(chromaticSpecies);
+                for(int i=0;i<name.length();i++)data.set(JournalRules.VARIANT+i,name.charAt(i));
+            }
+        }
         if(tab==5||tab==6){
             put32(JournalRules.FOSSIL,fossilDiscoveries.size());
             if(catalog!=null){put32(JournalRules.FOSSIL+2,catalog.active());put32(JournalRules.FOSSIL+4,catalog.identified());data.set(JournalRules.FOSSIL+6,catalog.registryAvailable()?1:0);}
@@ -64,6 +77,22 @@ public final class JournalMenu extends AbstractContainerMenu {
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==7||tab==9){
+                if(index>=count)continue;
+                String value=chromaticRows.get(index),name=JournalRules.bounded(value);
+                for(int j=0;j<name.length();j++)data.set(offset+j,name.charAt(j));
+                if(tab==7)put32(offset+JournalRules.TEXT,chromatic.formsCount(value));
+                data.set(offset+JournalRules.TEXT+4,2);continue;
+            }
+            if(tab==8){
+                ChromaticMilestone goal=ChromaticMilestone.at(row);
+                if(goal!=null){
+                    int flags=research.chromaticMilestones(id);
+                    put32(offset+JournalRules.TEXT,Math.min(goal.target,chromatic.speciesCount()));
+                    data.set(offset+JournalRules.TEXT+4,(flags&goal.bit())!=0?2:goal.eligible(chromatic.speciesCount(),flags)&&profile.xp()<ResearchProfile.MAX?3:4);
+                }
+                continue;
+            }
             if(tab==5){
                 if(index>=count)continue;
                 var entry=catalog.rows().get(index);
@@ -126,7 +155,7 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
-        int maximum=tab==0||tab==5?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
+        int maximum=tab==0||tab==5||tab==7||tab==9?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
         switch(id){
             case 0->{page=Math.max(0,page-1);result=0;}
             case 1->{page=Math.min(maximum,page+1);result=0;}
@@ -134,23 +163,37 @@ public final class JournalMenu extends AbstractContainerMenu {
             case 3->{tab=1;page=0;result=0;}
             case 4->{tab=2;page=0;result=0;}
             case 8,9->{if(!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.PALEONTOLOGY))return false;tab=id==8?5:6;page=0;result=0;}
+            case 10,11->{if(!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.CHROMATOLOGY))return false;tab=id==10?7:8;page=0;result=0;}
+            case 12->{if(tab!=9)return false;tab=7;page=chromaticPage;result=0;}
             case 5->{if(tab==4){tab=3;page=0;}else if(tab==3){tab=0;page=observationPage;}else return false;result=0;}
             case 7->{if(tab!=3||!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;tab=4;page=0;}
             case 6->{if(tab!=3)return false;var research=ResearchData.get(server.serverLevel().getServer());if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;var forms=research.variants(server.getUUID(),selectedSpecies).forms();selectedForm=forms.get((Math.max(0,forms.indexOf(selectedForm))+1)%forms.size());}
             default->{
+                if(tab==7){
+                    int row=id-110;var research=ResearchData.get(server.serverLevel().getServer());
+                    if(row<0||row>=JournalRules.ROWS||!research.read(server.getUUID()).unlocked().contains(Technology.CHROMATOLOGY))return false;
+                    var entries=research.chromatic(server.getUUID()).species();int index=page*JournalRules.ROWS+row;
+                    if(index<0||index>=entries.size())return false;
+                    chromaticSpecies=entries.get(index);chromaticPage=page;page=0;tab=9;refresh();return true;
+                }
+                if(tab==8){
+                    ChromaticMilestone goal=ChromaticMilestone.at(id-100);if(goal==null)return false;
+                    boolean ok=ResearchData.get(server.serverLevel().getServer()).claimChromaticMilestone(server.getUUID(),goal);
+                    server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));refresh();return true;
+                }
                 if(tab==6){
-                    FossilMilestone goal=FossilMilestone.at(id-160);if(goal==null)return false;
+                    FossilMilestone goal=FossilMilestone.at(id-100);if(goal==null)return false;
                     boolean ok=ResearchData.get(server.serverLevel().getServer()).claimFossilMilestone(server.getUUID(),goal);
                     server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));refresh();return true;
                 }
                 if(tab==4){
-                    StudyGoal goal=StudyGoal.at(id-140);if(goal==null)return false;
+                    StudyGoal goal=StudyGoal.at(id-100);if(goal==null)return false;
                     boolean ok=ResearchData.get(server.serverLevel().getServer()).claimStudy(server.getUUID(),selectedSpecies,goal);
                     server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));
                     refresh();return true;
                 }
                 if(tab==0){
-                    int row=id-120;
+                    int row=id-110;
                     if(row<0||row>=JournalRules.ROWS)return false;
                     var research=ResearchData.get(server.serverLevel().getServer());
                     if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;

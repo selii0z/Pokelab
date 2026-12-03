@@ -318,5 +318,11 @@
   "pokelab.chromatic.result.1": "New species: up to +200 XP / RP",
   "pokelab.chromatic.result.2": "New form registered",
   "pokelab.chromatic.result.3": "Already analyzed",
-  "pokelab.chromatic.result.4": "Analysis canceled or unavailable"
+  "pokelab.chromatic.result.4": "Analysis canceled or unavailable",
+  "pokelab.chromatic.tab": "Shiny",
+  "pokelab.chromatic.observations_short": "Field log",
+  "pokelab.chromatic.forms": "Forms",
+  "pokelab.chromatic.form_total": "Forms: %s",
+  "pokelab.chromatic.empty": "No spectrometer discoveries yet.",
+  "pokelab.chromatic.milestone": "Analyze %s shiny species"
 }

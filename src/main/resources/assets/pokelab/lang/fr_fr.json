@@ -318,5 +318,11 @@
   "pokelab.chromatic.result.1": "Nouvelle espèce : jusqu'à +200 XP / PR",
   "pokelab.chromatic.result.2": "Nouvelle forme enregistrée",
   "pokelab.chromatic.result.3": "Déjà analysé",
-  "pokelab.chromatic.result.4": "Analyse annulée ou indisponible"
+  "pokelab.chromatic.result.4": "Analyse annulée ou indisponible",
+  "pokelab.chromatic.tab": "Shiny",
+  "pokelab.chromatic.observations_short": "Journal",
+  "pokelab.chromatic.forms": "Formes",
+  "pokelab.chromatic.form_total": "Formes : %s",
+  "pokelab.chromatic.empty": "Aucune découverte au spectromètre.",
+  "pokelab.chromatic.milestone": "Étudier %s espèces shiny"
 }

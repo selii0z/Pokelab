@@ -16,6 +16,9 @@ public final class ChromaticLog {
         forms.add(form);return Result.NEW_FORM;
     }
     public boolean known(String species,String form){return entries.getOrDefault(species,Set.of()).contains(form);}
+    public List<String> species(){return entries.keySet().stream().sorted().toList();}
+    public List<String> forms(String species){return entries.getOrDefault(species,Set.of()).stream().sorted().toList();}
+    public int formsCount(String species){return entries.getOrDefault(species,Set.of()).size();}
     public int speciesCount(){return entries.size();}
     public int formCount(){return entries.values().stream().mapToInt(Set::size).sum();}
     public Map<String,Set<String>> entries(){Map<String,Set<String>> copy=new TreeMap<>();entries.forEach((s,v)->copy.put(s,Set.copyOf(v)));return Collections.unmodifiableMap(copy);}
