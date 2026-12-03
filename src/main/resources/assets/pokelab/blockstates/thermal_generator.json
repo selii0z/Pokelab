@@ -1,10 +1,148 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,facing=north,part=0": {
       "model": "pokelab:block/thermal_generator"
     },
-    "active=true": {
+    "active=false,facing=north,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1"
+    },
+    "active=false,facing=north,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2"
+    },
+    "active=false,facing=north,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3"
+    },
+    "active=false,facing=north,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4"
+    },
+    "active=false,facing=east,part=0": {
+      "model": "pokelab:block/thermal_generator"
+    },
+    "active=false,facing=east,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1",
+      "y": 90
+    },
+    "active=false,facing=east,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 90
+    },
+    "active=false,facing=east,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 90
+    },
+    "active=false,facing=east,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 90
+    },
+    "active=false,facing=south,part=0": {
+      "model": "pokelab:block/thermal_generator"
+    },
+    "active=false,facing=south,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1",
+      "y": 180
+    },
+    "active=false,facing=south,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 180
+    },
+    "active=false,facing=south,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 180
+    },
+    "active=false,facing=south,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 180
+    },
+    "active=false,facing=west,part=0": {
+      "model": "pokelab:block/thermal_generator"
+    },
+    "active=false,facing=west,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1",
+      "y": 270
+    },
+    "active=false,facing=west,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 270
+    },
+    "active=false,facing=west,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 270
+    },
+    "active=false,facing=west,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 270
+    },
+    "active=true,facing=north,part=0": {
       "model": "pokelab:block/thermal_generator_active"
+    },
+    "active=true,facing=north,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1_active"
+    },
+    "active=true,facing=north,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2"
+    },
+    "active=true,facing=north,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3"
+    },
+    "active=true,facing=north,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4"
+    },
+    "active=true,facing=east,part=0": {
+      "model": "pokelab:block/thermal_generator_active"
+    },
+    "active=true,facing=east,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1_active",
+      "y": 90
+    },
+    "active=true,facing=east,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 90
+    },
+    "active=true,facing=east,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 90
+    },
+    "active=true,facing=east,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 90
+    },
+    "active=true,facing=south,part=0": {
+      "model": "pokelab:block/thermal_generator_active"
+    },
+    "active=true,facing=south,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1_active",
+      "y": 180
+    },
+    "active=true,facing=south,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 180
+    },
+    "active=true,facing=south,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 180
+    },
+    "active=true,facing=south,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 180
+    },
+    "active=true,facing=west,part=0": {
+      "model": "pokelab:block/thermal_generator_active"
+    },
+    "active=true,facing=west,part=1": {
+      "model": "pokelab:block/thermal_generator_square_1_active",
+      "y": 270
+    },
+    "active=true,facing=west,part=2": {
+      "model": "pokelab:block/thermal_generator_square_2",
+      "y": 270
+    },
+    "active=true,facing=west,part=3": {
+      "model": "pokelab:block/thermal_generator_square_3",
+      "y": 270
+    },
+    "active=true,facing=west,part=4": {
+      "model": "pokelab:block/thermal_generator_square_4",
+      "y": 270
     }
   }
 }

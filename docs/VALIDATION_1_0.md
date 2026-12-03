@@ -70,3 +70,16 @@ Les tests de ressources ne remplacent pas ces essais Minecraft.
 | Deux machines voisines, orientations différentes | Pas de destruction de la mauvaise paire | À faire |
 | Rechargement, explosion, pistons et migration | Intégrité de la structure et des données | À faire |
 Tous ces essais sont indépendants des tests de géométrie et de ressources automatisés.
+
+### Build 74 — équipements carrés, validation en jeu
+| Scénario | Résultat attendu | Statut |
+|---|---|---|
+| Pose MK-III et générateur dans quatre orientations | Empreinte 2x2, modèle continu | À faire |
+| Obstacle dans une des trois cellules annexes, bord de chunk | Pose refusée sans écrasement | À faire |
+| Charbon utilisé sur chaque partie | Un seul cycle, un charbon consommé | À faire |
+| Câble sur ancre / satellite | FE disponible sur l'ancre uniquement | À faire |
+| Six oeufs et catalyseur, accès par quatre parties | Inventaire unique et vitesses inchangées | À faire |
+| Casse par chaque partie, en survie / créatif | Une machine au maximum, contenu une seule fois | À faire |
+| Explosion, redémarrage, pistons, voisins | Pas d'orphelin, pas de duplication ni de perte d'inventaire | À faire |
+| MK-I, MK-II et anciens blocs MK-III | Restent compacts, données préservées | À faire |
+Les tests de géométrie ne démontrent pas les comportements de Minecraft ou des mods tiers.

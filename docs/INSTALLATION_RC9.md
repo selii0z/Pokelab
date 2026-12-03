@@ -1,0 +1,52 @@
+# PokéLab 1.0 RC9 — installation et premiers essais
+
+Version candidate : 1.0.0-rc.9 (Build 74). Ce n'est pas une version stable. Le JAR n'est proposé qu'après réussite du workflow de compilation et des vérifications statiques. Les essais Minecraft restent à réaliser.
+
+## Environnement de référence
+
+| Composant | Version cible |
+|---|---|
+| Minecraft Java Edition | 1.21.1 |
+| Java | 21 |
+| NeoForge | 21.1.249 |
+| Cobblemon pour NeoForge | 1.7.3 |
+| PokéLab | 1.0.0-rc.9 |
+| Cobbreeding NeoForge (optionnel, pour les oeufs) | 2.2.2 |
+
+Cobblemon et les dépendances exigées par celui-ci doivent être installés séparément. Cobbreeding est compilé comme dépendance optionnelle, pas inclus dans le JAR, et ses fonctions doivent être testées séparément. N'installez pas simultanément deux versions de PokéLab. Les autres mods ne sont pas inclus ; leur compatibilité n'est pas certifiée.
+
+## Installation sur un profil de test
+
+1. Créer une instance dédiée aux versions ci-dessus, sans remplacer le profil principal.
+2. Sur GitHub (dépôt privé selii0z/Pokelab), ouvrir Actions, le workflow du commit RC9 réussi, puis Artifacts > pokelab-1.0-rc9.
+3. Extraire le ZIP. Dans le dossier mods, copier uniquement pokelab-1.0.0-rc.9.jar et les JAR requis des dépendances. Les fichiers texte ne sont pas des mods.
+4. Si souhaité, vérifier le SHA-256 du JAR contre SHA256SUMS.txt. Linux/macOS : sha256sum (ou shasum -a 256 sur macOS) ; Windows PowerShell : Get-FileHash .\pokelab-1.0.0-rc.9.jar -Algorithm SHA256. La somme assure l'intégrité de la copie, pas l'absence de bugs.
+5. Lancer le jeu, vérifier PokéLab dans la liste des mods, créer un monde neuf jetable. Vérifier les logs en cas d'erreur.
+6. Pour un serveur dédié de test, installer les mêmes versions des mods des deux côtés et démarrer sous Java 21. Ne pas utiliser un monde de production, en particulier pour la génétique.
+7. Avant toute migration d'un ancien monde, arrêter le serveur et copier le monde entier et ses données/configurations, y compris les données Pokemon et les sauvegardes PokéLab. Tester la migration sur une copie. Ne pas rétrograder le monde modifié sans restauration de sauvegarde.
+
+## Parcours rapide (survie)
+
+- Fabriquer un circuit scientifique, puis un scanner de terrain et une tablette scientifique.
+- Scanner une première espèce vivante à moins de 5 blocs : +25 XP / PR. Répéter sur la même espèce : aucun gain de découverte supplémentaire.
+- Ouvrir la tablette, acheter les recherches au fur et à mesure. Utiliser les missions permanentes et récurrentes.
+- Poser générateur thermique et synthétiseur côte à côte. Clic droit avec charbon sur le générateur. Insérer fiole, poudre de blaze et redstone dans les entrées du synthétiseur. Attendre 200 ticks alimentés (10 s à 20 TPS), vérifier un catalyseur et une consommation de 4 000 FE.
+- Étendre avec des câbles et une batterie, face avant de la batterie vers le réseau consommateur. Ouvrir le contrôleur après la recherche Ingénierie.
+- Suivre ensuite le protocole VALIDATION_1_0.md. Les recherches, matériaux et machines rares peuvent être essayés en créatif sur un second monde de test ; cela ne valide pas leur accessibilité en survie.
+
+## Conditions pour déclarer la 1.0 stable
+
+Démarrage client et serveur dédié réussi, progression survie, conservation des objets et de l'énergie, recettes, sessions multijoueurs, limites génétiques, reprise des cycles après redémarrage, compatibilité cible des oeufs et régressions critiques validées. Documenter séparément les mods tiers testés et les mesures de performance. Compilation et tests Java/Python seuls ne suffisent pas.
+
+## Signaler un problème
+
+Version précise du JAR, versions des mods, client/serveur, étapes de reproduction, résultat attendu/réel, capture éventuelle, extrait de latest.log ou crash-report (retirer données sensibles). Indiquer si le problème se produit sur un monde neuf ou migré. Conserver une copie du monde avant d'essayer un correctif.
+
+## Essai prioritaire : machines verticales
+Sur un monde de test neuf, placer un cryoconservateur et un extracteur ADN sous un plafond libre. Vérifier deux blocs, accès par les deux parties, inventaire commun. Essayer de poser sous un plafond occupé : refus attendu sans consommation de l'objet. Vérifier la casse par le haut et par le bas en survie avec un outil adapté, contenu relâché une seule fois et un seul objet machine ; en créatif, aucun objet machine supplémentaire. Vérifier également l'explosion, les pistons, les remplacements de blocs, le redémarrage avec contenu et les cycles de production. Faire une sauvegarde séparée avant l'essai sur une copie d'un ancien monde. Les anciens blocs gardent leur apparence compacte ; les reposer pour obtenir la version haute. Ne pas utiliser sur le monde principal tant que ces scénarios restent non validés.
+
+## Analyseur horizontal : essais complémentaires
+Poser l'analyseur dans les quatre directions, en gardant les deux cellules libres et dans le même chunk (F3+G pour afficher les bordures). À cheval sur une bordure, la pose doit être refusée ; déplacer l'installation d'une case ou changer son orientation. Ouvrir les deux parties et vérifier qu'elles présentent les mêmes 18 emplacements, sans deuxième inventaire. Alimenter la partie principale, lancer un scan avec des oeufs et les recherches requises, vérifier le rapport, les phases d'animation et la récupération des oeufs. Casser alternativement chaque moitié avec l'outil adapté, puis vérifier le nombre d'objets et le contenu. Tester deux analyseurs voisins d'orientations différentes, redémarrage, explosion et pistons. N'effectuer ces essais que sur un monde de test sauvegardé. Les anciens analyseurs compacts ne sont pas agrandis automatiquement. Pas de prise en charge garantie de WorldEdit, des miroirs de structures ou des commandes de pose par moitié.
+
+## Essai des équipements 2x2
+Poser un nouveau générateur thermique et un incubateur MK-III dans un monde de test. Chaque appareil occupe quatre cellules au sol. Le coin avant gauche (écran principal) contient les données et le port FE : raccorder les câbles à ce bloc, pas à une partie secondaire. Les quatre parties doivent donner accès au même appareil ; le générateur accepte le charbon sur chaque partie, l'incubateur ouvre le même inventaire de six oeufs. Les autres niveaux d'incubateur restent compacts. Vérifier les quatre orientations, les obstacles, les frontières de chunks (F3+G), puis la consommation de carburant et l'incubation. Enregistrer et recharger le monde. Casser alternativement les quatre parties de chaque appareil, avec et sans outil adapté, en survie et en créatif ; vérifier le butin et les contenus. Tester les explosions, les pistons et deux structures adjacentes. Les anciennes installations restent compactes ; vider puis casser et reposer pour obtenir les grands modèles. Ne pas utiliser les prototypes multiblocs sur un monde de production avant ces essais. Les vérifications vanilla d'interaction ne garantissent pas la compatibilité avec tous les mods de protection ou outils de modification de monde.
