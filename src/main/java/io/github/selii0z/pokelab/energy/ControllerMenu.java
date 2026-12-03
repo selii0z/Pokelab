@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public final class ControllerMenu extends AbstractContainerMenu{
-    private static final int BASE=29,TEXT=48,STRIDE=TEXT+9+LabNames.LIMIT,HISTORY=BASE+MonitorMath.ROWS*STRIDE,NAMES=HISTORY+MonitorHistory.LIMIT*4;
+    private static final int BASE=34,TEXT=48,STRIDE=TEXT+9+LabNames.LIMIT,HISTORY=BASE+MonitorMath.ROWS*STRIDE,NAMES=HISTORY+MonitorHistory.LIMIT*4;
     private final ContainerData data=new SimpleContainerData(NAMES+LabNames.LIMIT);
     private final MonitorHistory history=new MonitorHistory();
     private final Player viewer;private final ServerPlayer server;private final ContainerLevelAccess access;
@@ -17,7 +17,9 @@ public final class ControllerMenu extends AbstractContainerMenu{
     private BlockPos origin=BlockPos.ZERO;
     private long sampled=Long.MIN_VALUE;
     private int page,production=-1,consumption=-1,filter;
-    private boolean historyView,bulkView;
+    private boolean historyView,bulkView,profileView;
+    private int profileIndex;
+    private Map<LabEnergyStorage,Boolean> profilePreview=new IdentityHashMap<>();
     private int groupScope;
     private final BulkPlan<LabEnergyStorage> bulk=new BulkPlan<>();
     private LabEnergyStorage selected;
@@ -57,6 +59,16 @@ public final class ControllerMenu extends AbstractContainerMenu{
     private List<LabEnergyStorage> changedTargets(List<MonitorNetwork.Machine> machines,boolean hold){
         return machines.stream().filter(x->x.secure().security().collectiveHeld()!=hold).map(MonitorNetwork.Machine::source).toList();
     }
+    private int profileMask(){return ProductionProfiles.mask(profileIndex,GroupNamesData.get(server.serverLevel().getServer()).profile(server.getUUID(),profileIndex));}
+    private Map<LabEnergyStorage,Boolean> profileChanges(MonitorNetwork.Snapshot source,int mask){
+        Map<LabEnergyStorage,Boolean> result=new IdentityHashMap<>();
+        if(source!=null)for(var x:source.machines())if(canOperate(x)){
+            var a=x.secure().security();boolean hold=ProductionProfiles.held(mask,a.productionGroup());
+            if(a.collectiveHeld()!=hold)result.put(x.source(),hold);
+        }
+        return result;
+    }
+    private void cancelPlan(){bulk.cancel();profilePreview.clear();}
     private long now(){return server.serverLevel().getGameTime();}
     private void writeName(int offset,String name){
         for(int i=0;i<LabNames.LIMIT;i++)data.set(offset+i,i<name.length()?name.charAt(i):0);
@@ -73,9 +85,15 @@ public final class ControllerMenu extends AbstractContainerMenu{
         data.set(18,detail==null?0:1);data.set(19,permissions);
         var targets=groupTargets(snapshot);
         int stopped=(int)targets.stream().filter(x->x.secure().security().collectiveHeld()).count();
-        if(bulk.ticket()!=0&&!bulk.valid(groupScope,changedTargets(targets,bulk.hold()),now()))bulk.cancel();
+        var changes=profileView?profileChanges(snapshot,profileMask()):Map.<LabEnergyStorage,Boolean>of();
+        if(bulk.ticket()!=0){
+            boolean valid=profileView?profilePreview.equals(changes)&&bulk.valid(0,changes.keySet(),now()):bulk.valid(groupScope,changedTargets(targets,bulk.hold()),now());
+            if(!valid)cancelPlan();
+        }
+        data.set(29,profileView?1:0);data.set(30,profileIndex);data.set(31,profileMask());
+        data.set(32,(int)changes.values().stream().filter(Boolean::booleanValue).count());data.set(33,changes.size()-data.get(32));
         data.set(20,groupScope);data.set(21,targets.size());data.set(22,stopped);data.set(23,bulkView?1:0);
-        data.set(24,bulk.ticket()==0?0:bulk.hold()?1:2);data.set(25,bulk.ticket());data.set(26,bulk.count());
+        data.set(24,bulk.ticket()==0?0:profileView?3:bulk.hold()?1:2);data.set(25,bulk.ticket());data.set(26,bulk.count());
         data.set(27,detail==null?0:detail.secure().security().productionGroup());data.set(28,bulk.exhausted()?1:0);
         int group=detail!=null?detail.secure().security().productionGroup():groupScope;
         writeName(NAMES,GroupNamesData.get(server.serverLevel().getServer()).name(server.getUUID(),group));
@@ -104,6 +122,17 @@ public final class ControllerMenu extends AbstractContainerMenu{
         if(server==null||p!=viewer||!stillValid(p)||p.isSpectator())return false;
         if(id>=BulkPlan.FIRST&&id<=BulkPlan.LAST){
             if(!bulkView)return false;
+            if(profileView){
+                boolean ok=access.evaluate((level,pos)->{
+                    var live=MonitorNetwork.read(level,pos,server);var changes=profileChanges(live,profileMask());
+                    if(!profilePreview.equals(changes)){cancelPlan();return false;}
+                    if(!bulk.consume(id,0,changes.keySet(),now()))return false;
+                    profilePreview.clear();
+                    for(var x:live.machines())if(changes.containsKey(x.source())&&level.getBlockEntity(x.pos())!=x.secure())return false;
+                    for(var x:live.machines())if(changes.containsKey(x.source())){x.secure().security().setCollectiveHeld(changes.get(x.source()));level.getBlockEntity(x.pos()).setChanged();}
+                    server.sendSystemMessage(net.minecraft.network.chat.Component.translatable("pokelab.control.bulk_done",changes.size()));return true;
+                },false);sample();return ok;
+            }
             boolean ok=access.evaluate((level,pos)->{
                 var live=groupTargets(MonitorNetwork.read(level,pos,server));
                 boolean hold=bulk.hold();
@@ -116,7 +145,23 @@ public final class ControllerMenu extends AbstractContainerMenu{
                 server.sendSystemMessage(net.minecraft.network.chat.Component.translatable("pokelab.control.bulk_done",changed.size()));return true;
             },false);sample();return ok;
         }
-        if(id==11){if(historyView||selected!=null||bulkView)return false;bulkView=true;bulk.cancel();sample();return true;}
+        if(id==11){if(historyView||selected!=null||bulkView)return false;bulkView=true;profileView=false;cancelPlan();sample();return true;}
+        if(id==17){if(!bulkView||bulk.ticket()!=0)return false;profileView=!profileView;cancelPlan();sample();return true;}
+        if(profileView&&bulkView&&id!=4){
+            if(id==18&&bulk.ticket()==0){profileIndex=(profileIndex+1)%ProductionProfiles.COUNT;sample();return true;}
+            if(id>=12&&id<=16&&bulk.ticket()==0&&ProductionProfiles.custom(profileIndex)){
+                GroupNamesData.get(server.serverLevel().getServer()).toggleProfile(server.getUUID(),profileIndex,id-12);refresh();return true;
+            }
+            if(id==19&&bulk.ticket()==0){
+                boolean armed=access.evaluate((level,pos)->{
+                    var changes=profileChanges(MonitorNetwork.read(level,pos,server),profileMask());
+                    if(!bulk.arm(0,true,changes.keySet(),now()))return false;
+                    profilePreview=new IdentityHashMap<>(changes);return true;
+                },false);sample();return armed;
+            }
+            if(id==15&&bulk.ticket()!=0){cancelPlan();refresh();return true;}
+            return false;
+        }
         if(id>=12&&id<=15){
             if(!bulkView)return false;
             if(id==12){bulk.cancel();groupScope=ProductionGroups.next(groupScope);sample();return true;}
@@ -154,7 +199,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
             },false);sample();return changed;
         }
         switch(id){
-            case 4->{selected=null;bulkView=false;bulk.cancel();}
+            case 4->{selected=null;bulkView=false;profileView=false;cancelPlan();}
             case 0,1->{if(historyView||selected!=null)return false;page+=id==0?-1:1;}
             case 2->{if(historyView||selected!=null)return false;filter=(filter+1)%3;page=0;}
             case 3->{if(selected!=null)return false;historyView=!historyView;}
@@ -162,6 +207,11 @@ public final class ControllerMenu extends AbstractContainerMenu{
         }
         refresh();return true;
     }
+    public boolean profileView(){return data.get(29)!=0;}
+    public int profileIndex(){return data.get(30);}
+    public int profileMaskValue(){return data.get(31);}
+    public int profileStops(){return data.get(32);}
+    public int profileResumes(){return data.get(33);}
     public String machineLabel(int row){return readName(offset(row)+TEXT+9);}
     public String groupLabel(){return readName(NAMES);}
     public boolean bulkView(){return data.get(23)!=0;}

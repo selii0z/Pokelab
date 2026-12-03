@@ -435,5 +435,18 @@
   "pokelab.control.collective_held": "Group hold",
   "pokelab.control.bulk_done": "Group command updated %s machines.",
   "pokelab.names.invalid": "Invalid label (maximum %s characters, plain text).",
-  "pokelab.names.updated": "Group label updated."
+  "pokelab.names.updated": "Group label updated.",
+  "pokelab.profiles.tab": "Profiles",
+  "pokelab.profiles.groups": "Groups",
+  "pokelab.profiles.apply": "Preview and apply",
+  "pokelab.profiles.name.0": "Normal production",
+  "pokelab.profiles.name.1": "Economy (hold groups 3 and 4)",
+  "pokelab.profiles.name.2": "Maintenance (hold all)",
+  "pokelab.profiles.name.3": "Custom profile 1",
+  "pokelab.profiles.name.4": "Custom profile 2",
+  "pokelab.profiles.bit_stop": "%s: STOP",
+  "pokelab.profiles.bit_run": "%s: RUN",
+  "pokelab.profiles.legend": "0 = unassigned | 1–4 = groups",
+  "pokelab.profiles.changes": "Changes: %s hold / %s release",
+  "pokelab.profiles.pending": "Confirm within 10 seconds (individual holds preserved)."
 }
