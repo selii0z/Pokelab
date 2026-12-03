@@ -344,5 +344,20 @@
   "block.pokelab.energy_battery_mk2": "Batterie énergétique MK2",
   "block.pokelab.energy_battery_mk3": "Batterie énergétique MK3",
   "block.pokelab.advanced_energy_cable": "Câble énergétique renforcé",
-  "pokelab.battery.transfer": "Débit maximal : %s FE/t (entrée et sortie)."
+  "pokelab.battery.transfer": "Débit maximal : %s FE/t (entrée et sortie).",
+  "block.pokelab.lab_controller": "Contrôleur du laboratoire",
+  "pokelab.controller.locked": "Débloquez Ingénierie.",
+  "pokelab.controller.reserve": "Réserve : %s / %s FE",
+  "pokelab.controller.production": "Production : %s",
+  "pokelab.controller.consumption": "Consommation : %s",
+  "pokelab.controller.network": "Machines : %s | câbles : %s",
+  "pokelab.controller.alerts": "Actives : %s | pauses FE : %s | réserve faible : %s",
+  "pokelab.controller.status.0": "En veille",
+  "pokelab.controller.status.1": "Active",
+  "pokelab.controller.status.2": "Pause FE",
+  "pokelab.controller.status.3": "Batterie",
+  "pokelab.controller.status.4": "Inconnu",
+  "pokelab.controller.empty": "Aucune machine énergétique raccordée.",
+  "pokelab.controller.partial": "Couverture partielle : limite ou chunks non chargés.",
+  "pokelab.controller.note": "Débits FE internes ; positions relatives au contrôleur."
 }

@@ -19,6 +19,7 @@ public final class BatteryEntity extends BlockEntity {
         tier=state.is(LabContent.BATTERY_3.get())?BatteryTier.INDUSTRIAL:state.is(LabContent.BATTERY_2.get())?BatteryTier.ADVANCED:BatteryTier.BASIC;
         energy=new LabEnergyStorage(tier.capacity,tier.transfer,tier.transfer,this::setChanged);
         inbound=new TransferBudget(tier.transfer);outbound=new TransferBudget(tier.transfer);}
+    LabEnergyStorage telemetry(){return energy;}
     public IEnergyStorage port(Direction side){
         if(side==null)return inspection;
         return side==getBlockState().getValue(BatteryBlock.FACING)?output:input;

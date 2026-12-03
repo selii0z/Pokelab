@@ -28,6 +28,7 @@
     "pokelab:chromatic_crystallizer",
     "pokelab:energy_battery_mk2",
     "pokelab:energy_battery_mk3",
-    "pokelab:advanced_energy_cable"
+    "pokelab:advanced_energy_cable",
+    "pokelab:lab_controller"
   ]
 }
