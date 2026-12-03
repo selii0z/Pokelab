@@ -32,6 +32,9 @@ public final class JournalMenu extends AbstractContainerMenu {
     }
     private void put32(int index,int value){data.set(index,JournalRules.low(value));data.set(index+1,JournalRules.high(value));}
     private int get32(int index){return JournalRules.join(data.get(index),data.get(index+1));}
+    private NotificationSummary notifications(ResearchData research,UUID id,ResearchProfile profile){
+        return NotificationSummary.read(profile,research.missions(id),research.observedCount(id),research.fossilDiscoveries(id).size(),research.fossilMilestones(id),research.chromatic(id).speciesCount(),research.chromaticMilestones(id),research.essenceClaims(id));
+    }
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         if((tab==3||tab==4)&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
@@ -52,6 +55,8 @@ public final class JournalMenu extends AbstractContainerMenu {
             put32(JournalRules.STUDY+1,research.completedStudies(id));put32(JournalRules.STUDY+3,research.observedCount(id));
             put32(JournalRules.FOSSIL,research.fossilDiscoveries(id).size());put32(JournalRules.FOSSIL+2,research.chromatic(id).speciesCount());
         }
+        NotificationSummary notice=tab==LabApplication.HOME_TAB||tab==NotificationSummary.TAB?notifications(research,id,profile):null;
+        if(notice!=null)put32(JournalRules.FOSSIL+4,notice.total());
         // Reuse catalogue-only fields; no additional menu data packets.
         if(chromatic!=null){
             put32(JournalRules.FOSSIL,chromatic.speciesCount());put32(JournalRules.FOSSIL+2,chromatic.formCount());
@@ -81,6 +86,10 @@ public final class JournalMenu extends AbstractContainerMenu {
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==NotificationSummary.TAB){
+                if(row<NotificationSummary.Category.values().length)put32(offset+JournalRules.TEXT,notice.count(NotificationSummary.Category.values()[row]));
+                continue;
+            }
             if(tab==7||tab==9){
                 if(index>=count)continue;
                 String value=chromaticRows.get(index),name=JournalRules.bounded(value);
@@ -160,6 +169,21 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
+        if(id==NotificationSummary.OPEN&&tab==LabApplication.HOME_TAB){tab=NotificationSummary.TAB;page=0;result=0;refresh();return true;}
+        if(id>=NotificationSummary.FIRST&&id<=NotificationSummary.LAST){
+            if(tab!=NotificationSummary.TAB)return false;
+            var research=ResearchData.get(server.serverLevel().getServer());UUID playerId=server.getUUID();
+            var notice=notifications(research,playerId,research.read(playerId));var category=NotificationSummary.category(id);
+            if(category==null||notice.count(category)<=0){refresh();return false;}
+            page=0;result=0;
+            switch(category){
+                case RESEARCH->{selected=notice.first();tab=1;page=NotificationSummary.branch(selected).ordinal();}
+                case MISSIONS->tab=2;
+                case FOSSILS->tab=6;
+                case SHINY,ESSENCE->tab=8;
+            }
+            refresh();return true;
+        }
         if(id==LabApplication.HOME_BUTTON){tab=LabApplication.HOME_TAB;page=0;result=0;refresh();return true;}
         if(id>=LabApplication.FIRST&&id<=LabApplication.LAST){
             if(tab!=LabApplication.HOME_TAB)return false;
@@ -170,7 +194,7 @@ public final class JournalMenu extends AbstractContainerMenu {
             if(app.branch!=null)selected=app.branch.nodes.get(0);
             refresh();return true;
         }
-        if(tab==LabApplication.HOME_TAB)return false;
+        if(tab==LabApplication.HOME_TAB||tab==NotificationSummary.TAB)return false;
         int maximum=tab==0||tab==5||tab==7||tab==9?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
         switch(id){
             case 0->{page=Math.max(0,page-1);result=0;}
@@ -253,6 +277,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         }
         refresh();return true;
     }
+    public int notificationTotal(){return Math.max(0,get32(JournalRules.FOSSIL+4));}
     public int tab(){return data.get(0);}
     public int page(){return Math.max(0,get32(1));}
     public int count(){return Math.max(0,get32(3));}

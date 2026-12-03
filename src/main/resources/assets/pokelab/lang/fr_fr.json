@@ -504,5 +504,17 @@
   "pokelab.os.app.biochemistry": "Biochimie",
   "pokelab.os.app.biology": "Biologie",
   "pokelab.os.app.incubation": "Incubation",
-  "pokelab.os.app.chromatology": "Chromatologie"
+  "pokelab.os.app.chromatology": "Chromatologie",
+  "pokelab.notice.title": "Notifications",
+  "pokelab.notice.badge": "Notifications (%s)",
+  "pokelab.notice.total": "Actions disponibles : %s",
+  "pokelab.notice.open": "Ouvrir",
+  "pokelab.notice.count": "%s prêtes",
+  "pokelab.notice.empty": "Tout est à jour.",
+  "pokelab.notice.note": "Ouvrir une catégorie pour récupérer les récompenses.",
+  "pokelab.notice.category.research": "Recherches accessibles",
+  "pokelab.notice.category.missions": "Récompenses de missions",
+  "pokelab.notice.category.fossils": "Paliers fossiles",
+  "pokelab.notice.category.shiny": "Paliers shiny",
+  "pokelab.notice.category.essence": "Essences chromatiques"
 }

@@ -91,3 +91,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/security
 java -cp "$out" MachineAuditTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{ResearchBranch,LabApplication}.java tests/LabApplicationTest.java
 java -cp "$out" LabApplicationTest
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/NotificationSummary.java tests/NotificationSummaryTest.java
+java -cp "$out" NotificationSummaryTest
