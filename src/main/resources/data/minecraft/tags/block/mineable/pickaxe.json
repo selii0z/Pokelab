@@ -24,6 +24,7 @@
     "pokelab:biomaterial_purifier",
     "pokelab:dna_extractor",
     "pokelab:genetic_station",
-    "pokelab:chromatic_spectrometer"
+    "pokelab:chromatic_spectrometer",
+    "pokelab:chromatic_crystallizer"
   ]
 }

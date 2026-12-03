@@ -1,0 +1,75 @@
+package io.github.selii0z.pokelab.chromatology;
+import io.github.selii0z.pokelab.LabContent;
+import io.github.selii0z.pokelab.energy.LabEnergyStorage;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import io.github.selii0z.pokelab.chromatology.CrystallizationRules.Recipe;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class CrystallizerEntity extends BlockEntity implements Container,MenuProvider {
+    private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY),snapshot=NonNullList.withSize(3,ItemStack.EMPTY);
+    private final LabEnergyStorage energy=new LabEnergyStorage(CrystallizationRules.CAPACITY,160,0,this::setChanged);
+    private int progress;
+    private boolean running,powered;
+    private Recipe activeRecipe;
+    public CrystallizerEntity(BlockPos pos,BlockState state){super(LabContent.CRYSTALLIZER_ENTITY.get(),pos,state);}
+    public static boolean accepts(int slot,ItemStack stack){
+        if(stack.isEmpty())return false;
+        return switch(slot){case 0->recipe(stack)!=null;case 1->stack.is(LabContent.SAMPLE.get());case 2->stack.is(Items.AMETHYST_SHARD)||stack.is(Items.ECHO_SHARD)||stack.is(LabContent.GENETIC_REAGENT.get());default->false;};
+    }
+    public static Recipe recipe(ItemStack primary){
+        return primary.is(LabContent.RAW_CHROMATIC_ESSENCE.get())?Recipe.PURIFY:primary.is(LabContent.PURIFIED_CHROMATIC_ESSENCE.get())?Recipe.CRYSTALLIZE:primary.is(LabContent.CHROMATIC_CRYSTAL.get())?Recipe.STABILIZE:null;
+    }
+    public static boolean matchesReagent(Recipe recipe,ItemStack stack){
+        return recipe!=null&&switch(recipe){case PURIFY->stack.is(Items.AMETHYST_SHARD);case CRYSTALLIZE->stack.is(Items.ECHO_SHARD);case STABILIZE->stack.is(LabContent.GENETIC_REAGENT.get());};
+    }
+    public LabEnergyStorage energy(){return energy;}
+    public int progress(){return progress;}
+    public int status(){return running?(powered?1:2):0;}
+    private int count(int slot){return accepts(slot,items.get(slot))?items.get(slot).getCount():0;}
+    private boolean ready(Recipe recipe){return recipe!=null&&recipe==recipe(items.get(0))&&recipe.ready(count(0),count(1),count(2),matchesReagent(recipe,items.get(2)),items.get(3).isEmpty());}
+    private boolean unchanged(){for(int i=0;i<3;i++)if(!ItemStack.matches(items.get(i),snapshot.get(i)))return false;return true;}
+    private void reset(){running=powered=false;progress=0;activeRecipe=null;snapshot.clear();setChanged();}
+    public boolean start(){
+        Recipe recipe=recipe(items.get(0));if(running||!ready(recipe))return false;
+        activeRecipe=recipe;
+        for(int i=0;i<3;i++)snapshot.set(i,items.get(i).copy());running=true;progress=0;setChanged();return true;
+    }
+    public static void tick(Level level,BlockPos pos,BlockState state,CrystallizerEntity machine){
+        if(level.isClientSide)return;
+        if(machine.running&&(!machine.ready(machine.activeRecipe)||!machine.unchanged()))machine.reset();
+        machine.powered=machine.running&&machine.activeRecipe!=null&&machine.energy.consume(machine.activeRecipe.cost);
+        if(machine.powered){
+            machine.progress=machine.activeRecipe.advance(machine.progress,true);machine.setChanged();
+            if(machine.progress>=machine.activeRecipe.ticks){
+                if(machine.ready(machine.activeRecipe)&&machine.unchanged()){
+                    for(int i=0;i<3;i++)machine.items.get(i).shrink(machine.activeRecipe.required(i));
+                    machine.items.set(3,new ItemStack(switch(machine.activeRecipe){case PURIFY->LabContent.PURIFIED_CHROMATIC_ESSENCE.get();case CRYSTALLIZE->LabContent.CHROMATIC_CRYSTAL.get();case STABILIZE->LabContent.CHROMATIC_REAGENT.get();}));
+                }
+                machine.reset();
+            }
+        }
+        if(state.getValue(CrystallizerBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(CrystallizerBlock.ACTIVE,machine.powered),3);
+    }
+    @Override public int getContainerSize(){return items.size();}
+    @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
+    @Override public ItemStack getItem(int i){return items.get(i);}
+    @Override public ItemStack removeItem(int i,int amount){ItemStack out=ContainerHelper.removeItem(items,i,amount);if(!out.isEmpty()){if(i<3)reset();else setChanged();}return out;}
+    @Override public ItemStack removeItemNoUpdate(int i){ItemStack out=ContainerHelper.takeItem(items,i);if(!out.isEmpty()){if(i<3)reset();else setChanged();}return out;}
+    @Override public void setItem(int i,ItemStack stack){if(i<3&&!ItemStack.matches(items.get(i),stack))reset();items.set(i,stack);stack.limitSize(Math.min(getMaxStackSize(),stack.getMaxStackSize()));setChanged();}
+    @Override public boolean canPlaceItem(int i,ItemStack stack){return accepts(i,stack);}
+    @Override public boolean stillValid(Player p){return Container.stillValidBlockEntity(this,p);}
+    @Override public void clearContent(){items.clear();reset();}
+    @Override public Component getDisplayName(){return Component.translatable("block.pokelab.chromatic_crystallizer");}
+    @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new CrystallizerMenu(id,inv,this);}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));reset();}
+}

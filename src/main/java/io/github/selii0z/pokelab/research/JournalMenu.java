@@ -87,7 +87,8 @@ public final class JournalMenu extends AbstractContainerMenu {
             if(tab==8){
                 ChromaticMilestone goal=ChromaticMilestone.at(row);
                 if(goal!=null){
-                    int flags=research.chromaticMilestones(id);
+                    int flags=research.chromaticMilestones(id),essence=research.essenceClaims(id);
+                    data.set(offset+JournalRules.TEXT+2,(essence&goal.bit())!=0?2:goal.eligible(chromatic.speciesCount(),essence)?3:4);
                     put32(offset+JournalRules.TEXT,Math.min(goal.target,chromatic.speciesCount()));
                     data.set(offset+JournalRules.TEXT+4,(flags&goal.bit())!=0?2:goal.eligible(chromatic.speciesCount(),flags)&&profile.xp()<ResearchProfile.MAX?3:4);
                 }
@@ -177,6 +178,18 @@ public final class JournalMenu extends AbstractContainerMenu {
                     chromaticSpecies=entries.get(index);chromaticPage=page;page=0;tab=9;refresh();return true;
                 }
                 if(tab==8){
+                    if(id>=104&&id<=107){
+                        ChromaticMilestone goal=ChromaticMilestone.at(id-104);
+                        int free=-1;for(int i=0;i<36;i++)if(server.getInventory().getItem(i).isEmpty()){free=i;break;}
+                        if(free<0){server.sendSystemMessage(Component.translatable("pokelab.chromatic.essence_space"));return true;}
+                        var research=ResearchData.get(server.serverLevel().getServer());
+                        if(research.reserveEssence(server.getUUID(),goal)){
+                            server.getInventory().setItem(free,new ItemStack(LabContent.RAW_CHROMATIC_ESSENCE.get(),goal.essence()));
+                            server.getInventory().setChanged();
+                            server.sendSystemMessage(Component.translatable("pokelab.chromatic.essence_received",goal.essence()));
+                        }else server.sendSystemMessage(Component.translatable("pokelab.mission.not_ready",0));
+                        refresh();return true;
+                    }
                     ChromaticMilestone goal=ChromaticMilestone.at(id-100);if(goal==null)return false;
                     boolean ok=ResearchData.get(server.serverLevel().getServer()).claimChromaticMilestone(server.getUUID(),goal);
                     server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));refresh();return true;

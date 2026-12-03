@@ -10,7 +10,14 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
     private final Map<UUID,io.github.selii0z.pokelab.chromatology.ChromaticLog> chromatic=new HashMap<>();
-    private final Map<UUID,Integer> chromaticMilestones=new HashMap<>();
+    private final Map<UUID,Integer> chromaticMilestones=new HashMap<>(),essenceClaims=new HashMap<>();
+    public int essenceClaims(UUID id){return essenceClaims.getOrDefault(id,0);}
+    /** Independent from XP claims, so older milestones retain access to their material reward. */
+    public boolean reserveEssence(UUID id,io.github.selii0z.pokelab.chromatology.ChromaticMilestone goal){
+        int flags=essenceClaims(id);
+        if(!read(id).unlocked().contains(Technology.CHROMATOLOGY)||!goal.eligible(chromatic(id).speciesCount(),flags))return false;
+        essenceClaims.put(id,flags|goal.bit());setDirty();return true;
+    }
     public int chromaticMilestones(UUID id){return chromaticMilestones.getOrDefault(id,0);}
     public boolean claimChromaticMilestone(UUID id,io.github.selii0z.pokelab.chromatology.ChromaticMilestone goal){
         var profile=read(id);int flags=chromaticMilestones(id);
@@ -158,6 +165,7 @@ public final class ResearchData extends SavedData {
             Set<String> fossils=new HashSet<>();for(String fossil:strings(entry,"fossils",4096))io.github.selii0z.pokelab.paleontology.FossilRules.record(fossils,fossil);data.fossils.put(id,fossils);
             data.fossilMilestones.put(id,io.github.selii0z.pokelab.paleontology.FossilMilestone.safeFlags(entry.getInt("fossilMilestones")));
             data.chromaticMilestones.put(id,io.github.selii0z.pokelab.chromatology.ChromaticMilestone.safeFlags(entry.getInt("chromaticMilestones")));
+            data.essenceClaims.put(id,io.github.selii0z.pokelab.chromatology.ChromaticMilestone.safeFlags(entry.getInt("essenceClaims")));
             var chromaticTag=entry.getCompound("chromatic");
             var log=data.chromatic(id);
             for(String speciesId:chromaticTag.getAllKeys()){
@@ -192,10 +200,10 @@ public final class ResearchData extends SavedData {
             });entry.put("studies",studyTags);entry.put("fossils",tags(fossils.getOrDefault(id,Set.of())));entry.putInt("fossilMilestones",fossilMilestones(id));
             CompoundTag chromaticTag=new CompoundTag();
             var chromaticLog=chromatic.get(id);if(chromaticLog!=null)chromaticLog.entries().forEach((speciesId,forms)->chromaticTag.put(speciesId,tags(forms)));
-            entry.put("chromatic",chromaticTag);entry.putInt("chromaticMilestones",chromaticMilestones(id));
+            entry.put("chromatic",chromaticTag);entry.putInt("chromaticMilestones",chromaticMilestones(id));entry.putInt("essenceClaims",essenceClaims(id));
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",10);root.put("players",players);return root;
+        });root.putInt("schema",11);root.put("players",players);return root;
     }
 }

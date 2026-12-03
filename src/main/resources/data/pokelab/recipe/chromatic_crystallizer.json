@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "GBG",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "G": {
+      "item": "minecraft:tinted_glass"
+    },
+    "B": {
+      "item": "pokelab:dna_extractor"
+    },
+    "R": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "pokelab:chromatic_crystallizer",
+    "count": 1
+  }
+}

@@ -324,5 +324,21 @@
   "pokelab.chromatic.forms": "Formes",
   "pokelab.chromatic.form_total": "Formes : %s",
   "pokelab.chromatic.empty": "Aucune découverte au spectromètre.",
-  "pokelab.chromatic.milestone": "Étudier %s espèces shiny"
+  "pokelab.chromatic.milestone": "Étudier %s espèces shiny",
+  "block.pokelab.chromatic_crystallizer": "Cristalliseur chromatique",
+  "item.pokelab.raw_chromatic_essence": "Essence chromatique brute",
+  "item.pokelab.purified_chromatic_essence": "Essence chromatique purifiée",
+  "item.pokelab.chromatic_crystal": "Cristal chromatique",
+  "item.pokelab.chromatic_reagent": "Réactif chromatique",
+  "pokelab.crystallizer.start": "Démarrer",
+  "pokelab.crystallizer.locked": "Chromatologie + Biochimie",
+  "pokelab.crystallizer.working": "Traitement...",
+  "pokelab.crystallizer.ready": "Insérer une essence",
+  "pokelab.crystallizer.purify": "Purification",
+  "pokelab.crystallizer.crystallize": "Cristallisation",
+  "pokelab.crystallizer.stabilize": "Synthèse du réactif",
+  "pokelab.chromatic.claim_points": "XP / PR",
+  "pokelab.chromatic.claim_essence": "Essence",
+  "pokelab.chromatic.essence_space": "Libérez une case d'inventaire d'abord.",
+  "pokelab.chromatic.essence_received": "Essence chromatique reçue : %s."
 }
