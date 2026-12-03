@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/biomaterial_purifier"
+    },
+    "active=true": {
+      "model": "pokelab:block/biomaterial_purifier_active"
+    }
+  }
+}

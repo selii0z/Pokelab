@@ -261,5 +261,11 @@
   "block.pokelab.sediment_cleaner": "Nettoyeur de sédiments",
   "pokelab.cleaner.start": "Nettoyer l'échantillon",
   "pokelab.cleaner.working": "Nettoyage...",
-  "pokelab.cleaner.ready": "Insérer un échantillon"
+  "pokelab.cleaner.ready": "Insérer un échantillon",
+  "block.pokelab.biomaterial_purifier": "Purificateur biologique",
+  "item.pokelab.purified_biomaterial": "Biomatériau purifié",
+  "pokelab.purifier.start": "Purifier",
+  "pokelab.purifier.locked": "Biochimie requise",
+  "pokelab.purifier.working": "Purification...",
+  "pokelab.purifier.ready": "Insérer les ingrédients"
 }

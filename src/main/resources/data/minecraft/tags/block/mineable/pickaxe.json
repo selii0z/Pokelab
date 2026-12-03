@@ -20,6 +20,7 @@
     "pokelab:fossil_research_station",
     "pokelab:fossiliferous_sediment",
     "pokelab:deep_fossiliferous_sediment",
-    "pokelab:sediment_cleaner"
+    "pokelab:sediment_cleaner",
+    "pokelab:biomaterial_purifier"
   ]
 }

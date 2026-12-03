@@ -261,5 +261,11 @@
   "block.pokelab.sediment_cleaner": "Sediment cleaner",
   "pokelab.cleaner.start": "Clean sample",
   "pokelab.cleaner.working": "Cleaning...",
-  "pokelab.cleaner.ready": "Insert sample"
+  "pokelab.cleaner.ready": "Insert sample",
+  "block.pokelab.biomaterial_purifier": "Biomaterial purifier",
+  "item.pokelab.purified_biomaterial": "Purified biomaterial",
+  "pokelab.purifier.start": "Purify",
+  "pokelab.purifier.locked": "Unlock Biochemistry",
+  "pokelab.purifier.working": "Purifying...",
+  "pokelab.purifier.ready": "Insert ingredients"
 }
