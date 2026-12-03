@@ -63,6 +63,6 @@ public final class FossilStationEntity extends BlockEntity implements Container,
     @Override public void clearContent(){items.clear();reset();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.fossil_research_station");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new FossilStationMenu(id,inventory,this);}
-    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));reset();}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());io.github.selii0z.pokelab.machine.SavedCycle.save(tag,lookup,running,progress,snapshot);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));reset();int restored=io.github.selii0z.pokelab.machine.SavedCycle.restore(tag,lookup,FossilRules.TICKS,!isEmpty()&&samples().stream().allMatch(s->FossilReport.accepts(s)&&s.getCount()==1),items,snapshot);if(restored>=0){running=true;progress=restored;}}
 }

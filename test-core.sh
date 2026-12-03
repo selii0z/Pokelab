@@ -108,3 +108,6 @@ java -cp "$out" UiStyleTest
 python3 tests/test_scientific_assets.py
 
 python3 tests/test_scientific_sounds.py
+
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/{machine/ProcessingCycle,machine/CycleRecovery,energy/EnergyBuffer,paleontology/CleaningRules,paleontology/FossilRules,biochemistry/PurificationRules,genetics/ExtractionRules,chromatology/CrystallizationRules}.java tests/ProductionRecoveryTest.java
+java -cp "$out" ProductionRecoveryTest

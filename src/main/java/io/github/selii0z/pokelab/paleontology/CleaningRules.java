@@ -10,5 +10,5 @@ public final class CleaningRules {
         int rare=deep?20:5, fossil=deep?200:80;
         return roll<rare?Result.BIOMATERIAL:roll<rare+fossil?Result.FOSSIL:Result.FRAGMENT;
     }
-    public static int advance(int progress,boolean paid){return Math.min(TICKS,Math.max(0,progress)+(paid?1:0));}
+    public static int advance(int progress,boolean paid){return Math.min(TICKS,Math.max(0,Math.min(TICKS,progress))+(paid?1:0));}
 }
