@@ -1,0 +1,65 @@
+package io.github.selii0z.pokelab.machine;
+import io.github.selii0z.pokelab.LabContent;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+public final class SynthesizerMenu extends AbstractContainerMenu {
+    private static final int MACHINE_SLOTS=9, PLAYER_END=45;
+    private final Container machine;
+    private final DataSlot progress;
+    // Client-only mirror, synchronized by vanilla menu packets.
+    public SynthesizerMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(MACHINE_SLOTS),DataSlot.standalone());}
+    public SynthesizerMenu(int id,Inventory inventory,Container machine,DataSlot progress){
+        super(LabContent.SYNTHESIZER_MENU.get(),id);
+        checkContainerSize(machine,MACHINE_SLOTS);
+        this.machine=machine;this.progress=progress;
+        machine.startOpen(inventory.player);
+        for(int i=0;i<3;i++) addMachineSlot(i,26+24*i,27);
+        for(int i=3;i<8;i++) addMachineSlot(i,44+18*(i-3),63);
+        addMachineSlot(8,134,27);
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,96+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,154));
+        addDataSlot(progress);
+    }
+    private void addMachineSlot(int index,int x,int y){
+        addSlot(new Slot(machine,index,x,y){
+            @Override public boolean mayPlace(ItemStack stack){return accepts(index,stack);}
+        });
+    }
+    public static boolean accepts(int index,ItemStack stack){
+        return switch(index){
+            case 0 -> stack.is(LabContent.SAMPLE.get());
+            case 1 -> stack.is(Items.BLAZE_POWDER);
+            case 2 -> stack.is(Items.REDSTONE);
+            case 3,4,5,6,7 -> true;
+            default -> false;
+        };
+    }
+    public int progress(){return Math.max(0,Math.min(ProcessingCycle.DURATION,progress.get()));}
+    @Override public boolean stillValid(Player player){return machine.stillValid(player);}
+    @Override public void removed(Player player){super.removed(player);machine.stopOpen(player);}
+    @Override public ItemStack quickMoveStack(Player player,int index){
+        if(index<0||index>=slots.size())return ItemStack.EMPTY;
+        Slot slot=slots.get(index);
+        if(!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;
+        ItemStack stack=slot.getItem(),original=stack.copy();
+        if(index<MACHINE_SLOTS){
+            if(!moveItemStackTo(stack,MACHINE_SLOTS,PLAYER_END,true))return ItemStack.EMPTY;
+        }else{
+            int target=stack.is(LabContent.SAMPLE.get())?0:stack.is(Items.BLAZE_POWDER)?1:stack.is(Items.REDSTONE)?2:-1;
+            if(target>=0) moveItemStackTo(stack,target,target+1,false);
+            if(!stack.isEmpty())moveItemStackTo(stack,3,8,false);
+        }
+        if(stack.getCount()==original.getCount())return ItemStack.EMPTY;
+        if(stack.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();
+        slot.onTake(player,stack);
+        return original;
+    }
+}

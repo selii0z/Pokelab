@@ -39,6 +39,7 @@ public final class SynthesizerEntity extends BlockEntity implements Container, M
         return items.get(0).is(LabContent.SAMPLE.get()) && items.get(1).is(Items.BLAZE_POWDER) && items.get(2).is(Items.REDSTONE)
             && (out.isEmpty() || (ItemStack.isSameItemSameComponents(out,new ItemStack(LabContent.THERMAL_CATALYST.get())) && out.getCount()<Math.min(getMaxStackSize(),out.getMaxStackSize())));
     }
+    @Override public boolean canPlaceItem(int slot,ItemStack stack){return SynthesizerMenu.accepts(slot,stack);}
     @Override public int getContainerSize(){return items.size();}
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int slot){return items.get(slot);}
@@ -48,7 +49,10 @@ public final class SynthesizerEntity extends BlockEntity implements Container, M
     @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
     @Override public void clearContent(){items.clear();progress=0;setChanged();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.thermal_synthesizer");}
-    @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return ChestMenu.oneRow(id,inventory,this);}
+    @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new SynthesizerMenu(id,inventory,this,new DataSlot(){
+            @Override public int get(){return progress;}
+            @Override public void set(int value){/* server progress is controlled only by tick */}
+        });}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
         super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("progress",progress);
     }

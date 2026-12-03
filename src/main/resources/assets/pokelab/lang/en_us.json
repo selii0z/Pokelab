@@ -22,5 +22,6 @@
   "pokelab.observations": "Species observed: %s",
   "pokelab.commands.hint": "Research: /pokelab research | Unlock: /pokelab unlock <technology>",
   "block.pokelab.thermal_synthesizer": "Thermal synthesizer",
-  "item.pokelab.thermal_catalyst": "Thermal catalyst"
+  "item.pokelab.thermal_catalyst": "Thermal catalyst",
+  "pokelab.synth.buffer": "Buffer storage"
 }

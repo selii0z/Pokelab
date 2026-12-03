@@ -1,0 +1,13 @@
+package io.github.selii0z.pokelab.client;
+import io.github.selii0z.pokelab.LabContent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+@EventBusSubscriber(modid="pokelab",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+public final class LabClient {
+    @SubscribeEvent public static void registerScreens(RegisterMenuScreensEvent event){
+        event.register(LabContent.SYNTHESIZER_MENU.get(),SynthesizerScreen::new);
+    }
+}

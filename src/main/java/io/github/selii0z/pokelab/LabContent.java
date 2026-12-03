@@ -31,6 +31,8 @@ public final class LabContent {
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> THERMAL_CATALYST=ITEMS.registerSimpleItem("thermal_catalyst");
     private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"pokelab");
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,net.minecraft.world.level.block.entity.BlockEntityType<io.github.selii0z.pokelab.machine.SynthesizerEntity>> SYNTHESIZER_ENTITY=ENTITIES.register("thermal_synthesizer",()->net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(io.github.selii0z.pokelab.machine.SynthesizerEntity::new,SYNTHESIZER.get()).build(null));
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"pokelab");
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.machine.SynthesizerMenu>> SYNTHESIZER_MENU=MENUS.register("thermal_synthesizer",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.machine.SynthesizerMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"pokelab");
     static {
         TABS.register("scientific",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.pokelab")).icon(()->new ItemStack(SCANNER.get())).displayItems((params,out)->{
@@ -38,7 +40,7 @@ public final class LabContent {
         }).build());
     }
     private LabContent(){}
-    public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);TABS.register(bus);}
+    public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);TABS.register(bus);}
     public static void scan(PlayerInteractEvent.EntityInteract event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
