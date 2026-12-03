@@ -13,5 +13,6 @@ public final class LabClient {
         event.register(LabContent.INCUBATOR_2_MENU.get(),IncubatorScreen::new);
         event.register(LabContent.INCUBATOR_3_MENU.get(),IncubatorScreen::new);
         event.register(LabContent.CRYO_MENU.get(),CryoScreen::new);
+        event.register(LabContent.RADAR_MENU.get(),RadarScreen::new);
     }
 }

@@ -1,0 +1,36 @@
+package io.github.selii0z.pokelab.ecology;
+import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.LabContent;
+import io.github.selii0z.pokelab.research.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+public final class RadarBlock extends BaseEntityBlock {
+    public static final MapCodec<RadarBlock> CODEC=simpleCodec(RadarBlock::new);
+    public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
+    public RadarBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false));}
+    @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE);}
+    @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new RadarEntity(pos,state);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
+        return level.isClientSide?null:createTickerHelper(type,LabContent.RADAR_ENTITY.get(),RadarEntity::tick);
+    }
+    public static boolean allowed(ServerPlayer player){return player.getAbilities().instabuild||ResearchData.get(player.serverLevel().getServer()).read(player.getUUID()).unlocked().contains(Technology.RADAR_I);}
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(player instanceof ServerPlayer server&&level.getBlockEntity(pos) instanceof RadarEntity radar){
+            if(allowed(server))server.openMenu(radar);
+            else server.sendSystemMessage(Component.translatable("pokelab.radar.locked"));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+}

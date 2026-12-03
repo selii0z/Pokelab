@@ -60,5 +60,16 @@
   "pokelab.swarm.status": "Essaim : %s | Env. %s–%s blocs | %s s restantes",
   "pokelab.swarm.start_failed": "Aucun terrain chargé adapté ou essaim déjà actif. Utilisez le mode survie dans le monde principal.",
   "pokelab.swarm.auto_on": "Essaims automatiques activés.",
-  "pokelab.swarm.auto_off": "Essaims automatiques désactivés ; l'événement en cours continue."
+  "pokelab.swarm.auto_off": "Essaims automatiques désactivés ; l'événement en cours continue.",
+  "block.pokelab.radar_mk1": "Radar MK-I",
+  "pokelab.radar.locked": "Débloquez RADAR_I dans les recherches.",
+  "pokelab.radar.range": "Portée : %s blocs",
+  "pokelab.radar.off": "Hors tension",
+  "pokelab.radar.signal": "Essaim détecté",
+  "pokelab.radar.clear": "Aucun signal",
+  "pokelab.radar.distance": "~ %s–%s blocs",
+  "pokelab.radar.time": "Restant : %s s",
+  "pokelab.radar.weather.0": "Météo : dégagée",
+  "pokelab.radar.weather.1": "Météo : pluie",
+  "pokelab.radar.weather.2": "Météo : orage"
 }

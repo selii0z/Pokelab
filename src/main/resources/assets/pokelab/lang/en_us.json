@@ -60,5 +60,16 @@
   "pokelab.swarm.status": "Outbreak: %s | Approx. %s–%s blocks | %s s remaining",
   "pokelab.swarm.start_failed": "No suitable loaded terrain or an outbreak is already active. Use survival mode in the Overworld.",
   "pokelab.swarm.auto_on": "Automatic outbreaks enabled.",
-  "pokelab.swarm.auto_off": "Automatic outbreaks disabled; existing event remains active."
+  "pokelab.swarm.auto_off": "Automatic outbreaks disabled; existing event remains active.",
+  "block.pokelab.radar_mk1": "Radar MK-I",
+  "pokelab.radar.locked": "Unlock RADAR_I first.",
+  "pokelab.radar.range": "Range: %s blocks",
+  "pokelab.radar.off": "No power",
+  "pokelab.radar.signal": "Outbreak detected",
+  "pokelab.radar.clear": "No signal",
+  "pokelab.radar.distance": "~ %s–%s blocks",
+  "pokelab.radar.time": "Remaining: %s s",
+  "pokelab.radar.weather.0": "Weather: clear",
+  "pokelab.radar.weather.1": "Weather: rain",
+  "pokelab.radar.weather.2": "Weather: storm"
 }
