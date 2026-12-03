@@ -40,13 +40,14 @@ public final class JournalMenu extends AbstractContainerMenu {
     private NotificationSummary notifications(ResearchData research,UUID id,ResearchProfile profile){
         return NotificationSummary.read(profile,research.missions(id),research.observedCount(id),research.fossilDiscoveries(id).size(),research.fossilMilestones(id),research.chromatic(id).speciesCount(),research.chromaticMilestones(id),research.essenceClaims(id));
     }
-    private int inventoryCount(String id){
-        var key=net.minecraft.resources.ResourceLocation.tryParse(id);if(key==null)return 0;
-        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key);
-        if(item==net.minecraft.world.item.Items.AIR)return 0;
-        long count=0;var inv=server.getInventory();
-        for(int i=0;i<36;i++){var stack=inv.getItem(i);if(!stack.isEmpty()&&stack.is(item))count+=stack.getCount();}
-        return (int)Math.min(Integer.MAX_VALUE,count);
+    private Map<String,Integer> inventoryStock(){
+        Map<String,Integer> stock=new HashMap<>();
+        var inv=server.getInventory();
+        for(int i=0;i<36;i++){
+            var stack=inv.getItem(i);
+            if(!stack.isEmpty())stock.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),(a,b)->(int)Math.min(Integer.MAX_VALUE,(long)a+b));
+        }
+        return stock;
     }
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
@@ -65,14 +66,15 @@ public final class JournalMenu extends AbstractContainerMenu {
         data.set(JournalRules.FIELDS+2,tab==CraftingPlan.TAB||tab==CraftingTree.TAB?planQuantity:1);
         for(int i=0;i<CraftingPlan.ROWS;i++)put32(JournalRules.FIELDS+3+i*2,0);
         if(tab==CraftingPlan.TAB){
-            var rows=CraftingPlan.requirements(WikiEntry.at(page),planQuantity,this::inventoryCount);
+            var stock=inventoryStock();
+            var rows=CraftingPlan.requirements(WikiEntry.at(page),planQuantity,k->stock.getOrDefault(k,0));
             for(int i=0;i<rows.size();i++)put32(JournalRules.FIELDS+3+i*2,rows.get(i).owned());
         }
         data.set(HARVEST,harvestQuantity);data.set(HARVEST+1,harvestDeep?1:0);
         for(int i=0;i<CraftingTree.STOCK_LIMIT;i++)put32(TREE+3+i*2,0);
         if(tab==CraftingTree.TAB){
-            var entry=WikiEntry.at(page);var items=CraftingTree.stockItems(entry);var stocks=new HashMap<String,Integer>();
-            for(int i=0;i<items.size();i++){int owned=inventoryCount(items.get(i));stocks.put(items.get(i),owned);put32(TREE+3+i*2,owned);}
+            var entry=WikiEntry.at(page);var items=CraftingTree.stockItems(entry);var stocks=inventoryStock();
+            for(int i=0;i<items.size();i++){int owned=stocks.getOrDefault(items.get(i),0);put32(TREE+3+i*2,owned);}
             var tree=CraftingTree.plan(entry,planQuantity,k->stocks.getOrDefault(k,0));
             treePage=CraftingTree.page(treePage,tree.rows(treeComponents).size());
         }

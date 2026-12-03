@@ -11,36 +11,44 @@ public final class EnergyNetwork {
     private static final Direction[] DIRECTIONS=Direction.values();
     private EnergyNetwork(){}
     private record Port(BlockPos pos,Direction side){}
-    private static boolean cable(Level level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).getBlock() instanceof CableBlock;}
-    private static boolean advanced(Level level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.ADVANCED_CABLE.get());}
+    private enum Cell { UNLOADED, OTHER, BASIC, ADVANCED;
+        boolean cable(){return this==BASIC||this==ADVANCED;}
+    }
+    private static Cell classify(Level level,BlockPos pos){
+        if(!level.hasChunkAt(pos))return Cell.UNLOADED;
+        var state=level.getBlockState(pos);
+        if(!(state.getBlock() instanceof CableBlock))return Cell.OTHER;
+        return state.is(LabContent.ADVANCED_CABLE.get())?Cell.ADVANCED:Cell.BASIC;
+    }
     public static int push(Level level,BlockPos origin,Direction[] outputs,LabEnergyStorage source,int max,boolean allowBatteries){
         if(level.isClientSide)return 0;
         int available=source.extractEnergy(max,true);
         if(available<=0)return 0;
+        var topology=new TraversalMemo<BlockPos,Cell>(p->classify(level,p));
         List<BlockPos> seeds=new ArrayList<>(6);
         Map<Port,Boolean> endpoints=new LinkedHashMap<>();
         for(Direction dir:outputs){
             BlockPos neighbor=origin.relative(dir);
-            if(!level.hasChunkAt(neighbor))continue;
-            if(cable(level,neighbor))seeds.add(neighbor);
+            if(topology.get(neighbor)==Cell.UNLOADED)continue;
+            if(topology.get(neighbor).cable())seeds.add(neighbor);
             else endpoints.put(new Port(neighbor,dir.getOpposite()),true);
         }
         var cables=BoundedNetwork.visit(seeds,p->{
             List<BlockPos> adjacent=new ArrayList<>(6);
-            for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(!n.equals(origin)&&cable(level,n))adjacent.add(n);}
+            for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(!n.equals(origin)&&topology.get(n).cable())adjacent.add(n);}
             return adjacent;
         },MAX_CABLES);
         Set<BlockPos> visited=new HashSet<>(cables);
         // Find paths that are entirely reinforced, using only the already bounded set.
         Set<BlockPos> fast=available<=BASIC_RATE?Set.of():new HashSet<>(BoundedNetwork.visit(
-            seeds.stream().filter(p->visited.contains(p)&&advanced(level,p)).toList(),
+            seeds.stream().filter(p->visited.contains(p)&&topology.get(p)==Cell.ADVANCED).toList(),
             p->{List<BlockPos> adjacent=new ArrayList<>(6);
-                for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(visited.contains(n)&&advanced(level,n))adjacent.add(n);}
+                for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(visited.contains(n)&&topology.get(n)==Cell.ADVANCED)adjacent.add(n);}
                 return adjacent;
             },MAX_CABLES));
         for(BlockPos p:cables)for(Direction dir:DIRECTIONS){
             BlockPos n=p.relative(dir);
-            if(!n.equals(origin)&&level.hasChunkAt(n)&&!cable(level,n))endpoints.merge(new Port(n,dir.getOpposite()),fast.contains(p),(a,b)->a||b);
+            if(!n.equals(origin)&&topology.get(n)==Cell.OTHER)endpoints.merge(new Port(n,dir.getOpposite()),fast.contains(p),(a,b)->a||b);
         }
         List<Port> consumers=new ArrayList<>(),batteries=new ArrayList<>();
         for(Port port:endpoints.keySet()){

@@ -58,7 +58,13 @@ public final class ResearchData extends SavedData {
     }
     public int studyPercent(UUID id,String species){return study(id,species).percent(habitats(id,species).size(),variants(id,species));}
     public int completedStudies(UUID id){
-        int completed=0;for(String s:discoveries.getOrDefault(id,Set.of()))if(studyPercent(id,s)==100)completed++;return completed;
+        int completed=0;
+        var playerStudies=studies.getOrDefault(id,Map.of());var playerHabitats=habitats.getOrDefault(id,Map.of());
+        for(var entry:playerStudies.entrySet()){
+            var habitat=playerHabitats.get(entry.getKey());
+            if(habitat!=null&&entry.getValue().coreComplete(habitat.size()))completed++;
+        }
+        return completed;
     }
     public boolean claimStudy(UUID id,String species,StudyGoal goal){
         if(!discoveries.getOrDefault(id,Set.of()).contains(species))return false;
@@ -102,7 +108,11 @@ public final class ResearchData extends SavedData {
     private static net.minecraft.nbt.ListTag tags(Collection<String> values){
         var list=new net.minecraft.nbt.ListTag();values.stream().sorted().forEach(s->list.add(net.minecraft.nbt.StringTag.valueOf(s)));return list;
     }
-    public List<String> observedSpecies(UUID id){return discoveries.getOrDefault(id,Set.of()).stream().sorted().toList();}
+    private final Map<UUID,List<String>> sortedDiscoveries=new HashMap<>();
+    public List<String> observedSpecies(UUID id){
+        if(!discoveries.containsKey(id))return List.of();
+        return sortedDiscoveries.computeIfAbsent(id,k->discoveries.get(k).stream().sorted().toList());
+    }
     public Observation observation(UUID id,String species){return journal.getOrDefault(id,Map.of()).getOrDefault(species,Observation.unknown());}
     public boolean observe(UUID id,String species,int level,long tick){
         if(!DiscoveryRules.valid(species)||level<1||level>100||tick<0)return false;
@@ -115,7 +125,7 @@ public final class ResearchData extends SavedData {
     public int observedCount(UUID id){return discoveries.getOrDefault(id,Set.of()).size();}
     public boolean observe(UUID id,String species){
         if(!DiscoveryRules.valid(species)||!DiscoveryRules.record(discoveries.computeIfAbsent(id,k->new HashSet<>()),species)) return false;
-        award(id,DiscoveryRules.REWARD); return true;
+        sortedDiscoveries.remove(id);award(id,DiscoveryRules.REWARD); return true;
     }
     public static ResearchData get(MinecraftServer server){
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY,"pokelab_research");

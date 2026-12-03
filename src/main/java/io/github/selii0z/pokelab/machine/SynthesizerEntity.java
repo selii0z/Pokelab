@@ -63,7 +63,7 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
             }
             machine.progress=0;
         }
-        if(old!=machine.progress || ready)machine.setChanged();
+        if(old!=machine.progress || powered)machine.setChanged();
         boolean active=powered;
         io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,active,io.github.selii0z.pokelab.sound.LabSounds.SYNTHESIZER,1.15f);
         if(state.getValue(SynthesizerBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(SynthesizerBlock.ACTIVE,active),3);

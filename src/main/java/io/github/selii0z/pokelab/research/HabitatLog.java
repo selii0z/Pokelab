@@ -8,5 +8,6 @@ public final class HabitatLog {
         if(id==null||id.isBlank()||id.length()>256||biomes.size()>=LIMIT)return false;
         return biomes.add(id);
     }
+    public int size(){return biomes.size();}
     public List<String> entries(){return List.copyOf(biomes);}
 }

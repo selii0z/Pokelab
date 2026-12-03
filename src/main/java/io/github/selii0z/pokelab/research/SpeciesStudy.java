@@ -24,6 +24,10 @@ public final class SpeciesStudy {
         };
         return Math.min(goal.target,value);
     }
+    /** Equivalent to 100% of core objectives; optional shiny/form goals do not count. */
+    public boolean coreComplete(int habitats){
+        return specimens.size()>=StudyGoal.SPECIMENS.target&&habitats>=StudyGoal.HABITATS.target&&owned;
+    }
     public int percent(int habitats,VariantLog variants){
         int complete=0,total=0;
         for(var goal:StudyGoal.values())if(goal.core){total++;if(progress(goal,habitats,variants)>=goal.target)complete++;}

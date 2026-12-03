@@ -33,15 +33,16 @@ public final class MonitorNetwork {
     }
     public static Snapshot read(Level level,BlockPos origin){return read(level,origin,null);}
     public static Snapshot read(Level level,BlockPos origin,ServerPlayer viewer){
-        List<BlockPos> seeds=neighbors(origin).stream().filter(p->cable(level,p)).toList();
-        var cables=BoundedNetwork.visit(seeds,p->neighbors(p).stream().filter(n->cable(level,n)).toList(),MonitorMath.CABLES);
+        var topology=new TraversalMemo<BlockPos,Boolean>(p->cable(level,p));
+        List<BlockPos> seeds=neighbors(origin).stream().filter(topology::get).toList();
+        var cables=BoundedNetwork.visit(seeds,p->neighbors(p).stream().filter(topology::get).toList(),MonitorMath.CABLES);
         Set<BlockPos> candidates=new LinkedHashSet<>(neighbors(origin));boolean unloaded=false;
         for(BlockPos p:cables)candidates.addAll(neighbors(p));
         List<Machine> machines=new ArrayList<>();boolean limited=cables.size()>=MonitorMath.CABLES;
         for(BlockPos pos:candidates){
             if(pos.equals(origin))continue;
             if(!level.hasChunkAt(pos)){unloaded=true;continue;}
-            if(cable(level,pos))continue;
+            if(topology.get(pos))continue;
             var be=level.getBlockEntity(pos);if(be==null)continue;
             SecuredMachine secure=be instanceof SecuredMachine s?s:null;
             if(viewer!=null&&secure!=null&&!secure.security().accesses(viewer))continue;

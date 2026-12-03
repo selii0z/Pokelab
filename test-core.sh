@@ -118,3 +118,6 @@ python3 tests/test_starter_recipes.py
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/{security/SessionRules,genetics/EditConfirmation,genetics/OptimizationRules,chromatology/ChromaticScan,chromatology/ChromaticLog}.java tests/MultiplayerSessionTest.java
 java -cp "$out" MultiplayerSessionTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/{energy/TraversalMemo,energy/BoundedNetwork,research/SpeciesStudy,research/StudyGoal,research/VariantLog,research/HabitatLog,research/ResearchProfile,research/Technology}.java tests/PerformanceRulesTest.java
+java -cp "$out" PerformanceRulesTest
