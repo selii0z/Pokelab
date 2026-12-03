@@ -1,0 +1,88 @@
+package io.github.selii0z.pokelab.ecology;
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
+import java.util.*;
+
+public final class SwarmManager {
+    private static final Logger LOG=LogUtils.getLogger();
+    private SwarmManager(){}
+    public static void tick(ServerTickEvent.Post event){
+        ServerLevel level=event.getServer().overworld();
+        long now=level.getGameTime();if(now%20!=0)return;
+        SwarmData data=SwarmData.get(level);var swarm=data.active();
+        if(swarm!=null){
+            if(SwarmRules.expired(now,swarm.end())){
+                data.stop(now);announce(level,"pokelab.swarm.ended");return;
+            }
+            if(now>=swarm.nextWave()&&SwarmRules.waveLimit(swarm.spawned())>0&&nearPlayer(level,swarm.center(),96)){
+                int spawned=0;
+                for(int i=0;i<SwarmRules.waveLimit(swarm.spawned());i++)if(spawn(level,swarm))spawned++;
+                data.wave(now,spawned);
+            }
+            return;
+        }
+        if(!data.automatic())return;
+        if(data.nextEvent()==0){data.schedule(now+SwarmRules.INTERVAL);return;}
+        if(now<data.nextEvent())return;
+        List<ServerPlayer> players=new ArrayList<>(level.players());
+        Collections.shuffle(players);
+        for(int i=0;i<Math.min(8,players.size());i++)if(startNear(level,players.get(i),data))return;
+        data.schedule(now+SwarmRules.RETRY);
+    }
+    public static String biome(ServerLevel level,BlockPos pos){return level.getBiome(pos).unwrapKey().map(k->k.location().toString()).orElse("");}
+    private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative();}
+    public static boolean startNear(ServerLevel level,ServerPlayer player,SwarmData data){
+        if(data.active()!=null||player.serverLevel()!=level||!eligible(player))return false;
+        long day=Math.floorMod(level.getDayTime(),24000L);
+        for(int attempt=0;attempt<12;attempt++){
+            int dx=level.random.nextInt(129)-64,dz=level.random.nextInt(129)-64;
+            int distance=dx*dx+dz*dz;if(distance<24*24||distance>64*64)continue;
+            BlockPos center=surface(level,player.blockPosition().offset(dx,0,dz));
+            if(center==null)continue;
+            String biome=biome(level,center);var pool=SwarmRules.species(biome,level.isRaining(),day>=13000&&day<23000);
+            if(pool.isEmpty())continue;
+            String species=pool.get(level.random.nextInt(pool.size()));
+            data.start(species,biome,center,level.getGameTime());announce(level,"pokelab.swarm.started");return true;
+        }
+        return false;
+    }
+    private static void announce(ServerLevel level,String key){
+        for(ServerPlayer p:level.players())p.sendSystemMessage(Component.translatable(key));
+    }
+    private static boolean nearPlayer(ServerLevel level,BlockPos pos,int radius){
+        for(ServerPlayer p:level.players())if(eligible(p)&&p.distanceToSqr(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5)<=radius*radius)return true;
+        return false;
+    }
+    private static BlockPos surface(ServerLevel level,BlockPos horizontal){
+        if(!level.hasChunkAt(horizontal)||!level.getWorldBorder().isWithinBounds(horizontal))return null;
+        int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,horizontal.getX(),horizontal.getZ());
+        if(y<=level.getMinBuildHeight()||y+1>=level.getMaxBuildHeight())return null;
+        BlockPos p=new BlockPos(horizontal.getX(),y,horizontal.getZ());
+        if(!level.getBlockState(p).isAir()||!level.getBlockState(p.above()).isAir()||!level.getFluidState(p).isEmpty())return null;
+        var below=level.getBlockState(p.below());
+        if(!below.isFaceSturdy(level,p.below(),Direction.UP)||!level.getFluidState(p.below()).isEmpty())return null;
+        return p;
+    }
+    private static boolean spawn(ServerLevel level,SwarmData.Active swarm){
+        for(int i=0;i<6;i++){
+            int dx=level.random.nextInt(65)-32,dz=level.random.nextInt(65)-32;
+            if(dx*dx+dz*dz>SwarmRules.RADIUS*SwarmRules.RADIUS)continue;
+            BlockPos pos=surface(level,swarm.center().offset(dx,0,dz));
+            if(pos==null||!swarm.biome().equals(biome(level,pos))||!nearPlayer(level,pos,96)||nearPlayer(level,pos,10))continue;
+            try{
+                var entity=PokemonProperties.Companion.parse(swarm.species()+" level="+(5+level.random.nextInt(16))).createEntity(level);
+                entity.moveTo(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5,level.random.nextFloat()*360f,0f);
+                if(!level.noCollision(entity))continue;
+                entity.addTag("pokelab_swarm");
+                return level.addFreshEntity(entity);
+            }catch(RuntimeException ex){LOG.warn("PokéLab outbreak spawn failed for {}",swarm.species(),ex);return false;}
+        }
+        return false;
+    }
+}

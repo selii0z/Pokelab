@@ -52,5 +52,13 @@
   "pokelab.embryo.ready": "État : prêt à éclore.",
   "pokelab.embryo.developing": "État : en développement.",
   "pokelab.embryo.read_only": "Diagnostic en lecture seule ; génétique non décodée.",
-  "pokelab.cryo.count": "%s/18 stockés | %s prêts"
+  "pokelab.cryo.count": "%s/18 stockés | %s prêts",
+  "pokelab.swarm.started": "Activité Pokémon inhabituelle détectée dans le monde principal.",
+  "pokelab.swarm.ended": "L'essaim Pokémon est terminé.",
+  "pokelab.swarm.none": "Aucun essaim détecté dans un rayon de 512 blocs.",
+  "pokelab.swarm.locked": "Débloquez d'abord Écologie (ECOLOGY).",
+  "pokelab.swarm.status": "Essaim : %s | Env. %s–%s blocs | %s s restantes",
+  "pokelab.swarm.start_failed": "Aucun terrain chargé adapté ou essaim déjà actif. Utilisez le mode survie dans le monde principal.",
+  "pokelab.swarm.auto_on": "Essaims automatiques activés.",
+  "pokelab.swarm.auto_off": "Essaims automatiques désactivés ; l'événement en cours continue."
 }

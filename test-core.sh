@@ -17,3 +17,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/incubati
 java -cp "$out" IncubatorTierTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/incubation/EmbryoReport.java tests/EmbryoTest.java
 java -cp "$out" EmbryoTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/SwarmRules.java tests/SwarmTest.java
+java -cp "$out" SwarmTest

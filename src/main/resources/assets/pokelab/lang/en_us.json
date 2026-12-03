@@ -52,5 +52,13 @@
   "pokelab.embryo.ready": "Status: ready for hatching.",
   "pokelab.embryo.developing": "Status: developing.",
   "pokelab.embryo.read_only": "Read-only diagnostic; genetics not decoded.",
-  "pokelab.cryo.count": "%s/18 stored | %s ready"
+  "pokelab.cryo.count": "%s/18 stored | %s ready",
+  "pokelab.swarm.started": "Unusual Pokémon activity detected in the Overworld.",
+  "pokelab.swarm.ended": "The Pokémon outbreak has ended.",
+  "pokelab.swarm.none": "No outbreak detected within 512 blocks.",
+  "pokelab.swarm.locked": "Unlock ECOLOGY first.",
+  "pokelab.swarm.status": "Outbreak: %s | Approx. %s–%s blocks | %s s remaining",
+  "pokelab.swarm.start_failed": "No suitable loaded terrain or an outbreak is already active. Use survival mode in the Overworld.",
+  "pokelab.swarm.auto_on": "Automatic outbreaks enabled.",
+  "pokelab.swarm.auto_off": "Automatic outbreaks disabled; existing event remains active."
 }

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @Mod("pokelab")
 public final class Pokelab {
-    public Pokelab(net.neoforged.bus.api.IEventBus modBus){ LabContent.register(modBus); NeoForge.EVENT_BUS.addListener(this::registerCommands); NeoForge.EVENT_BUS.addListener(LabContent::scan); NeoForge.EVENT_BUS.addListener(LabContent::openTablet); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.incubation.EmbryoScanner::scan); NeoForge.EVENT_BUS.addListener(LabContent::openStation); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.energy.GeneratorBlock::fuel); }
+    public Pokelab(net.neoforged.bus.api.IEventBus modBus){ LabContent.register(modBus); NeoForge.EVENT_BUS.addListener(this::registerCommands); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.ecology.SwarmManager::tick); NeoForge.EVENT_BUS.addListener(LabContent::scan); NeoForge.EVENT_BUS.addListener(LabContent::openTablet); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.incubation.EmbryoScanner::scan); NeoForge.EVENT_BUS.addListener(LabContent::openStation); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.energy.GeneratorBlock::fuel); }
     private void registerCommands(RegisterCommandsEvent event){
         var root=Commands.literal("pokelab");
         root.then(Commands.literal("profile").executes(c->{
@@ -33,6 +33,7 @@ public final class Pokelab {
             ResearchData.get(c.getSource().getServer()).award(p.getUUID(),amount);
             c.getSource().sendSuccess(()->Component.translatable("pokelab.test_award",amount,p.getDisplayName()),true);return 1;
         }))));
+        root.then(io.github.selii0z.pokelab.ecology.SwarmCommands.create());
         event.getDispatcher().register(root);
     }
 }
