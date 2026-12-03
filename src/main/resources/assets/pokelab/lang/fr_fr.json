@@ -290,10 +290,18 @@
   "pokelab.genetic.apply": "Améliorer IV +1",
   "pokelab.genetic.confirm": "Confirmer +1 IV",
   "pokelab.genetic.cancel": "Annuler",
-  "pokelab.genetic.warning": "Permanent : 1 réactif et 1 modification.",
+  "pokelab.genetic.warning": "Permanent : 1 réactif. Confirmer sous 10 s.",
   "pokelab.genetic.cost": "Coût : 1 réactif ; +1 IV naturel.",
   "pokelab.genetic.requirements": "Optimisation, Pokémon rappelé non K.O., réactif.",
   "pokelab.genetic.result.1": "IV amélioré.",
   "pokelab.genetic.result.2": "Conditions modifiées ; aucun changement.",
-  "pokelab.genetic.result.3": "Résultat incertain ; contacter un administrateur."
+  "pokelab.genetic.result.3": "Résultat incertain ; contacter un administrateur.",
+  "pokelab.genetic.history": "Historique",
+  "pokelab.genetic.back": "IV",
+  "pokelab.genetic.unused": "Disponible",
+  "pokelab.genetic.legacy": "Réservée ; détail inconnu",
+  "pokelab.genetic.applied": "Appliquée",
+  "pokelab.genetic.uncertain": "Incertaine / réservée",
+  "pokelab.genetic.audit_note": "Le compteur suit le Pokémon toute sa vie.",
+  "pokelab.genetic.result.4": "Rouvrir la station pour confirmer."
 }
