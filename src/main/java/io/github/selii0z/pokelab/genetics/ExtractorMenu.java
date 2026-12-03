@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 public final class ExtractorMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(4);
+    private final ContainerData data=new SimpleContainerData(6);
     private final Container inventory;
     private final ExtractorEntity machine;
     private final Player viewer;
@@ -20,11 +20,21 @@ public final class ExtractorMenu extends AbstractContainerMenu {
     }
     @Override public void broadcastChanges(){
         if(machine!=null&&viewer instanceof ServerPlayer p){
-            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,ExtractorBlock.allowed(p)?1:0);
+            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,ExtractorBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);
         }
         super.broadcastChanges();
     }
-    @Override public boolean clickMenuButton(Player p,int id){return id==0&&machine!=null&&viewer==p&&p instanceof ServerPlayer server&&!p.isSpectator()&&stillValid(p)&&ExtractorBlock.allowed(server)&&machine.start();}
+    private boolean canConfigure(ServerPlayer p){
+        return ExtractorBlock.allowed(p)&&io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
+    }
+    @Override public boolean clickMenuButton(Player p,int id){
+        if(machine==null||viewer!=p||!(p instanceof ServerPlayer server)||p.isSpectator()||!stillValid(p)||!ExtractorBlock.allowed(server))return false;
+        if(id==0)return machine.start();
+        if(id==1&&canConfigure(server)){machine.toggleAutomatic();return true;}
+        return false;
+    }
+    public boolean automatic(){return data.get(4)!=0;}
+    public boolean canConfigure(){return data.get(5)!=0;}
     public int energy(){return Math.max(0,Math.min(ExtractionRules.CAPACITY,data.get(0)));}
     public ExtractionRules.Recipe recipe(){return ExtractorEntity.recipe(slots.get(0).getItem());}
     public int progress(){var r=recipe();return r==null?0:Math.max(0,Math.min(r.ticks,data.get(1)));}

@@ -369,5 +369,7 @@
   "pokelab.controller.samples": "%s / 30 intervalles valides (20 ticks chacun)",
   "pokelab.controller.waiting": "En attente d'un relevé stable",
   "pokelab.controller.balance": "Bilan interne : %s",
-  "pokelab.controller.no_alerts": "Aucune machine ne correspond au filtre."
+  "pokelab.controller.no_alerts": "Aucune machine ne correspond au filtre.",
+  "pokelab.automation.manual": "Manuel",
+  "pokelab.automation.auto": "Automatique"
 }

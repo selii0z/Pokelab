@@ -15,14 +15,28 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
-public final class CleanerEntity extends BlockEntity implements Container,MenuProvider {
+public final class CleanerEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
     private final NonNullList<ItemStack> items=NonNullList.withSize(2,ItemStack.EMPTY);
     private final LabEnergyStorage energy=new LabEnergyStorage(CleaningRules.CAPACITY,80,0,this::setChanged);
     private int progress;
-    private boolean running,powered;
+    private boolean running,powered,automatic;
     private ItemStack snapshot=ItemStack.EMPTY;
     public CleanerEntity(BlockPos pos,BlockState state){super(LabContent.CLEANER_ENTITY.get(),pos,state);}
     public static boolean accepts(ItemStack stack){return !stack.isEmpty()&&(stack.is(LabContent.RAW_SEDIMENT.get())||stack.is(LabContent.RAW_DEEP_SEDIMENT.get()));}
+    public boolean automatic(){return automatic;}
+    public void toggleAutomatic(){automatic=!automatic;setChanged();}
+    private boolean automationLive(){return level!=null&&!level.isClientSide&&!isRemoved()&&level.hasChunkAt(worldPosition)&&level.getBlockEntity(worldPosition)==this;}
+    public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return side==null?null:new io.github.selii0z.pokelab.automation.AutomationPort(this,this,side,1);}
+    @Override public int[] getSlotsForFace(Direction side){
+        if(!automatic)return new int[0];
+        return side==Direction.DOWN?new int[]{1}:new int[]{0};
+    }
+    @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,side==Direction.DOWN,slot,1)&&canPlaceItem(slot,stack);
+    }
+    @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&io.github.selii0z.pokelab.automation.AutomationRules.output(automatic,side==Direction.DOWN,slot,1);
+    }
     public LabEnergyStorage energy(){return energy;}
     public int progress(){return progress;}
     public int status(){return running?(powered?1:2):0;}
@@ -48,6 +62,7 @@ public final class CleanerEntity extends BlockEntity implements Container,MenuPr
     }
     public static void tick(Level level,BlockPos pos,BlockState state,CleanerEntity machine){
         if(level.isClientSide)return;
+        if(io.github.selii0z.pokelab.automation.AutomationRules.shouldStart(machine.automatic,machine.running,level.getGameTime()))machine.start();
         if(machine.running&&(!machine.ready()||!ItemStack.matches(machine.items.get(0),machine.snapshot)))machine.reset();
         machine.powered=machine.running&&machine.energy.consume(CleaningRules.COST);
         if(machine.powered){
@@ -74,6 +89,6 @@ public final class CleanerEntity extends BlockEntity implements Container,MenuPr
     @Override public void clearContent(){items.clear();reset();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.sediment_cleaner");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new CleanerMenu(id,inv,this);}
-    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));reset();}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");reset();}
 }

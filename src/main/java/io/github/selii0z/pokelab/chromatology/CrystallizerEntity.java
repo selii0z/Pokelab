@@ -14,11 +14,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class CrystallizerEntity extends BlockEntity implements Container,MenuProvider {
+public final class CrystallizerEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
     private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY),snapshot=NonNullList.withSize(3,ItemStack.EMPTY);
     private final LabEnergyStorage energy=new LabEnergyStorage(CrystallizationRules.CAPACITY,160,0,this::setChanged);
     private int progress;
-    private boolean running,powered;
+    private boolean running,powered,automatic;
     private Recipe activeRecipe;
     public CrystallizerEntity(BlockPos pos,BlockState state){super(LabContent.CRYSTALLIZER_ENTITY.get(),pos,state);}
     public static boolean accepts(int slot,ItemStack stack){
@@ -30,6 +30,20 @@ public final class CrystallizerEntity extends BlockEntity implements Container,M
     }
     public static boolean matchesReagent(Recipe recipe,ItemStack stack){
         return recipe!=null&&switch(recipe){case PURIFY->stack.is(Items.AMETHYST_SHARD);case CRYSTALLIZE->stack.is(Items.ECHO_SHARD);case STABILIZE->stack.is(LabContent.GENETIC_REAGENT.get());};
+    }
+    public boolean automatic(){return automatic;}
+    public void toggleAutomatic(){automatic=!automatic;setChanged();}
+    private boolean automationLive(){return level!=null&&!level.isClientSide&&!isRemoved()&&level.hasChunkAt(worldPosition)&&level.getBlockEntity(worldPosition)==this;}
+    public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return side==null?null:new io.github.selii0z.pokelab.automation.AutomationPort(this,this,side,3);}
+    @Override public int[] getSlotsForFace(Direction side){
+        if(!automatic)return new int[0];
+        return side==Direction.DOWN?new int[]{3}:new int[]{0,1,2};
+    }
+    @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,side==Direction.DOWN,slot,3)&&canPlaceItem(slot,stack);
+    }
+    @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&io.github.selii0z.pokelab.automation.AutomationRules.output(automatic,side==Direction.DOWN,slot,3);
     }
     public LabEnergyStorage energy(){return energy;}
     public int progress(){return progress;}
@@ -45,6 +59,7 @@ public final class CrystallizerEntity extends BlockEntity implements Container,M
     }
     public static void tick(Level level,BlockPos pos,BlockState state,CrystallizerEntity machine){
         if(level.isClientSide)return;
+        if(io.github.selii0z.pokelab.automation.AutomationRules.shouldStart(machine.automatic,machine.running,level.getGameTime()))machine.start();
         if(machine.running&&(!machine.ready(machine.activeRecipe)||!machine.unchanged()))machine.reset();
         machine.powered=machine.running&&machine.activeRecipe!=null&&machine.energy.consume(machine.activeRecipe.cost);
         if(machine.powered){
@@ -70,6 +85,6 @@ public final class CrystallizerEntity extends BlockEntity implements Container,M
     @Override public void clearContent(){items.clear();reset();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.chromatic_crystallizer");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new CrystallizerMenu(id,inv,this);}
-    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));reset();}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");reset();}
 }

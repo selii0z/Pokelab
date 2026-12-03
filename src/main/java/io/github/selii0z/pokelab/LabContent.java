@@ -144,9 +144,13 @@ public final class LabContent {
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,RADIO_ENTITY.get(),(be,side)->be.energy());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,FOSSIL_STATION_ENTITY.get(),(be,side)->be.energy());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,CLEANER_ENTITY.get(),(be,side)->be.energy());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CLEANER_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,PURIFIER_ENTITY.get(),(be,side)->be.energy());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,PURIFIER_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,EXTRACTOR_ENTITY.get(),(be,side)->be.energy());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,EXTRACTOR_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,CRYSTALLIZER_ENTITY.get(),(be,side)->be.energy());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CRYSTALLIZER_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,ANALYZER_ENTITY.get(),(be,side)->be.energy());
     }
     public static void scan(PlayerInteractEvent.EntityInteract event){
