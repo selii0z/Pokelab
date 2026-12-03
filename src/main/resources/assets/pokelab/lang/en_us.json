@@ -129,5 +129,10 @@
   "pokelab.radio.added": "Radio link added.",
   "pokelab.radio.removed": "Radio link removed.",
   "pokelab.radio.nodes": "Nodes %s | Ant. %s",
-  "pokelab.radio.scale": "Map scale: %s"
+  "pokelab.radio.scale": "Map scale: %s",
+  "pokelab.swarm.kind.0": "Common outbreak",
+  "pokelab.swarm.kind.1": "Storm outbreak",
+  "pokelab.swarm.kind.2": "Lunar outbreak",
+  "pokelab.swarm.kind.3": "Polar outbreak",
+  "pokelab.swarm.kind.4": "Exceptional outbreak"
 }

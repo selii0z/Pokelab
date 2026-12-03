@@ -31,3 +31,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/
 java -cp "$out" MultiSwarmTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/radio/RadioRules.java tests/RadioTest.java
 java -cp "$out" RadioTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/{SwarmRules,RadarMath,RadarTier}.java tests/WeatherSwarmTest.java
+java -cp "$out" WeatherSwarmTest

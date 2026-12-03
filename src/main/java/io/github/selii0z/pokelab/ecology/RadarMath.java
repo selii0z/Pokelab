@@ -3,7 +3,7 @@ import java.util.List;
 /** Quantized snapshots sent to the client, never the exact outbreak center. */
 public final class RadarMath {
     public static final int RANGE=512, GRID=32, CAPACITY=20000, COST=100, PERIOD=20;
-    private static final List<String> SPECIES=List.of("","hoothoot","sentret","wooper","mareep","bunnelby","spinarak","caterpie","weedle","wurmple","swinub");
+    private static final List<String> SPECIES=List.of("","hoothoot","sentret","wooper","mareep","bunnelby","spinarak","caterpie","weedle","wurmple","swinub","riolu","ralts","absol","shinx","electrike","clefairy","munna","snorunt","snover");
     private RadarMath(){}
     public static int speciesCode(String id){return Math.max(0,SPECIES.indexOf(id));}
     public static String species(int code){return code>=1&&code<SPECIES.size()?SPECIES.get(code):"";}

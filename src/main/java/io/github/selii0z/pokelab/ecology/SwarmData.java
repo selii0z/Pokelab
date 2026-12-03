@@ -7,7 +7,7 @@ import java.util.*;
 
 public final class SwarmData extends SavedData {
     private static final Factory<SwarmData> FACTORY=new Factory<>(SwarmData::new,SwarmData::load);
-    public record Active(int id,String species,String biome,BlockPos center,long end,long nextWave,int spawned){}
+    public record Active(int id,String species,String biome,BlockPos center,long end,long nextWave,int spawned,SwarmRules.Kind kind){}
     private final Map<Integer,Active> events=new LinkedHashMap<>();
     private long nextEvent;
     private int nextId=1;
@@ -20,25 +20,25 @@ public final class SwarmData extends SavedData {
     public boolean automatic(){return automatic;}
     public void automatic(boolean value){automatic=value;setDirty();}
     public void schedule(long tick){nextEvent=tick;setDirty();}
-    public boolean start(String species,String biome,BlockPos center,long now){
+    public boolean start(String species,String biome,BlockPos center,long now,SwarmRules.Kind kind){
         if(full()||!separated(center)||!SwarmRules.validSpecies(species))return false;
         while(events.containsKey(nextId))nextId=SwarmRules.nextId(nextId);
         int id=nextId;nextId=SwarmRules.nextId(nextId);
-        events.put(id,new Active(id,species,biome,center.immutable(),now+SwarmRules.DURATION,now,0));
+        events.put(id,new Active(id,species,biome,center.immutable(),now+kind.duration,now,0,kind));
         nextEvent=now+SwarmRules.START_INTERVAL;setDirty();return true;
     }
     public void wave(int id,long now,int spawned){
         Active s=events.get(id);
-        if(s!=null){events.put(id,new Active(id,s.species,s.biome,s.center,s.end,now+SwarmRules.WAVE_INTERVAL,Math.min(SwarmRules.BUDGET,s.spawned+Math.max(0,spawned))));setDirty();}
+        if(s!=null){events.put(id,new Active(id,s.species,s.biome,s.center,s.end,now+SwarmRules.WAVE_INTERVAL,Math.min(s.kind.budget,s.spawned+Math.max(0,spawned)),s.kind));setDirty();}
     }
     public void expire(int id){if(events.remove(id)!=null)setDirty();}
     public boolean stop(int id){if(events.remove(id)==null)return false;setDirty();return true;}
     public void stop(long now){events.clear();nextEvent=now+SwarmRules.INTERVAL;setDirty();}
     private void readEvent(CompoundTag t,int id){
         if(full()||id<1||id>SwarmRules.MAX_ID||events.containsKey(id))return;
-        String species=t.getString("species");
+        String species=t.getString("species");SwarmRules.Kind kind=SwarmRules.Kind.fromCode(t.getInt("kind"));
         if(SwarmRules.validSpecies(species)&&t.getLong("end")>0)
-            events.put(id,new Active(id,species,t.getString("biome"),BlockPos.of(t.getLong("center")),t.getLong("end"),Math.max(0,t.getLong("wave")),Math.max(0,Math.min(SwarmRules.BUDGET,t.getInt("spawned")))));
+            events.put(id,new Active(id,species,t.getString("biome"),BlockPos.of(t.getLong("center")),t.getLong("end"),Math.max(0,t.getLong("wave")),Math.max(0,Math.min(kind.budget,t.getInt("spawned"))),kind));
     }
     public static SwarmData load(CompoundTag root,HolderLookup.Provider lookup){
         SwarmData data=new SwarmData();data.nextEvent=Math.max(0,root.getLong("next"));
@@ -53,10 +53,10 @@ public final class SwarmData extends SavedData {
         return data;
     }
     @Override public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){
-        root.putInt("schema",2);root.putLong("next",nextEvent);root.putBoolean("automatic",automatic);root.putInt("nextId",nextId);
+        root.putInt("schema",3);root.putLong("next",nextEvent);root.putBoolean("automatic",automatic);root.putInt("nextId",nextId);
         ListTag list=new ListTag();
         for(Active s:events.values()){
-            CompoundTag t=new CompoundTag();t.putInt("id",s.id);t.putString("species",s.species);t.putString("biome",s.biome);t.putLong("center",s.center.asLong());t.putLong("end",s.end);t.putLong("wave",s.nextWave);t.putInt("spawned",s.spawned);list.add(t);
+            CompoundTag t=new CompoundTag();t.putInt("id",s.id);t.putString("species",s.species);t.putString("biome",s.biome);t.putLong("center",s.center.asLong());t.putLong("end",s.end);t.putLong("wave",s.nextWave);t.putInt("spawned",s.spawned);t.putInt("kind",s.kind.code);list.add(t);
         }
         root.put("events",list);return root;
     }

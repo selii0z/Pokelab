@@ -36,7 +36,7 @@ public final class SwarmCommands {
         }));
         root.then(Commands.literal("list").requires(s->s.hasPermission(2)).executes(c->{
             var level=c.getSource().getServer().overworld();var events=SwarmData.get(level).events();
-            for(var s:events)c.getSource().sendSuccess(()->Component.literal("#"+s.id()+" "+s.species()+" "+s.center()+" "+s.spawned()+"/"+SwarmRules.BUDGET),false);
+            for(var s:events)c.getSource().sendSuccess(()->Component.literal("#"+s.id()+" "+s.species()+" "+s.center()+" "+s.spawned()+"/"+s.kind().budget+" "+s.kind().name()),false);
             return events.size();
         }));
         root.then(Commands.literal("stop_id").requires(s->s.hasPermission(2)).then(Commands.argument("id",IntegerArgumentType.integer(1,SwarmRules.MAX_ID)).executes(c->{

@@ -20,9 +20,9 @@ public final class SwarmManager {
             if(SwarmRules.expired(now,swarm.end())){
                 data.expire(swarm.id());announce(level,"pokelab.swarm.ended");continue;
             }
-            if(now>=swarm.nextWave()&&SwarmRules.waveLimit(swarm.spawned())>0&&nearPlayer(level,swarm.center(),96)){
+            if(now>=swarm.nextWave()&&SwarmRules.waveLimit(swarm.kind(),swarm.spawned())>0&&nearPlayer(level,swarm.center(),96)){
                 int spawned=0;
-                for(int i=0;i<SwarmRules.waveLimit(swarm.spawned());i++)if(spawn(level,swarm))spawned++;
+                for(int i=0;i<SwarmRules.waveLimit(swarm.kind(),swarm.spawned());i++)if(spawn(level,swarm))spawned++;
                 data.wave(swarm.id(),now,spawned);
             }
         }
@@ -39,15 +39,17 @@ public final class SwarmManager {
     public static boolean startNear(ServerLevel level,ServerPlayer player,SwarmData data){
         if(data.full()||player.serverLevel()!=level||!eligible(player))return false;
         long day=Math.floorMod(level.getDayTime(),24000L);
+        int roll=level.random.nextInt(1000);
         for(int attempt=0;attempt<12;attempt++){
             int dx=level.random.nextInt(129)-64,dz=level.random.nextInt(129)-64;
             int distance=dx*dx+dz*dz;if(distance<24*24||distance>64*64)continue;
             BlockPos center=surface(level,player.blockPosition().offset(dx,0,dz));
             if(center==null||!data.separated(center))continue;
-            String biome=biome(level,center);var pool=SwarmRules.species(biome,level.isRaining(),day>=13000&&day<23000);
-            if(pool.isEmpty())continue;
-            String species=pool.get(level.random.nextInt(pool.size()));
-            if(data.start(species,biome,center,level.getGameTime())){announce(level,"pokelab.swarm.started");return true;}
+            String biome=biome(level,center);
+            var pool=SwarmRules.choose(biome,level.isRaining(),level.isThundering(),day>=13000&&day<23000,SwarmRules.fullMoon(level.getDayTime()),roll);
+            if(pool.species().isEmpty())continue;
+            String species=pool.species().get(level.random.nextInt(pool.species().size()));
+            if(data.start(species,biome,center,level.getGameTime(),pool.kind())){announce(level,"pokelab.swarm.started");return true;}
         }
         return false;
     }

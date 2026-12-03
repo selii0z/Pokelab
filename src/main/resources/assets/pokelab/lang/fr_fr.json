@@ -129,5 +129,10 @@
   "pokelab.radio.added": "Liaison radio ajoutée.",
   "pokelab.radio.removed": "Liaison radio retirée.",
   "pokelab.radio.nodes": "Nœuds %s | Ant. %s",
-  "pokelab.radio.scale": "Échelle : %s"
+  "pokelab.radio.scale": "Échelle : %s",
+  "pokelab.swarm.kind.0": "Essaim commun",
+  "pokelab.swarm.kind.1": "Essaim orageux",
+  "pokelab.swarm.kind.2": "Essaim lunaire",
+  "pokelab.swarm.kind.3": "Essaim polaire",
+  "pokelab.swarm.kind.4": "Essaim exceptionnel"
 }
