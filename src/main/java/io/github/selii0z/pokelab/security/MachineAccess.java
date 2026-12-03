@@ -4,6 +4,9 @@ import net.minecraft.nbt.*;
 import net.minecraft.world.entity.player.Player;
 public final class MachineAccess {
     private UUID owner;
+    private final MachineAudit audit=new MachineAudit();
+    public MachineAudit audit(){return audit;}
+    public void record(net.minecraft.server.level.ServerPlayer p,MachineAudit.Kind kind,String detail){audit.add(p.serverLevel().getServer().overworld().getGameTime(),p.getUUID(),p.getGameProfile().getName(),kind,detail);}
     private String label="";
     public String label(){return label;}
     public boolean setLabel(String raw){String value=io.github.selii0z.pokelab.energy.LabNames.validate(raw);if(value==null)return false;label=value;return true;}
@@ -33,11 +36,12 @@ public final class MachineAccess {
     public void save(CompoundTag root){
         var tag=new CompoundTag();if(owner!=null)tag.putUUID("owner",owner);
         tag.putBoolean("shared",shared);tag.putBoolean("external",external);tag.putBoolean("productionHeld",productionHeld);tag.putBoolean("collectiveHeld",collectiveHeld);tag.putInt("productionGroup",productionGroup);tag.putString("label",label);
-        var list=new ListTag();for(UUID id:trusted)list.add(StringTag.valueOf(id.toString()));tag.put("trusted",list);root.put("machineAccess",tag);
+        var list=new ListTag();for(UUID id:trusted)list.add(StringTag.valueOf(id.toString()));tag.put("trusted",list);var log=new ListTag();for(var e:audit.oldest()){var t=new CompoundTag();t.putLong("tick",e.tick());t.putUUID("actor",e.actor());t.putString("name",e.name());t.putInt("kind",e.kind().ordinal());t.putString("detail",e.detail());log.add(t);}tag.put("audit",log);root.put("machineAccess",tag);
     }
     public void load(CompoundTag root){
         var tag=root.getCompound("machineAccess");owner=tag.hasUUID("owner")?tag.getUUID("owner"):null;
         shared=tag.getBoolean("shared");external=tag.getBoolean("external");productionHeld=tag.getBoolean("productionHeld");collectiveHeld=tag.getBoolean("collectiveHeld");productionGroup=io.github.selii0z.pokelab.energy.ProductionGroups.restore(tag.getInt("productionGroup"));label=io.github.selii0z.pokelab.energy.LabNames.restore(tag.getString("label"));trusted.clear();
+        audit.clear();var log=tag.getList("audit",Tag.TAG_COMPOUND);for(int i=Math.max(0,log.size()-MachineAudit.LIMIT);i<log.size();i++){var t=log.getCompound(i);if(t.hasUUID("actor")&&t.contains("kind",Tag.TAG_INT))audit.add(t.getLong("tick"),t.getUUID("actor"),t.getString("name"),MachineAudit.Kind.byId(t.getInt("kind")),t.getString("detail"));}
         var list=tag.getList("trusted",Tag.TAG_STRING);for(int i=0;i<Math.min(32,list.size());i++)try{trust(UUID.fromString(list.getString(i)));}catch(IllegalArgumentException ignored){}
     }
 }

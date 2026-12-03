@@ -56,9 +56,9 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(p!=viewer||p.isSpectator()||!(p instanceof net.minecraft.server.level.ServerPlayer server)||!(machine instanceof SynthesizerEntity be)||!stillValid(p)||!canConfigure(server))return false;
-        if(id==1){be.toggleAutomatic();return true;}
-        if(id>=10&&id<16){be.cycleFace(id-10);return true;}
-        if(id==16){be.cycleRedstone();return true;}
+        if(id==1){be.toggleAutomatic();be.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.AUTO,be.automatic()?"1":"0");be.setChanged();return true;}
+        if(id>=10&&id<16){be.cycleFace(id-10);be.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.FACE,(id-10)+":"+io.github.selii0z.pokelab.automation.AutomationConfig.role(be.faceMask(),id-10));be.setChanged();return true;}
+        if(id==16){be.cycleRedstone();be.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.REDSTONE,Integer.toString(be.redstoneMode()));be.setChanged();return true;}
         return false;
     }
     public boolean automatic(){return config.get(0)!=0;}

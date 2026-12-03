@@ -17,7 +17,7 @@ public final class MachineSecurity {
     private MachineSecurity(){}
     private static final SimpleCommandExceptionType INVALID=new SimpleCommandExceptionType(Component.literal("Machine invalide ou trop éloignée / Invalid machine or too far")),DENIED=new SimpleCommandExceptionType(Component.literal("Accès refusé / Access denied"));
     public static void placed(Level level,BlockPos pos,LivingEntity placer){
-        if(!level.isClientSide&&placer instanceof ServerPlayer player&&level.getBlockEntity(pos) instanceof SecuredMachine machine&&machine.security().assign(player.getUUID()))level.getBlockEntity(pos).setChanged();
+        if(!level.isClientSide&&placer instanceof ServerPlayer player&&level.getBlockEntity(pos) instanceof SecuredMachine machine&&machine.security().assign(player.getUUID())){machine.security().record(player,MachineAudit.Kind.ASSIGN,player.getGameProfile().getName());level.getBlockEntity(pos).setChanged();}
     }
     public static void open(ServerPlayer player,BlockEntity block){
         if(block instanceof SecuredMachine secure&&secure.security().accesses(player)&&block instanceof net.minecraft.world.MenuProvider provider&&!player.isSpectator())player.openMenu(provider);
@@ -40,22 +40,22 @@ public final class MachineSecurity {
     public static LiteralArgumentBuilder<CommandSourceStack> command(){
         var pos=Commands.argument("pos",BlockPosArgument.blockPos());
         pos.then(Commands.literal("name")
-            .then(Commands.literal("clear").executes(c->{var t=target(c);t.manage();t.access().setLabel("");return t.changed(c);}))
+            .then(Commands.literal("clear").executes(c->{var t=target(c);t.manage();t.access().setLabel("");t.access().record(t.actor(),MachineAudit.Kind.NAME,"");return t.changed(c);}))
             .then(Commands.literal("set").then(Commands.argument("label",com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c->{
-                var t=target(c);t.manage();if(!t.access().setLabel(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"label")))throw new SimpleCommandExceptionType(Component.translatable("pokelab.names.invalid",io.github.selii0z.pokelab.energy.LabNames.LIMIT)).create();return t.changed(c);
+                var t=target(c);t.manage();if(!t.access().setLabel(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"label")))throw new SimpleCommandExceptionType(Component.translatable("pokelab.names.invalid",io.github.selii0z.pokelab.energy.LabNames.LIMIT)).create();t.access().record(t.actor(),MachineAudit.Kind.NAME,t.access().label());return t.changed(c);
             }))));
         pos.then(Commands.literal("status").executes(c->{
             var t=target(c);var a=t.access();if(!a.accesses(t.actor()))throw DENIED.create();
             c.getSource().sendSuccess(()->Component.literal("Name: "+a.label()+" | Owner: "+a.owner()+" | Shared: "+a.shared()+" | Pipes: "+a.external()),false);
             if(a.manages(t.actor()))for(var id:a.trusted())c.getSource().sendSuccess(()->Component.literal("Trusted: "+id),false);return 1;
         }));
-        pos.then(Commands.literal("assign").requires(s->s.hasPermission(2)).then(Commands.argument("player",EntityArgument.player()).executes(c->{var t=target(c);if(!t.actor().hasPermissions(2)||!t.access().assign(EntityArgument.getPlayer(c,"player").getUUID()))throw DENIED.create();return t.changed(c);})));
+        pos.then(Commands.literal("assign").requires(s->s.hasPermission(2)).then(Commands.argument("player",EntityArgument.player()).executes(c->{var t=target(c);if(!t.actor().hasPermissions(2)||!t.access().assign(EntityArgument.getPlayer(c,"player").getUUID()))throw DENIED.create();t.access().record(t.actor(),MachineAudit.Kind.ASSIGN,EntityArgument.getPlayer(c,"player").getGameProfile().getName());return t.changed(c);})));
         for(boolean v:new boolean[]{false,true}){
-            pos.then(Commands.literal(v?"public":"private").executes(c->{var t=target(c);t.manage();t.access().setShared(v);return t.changed(c);}));
-            pos.then(Commands.literal(v?"pipes_on":"pipes_off").executes(c->{var t=target(c);t.manage();t.access().setExternal(v);return t.changed(c);}));
+            pos.then(Commands.literal(v?"public":"private").executes(c->{var t=target(c);t.manage();t.access().setShared(v);t.access().record(t.actor(),MachineAudit.Kind.ACCESS,v?"1":"0");return t.changed(c);}));
+            pos.then(Commands.literal(v?"pipes_on":"pipes_off").executes(c->{var t=target(c);t.manage();t.access().setExternal(v);t.access().record(t.actor(),MachineAudit.Kind.PIPES,v?"1":"0");return t.changed(c);}));
         }
-        pos.then(Commands.literal("trust").then(Commands.argument("player",EntityArgument.player()).executes(c->{var t=target(c);t.manage();if(!t.access().trust(EntityArgument.getPlayer(c,"player").getUUID()))throw INVALID.create();return t.changed(c);})));
-        pos.then(Commands.literal("revoke").then(Commands.argument("uuid",UuidArgument.uuid()).executes(c->{var t=target(c);t.manage();if(!t.access().revoke(UuidArgument.getUuid(c,"uuid")))throw INVALID.create();return t.changed(c);})));
+        pos.then(Commands.literal("trust").then(Commands.argument("player",EntityArgument.player()).executes(c->{var t=target(c);t.manage();if(!t.access().trust(EntityArgument.getPlayer(c,"player").getUUID()))throw INVALID.create();t.access().record(t.actor(),MachineAudit.Kind.GRANT,EntityArgument.getPlayer(c,"player").getGameProfile().getName());return t.changed(c);})));
+        pos.then(Commands.literal("revoke").then(Commands.argument("uuid",UuidArgument.uuid()).executes(c->{var t=target(c);t.manage();if(!t.access().revoke(UuidArgument.getUuid(c,"uuid")))throw INVALID.create();t.access().record(t.actor(),MachineAudit.Kind.REVOKE,UuidArgument.getUuid(c,"uuid").toString());return t.changed(c);})));
         return Commands.literal("machine").then(pos);
     }
 }

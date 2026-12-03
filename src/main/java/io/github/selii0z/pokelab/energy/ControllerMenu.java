@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import java.util.*;
+import io.github.selii0z.pokelab.security.MachineAudit;
 
 public final class ControllerMenu extends AbstractContainerMenu{
     private static final int BASE=34,TEXT=48,STRIDE=TEXT+9+LabNames.LIMIT,HISTORY=BASE+MonitorMath.ROWS*STRIDE,NAMES=HISTORY+MonitorHistory.LIMIT*4;
@@ -129,7 +130,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
                     if(!bulk.consume(id,0,changes.keySet(),now()))return false;
                     profilePreview.clear();
                     for(var x:live.machines())if(changes.containsKey(x.source())&&level.getBlockEntity(x.pos())!=x.secure())return false;
-                    for(var x:live.machines())if(changes.containsKey(x.source())){x.secure().security().setCollectiveHeld(changes.get(x.source()));level.getBlockEntity(x.pos()).setChanged();}
+                    for(var x:live.machines())if(changes.containsKey(x.source())){x.secure().security().setCollectiveHeld(changes.get(x.source()));x.secure().security().record(server,MachineAudit.Kind.PROFILE,profileIndex+":"+(changes.get(x.source())?1:0));level.getBlockEntity(x.pos()).setChanged();}
                     server.sendSystemMessage(net.minecraft.network.chat.Component.translatable("pokelab.control.bulk_done",changes.size()));return true;
                 },false);sample();return ok;
             }
@@ -140,7 +141,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
                 if(!bulk.consume(id,groupScope,changed,now()))return false;
                 for(var x:live)if(x.secure().security().collectiveHeld()!=hold&&level.getBlockEntity(x.pos())!=x.secure())return false;
                 for(var x:live)if(x.secure().security().collectiveHeld()!=hold){
-                    x.secure().security().setCollectiveHeld(hold);level.getBlockEntity(x.pos()).setChanged();
+                    x.secure().security().setCollectiveHeld(hold);x.secure().security().record(server,MachineAudit.Kind.COLLECTIVE,hold?"1":"0");level.getBlockEntity(x.pos()).setChanged();
                 }
                 server.sendSystemMessage(net.minecraft.network.chat.Component.translatable("pokelab.control.bulk_done",changed.size()));return true;
             },false);sample();return ok;
@@ -181,7 +182,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
             boolean changed=access.evaluate((level,pos)->{
                 var target=MonitorNetwork.read(level,pos,server).machines().stream().filter(x->x.source()==selected&&x.secure()!=null).findFirst().orElse(null);
                 if(!canOperate(target)||level.getBlockEntity(target.pos())!=target.secure())return false;
-                target.secure().security().cycleProductionGroup();level.getBlockEntity(target.pos()).setChanged();return true;
+                target.secure().security().cycleProductionGroup();target.secure().security().record(server,MachineAudit.Kind.GROUP,Integer.toString(target.secure().security().productionGroup()));level.getBlockEntity(target.pos()).setChanged();return true;
             },false);sample();return changed;
         }
         if(bulkView&&id!=4)return false;
@@ -199,8 +200,8 @@ public final class ControllerMenu extends AbstractContainerMenu{
                 if(target==null)return false;
                 var be=level.getBlockEntity(target.pos());if(be!=target.secure())return false;
                 var s=target.secure().security();
-                if(id<=6){if(!canOperate(target))return false;s.setProductionHeld(id==5);}
-                else {if(!canManage(target))return false;if(id<=8)s.setShared(id==8);else s.setExternal(id==10);}
+                if(id<=6){if(!canOperate(target))return false;s.setProductionHeld(id==5);s.record(server,MachineAudit.Kind.HOLD,id==5?"1":"0");}
+                else {if(!canManage(target))return false;if(id<=8){s.setShared(id==8);s.record(server,MachineAudit.Kind.ACCESS,id==8?"1":"0");}else{s.setExternal(id==10);s.record(server,MachineAudit.Kind.PIPES,id==10?"1":"0");}}
                 be.setChanged();return true;
             },false);sample();return changed;
         }

@@ -31,9 +31,9 @@ public final class PurifierMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int id){
         if(machine==null||viewer!=p||!(p instanceof ServerPlayer server)||p.isSpectator()||!stillValid(p)||!PurifierBlock.allowed(server))return false;
         if(id==0)return !machine.automatic()&&machine.start();
-        if(id==1&&canConfigure(server)){machine.toggleAutomatic();return true;}
-        if(id>=10&&id<16&&canConfigure(server)){machine.cycleFace(id-10);return true;}
-        if(id==16&&canConfigure(server)){machine.cycleRedstone();return true;}
+        if(id==1&&canConfigure(server)){machine.toggleAutomatic();machine.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.AUTO,machine.automatic()?"1":"0");machine.setChanged();return true;}
+        if(id>=10&&id<16&&canConfigure(server)){machine.cycleFace(id-10);machine.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.FACE,(id-10)+":"+io.github.selii0z.pokelab.automation.AutomationConfig.role(machine.faceMask(),id-10));machine.setChanged();return true;}
+        if(id==16&&canConfigure(server)){machine.cycleRedstone();machine.security().record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.REDSTONE,Integer.toString(machine.redstoneMode()));machine.setChanged();return true;}
         return false;
     }
     public int faceRole(int i){return io.github.selii0z.pokelab.automation.AutomationConfig.role(data.get(6),i);}

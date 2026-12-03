@@ -13,7 +13,7 @@ import java.util.*;
 
 public final class CollaboratorMenu extends AbstractContainerMenu {
     public static final int ROWS=6,TEXT=40;
-    private static final int BASE=8,OWNER=BASE,MACHINE=OWNER+TEXT,TYPE=MACHINE+TEXT,ROWS_BASE=TYPE+TEXT,STRIDE=TEXT+2;
+    private static final int BASE=9,OWNER=BASE,MACHINE=OWNER+TEXT,TYPE=MACHINE+TEXT,ROWS_BASE=TYPE+TEXT,STRIDE=TEXT*3+3;
     private final ContainerData data=new SimpleContainerData(ROWS_BASE+ROWS*STRIDE);
     private final Player viewer;
     private final ServerPlayer server;
@@ -21,7 +21,7 @@ public final class CollaboratorMenu extends AbstractContainerMenu {
     private final LabEnergyStorage identity;
     private final BlockPos target;
     private final MemberActions actions=new MemberActions();
-    private int page,tab,result;
+    private int page,tab,result,auditFilter;
     private long checked=Long.MIN_VALUE;
     private boolean connected=true;
     public CollaboratorMenu(int id,Inventory inv){this(id,inv,null,ContainerLevelAccess.NULL,null,BlockPos.ZERO);}
@@ -46,6 +46,7 @@ public final class CollaboratorMenu extends AbstractContainerMenu {
         var m=live();checked=server.serverLevel().getGameTime();
         if(m==null){connected=false;actions.retain(List.of());for(int i=0;i<data.getCount();i++)data.set(i,0);return;}
         connected=true;var a=m.secure().security();var trusted=a.trusted();
+        if(tab==2){refreshAudit(m);return;}
         List<Row> rows;
         if(tab==0)rows=trusted.stream().map(this::row).sorted(Comparator.comparing(Row::name,String.CASE_INSENSITIVE_ORDER).thenComparing(Row::uuid)).toList();
         else rows=server.serverLevel().getServer().getPlayerList().getPlayers().stream().filter(p->!p.getUUID().equals(a.owner())&&!p.isSpectator()&&!trusted.contains(p.getUUID())).map(p->new Row(p.getUUID(),p.getGameProfile().getName(),true)).sorted(Comparator.comparing(Row::name,String.CASE_INSENSITIVE_ORDER).thenComparing(Row::uuid)).toList();
@@ -63,6 +64,18 @@ public final class CollaboratorMenu extends AbstractContainerMenu {
             var offer=new MemberActions.Action(r.uuid(),tab==1);if(offers.contains(offer))data.set(off+TEXT+1,actions.token(offer));
         }
     }
+    private void refreshAudit(MonitorNetwork.Machine m){
+        var a=m.secure().security();var log=a.audit().newest(auditFilter);
+        page=Math.max(0,Math.min(Math.max(0,(log.size()-1)/ROWS),page));actions.retain(List.of());
+        data.set(0,2);data.set(1,page);data.set(2,log.size());data.set(3,a.trusted().size());data.set(4,0);data.set(5,a.shared()?1:0);data.set(6,a.external()?1:0);data.set(7,0);data.set(8,auditFilter);
+        write(OWNER,row(a.owner()).name());write(MACHINE,a.label());write(TYPE,m.id());
+        for(int i=0;i<ROWS;i++){
+            int off=offset(i);for(int j=0;j<STRIDE;j++)data.set(off+j,0);
+            int index=page*ROWS+i;if(index>=log.size())continue;var e=log.get(index);
+            write(off,e.name().isEmpty()?e.actor().toString():e.name());data.set(off+TEXT+2,e.kind().ordinal()+1);
+            write(off+TEXT+3,e.detail());write(off+TEXT*2+3,Long.toString(e.tick()));
+        }
+    }
     @Override public void broadcastChanges(){
         if(server!=null){if(!stillValid(server))return;if(server.serverLevel().getGameTime()-checked>=20)refresh();if(!connected)return;}
         super.broadcastChanges();
@@ -70,18 +83,25 @@ public final class CollaboratorMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int id){
         if(server==null||p!=viewer||!stillValid(p))return false;
         var m=live();if(m==null){connected=false;return false;}
+        if(id==5){tab=2;page=0;result=0;refresh();return true;}
+        if(id==6&&tab==2){auditFilter=(auditFilter+1)%4;page=0;refresh();return true;}
         if(id==0||id==1){tab=id;page=0;result=0;refresh();return true;}
         if(id==2||id==3){page+=id==2?-1:1;refresh();return true;}
         if(id==4){
             server.openMenu(new SimpleMenuProvider((menuId,inv,player)->new ControllerMenu(menuId,inv,server,access),Component.translatable("block.pokelab.lab_controller")));return true;
         }
+        if(tab==2)return false;
         var action=actions.consume(id);if(action==null||action.grant()!=(tab==1))return false;
         var a=m.secure().security();var trusted=a.trusted();var candidate=online(action.player());
         if(!MemberActions.allowed(a.owner(),action.player(),trusted.contains(action.player()),candidate!=null&&!candidate.isSpectator(),action.grant(),trusted.size())){result=3;refresh();return false;}
         boolean ok=action.grant()?a.trust(action.player()):a.revoke(action.player());
-        if(ok){access.execute((level,pos)->{var be=level.getBlockEntity(target);if(be==m.secure())be.setChanged();});result=action.grant()?1:2;}else result=3;
+        if(ok){a.record(server,action.grant()?MachineAudit.Kind.GRANT:MachineAudit.Kind.REVOKE,candidate==null?action.player().toString():candidate.getGameProfile().getName());access.execute((level,pos)->{var be=level.getBlockEntity(target);if(be==m.secure())be.setChanged();});result=action.grant()?1:2;}else result=3;
         refresh();return ok;
     }
+    public int auditFilter(){return data.get(8);}
+    public int auditKind(int i){return data.get(offset(i)+TEXT+2)-1;}
+    public String auditDetail(int i){return read(offset(i)+TEXT+3);}
+    public String auditTick(int i){return read(offset(i)+TEXT*2+3);}
     public int tab(){return data.get(0);}
     public int page(){return data.get(1);}
     public int count(){return data.get(2);}
