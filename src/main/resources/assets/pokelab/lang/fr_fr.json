@@ -228,5 +228,18 @@
   "pokelab.study.shiny": "Bonus : shiny observé",
   "pokelab.study.percent": "Étude : %s%%",
   "pokelab.study.summary": "Études complètes : %s / %s découvertes",
-  "pokelab.study.optional": "Les objectifs dorés sont des bonus facultatifs."
+  "pokelab.study.optional": "Les objectifs dorés sont des bonus facultatifs.",
+  "block.pokelab.fossil_research_station": "Station paléontologique",
+  "pokelab.fossil.scan": "Analyser",
+  "pokelab.fossil.register": "Enregistrer",
+  "pokelab.fossil.paused": "Pause FE",
+  "pokelab.fossil.locked": "Paléontologie requise",
+  "pokelab.fossil.result.0": "Aucun rapport",
+  "pokelab.fossil.result.1": "Identifié",
+  "pokelab.fossil.result.2": "Fragment manquant",
+  "pokelab.fossil.result.3": "Combinaison invalide",
+  "pokelab.fossil.result.4": "Données indisponibles",
+  "pokelab.fossil.native": "Résurrection Cobblemon",
+  "pokelab.fossil.known": "Déjà étudié",
+  "pokelab.fossil.reward": "+100 XP / PR"
 }

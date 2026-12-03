@@ -45,3 +45,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/research
 java -cp "$out" VariantTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{SpeciesStudy,StudyGoal,VariantLog,ResearchProfile,Technology}.java tests/SpeciesStudyTest.java
 java -cp "$out" SpeciesStudyTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/paleontology/FossilRules.java tests/FossilTest.java
+java -cp "$out" FossilTest

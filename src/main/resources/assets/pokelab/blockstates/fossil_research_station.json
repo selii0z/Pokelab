@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/fossil_research_station"
+    },
+    "active=true": {
+      "model": "pokelab:block/fossil_research_station_active"
+    }
+  }
+}

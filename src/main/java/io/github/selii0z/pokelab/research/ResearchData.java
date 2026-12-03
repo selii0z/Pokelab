@@ -9,6 +9,14 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,Set<String>> fossils=new HashMap<>();
+    public boolean hasFossil(UUID id,String fossil){return fossils.getOrDefault(id,Set.of()).contains(fossil);}
+    public boolean recordFossil(UUID id,String fossil){
+        var profile=read(id);
+        if(!profile.unlocked().contains(Technology.PALEONTOLOGY))return false;
+        if(!io.github.selii0z.pokelab.paleontology.FossilRules.record(fossils.computeIfAbsent(id,k->new HashSet<>()),fossil))return false;
+        award(id,io.github.selii0z.pokelab.paleontology.FossilRules.REWARD);return true;
+    }
     private final Map<UUID,Map<String,SpeciesStudy>> studies=new HashMap<>();
     public SpeciesStudy study(UUID id,String species){
         var study=studies.getOrDefault(id,Map.of()).get(species);return study==null?new SpeciesStudy():study;
@@ -123,6 +131,7 @@ public final class ResearchData extends SavedData {
                 progress.put(s,SpeciesStudy.restore(ids,t.getBoolean("owned"),t.getInt("claimed")));
             }
             data.studies.put(id,progress);
+            Set<String> fossils=new HashSet<>();for(String fossil:strings(entry,"fossils",4096))io.github.selii0z.pokelab.paleontology.FossilRules.record(fossils,fossil);data.fossils.put(id,fossils);
             if(entry.contains("missions")){
                 var m=entry.getCompound("missions");
                 data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
@@ -148,10 +157,10 @@ public final class ResearchData extends SavedData {
             CompoundTag formTags=new CompoundTag();variants.getOrDefault(id,Map.of()).forEach((species,log)->{CompoundTag t=new CompoundTag();log.entries().forEach(t::putInt);formTags.put(species,t);});entry.put("variants",formTags);
             CompoundTag studyTags=new CompoundTag();studies.getOrDefault(id,Map.of()).forEach((species,study)->{
                 CompoundTag t=new CompoundTag();t.put("specimens",tags(study.specimens().stream().map(UUID::toString).toList()));t.putBoolean("owned",study.owned());t.putInt("claimed",study.flags());studyTags.put(species,t);
-            });entry.put("studies",studyTags);
+            });entry.put("studies",studyTags);entry.put("fossils",tags(fossils.getOrDefault(id,Set.of())));
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",6);root.put("players",players);return root;
+        });root.putInt("schema",7);root.put("players",players);return root;
     }
 }
