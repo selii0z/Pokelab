@@ -90,5 +90,7 @@
   "pokelab.analyzer.stat.sp_defence": "Déf. Spé.",
   "pokelab.analyzer.stat.speed": "Vitesse",
   "pokelab.analyzer.perfect": "IV parfaits",
-  "pokelab.analyzer.moves": "Capacités enregistrées"
+  "pokelab.analyzer.moves": "Capacités enregistrées",
+  "pokelab.analyzer.hidden": "Talent caché",
+  "pokelab.analyzer.paused": "Pause FE"
 }

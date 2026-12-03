@@ -1,4 +1,4 @@
-# PokéLab 0.3.3-alpha — rapports embryonnaires enrichis
+# PokéLab 0.3.4-alpha — persistance et animation embryonnaires
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -80,3 +80,10 @@ Build 13 : compilation CI réussie. Build 14 : compileOnly Cobbreeding 2.2.2 Neo
 - Rapport : quatre capacités enregistrées au maximum (pas nécessairement héritées), compteur d'IV parfaits, noms localisés si présents dans les traductions Cobblemon, aperçu 3D expérimental par PokemonItem de présentation construit depuis espèce et aspects, sans créer un Pokémon. L'aperçu ne prouve pas l'apparence finale exacte si les propriétés ne la décrivent pas ; aucun aperçu si format non résolu.
 - En cours de scan, une modification annule le lot. Une fois terminé, retirer ou remplacer un œuf invalide seulement son rapport ; les autres restent disponibles. Indicateurs des cases analysées, transmission d'un seul rapport à la fois, contrôle de recherche côté serveur.
 - Limites : talent caché non déterminé, animation physique non réalisée, rapports non persistants, configuration d'infobulle serveur non modifiée, validation du jeu requise. L'API du JAR 2.4.1 a été inspectée localement, pas celle du 2.2.2. Aucun changement de version Minecraft/NeoForge/Cobblemon. Les autres machines à œufs ne sont pas modifiées.
+
+## Build 15 — Persistance et animation du scanner
+Build 14 : CI réussie, incluant la compilation avec le pont Cobbreeding 2.2.2. Build 15 : CI à confirmer.
+- Le serveur sauvegarde l'inventaire et l'énergie ainsi que l'état du cycle (progression bornée), ou un masque des rapports valides, dans la même sauvegarde. Aucun champ déchiffré du rapport ni clé de chiffrement n'est enregistré par PokéLab. Au chargement, les rapports précédemment disponibles sont recalculés à partir des œufs originaux ; les échecs restent indisponibles. L'invalidation des cases s'applique également avant la restauration. Les anciennes sauvegardes sans scanSchema conservent les objets/FE mais demandent une nouvelle analyse.
+- Talent caché : compare le nom du talent enregistré aux définitions de Cobblemon, sans créer ni modifier de Pokémon. Si la forme est explicite, utilise cette forme ; sinon considère les formes de l'espèce. Si le nom correspond à des talents normaux et cachés, ou si aucune définition n'est résolue, indique inconnu. N'établit pas l'origine exacte d'un talent ambigu.
+- Animation physique en quatre positions de la barre de scan, via états de bloc, mouvement aller-retour par pas de cinq ticks alimentés. L'écran suit la progression serveur et affiche Pause FE en panne, bouton désactivé tant que le cycle n'est pas terminé. Modèle et textures encore provisoires.
+- Tests Java ajoutés pour masque, bornes de restauration, ambiguïté du talent, phases et taille des données. Tests Minecraft : arrêt/redémarrage à mi-cycle, déchargement/rechargement, retrait de case, œufs chiffrés, erreur API, interruption de courant, deux joueurs. La configuration des infobulles sur le serveur n'est pas modifiée. Ne pas supprimer les clés Cobbreeding. Les autres machines à œufs restent inchangées.

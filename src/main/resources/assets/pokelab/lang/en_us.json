@@ -90,5 +90,7 @@
   "pokelab.analyzer.stat.sp_defence": "Sp. Def",
   "pokelab.analyzer.stat.speed": "Speed",
   "pokelab.analyzer.perfect": "Perfect IVs",
-  "pokelab.analyzer.moves": "Recorded moves"
+  "pokelab.analyzer.moves": "Recorded moves",
+  "pokelab.analyzer.hidden": "Hidden ability",
+  "pokelab.analyzer.paused": "No power"
 }

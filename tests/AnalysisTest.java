@@ -12,7 +12,13 @@ public class AnalysisTest {
   if(AnalysisRules.text("x".repeat(100)).length()!=48)throw new AssertionError();checks++;
   if(AnalysisRules.perfect(new int[]{31,31,0,31,20,1})!=3)throw new AssertionError();checks++;
   if(AnalysisRules.perfect(new int[]{31,31,31,31,31,-1})!=-1)throw new AssertionError();checks++;
-  if(AnalysisRules.DATA_SIZE!=541)throw new AssertionError();checks++;
+  if(AnalysisRules.DATA_SIZE!=589)throw new AssertionError();checks++;
+  if(AnalysisRules.safeMask(-1)!=262143)throw new AssertionError();checks++;
+  if(AnalysisRules.restoreProgress(-1)!=0||AnalysisRules.restoreProgress(100)!=99)throw new AssertionError();checks++;
+  if(AnalysisRules.abilityKind(true,true)!=0||AnalysisRules.abilityKind(false,false)!=0)throw new AssertionError();checks++;
+  if(AnalysisRules.abilityKind(true,false)!=1||AnalysisRules.abilityKind(false,true)!=2)throw new AssertionError();checks++;
+  for(int i=0;i<100;i++)if(AnalysisRules.scanPhase(i)<0||AnalysisRules.scanPhase(i)>3)throw new AssertionError();checks++;
+  if(AnalysisRules.scanPhase(0)!=0||AnalysisRules.scanPhase(15)!=3||AnalysisRules.scanPhase(25)!=1)throw new AssertionError();checks++;
   System.out.println("PASS: "+checks+" checks (embryo batch analyzer)");
  }
 }

@@ -12,14 +12,16 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class AnalyzerBlock extends BaseEntityBlock {
     public static final MapCodec<AnalyzerBlock> CODEC=simpleCodec(AnalyzerBlock::new);
     public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
-    public AnalyzerBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false));}
+    public static final IntegerProperty PHASE=IntegerProperty.create("phase",0,3);
+    public AnalyzerBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false).setValue(PHASE,0));}
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE,PHASE);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new AnalyzerEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){

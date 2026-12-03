@@ -26,6 +26,7 @@ public record EggReport(String[] text,int[] ivs,boolean available) {
             // Preserve explicit appearance data only. Oversized aspect lists fail closed for preview.
             String aspects=p.getAspects()==null?"":String.join(",",new java.util.TreeSet<>(p.getAspects()));
             text[10]=aspects.length()<=AnalysisRules.TEXT_LENGTH?AnalysisRules.text(aspects):"!";
+            text[11]=AbilityDiagnosis.classify(p);
             return new EggReport(text,ivs,true);
         }catch(RuntimeException|LinkageError ex){return unavailable();}
     }

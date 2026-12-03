@@ -23,7 +23,7 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         return super.mouseClicked(x,y,button);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
-        if(analyze!=null)analyze.active=menu.status()!=1&&menu.reportStatus()!=3;
+        if(analyze!=null)analyze.active=menu.status()!=1&&menu.status()!=3&&menu.reportStatus()!=3;
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
@@ -37,7 +37,7 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
             if(menu.selected()==i){g.fill(sx-1,sy-1,sx+17,sy,0xfff0cc69);g.fill(sx-1,sy+16,sx+17,sy+17,0xfff0cc69);}
         }
         if(menu.status()==1){
-            int scan=(int)((Util.getMillis()%1200)*54/1200);
+            int scan=menu.progress()%24*54/24;
             g.fill(x+7,y+27+scan,x+117,y+29+scan,0x8069f4d0);
         }
         g.fill(x+8,y+111,x+116,y+116,0xff425861);
@@ -58,6 +58,8 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         g.drawString(font,title,8,7,0xff263c46,false);
         g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,0xff263c46,false);
         line(g,menu.energy()+" FE",125,31,0xff263c46,48);
+        if(menu.status()==3)line(g,tr("pokelab.analyzer.paused"),125,45,0xff98601a,48);
+        else if(menu.status()==1)line(g,menu.progress()+"%",125,45,0xff263c46,48);
         line(g,tr("pokelab.analyzer.report"),183,26,0xffa7e4d4,122);
         int status=menu.reportStatus();
         if(status!=1){line(g,tr(status==3?"pokelab.analyzer.locked":status==2?"pokelab.analyzer.unavailable":"pokelab.analyzer.select"),183,45,0xffe6eef1,122);return;}
@@ -80,6 +82,7 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         line(g,tr("pokelab.analyzer.moves"),8,211,0xff263c46,164);
         line(g,moves.length()==0?"?":moves.toString(),8,223,0xff263c46,164);
         if(mx>=leftPos+8&&mx<leftPos+172&&my>=topPos+211&&my<topPos+236&&moves.length()>0){g.pose().pushPose();g.pose().translate(-leftPos,-topPos,0);g.renderTooltip(font,Component.literal(moves.toString()),mx,my);g.pose().popPose();}
+        line(g,tr("pokelab.analyzer.hidden")+": "+(menu.text(11).equals("hidden")?tr("pokelab.analyzer.yes"):menu.text(11).equals("normal")?tr("pokelab.analyzer.no"):"?"),183,216,menu.text(11).equals("hidden")?0xffe6c46a:0xffd3e6ea,157);
         int selected=menu.selected();
         if(AnalysisRules.validSlot(selected)){
             int timer=io.github.selii0z.pokelab.incubation.EggTimer.remaining(menu.getSlot(selected).getItem());

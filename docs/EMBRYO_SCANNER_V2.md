@@ -31,3 +31,6 @@ Machine, cycle, menu et adaptateur optionnel ajoutés. Rapports volatils, invali
 
 ## Build 14
 Prototype enrichi : aperçu de présentation via PokemonItem, quatre capacités enregistrées (origine héritée non certifiée), nombre d'IV parfaits, conservation des rapports des autres cases après retrait d'un œuf. Vérification de l'API optionnelle de Cobbreeding 2.2.2 par compilation. Toujours à tester en jeu.
+
+## Build 15
+Persistance du cycle et du masque de rapports, reconstruction côté serveur sans stocker les champs déchiffrés, talent caché diagnostiqué si non ambigu, quatre phases de balayage sur le modèle de bloc et état de pause FE dans le menu. Build 14 compilé ; Build 15 à confirmer. Test en jeu et réglage des infobulles toujours nécessaires.

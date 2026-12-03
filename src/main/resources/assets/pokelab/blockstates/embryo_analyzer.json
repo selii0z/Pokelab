@@ -1,10 +1,28 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,phase=0": {
       "model": "pokelab:block/embryo_analyzer"
     },
-    "active=true": {
-      "model": "pokelab:block/embryo_analyzer_active"
+    "active=true,phase=0": {
+      "model": "pokelab:block/embryo_analyzer_scan_0"
+    },
+    "active=false,phase=1": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=true,phase=1": {
+      "model": "pokelab:block/embryo_analyzer_scan_1"
+    },
+    "active=false,phase=2": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=true,phase=2": {
+      "model": "pokelab:block/embryo_analyzer_scan_2"
+    },
+    "active=false,phase=3": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=true,phase=3": {
+      "model": "pokelab:block/embryo_analyzer_scan_3"
     }
   }
 }
