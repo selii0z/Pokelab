@@ -22,6 +22,7 @@
     "pokelab:deep_fossiliferous_sediment",
     "pokelab:sediment_cleaner",
     "pokelab:biomaterial_purifier",
-    "pokelab:dna_extractor"
+    "pokelab:dna_extractor",
+    "pokelab:genetic_station"
   ]
 }

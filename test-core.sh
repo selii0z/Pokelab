@@ -55,3 +55,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/biochemi
 java -cp "$out" PurificationTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/genetics/ExtractionRules.java tests/ExtractionTest.java
 java -cp "$out" ExtractionTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/genetics/OptimizationRules.java tests/OptimizationTest.java
+java -cp "$out" OptimizationTest

@@ -22,5 +22,6 @@ public final class LabClient {
         event.register(LabContent.CLEANER_MENU.get(),CleanerScreen::new);
         event.register(LabContent.PURIFIER_MENU.get(),PurifierScreen::new);
         event.register(LabContent.EXTRACTOR_MENU.get(),ExtractorScreen::new);
+        event.register(LabContent.GENETIC_MENU.get(),GeneticScreen::new);
     }
 }

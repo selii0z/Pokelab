@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "GTG",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "pokelab:research_terminal"
+    },
+    "R": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "pokelab:genetic_station",
+    "count": 1
+  }
+}
