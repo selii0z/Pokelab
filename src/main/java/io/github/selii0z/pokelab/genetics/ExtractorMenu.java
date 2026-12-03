@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 public final class ExtractorMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(6);
+    private final ContainerData data=new SimpleContainerData(9);
     private final Container inventory;
     private final ExtractorEntity machine;
     private final Player viewer;
@@ -20,7 +20,7 @@ public final class ExtractorMenu extends AbstractContainerMenu {
     }
     @Override public void broadcastChanges(){
         if(machine!=null&&viewer instanceof ServerPlayer p){
-            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,ExtractorBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);
+            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,ExtractorBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);data.set(6,machine.faceMask());data.set(7,machine.redstoneMode());data.set(8,machine.signalPermits()?1:0);
         }
         super.broadcastChanges();
     }
@@ -29,10 +29,15 @@ public final class ExtractorMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(machine==null||viewer!=p||!(p instanceof ServerPlayer server)||p.isSpectator()||!stillValid(p)||!ExtractorBlock.allowed(server))return false;
-        if(id==0)return machine.start();
+        if(id==0)return !machine.automatic()&&machine.start();
         if(id==1&&canConfigure(server)){machine.toggleAutomatic();return true;}
+        if(id>=10&&id<16&&canConfigure(server)){machine.cycleFace(id-10);return true;}
+        if(id==16&&canConfigure(server)){machine.cycleRedstone();return true;}
         return false;
     }
+    public int faceRole(int i){return io.github.selii0z.pokelab.automation.AutomationConfig.role(data.get(6),i);}
+    public int redstoneMode(){return data.get(7);}
+    public boolean signalPermits(){return data.get(8)!=0;}
     public boolean automatic(){return data.get(4)!=0;}
     public boolean canConfigure(){return data.get(5)!=0;}
     public int energy(){return Math.max(0,Math.min(ExtractionRules.CAPACITY,data.get(0)));}

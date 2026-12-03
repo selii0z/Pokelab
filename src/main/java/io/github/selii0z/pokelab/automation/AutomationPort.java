@@ -18,14 +18,16 @@ public final class AutomationPort implements IItemHandler {
         var level=owner.getLevel();
         return level!=null&&!level.isClientSide&&!owner.isRemoved()&&level.hasChunkAt(owner.getBlockPos())&&level.getBlockEntity(owner.getBlockPos())==owner;
     }
-    @Override public int getSlots(){return side==Direction.DOWN?1:output;}
-    private int actual(int slot){return slot<0||slot>=getSlots()?-1:side==Direction.DOWN?output:slot;}
+    // Slot numbering never changes when a cached capability's face is reconfigured.
+    @Override public int getSlots(){return output+1;}
+    private int actual(int slot){return slot<0||slot>=getSlots()?-1:slot;}
+    private boolean exposed(int slot){for(int i:inventory.getSlotsForFace(side))if(i==slot)return true;return false;}
     @Override public ItemStack getStackInSlot(int slot){
-        int i=actual(slot);return i<0||!live()?ItemStack.EMPTY:inventory.getItem(i).copy();
+        int i=actual(slot);return i<0||!live()||!exposed(i)?ItemStack.EMPTY:inventory.getItem(i).copy();
     }
     @Override public int getSlotLimit(int slot){return actual(slot)<0?0:inventory.getMaxStackSize();}
     @Override public boolean isItemValid(int slot,ItemStack stack){
-        int i=actual(slot);return i>=0&&i!=output&&inventory.canPlaceItem(i,stack);
+        int i=actual(slot);return i>=0&&i!=output&&live()&&exposed(i)&&inventory.canPlaceItem(i,stack);
     }
     @Override public ItemStack insertItem(int slot,ItemStack stack,boolean simulate){
         int i=actual(slot);

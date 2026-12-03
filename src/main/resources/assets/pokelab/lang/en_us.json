@@ -371,5 +371,22 @@
   "pokelab.controller.balance": "Internal balance: %s",
   "pokelab.controller.no_alerts": "No machines match this filter.",
   "pokelab.automation.manual": "Manual",
-  "pokelab.automation.auto": "Automatic"
+  "pokelab.automation.auto": "Automatic",
+  "pokelab.automation.faces": "Item ports",
+  "pokelab.automation.face": "%s: %s",
+  "pokelab.automation.direction.down": "Down",
+  "pokelab.automation.direction.up": "Up",
+  "pokelab.automation.direction.north": "North",
+  "pokelab.automation.direction.south": "South",
+  "pokelab.automation.direction.west": "West",
+  "pokelab.automation.direction.east": "East",
+  "pokelab.automation.role.0": "Off",
+  "pokelab.automation.role.1": "Input",
+  "pokelab.automation.role.2": "Output",
+  "pokelab.automation.signal": "Redstone",
+  "pokelab.automation.redstone.0": "Ignore signal",
+  "pokelab.automation.redstone.1": "Signal required",
+  "pokelab.automation.redstone.2": "No signal",
+  "pokelab.automation.permitted": "Start permitted",
+  "pokelab.automation.blocked": "Start blocked"
 }
