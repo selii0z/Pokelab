@@ -35,4 +35,9 @@ public final class ExtractorBlock extends BaseEntityBlock {
         if(!level.isClientSide&&!state.is(next.getBlock())&&level.getBlockEntity(pos) instanceof ExtractorEntity station)Containers.dropContents(level,pos,station);
         super.onRemove(state,level,pos,next,moving);
     }
+    @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
+        if(level.isClientSide && state.getValue(ACTIVE) && random.nextInt(5)==0 && level.isEmptyBlock(pos.above())){
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD,pos.getX()+0.3+random.nextDouble()*0.4,pos.getY()+1.03,pos.getZ()+0.3+random.nextDouble()*0.4,0.0,0.025,0.0);
+        }
+    }
 }

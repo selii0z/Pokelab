@@ -3,7 +3,8 @@
   "ambientocclusion": true,
   "textures": {
     "particle": "pokelab:block/scientific_biochemistry",
-    "atlas": "pokelab:block/scientific_biochemistry"
+    "atlas": "pokelab:block/scientific_biochemistry",
+    "motion": "pokelab:block/scientific_biochemistry_motion"
   },
   "elements": [
     {
@@ -359,57 +360,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         },
         "up": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         },
         "down": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            8.125,
-            3.875,
-            11.875
+            8.25,
+            0.25,
+            15.75,
+            7.75
           ]
         }
       }
@@ -631,12 +632,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            4.125,
-            3.875,
-            7.875
+            0.25,
+            0.25,
+            7.75,
+            7.75
           ]
         },
         "south": {

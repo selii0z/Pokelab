@@ -3,7 +3,8 @@
   "ambientocclusion": true,
   "textures": {
     "particle": "pokelab:block/scientific_engineering",
-    "atlas": "pokelab:block/scientific_engineering"
+    "atlas": "pokelab:block/scientific_engineering",
+    "motion": "pokelab:block/scientific_engineering_motion"
   },
   "elements": [
     {
@@ -359,12 +360,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#motion",
           "uv": [
-            0.125,
-            4.125,
-            3.875,
-            7.875
+            0.25,
+            0.25,
+            7.75,
+            7.75
           ]
         },
         "south": {
