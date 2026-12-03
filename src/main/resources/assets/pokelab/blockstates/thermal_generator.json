@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/thermal_generator"
+    },
+    "active=true": {
+      "model": "pokelab:block/thermal_generator_active"
+    }
+  }
+}

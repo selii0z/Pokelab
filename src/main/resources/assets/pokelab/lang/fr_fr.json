@@ -23,5 +23,8 @@
   "pokelab.commands.hint": "Recherches : /pokelab research | Débloquer : /pokelab unlock <technologie>",
   "block.pokelab.thermal_synthesizer": "Synthétiseur thermique",
   "item.pokelab.thermal_catalyst": "Catalyseur thermique",
-  "pokelab.synth.buffer": "Stockage tampon"
+  "pokelab.synth.buffer": "Stockage",
+  "block.pokelab.thermal_generator": "Générateur thermique",
+  "pokelab.generator.status": "Générateur : %s / %s FE | Combustible : %s ticks",
+  "pokelab.generator.busy": "Combustible déjà chargé."
 }

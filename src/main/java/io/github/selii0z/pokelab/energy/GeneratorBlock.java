@@ -1,0 +1,43 @@
+package io.github.selii0z.pokelab.energy;
+import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.LabContent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+public final class GeneratorBlock extends BaseEntityBlock {
+    public static final MapCodec<GeneratorBlock> CODEC=simpleCodec(GeneratorBlock::new);
+    public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
+    public GeneratorBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false));}
+    @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE);}
+    @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new GeneratorEntity(pos,state);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
+        return level.isClientSide?null:createTickerHelper(type,LabContent.GENERATOR_ENTITY.get(),GeneratorEntity::tick);
+    }
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof GeneratorEntity generator)generator.report(server);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+    public static void fuel(PlayerInteractEvent.RightClickBlock event){
+        if(event.getHand()!=InteractionHand.MAIN_HAND||event.getEntity().isShiftKeyDown()||!event.getLevel().getBlockState(event.getPos()).is(LabContent.GENERATOR.get()))return;
+        var stack=event.getItemStack();if(!stack.is(Items.COAL)&&!stack.is(Items.CHARCOAL))return;
+        event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
+        if(event.getEntity() instanceof ServerPlayer player && event.getLevel().getBlockEntity(event.getPos()) instanceof GeneratorEntity generator){
+            if(generator.ignite()){if(!player.getAbilities().instabuild)stack.shrink(1);}
+            else player.sendSystemMessage(Component.translatable("pokelab.generator.busy"));
+            generator.report(player);
+        }
+    }
+}

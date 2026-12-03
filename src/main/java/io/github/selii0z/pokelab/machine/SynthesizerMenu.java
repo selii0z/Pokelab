@@ -13,20 +13,20 @@ import net.minecraft.world.item.Items;
 public final class SynthesizerMenu extends AbstractContainerMenu {
     private static final int MACHINE_SLOTS=9, PLAYER_END=45;
     private final Container machine;
-    private final DataSlot progress;
+    private final DataSlot progress,energy;
     // Client-only mirror, synchronized by vanilla menu packets.
-    public SynthesizerMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(MACHINE_SLOTS),DataSlot.standalone());}
-    public SynthesizerMenu(int id,Inventory inventory,Container machine,DataSlot progress){
+    public SynthesizerMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(MACHINE_SLOTS),DataSlot.standalone(),DataSlot.standalone());}
+    public SynthesizerMenu(int id,Inventory inventory,Container machine,DataSlot progress,DataSlot energy){
         super(LabContent.SYNTHESIZER_MENU.get(),id);
         checkContainerSize(machine,MACHINE_SLOTS);
-        this.machine=machine;this.progress=progress;
+        this.machine=machine;this.progress=progress;this.energy=energy;
         machine.startOpen(inventory.player);
         for(int i=0;i<3;i++) addMachineSlot(i,26+24*i,27);
         for(int i=3;i<8;i++) addMachineSlot(i,44+18*(i-3),63);
         addMachineSlot(8,134,27);
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,96+row*18));
         for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,154));
-        addDataSlot(progress);
+        addDataSlot(progress);addDataSlot(energy);
     }
     private void addMachineSlot(int index,int x,int y){
         addSlot(new Slot(machine,index,x,y){
@@ -42,6 +42,7 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
             default -> false;
         };
     }
+    public int energy(){return Math.max(0,Math.min(SynthesizerEntity.ENERGY_CAPACITY,energy.get()));}
     public int progress(){return Math.max(0,Math.min(ProcessingCycle.DURATION,progress.get()));}
     @Override public boolean stillValid(Player player){return machine.stillValid(player);}
     @Override public void removed(Player player){super.removed(player);machine.stopOpen(player);}

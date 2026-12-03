@@ -3,6 +3,7 @@
   "values": [
     "pokelab:scientific_bench",
     "pokelab:research_terminal",
-    "pokelab:thermal_synthesizer"
+    "pokelab:thermal_synthesizer",
+    "pokelab:thermal_generator"
   ]
 }

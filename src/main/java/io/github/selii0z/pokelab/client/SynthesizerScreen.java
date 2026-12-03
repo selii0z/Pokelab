@@ -23,6 +23,9 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
         slot(g,x+134,y+27);
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)slot(g,x+8+col*18,y+96+row*18);
         for(int col=0;col<9;col++)slot(g,x+8+col*18,y+154);
+        int charge=46*menu.energy()/20000;
+        g.fill(x+8,y+46,x+54,y+51,0xff415761);
+        if(charge>0)g.fill(x+8,y+46,x+8+charge,y+51,0xffe6b24a);
         int width=30*menu.progress()/ProcessingCycle.DURATION;
         g.fill(x+96,y+30,x+126,y+39,0xff415761);
         if(width>0)g.fill(x+96,y+30,x+96+width,y+39,0xff32b9a2);
@@ -35,7 +38,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
         super.renderLabels(g,mouseX,mouseY);
         int percent=100*menu.progress()/ProcessingCycle.DURATION;
+        g.drawString(font,Component.literal(menu.energy()+" FE"),8,53,0xff263c46,false);
         g.drawCenteredString(font,Component.literal(percent+"%"),111,43,0xff263c46);
-        g.drawCenteredString(font,Component.translatable("pokelab.synth.buffer"),88,53,0xff263c46);
+        g.drawString(font,Component.translatable("pokelab.synth.buffer"),83,53,0xff263c46,false);
     }
 }
