@@ -516,5 +516,15 @@
   "pokelab.notice.category.missions": "Mission rewards",
   "pokelab.notice.category.fossils": "Fossil milestones",
   "pokelab.notice.category.shiny": "Shiny milestones",
-  "pokelab.notice.category.essence": "Chromatic essences"
+  "pokelab.notice.category.essence": "Chromatic essences",
+  "pokelab.os.settings": "Settings",
+  "pokelab.os.theme.0": "Theme: Scientific cyan",
+  "pokelab.os.theme.1": "Theme: Astral violet",
+  "pokelab.os.theme.2": "Theme: Amber",
+  "pokelab.os.theme.3": "Theme: Emerald",
+  "pokelab.os.favorites": "Favorite shortcuts: %s / %s",
+  "pokelab.os.favorite": "Favorite",
+  "pokelab.os.reset": "Reset preferences",
+  "pokelab.os.pref_note": "Choose up to 3 shortcuts. Research locks still apply.",
+  "pokelab.os.saved": "Saved automatically."
 }

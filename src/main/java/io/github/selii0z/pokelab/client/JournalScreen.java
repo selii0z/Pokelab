@@ -10,7 +10,11 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
-    private Button home,notifications;
+    private Button home,notifications,settings,theme,reset;
+    private final Button[] favorites=new Button[12],quick=new Button[OsPreferences.LIMIT];
+    // Frame, background, panel and header for each dark OS theme.
+    private static final int[][] PALETTES={{0xff293a43,0xff11262d,0xff203b42,0xff25444c},{0xff41435d,0xff202036,0xff35334d,0xff413b59},{0xff514536,0xff292318,0xff413728,0xff51432b},{0xff354b40,0xff14291f,0xff263e30,0xff31513d}};
+    private int[] palette(){return PALETTES[menu.preferences().theme()];}
     private final Button[] notices=new Button[NotificationSummary.Category.values().length];
     private final Button[] apps=new Button[LabApplication.values().length];
     private Button prev,next,observations,technologies,unlock,missions,back,formNext,shinyToggle,studyButton,fossils,fossilGoals,chromatic,chromaticGoals,chromaticBack;
@@ -35,6 +39,13 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         super.init();
         home=button("pokelab.os.home",10,5,62,LabApplication.HOME_BUTTON);
         notifications=button("pokelab.notice.title",200,5,130,NotificationSummary.OPEN);
+        settings=button("pokelab.os.settings",114,5,82,OsPreferences.OPEN);
+        theme=button("pokelab.os.theme.0",10,48,320,OsPreferences.NEXT_THEME);
+        reset=button("pokelab.os.reset",176,224,154,OsPreferences.RESET);
+        for(int i=0;i<favorites.length;i++)favorites[i]=button("pokelab.os.favorite",14+(i%3)*108,84+(i/3)*32,96,OsPreferences.FAVORITE_FIRST+i);
+        for(int i=0;i<quick.length;i++){
+            final int slot=i;quick[i]=addRenderableWidget(Button.builder(Component.empty(),b->{int app=menu.preferences().favoriteAt(slot);if(app>=0)send(LabApplication.values()[app].button());}).bounds(leftPos+10+i*108,topPos+46,104,18).build());
+        }
         for(int i=0;i<notices.length;i++)notices[i]=button("pokelab.notice.open",250,78+i*25,78,NotificationSummary.FIRST+i);
         for(var app:LabApplication.values()){
             int i=app.ordinal(),x=10+(i%3)*108,y=67+(i/3)*36;
@@ -68,11 +79,24 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         if(prev!=null){
             boolean desktop=menu.tab()==LabApplication.HOME_TAB;
             boolean inbox=menu.tab()==NotificationSummary.TAB;
+            boolean prefs=menu.tab()==OsPreferences.TAB;var preferences=menu.preferences();
+            settings.visible=settings.active=desktop;
+            theme.visible=theme.active=prefs;theme.setMessage(Component.translatable("pokelab.os.theme."+preferences.theme()));
+            reset.visible=reset.active=prefs;
+            for(int i=0;i<favorites.length;i++){
+                var app=LabApplication.values()[i];Button b=favorites[i];b.visible=prefs;b.active=prefs&&preferences.canToggle(i);
+                String label=(preferences.favorite(i)?"* ":"+ ")+tr("pokelab.os.app."+app.name().toLowerCase(Locale.ROOT));
+                b.setMessage(Component.literal(font.plainSubstrByWidth(label,88)));
+            }
+            for(int i=0;i<quick.length;i++){
+                int index=preferences.favoriteAt(i);Button b=quick[i];b.visible=desktop&&index>=0;b.active=b.visible&&LabApplication.values()[index].available(menu.mask());
+                if(index>=0)b.setMessage(Component.literal(font.plainSubstrByWidth(tr("pokelab.os.app."+LabApplication.values()[index].name().toLowerCase(Locale.ROOT)),96)));
+            }
             home.visible=home.active=!desktop;
             notifications.visible=notifications.active=desktop;notifications.setMessage(Component.translatable("pokelab.notice.badge",desktop?menu.notificationTotal():0));
             for(int i=0;i<notices.length;i++){notices[i].visible=inbox;notices[i].active=inbox&&menu.scans(i)>0;}
             for(var app:LabApplication.values()){Button b=apps[app.ordinal()];b.visible=desktop;b.active=desktop&&app.available(menu.mask());}
-            observations.visible=technologies.visible=missions.visible=fossils.visible=chromatic.visible=!desktop&&!inbox;
+            observations.visible=technologies.visible=missions.visible=fossils.visible=chromatic.visible=!desktop&&!inbox&&!prefs;
             boolean tree=menu.tab()==1;
             boolean detail=menu.tab()==3;
             boolean study=menu.tab()==4;
@@ -87,7 +111,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             fossils.active=JournalRules.known(menu.mask(),Technology.PALEONTOLOGY)&&!fossilView;
             fossilGoals.visible=fossilView;fossilGoals.active=fossilView;fossilGoals.setMessage(Component.translatable(menu.tab()==6?"pokelab.catalog.tab":"pokelab.catalog.goals"));
             for(int i=0;i<fossilClaims.length;i++){fossilClaims[i].visible=menu.tab()==6;fossilClaims[i].active=menu.tab()==6&&menu.state(i)==3;fossilClaims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
-            prev.visible=!desktop&&!inbox&&!detail&&!study;next.visible=!desktop&&!inbox&&!detail&&!study;back.visible=detail||study;back.active=detail||study;
+            prev.visible=!desktop&&!inbox&&!prefs&&!detail&&!study;next.visible=!desktop&&!inbox&&!prefs&&!detail&&!study;back.visible=detail||study;back.active=detail||study;
             studyButton.visible=detail;studyButton.active=detail;
             for(int i=0;i<studyClaims.length;i++){studyClaims[i].visible=study;studyClaims[i].active=study&&menu.state(i)==3;studyClaims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
             prev.active=menu.page()>0;next.active=menu.page()+1<pageCount();
@@ -111,19 +135,28 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     private int color(Technology t){return switch(menu.eligibility(t)){case ALREADY_UNLOCKED->0xff6edcb5;case UNLOCKED->0xffe6c46a;default->0xff748890;};}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+imageWidth,y+imageHeight,0xff293a43);
-        g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,0xff11262d);
-        g.fill(x+10,y+23,x+330,y+44,0xff25444c);
+        int[] p=palette();
+        boolean os=menu.tab()==LabApplication.HOME_TAB||menu.tab()==NotificationSummary.TAB||menu.tab()==OsPreferences.TAB;
+        g.fill(x,y,x+imageWidth,y+imageHeight,os?p[0]:0xff293a43);
+        g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,os?p[1]:0xff11262d);
+        g.fill(x+10,y+23,x+330,y+44,os?p[3]:0xff25444c);
+        if(menu.tab()==OsPreferences.TAB){
+            for(var app:LabApplication.values()){
+                int i=app.ordinal(),ax=x+10+(i%3)*108,ay=y+81+(i/3)*32;
+                g.fill(ax,ay,ax+104,ay+28,p[2]);
+                g.fill(ax+1,ay+1,ax+103,ay+3,menu.preferences().favorite(i)?0xffe6c46a:app.color);
+            }return;
+        }
         if(menu.tab()==NotificationSummary.TAB){
             for(int i=0;i<notices.length;i++){
-                int sy=y+76+i*25;g.fill(x+10,sy,x+330,sy+23,0xff203b42);
+                int sy=y+76+i*25;g.fill(x+10,sy,x+330,sy+23,p[2]);
                 g.fill(x+11,sy+1,x+14,sy+22,menu.scans(i)>0?0xffe6c46a:0xff54646c);
             }return;
         }
         if(menu.tab()==LabApplication.HOME_TAB){
             for(var app:LabApplication.values()){
                 int i=app.ordinal(),ax=x+10+(i%3)*108,ay=y+67+(i/3)*36;
-                g.fill(ax,ay,ax+104,ay+33,0xff203b42);
+                g.fill(ax,ay,ax+104,ay+33,p[2]);
                 g.fill(ax+1,ay+1,ax+103,ay+3,app.available(menu.mask())?app.color:0xff54646c);
             }
             return;
@@ -196,10 +229,15 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     private String outcome(ResearchProfile.Result result){return tr("pokelab.journal.outcome."+result.name().toLowerCase(Locale.ROOT));}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         boolean desktop=menu.tab()==LabApplication.HOME_TAB;
-        line(g,title.getString(),desktop?10:80,9,0xffd5f3ec,desktop?184:140);
+        line(g,title.getString(),desktop?10:80,9,0xffd5f3ec,desktop?100:140);
         line(g,tr("pokelab.journal.level",menu.level()),14,30,0xffa5e3d4,70);
         line(g,"XP: "+menu.xp(),91,30,0xffd0e7e4,110);
         line(g,"PR: "+menu.points(),210,30,0xffedcc78,114);
+        if(menu.tab()==OsPreferences.TAB){
+            line(g,tr("pokelab.os.favorites",Integer.bitCount(menu.preferences().favorites()),OsPreferences.LIMIT),10,72,0xffe6c46a,320);
+            line(g,tr("pokelab.os.pref_note"),10,211,0xffa5d6cb,320);
+            line(g,tr("pokelab.os.saved"),10,230,0xffa5d6cb,158);return;
+        }
         if(menu.tab()==NotificationSummary.TAB){
             line(g,tr("pokelab.notice.total",menu.notificationTotal()),10,53,0xffe6c46a,320);
             for(var category:NotificationSummary.Category.values()){
@@ -210,14 +248,15 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             line(g,tr(menu.notificationTotal()==0?"pokelab.notice.empty":"pokelab.notice.note"),10,216,0xffa5d6cb,320);return;
         }
         if(desktop){
-            line(g,tr("pokelab.os.dashboard",menu.known(),Technology.values().length),10,51,0xffa5e3d4,320);
+            if(menu.preferences().favorites()==0)line(g,tr("pokelab.os.dashboard",menu.known(),Technology.values().length),10,51,0xffa5e3d4,320);
             for(var app:LabApplication.values()){
                 int i=app.ordinal(),ax=10+(i%3)*108,ay=67+(i/3)*36;
                 String status=!app.available(menu.mask())?tr("pokelab.os.locked"):app.branch!=null?tr("pokelab.os.branch"):tr("pokelab.os.open");
                 g.drawCenteredString(font,Component.literal(font.plainSubstrByWidth(status,100)),ax+52,ay+24,app.available(menu.mask())?app.color:0xff9aafb6);
             }
             line(g,tr("pokelab.os.collections",menu.studyTotal(),menu.fossilTotal(),menu.fossilActive()),10,216,0xffa5d6cb,320);
-            line(g,tr("pokelab.os.local"),10,236,0xffa5d6cb,320);return;
+            line(g,tr("pokelab.os.dashboard",menu.known(),Technology.values().length),10,228,0xffa5d6cb,320);
+            line(g,tr("pokelab.os.local"),10,240,0xffa5d6cb,320);return;
         }
         if(menu.tab()==0){
             for(int i=0;i<JournalRules.ROWS;i++){

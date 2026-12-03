@@ -12,7 +12,7 @@ import io.github.selii0z.pokelab.paleontology.*;
 import io.github.selii0z.pokelab.chromatology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS);
+    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+2);
     private final Player viewer;
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
@@ -37,6 +37,8 @@ public final class JournalMenu extends AbstractContainerMenu {
     }
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
+        var prefs=OsPreferencesData.get(server.serverLevel().getServer()).read(id);
+        data.set(JournalRules.FIELDS,prefs.theme());data.set(JournalRules.FIELDS+1,prefs.favorites());
         if((tab==3||tab==4)&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
         if((tab==5||tab==6)&&!profile.unlocked().contains(Technology.PALEONTOLOGY)){tab=0;page=0;}
         if(tab>=7&&tab<=9&&!profile.unlocked().contains(Technology.CHROMATOLOGY)){tab=0;page=0;}
@@ -169,6 +171,16 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
+        if(id==OsPreferences.OPEN&&tab==LabApplication.HOME_TAB){tab=OsPreferences.TAB;page=0;result=0;refresh();return true;}
+        if(tab==OsPreferences.TAB&&id!=LabApplication.HOME_BUTTON){
+            var preferences=OsPreferencesData.get(server.serverLevel().getServer());UUID playerId=server.getUUID();
+            var old=preferences.read(playerId);OsPreferences value;
+            if(id==OsPreferences.NEXT_THEME)value=old.nextTheme();
+            else if(id==OsPreferences.RESET)value=OsPreferences.DEFAULT;
+            else if(id>=OsPreferences.FAVORITE_FIRST&&id<=OsPreferences.FAVORITE_LAST)value=old.toggle(id-OsPreferences.FAVORITE_FIRST);
+            else return false;
+            preferences.set(playerId,value);refresh();return true;
+        }
         if(id==NotificationSummary.OPEN&&tab==LabApplication.HOME_TAB){tab=NotificationSummary.TAB;page=0;result=0;refresh();return true;}
         if(id>=NotificationSummary.FIRST&&id<=NotificationSummary.LAST){
             if(tab!=NotificationSummary.TAB)return false;
@@ -277,6 +289,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         }
         refresh();return true;
     }
+    public OsPreferences preferences(){return new OsPreferences(data.get(JournalRules.FIELDS),data.get(JournalRules.FIELDS+1));}
     public int notificationTotal(){return Math.max(0,get32(JournalRules.FOSSIL+4));}
     public int tab(){return data.get(0);}
     public int page(){return Math.max(0,get32(1));}

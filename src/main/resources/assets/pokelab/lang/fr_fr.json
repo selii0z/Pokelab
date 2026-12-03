@@ -516,5 +516,15 @@
   "pokelab.notice.category.missions": "Récompenses de missions",
   "pokelab.notice.category.fossils": "Paliers fossiles",
   "pokelab.notice.category.shiny": "Paliers shiny",
-  "pokelab.notice.category.essence": "Essences chromatiques"
+  "pokelab.notice.category.essence": "Essences chromatiques",
+  "pokelab.os.settings": "Paramètres",
+  "pokelab.os.theme.0": "Thème : Cyan scientifique",
+  "pokelab.os.theme.1": "Thème : Violet astral",
+  "pokelab.os.theme.2": "Thème : Ambre",
+  "pokelab.os.theme.3": "Thème : Émeraude",
+  "pokelab.os.favorites": "Raccourcis favoris : %s / %s",
+  "pokelab.os.favorite": "Favori",
+  "pokelab.os.reset": "Réinitialiser",
+  "pokelab.os.pref_note": "Choisir 3 favoris maximum. Recherches requises inchangées.",
+  "pokelab.os.saved": "Sauvegarde automatique."
 }
