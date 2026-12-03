@@ -574,5 +574,20 @@
   "pokelab.wiki.lab_controller.0": "Machine monitoring and groups",
   "pokelab.wiki.lab_controller.1": "128 cables / 64 devices max.",
   "pokelab.wiki.lab_controller.2": "Loaded and authorized network",
-  "pokelab.wiki.lab_controller.3": "No remote inventory"
+  "pokelab.wiki.lab_controller.3": "No remote inventory",
+  "pokelab.plan.open": "Plan craft",
+  "pokelab.plan.back": "Back to Wiki",
+  "pokelab.plan.minus_eight": "-8",
+  "pokelab.plan.minus": "-1",
+  "pokelab.plan.plus": "+1",
+  "pokelab.plan.plus_eight": "+8",
+  "pokelab.plan.reset": "Reset qty.",
+  "pokelab.plan.quantity": "Quantity: %s",
+  "pokelab.plan.material": "Direct ingredients",
+  "pokelab.plan.required": "Need",
+  "pokelab.plan.owned": "Have",
+  "pokelab.plan.missing": "Missing",
+  "pokelab.plan.ready": "Materials ready | %s possible from main inventory",
+  "pokelab.plan.incomplete": "Missing materials | %s possible from main inventory",
+  "pokelab.plan.note": "Default recipe only"
 }

@@ -12,12 +12,12 @@ import io.github.selii0z.pokelab.paleontology.*;
 import io.github.selii0z.pokelab.chromatology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+2);
+    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+3+CraftingPlan.ROWS*2);
     private final Player viewer;
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
-    private int page,tab=LabApplication.HOME_TAB,result,observationPage,chromaticPage;
+    private int page,tab=LabApplication.HOME_TAB,result,observationPage,chromaticPage,planQuantity=1;
     private String chromaticSpecies="";
     private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
     private Technology selected=Technology.FOUNDATIONS;
@@ -35,6 +35,14 @@ public final class JournalMenu extends AbstractContainerMenu {
     private NotificationSummary notifications(ResearchData research,UUID id,ResearchProfile profile){
         return NotificationSummary.read(profile,research.missions(id),research.observedCount(id),research.fossilDiscoveries(id).size(),research.fossilMilestones(id),research.chromatic(id).speciesCount(),research.chromaticMilestones(id),research.essenceClaims(id));
     }
+    private int inventoryCount(String id){
+        var key=net.minecraft.resources.ResourceLocation.tryParse(id);if(key==null)return 0;
+        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key);
+        if(item==net.minecraft.world.item.Items.AIR)return 0;
+        long count=0;var inv=server.getInventory();
+        for(int i=0;i<36;i++){var stack=inv.getItem(i);if(!stack.isEmpty()&&stack.is(item))count+=stack.getCount();}
+        return (int)Math.min(Integer.MAX_VALUE,count);
+    }
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         var prefs=OsPreferencesData.get(server.serverLevel().getServer()).read(id);
@@ -48,7 +56,13 @@ public final class JournalMenu extends AbstractContainerMenu {
         FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:tab==7||tab==9?chromaticRows.size():tab==8?ChromaticMilestone.values().length:1;
-        page=tab==WikiEntry.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        page=tab==WikiEntry.TAB||tab==CraftingPlan.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        data.set(JournalRules.FIELDS+2,tab==CraftingPlan.TAB?planQuantity:1);
+        for(int i=0;i<CraftingPlan.ROWS;i++)put32(JournalRules.FIELDS+3+i*2,0);
+        if(tab==CraftingPlan.TAB){
+            var rows=CraftingPlan.requirements(WikiEntry.at(page),planQuantity,this::inventoryCount);
+            for(int i=0;i<rows.size();i++)put32(JournalRules.FIELDS+3+i*2,rows.get(i).owned());
+        }
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
@@ -172,6 +186,19 @@ public final class JournalMenu extends AbstractContainerMenu {
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
         if(id==WikiEntry.OPEN&&tab==LabApplication.HOME_TAB){tab=WikiEntry.TAB;page=0;result=0;refresh();return true;}
+        if(tab==WikiEntry.TAB&&id==CraftingPlan.OPEN){tab=CraftingPlan.TAB;planQuantity=1;refresh();return true;}
+        if(tab==CraftingPlan.TAB&&id!=LabApplication.HOME_BUTTON){
+            switch(id){
+                case CraftingPlan.BACK->tab=WikiEntry.TAB;
+                case CraftingPlan.MINUS->planQuantity=CraftingPlan.adjust(planQuantity,-1);
+                case CraftingPlan.PLUS->planQuantity=CraftingPlan.adjust(planQuantity,1);
+                case CraftingPlan.MINUS_EIGHT->planQuantity=CraftingPlan.adjust(planQuantity,-8);
+                case CraftingPlan.PLUS_EIGHT->planQuantity=CraftingPlan.adjust(planQuantity,8);
+                case CraftingPlan.RESET->planQuantity=1;
+                default->{return false;}
+            }
+            refresh();return true;
+        }
         if(tab==WikiEntry.TAB&&id!=LabApplication.HOME_BUTTON){
             WikiEntry entry=WikiEntry.at(id-WikiEntry.SELECT);
             if(id==WikiEntry.LINK){var current=WikiEntry.at(page);entry=current==null?null:current.linked();}
@@ -295,6 +322,17 @@ public final class JournalMenu extends AbstractContainerMenu {
             }
         }
         refresh();return true;
+    }
+    public int planQuantity(){return CraftingPlan.quantity(data.get(JournalRules.FIELDS+2));}
+    public java.util.List<CraftingPlan.Requirement> planRequirements(){
+        if(tab()!=CraftingPlan.TAB)return java.util.List.of();
+        var entry=WikiEntry.at(page());if(entry==null)return java.util.List.of();
+        var rows=CraftingPlan.requirements(entry,planQuantity(),id->0);
+        var result=new java.util.ArrayList<CraftingPlan.Requirement>();
+        for(int i=0;i<rows.size();i++){
+            var row=rows.get(i);result.add(new CraftingPlan.Requirement(row.item(),row.perUnit(),row.needed(),Math.max(0,get32(JournalRules.FIELDS+3+i*2))));
+        }
+        return java.util.List.copyOf(result);
     }
     public OsPreferences preferences(){return new OsPreferences(data.get(JournalRules.FIELDS),data.get(JournalRules.FIELDS+1));}
     public int notificationTotal(){return Math.max(0,get32(JournalRules.FOSSIL+4));}
