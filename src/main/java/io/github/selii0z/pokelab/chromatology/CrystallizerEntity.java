@@ -83,15 +83,18 @@ public final class CrystallizerEntity extends BlockEntity implements WorldlyCont
         if(machine.running&&(!machine.ready(machine.activeRecipe)||!machine.unchanged()))machine.reset();
         machine.powered=machine.running&&machine.activeRecipe!=null&&machine.energy.consume(machine.activeRecipe.cost);
         if(machine.powered){
+            if(machine.progress==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,1.3f);
             machine.progress=machine.activeRecipe.advance(machine.progress,true);machine.setChanged();
             if(machine.progress>=machine.activeRecipe.ticks){
                 if(machine.ready(machine.activeRecipe)&&machine.unchanged()){
                     for(int i=0;i<3;i++)machine.items.get(i).shrink(machine.activeRecipe.required(i));
                     machine.items.set(3,new ItemStack(switch(machine.activeRecipe){case PURIFY->LabContent.PURIFIED_CHROMATIC_ESSENCE.get();case CRYSTALLIZE->LabContent.CHROMATIC_CRYSTAL.get();case STABILIZE->LabContent.CHROMATIC_REAGENT.get();}));
+                io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,1.3f);
                 }
                 machine.reset();
             }
         }
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,machine.powered,io.github.selii0z.pokelab.sound.LabSounds.CRYSTALLIZER,1.3f);
         if(state.getValue(CrystallizerBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(CrystallizerBlock.ACTIVE,machine.powered),3);
     }
     @Override public int getContainerSize(){return items.size();}

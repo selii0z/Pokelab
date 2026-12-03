@@ -45,8 +45,10 @@ public final class FossilStationEntity extends BlockEntity implements Container,
         if((machine.running||machine.report!=null)&&!machine.unchanged())machine.reset();
         machine.powered=machine.running&&machine.energy.consume(FossilRules.COST);
         if(machine.powered){
+            if(machine.progress==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,1.05f);
+            io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,true,io.github.selii0z.pokelab.sound.LabSounds.FOSSIL,0.9f);
             machine.progress=FossilRules.advance(machine.progress,true);machine.setChanged();
-            if(machine.progress>=FossilRules.TICKS){machine.report=FossilReport.read(machine.samples());machine.running=false;machine.powered=false;machine.setChanged();}
+            if(machine.progress>=FossilRules.TICKS){machine.report=FossilReport.read(machine.samples());io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,1.05f);machine.running=false;machine.powered=false;machine.setChanged();}
         }
         if(state.getValue(FossilStationBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(FossilStationBlock.ACTIVE,machine.powered),3);
     }

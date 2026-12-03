@@ -86,16 +86,19 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
         if(machine.running&&(!machine.ready()||!ItemStack.matches(machine.items.get(0),machine.snapshot)))machine.reset();
         machine.powered=machine.running&&machine.energy.consume(CleaningRules.COST);
         if(machine.powered){
+            if(machine.progress==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,0.8f);
             machine.progress=CleaningRules.advance(machine.progress,true);machine.setChanged();
             if(machine.progress>=CleaningRules.TICKS){
                 // Exactly one draw, after all powered ticks. No preview, no input returned after output.
                 if(machine.ready()&&ItemStack.matches(machine.items.get(0),machine.snapshot)){
                     ItemStack result=output(level,machine.items.get(0).is(LabContent.RAW_DEEP_SEDIMENT.get()));
                     machine.items.get(0).shrink(1);machine.items.set(1,result);
+                io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,0.8f);
                 }
                 machine.reset();
             }
         }
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,machine.powered,io.github.selii0z.pokelab.sound.LabSounds.CLEANER,0.8f);
         if(state.getValue(CleanerBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(CleanerBlock.ACTIVE,machine.powered),3);
     }
     @Override public int getContainerSize(){return items.size();}

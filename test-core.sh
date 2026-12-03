@@ -106,3 +106,5 @@ java -cp "$out" CraftingTreeTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/client/UiStyle.java tests/UiStyleTest.java
 java -cp "$out" UiStyleTest
 python3 tests/test_scientific_assets.py
+
+python3 tests/test_scientific_sounds.py

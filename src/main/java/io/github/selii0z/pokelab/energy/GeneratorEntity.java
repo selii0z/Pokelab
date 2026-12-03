@@ -21,8 +21,9 @@ public final class GeneratorEntity extends BlockEntity {
         if(level.isClientSide)return;
         // Pause fuel consumption when the buffer is full. Generate only whole ticks.
         boolean active=machine.burn>0 && CAPACITY-machine.energy.getEnergyStored()>=RATE;
-        if(active){machine.energy.generate(RATE);machine.burn--;machine.setChanged();}
+        if(active){if(machine.burn==BURN_TICKS)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,0.75f);machine.energy.generate(RATE);machine.burn--;machine.setChanged();if(machine.burn==0)io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,0.75f);}
         EnergyNetwork.push(level,pos,Direction.values(),machine.energy,OUTPUT,true);
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,active,io.github.selii0z.pokelab.sound.LabSounds.GENERATOR,0.85f);
         if(state.getValue(GeneratorBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(GeneratorBlock.ACTIVE,active),3);
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putInt("burn",burn);}

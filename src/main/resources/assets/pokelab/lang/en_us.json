@@ -679,5 +679,19 @@
   "pokelab.tree.empty": "Nothing required in this category.",
   "pokelab.tree.ready": "All base ingredients available",
   "pokelab.tree.missing": "Base ingredients missing: %s",
-  "pokelab.tree.note": "Reference recipes | No inventory changes"
+  "pokelab.tree.note": "Reference recipes | No inventory changes",
+  "subtitles.pokelab.machine.generator": "Thermal generator: crackling",
+  "subtitles.pokelab.machine.synthesizer": "Synthesizer: energy hum",
+  "subtitles.pokelab.machine.cleaner": "Cleaner: grinding",
+  "subtitles.pokelab.machine.purifier": "Purifier: reaction",
+  "subtitles.pokelab.machine.extractor": "Extractor: DNA resonance",
+  "subtitles.pokelab.machine.crystallizer": "Crystallizer: chime",
+  "subtitles.pokelab.machine.fossil": "Fossil station: analysis",
+  "subtitles.pokelab.machine.start": "Machine: starting",
+  "subtitles.pokelab.machine.complete": "Machine: processing complete",
+  "subtitles.pokelab.machine.signal": "Radar: new signal",
+  "subtitles.pokelab.ui.click": "Scientific interface: click",
+  "pokelab.config.ambience": "Machine ambience volume",
+  "pokelab.config.signals": "Scientific signal volume",
+  "pokelab.config.interface": "Interface volume"
 }

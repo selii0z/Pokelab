@@ -29,6 +29,7 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
     public LabEnergyStorage energy(){return energy;}
     public static void tick(Level level,BlockPos pos,BlockState state,RadarEntity radar){
         if(!(level instanceof ServerLevel server)||Math.floorMod(level.getGameTime(),RadarMath.PERIOD)!=1)return;
+        var previousSignals=radar.signals;
         radar.status=radar.weather=radar.networkNodes=radar.networkAntennas=0;radar.signals=List.of();
         if(radar.enabled&&radar.energy.consume(radar.tier.cost)){
             radar.status=1;radar.weather=server.isThundering()?2:server.isRaining()?1:0;
@@ -48,6 +49,8 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
                 if(!found.isEmpty())radar.status=2;
             }
         }
+        if(radar.signals.stream().anyMatch(signal->previousSignals.stream().noneMatch(old->old.id()==signal.id())))
+            io.github.selii0z.pokelab.sound.LabSounds.play(level,pos,io.github.selii0z.pokelab.sound.LabSounds.SIGNAL,0.6f,1.2f);
         boolean active=radar.status!=0;
         if(state.getValue(RadarBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(RadarBlock.ACTIVE,active),3);
     }

@@ -83,15 +83,18 @@ public final class ExtractorEntity extends BlockEntity implements WorldlyContain
         if(machine.running&&(!machine.ready(machine.activeRecipe)||!machine.unchanged()))machine.reset();
         machine.powered=machine.running&&machine.activeRecipe!=null&&machine.energy.consume(machine.activeRecipe.cost);
         if(machine.powered){
+            if(machine.progress==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,1.0f);
             machine.progress=machine.activeRecipe.advance(machine.progress,true);machine.setChanged();
             if(machine.progress>=machine.activeRecipe.ticks){
                 if(machine.ready(machine.activeRecipe)&&machine.unchanged()){
                     for(int i=0;i<3;i++)machine.items.get(i).shrink(machine.activeRecipe.required(i));
                     machine.items.set(3,new ItemStack(machine.activeRecipe==Recipe.EXTRACT?LabContent.DNA_CONCENTRATE.get():LabContent.GENETIC_REAGENT.get()));
+                io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,1.0f);
                 }
                 machine.reset();
             }
         }
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,machine.powered,io.github.selii0z.pokelab.sound.LabSounds.EXTRACTOR,1.0f);
         if(state.getValue(ExtractorBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(ExtractorBlock.ACTIVE,machine.powered),3);
     }
     @Override public int getContainerSize(){return items.size();}

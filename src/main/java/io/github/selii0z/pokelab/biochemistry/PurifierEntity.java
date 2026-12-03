@@ -64,15 +64,18 @@ public final class PurifierEntity extends BlockEntity implements WorldlyContaine
         if(machine.running&&(!machine.ready()||!machine.unchanged()))machine.reset();
         machine.powered=machine.running&&machine.energy.consume(PurificationRules.COST);
         if(machine.powered){
+            if(machine.progress==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,0.9f);
             machine.progress=PurificationRules.advance(machine.progress,true);machine.setChanged();
             if(machine.progress>=PurificationRules.TICKS){
                 if(machine.ready()&&machine.unchanged()){
                     for(int i=0;i<3;i++)machine.items.get(i).shrink(PurificationRules.required(i));
                     machine.items.set(3,new ItemStack(LabContent.PURIFIED_BIOMATERIAL.get()));
+                io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,0.9f);
                 }
                 machine.reset();
             }
         }
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,machine.powered,io.github.selii0z.pokelab.sound.LabSounds.PURIFIER,0.9f);
         if(state.getValue(PurifierBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(PurifierBlock.ACTIVE,machine.powered),3);
     }
     @Override public int getContainerSize(){return items.size();}

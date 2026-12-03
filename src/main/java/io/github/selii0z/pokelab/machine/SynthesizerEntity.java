@@ -52,17 +52,20 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
         boolean powered=ready && permitted && machine.energy.consume(ENERGY_PER_TICK);
         if(!ready)machine.progress=0;
         else if(powered)machine.progress=ProcessingCycle.advance(old,true);
+        if(powered&&old==0)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,1.15f);
         if(ProcessingCycle.complete(machine.progress)){
             // Revalidate immediately before consuming; all changes run on the server thread.
             if(machine.canProcess()){
                 for(int slot=0;slot<3;slot++)machine.items.get(slot).shrink(1);
                 if(machine.items.get(8).isEmpty())machine.items.set(8,new ItemStack(LabContent.THERMAL_CATALYST.get()));
                 else machine.items.get(8).grow(1);
+                io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,1.15f);
             }
             machine.progress=0;
         }
         if(old!=machine.progress || ready)machine.setChanged();
         boolean active=powered;
+        io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,active,io.github.selii0z.pokelab.sound.LabSounds.SYNTHESIZER,1.15f);
         if(state.getValue(SynthesizerBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(SynthesizerBlock.ACTIVE,active),3);
     }
     private boolean canProcess(){

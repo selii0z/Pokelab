@@ -33,6 +33,9 @@ public final class LabUi {
         private ScientificButton(int x,int y,int w,int h,Component text,OnPress press,UiStyle style){
             super(x,y,w,h,text,press,supplier->supplier.get());this.style=style;
         }
+        @Override public void playDownSound(net.minecraft.client.sounds.SoundManager handler){
+            handler.play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(io.github.selii0z.pokelab.sound.LabSounds.CLICK.get(),1.35f));
+        }
         @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float delta){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             boolean focused=active&&isHoveredOrFocused();

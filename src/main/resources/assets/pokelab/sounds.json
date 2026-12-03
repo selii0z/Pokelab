@@ -1,0 +1,101 @@
+{
+  "machine.generator": {
+    "subtitle": "subtitles.pokelab.machine.generator",
+    "sounds": [
+      {
+        "name": "minecraft:block.furnace.fire_crackle",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.synthesizer": {
+    "subtitle": "subtitles.pokelab.machine.synthesizer",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.cleaner": {
+    "subtitle": "subtitles.pokelab.machine.cleaner",
+    "sounds": [
+      {
+        "name": "minecraft:block.grindstone.use",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.purifier": {
+    "subtitle": "subtitles.pokelab.machine.purifier",
+    "sounds": [
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.extractor": {
+    "subtitle": "subtitles.pokelab.machine.extractor",
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.ambient.short",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.crystallizer": {
+    "subtitle": "subtitles.pokelab.machine.crystallizer",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.fossil": {
+    "subtitle": "subtitles.pokelab.machine.fossil",
+    "sounds": [
+      {
+        "name": "minecraft:block.enchantment_table.use",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.start": {
+    "subtitle": "subtitles.pokelab.machine.start",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.complete": {
+    "subtitle": "subtitles.pokelab.machine.complete",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.signal": {
+    "subtitle": "subtitles.pokelab.machine.signal",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bell",
+        "type": "event"
+      }
+    ]
+  },
+  "ui.click": {
+    "subtitle": "subtitles.pokelab.ui.click",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  }
+}
