@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import java.util.*;
+import io.github.selii0z.pokelab.paleontology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
     private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS);
@@ -32,13 +33,20 @@ public final class JournalMenu extends AbstractContainerMenu {
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         if((tab==3||tab==4)&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
+        if((tab==5||tab==6)&&!profile.unlocked().contains(Technology.PALEONTOLOGY)){tab=0;page=0;}
+        Set<String> fossilDiscoveries=tab==5||tab==6?research.fossilDiscoveries(id):Set.of();
+        FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
-        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:1;
-        page=tab==0?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:1;
+        page=tab==0||tab==5?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
         for(int i=JournalRules.VARIANT;i<JournalRules.FIELDS;i++)data.set(i,0);
+        if(tab==5||tab==6){
+            put32(JournalRules.FOSSIL,fossilDiscoveries.size());
+            if(catalog!=null){put32(JournalRules.FOSSIL+2,catalog.active());put32(JournalRules.FOSSIL+4,catalog.identified());data.set(JournalRules.FOSSIL+6,catalog.registryAvailable()?1:0);}
+        }
         if(tab==3){
             var log=research.variants(id,selectedSpecies);var forms=log.forms();
             int index=forms.indexOf(selectedForm);if(index<0){selectedForm=VariantLog.STANDARD;index=0;}
@@ -56,6 +64,26 @@ public final class JournalMenu extends AbstractContainerMenu {
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==5){
+                if(index>=count)continue;
+                var entry=catalog.rows().get(index);
+                String name=JournalRules.bounded(entry.id());
+                String target=JournalRules.bounded(entry.species());
+                for(int j=0;j<name.length();j++)data.set(offset+j,name.charAt(j));
+                for(int j=0;j<target.length();j++)data.set(JournalRules.FOSSIL_TEXT+row*JournalRules.TEXT+j,target.charAt(j));
+                data.set(offset+JournalRules.TEXT+2,Math.min(32767,entry.ingredients()));
+                data.set(offset+JournalRules.TEXT+4,!entry.available()?3:entry.known()?2:1);
+                continue;
+            }
+            if(tab==6){
+                FossilMilestone goal=FossilMilestone.at(row);
+                if(goal!=null){
+                    int flags=research.fossilMilestones(id);
+                    put32(offset+JournalRules.TEXT,Math.min(goal.target,fossilDiscoveries.size()));
+                    data.set(offset+JournalRules.TEXT+4,(flags&goal.bit())!=0?2:goal.eligible(fossilDiscoveries.size(),flags)&&profile.xp()<ResearchProfile.MAX?3:4);
+                }
+                continue;
+            }
             if(tab==4){
                 StudyGoal goal=StudyGoal.at(row);
                 if(row==0){String text=JournalRules.bounded(selectedSpecies);for(int j=0;j<text.length();j++)data.set(offset+j,text.charAt(j));}
@@ -98,17 +126,23 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
-        int maximum=tab==0?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
+        int maximum=tab==0||tab==5?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
         switch(id){
             case 0->{page=Math.max(0,page-1);result=0;}
             case 1->{page=Math.min(maximum,page+1);result=0;}
             case 2->{tab=0;page=0;result=0;}
             case 3->{tab=1;page=0;result=0;}
             case 4->{tab=2;page=0;result=0;}
+            case 8,9->{if(!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.PALEONTOLOGY))return false;tab=id==8?5:6;page=0;result=0;}
             case 5->{if(tab==4){tab=3;page=0;}else if(tab==3){tab=0;page=observationPage;}else return false;result=0;}
             case 7->{if(tab!=3||!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;tab=4;page=0;}
             case 6->{if(tab!=3)return false;var research=ResearchData.get(server.serverLevel().getServer());if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;var forms=research.variants(server.getUUID(),selectedSpecies).forms();selectedForm=forms.get((Math.max(0,forms.indexOf(selectedForm))+1)%forms.size());}
             default->{
+                if(tab==6){
+                    FossilMilestone goal=FossilMilestone.at(id-160);if(goal==null)return false;
+                    boolean ok=ResearchData.get(server.serverLevel().getServer()).claimFossilMilestone(server.getUUID(),goal);
+                    server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));refresh();return true;
+                }
                 if(tab==4){
                     StudyGoal goal=StudyGoal.at(id-140);if(goal==null)return false;
                     boolean ok=ResearchData.get(server.serverLevel().getServer()).claimStudy(server.getUUID(),selectedSpecies,goal);
@@ -172,6 +206,11 @@ public final class JournalMenu extends AbstractContainerMenu {
     public int studyPercent(){return Math.max(0,Math.min(100,data.get(JournalRules.STUDY)));}
     public int completedStudies(){return Math.max(0,get32(JournalRules.STUDY+1));}
     public int studyTotal(){return Math.max(0,get32(JournalRules.STUDY+3));}
+    public int fossilTotal(){return Math.max(0,get32(JournalRules.FOSSIL));}
+    public int fossilActive(){return Math.max(0,get32(JournalRules.FOSSIL+2));}
+    public int fossilIdentified(){return Math.max(0,get32(JournalRules.FOSSIL+4));}
+    public boolean fossilRegistryAvailable(){return data.get(JournalRules.FOSSIL+6)!=0;}
+    public String fossilSpecies(int row){StringBuilder s=new StringBuilder();for(int i=0;i<JournalRules.TEXT;i++){int c=data.get(JournalRules.FOSSIL_TEXT+row*JournalRules.TEXT+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();}
     public int scans(int row){return get32(offset(row)+JournalRules.TEXT);}
     public int min(int row){return data.get(offset(row)+JournalRules.TEXT+2);}
     public int max(int row){return data.get(offset(row)+JournalRules.TEXT+3);}

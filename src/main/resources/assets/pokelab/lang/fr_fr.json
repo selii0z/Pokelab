@@ -241,5 +241,15 @@
   "pokelab.fossil.result.4": "Données indisponibles",
   "pokelab.fossil.native": "Résurrection Cobblemon",
   "pokelab.fossil.known": "Déjà étudié",
-  "pokelab.fossil.reward": "+100 XP / PR"
+  "pokelab.fossil.reward": "+100 XP / PR",
+  "pokelab.catalog.tree_short": "Recherche",
+  "pokelab.catalog.tab": "Fossiles",
+  "pokelab.catalog.goals": "Paliers",
+  "pokelab.catalog.known": "Identifié",
+  "pokelab.catalog.unknown": "À étudier",
+  "pokelab.catalog.archived": "Archivé",
+  "pokelab.catalog.progress": "Recettes actuelles : %s / %s",
+  "pokelab.catalog.lifetime": "Découvertes cumulées : %s",
+  "pokelab.catalog.unavailable": "Registre indisponible : découvertes sauvegardées.",
+  "pokelab.catalog.milestone": "Identifier %s fossiles"
 }

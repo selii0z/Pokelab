@@ -241,5 +241,15 @@
   "pokelab.fossil.result.4": "Data unavailable",
   "pokelab.fossil.native": "Revive in Cobblemon",
   "pokelab.fossil.known": "Already studied",
-  "pokelab.fossil.reward": "+100 XP / RP"
+  "pokelab.fossil.reward": "+100 XP / RP",
+  "pokelab.catalog.tree_short": "Research",
+  "pokelab.catalog.tab": "Fossils",
+  "pokelab.catalog.goals": "Milestones",
+  "pokelab.catalog.known": "Identified",
+  "pokelab.catalog.unknown": "To study",
+  "pokelab.catalog.archived": "Archived",
+  "pokelab.catalog.progress": "Current recipes: %s / %s",
+  "pokelab.catalog.lifetime": "Lifetime discoveries: %s",
+  "pokelab.catalog.unavailable": "Registry unavailable; showing saved discoveries.",
+  "pokelab.catalog.milestone": "Identify %s fossils"
 }

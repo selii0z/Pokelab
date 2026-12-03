@@ -1,6 +1,6 @@
 package io.github.selii0z.pokelab.research;
 public final class JournalRules {
-    public static final int ROWS=6,TEXT=64,HEADER=14,STRIDE=TEXT+5,VARIANT=HEADER+ROWS*STRIDE,STUDY=VARIANT+TEXT+3,FIELDS=STUDY+5;
+    public static final int ROWS=6,TEXT=64,HEADER=14,STRIDE=TEXT+5,VARIANT=HEADER+ROWS*STRIDE,STUDY=VARIANT+TEXT+3,FOSSIL=STUDY+5,FOSSIL_TEXT=FOSSIL+7,FIELDS=FOSSIL_TEXT+ROWS*TEXT;
     private JournalRules(){}
     public static int pages(int count){return count<=0?1:1+(count-1)/ROWS;}
     public static int page(int requested,int count){return Math.max(0,Math.min(pages(count)-1,requested));}
