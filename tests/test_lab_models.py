@@ -56,7 +56,7 @@ for style,names in families.items():
                     assert 0<=u<U<=16 and 0<=v<V<=16,file
             for a,b in itertools.combinations(es,2):
                 assert not all(max(x,y)<min(X,Y) for x,y,X,Y in zip(a["from"],b["from"],a["to"],b["to"])),file
-assert len(seen)==56,len(seen)
+assert len(seen)==62,len(seen)
 def model(name):
     return json.loads((models/(name+".json")).read_text())
 for tier in range(1,4):
@@ -67,4 +67,4 @@ for tier in range(1,4):
     name=f"radar_mk{tier}"
     assert model(name)!=model(name+"_active")
 assert len({json.dumps(model(f"embryo_analyzer_scan_{i}")["elements"],sort_keys=True) for i in range(4)})==4
-print("PASS: 25 instruments, 56 model variants and seven 64x64 atlases")
+print("PASS: 25 instruments, 62 model variants and seven 64x64 atlases")

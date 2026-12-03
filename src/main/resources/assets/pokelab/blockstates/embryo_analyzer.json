@@ -1,28 +1,364 @@
 {
   "variants": {
-    "active=false,phase=0": {
+    "active=false,facing=north,phase=0,section=compact": {
       "model": "pokelab:block/embryo_analyzer"
     },
-    "active=true,phase=0": {
+    "active=false,facing=north,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=false,facing=north,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=false,facing=north,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=true,facing=north,phase=0,section=compact": {
       "model": "pokelab:block/embryo_analyzer_scan_0"
     },
-    "active=false,phase=1": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=true,phase=1": {
+    "active=true,facing=north,phase=1,section=compact": {
       "model": "pokelab:block/embryo_analyzer_scan_1"
     },
-    "active=false,phase=2": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=true,phase=2": {
+    "active=true,facing=north,phase=2,section=compact": {
       "model": "pokelab:block/embryo_analyzer_scan_2"
     },
-    "active=false,phase=3": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=true,phase=3": {
+    "active=true,facing=north,phase=3,section=compact": {
       "model": "pokelab:block/embryo_analyzer_scan_3"
+    },
+    "active=false,facing=east,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 90
+    },
+    "active=false,facing=east,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 90
+    },
+    "active=false,facing=east,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 90
+    },
+    "active=false,facing=east,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 90
+    },
+    "active=true,facing=east,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_0",
+      "y": 90
+    },
+    "active=true,facing=east,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_1",
+      "y": 90
+    },
+    "active=true,facing=east,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_2",
+      "y": 90
+    },
+    "active=true,facing=east,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_3",
+      "y": 90
+    },
+    "active=false,facing=south,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 180
+    },
+    "active=false,facing=south,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 180
+    },
+    "active=false,facing=south,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 180
+    },
+    "active=false,facing=south,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 180
+    },
+    "active=true,facing=south,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_0",
+      "y": 180
+    },
+    "active=true,facing=south,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_1",
+      "y": 180
+    },
+    "active=true,facing=south,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_2",
+      "y": 180
+    },
+    "active=true,facing=south,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_3",
+      "y": 180
+    },
+    "active=false,facing=west,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 270
+    },
+    "active=false,facing=west,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 270
+    },
+    "active=false,facing=west,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 270
+    },
+    "active=false,facing=west,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer",
+      "y": 270
+    },
+    "active=true,facing=west,phase=0,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_0",
+      "y": 270
+    },
+    "active=true,facing=west,phase=1,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_1",
+      "y": 270
+    },
+    "active=true,facing=west,phase=2,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_2",
+      "y": 270
+    },
+    "active=true,facing=west,phase=3,section=compact": {
+      "model": "pokelab:block/embryo_analyzer_scan_3",
+      "y": 270
+    },
+    "active=false,facing=north,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower"
+    },
+    "active=false,facing=north,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower"
+    },
+    "active=false,facing=north,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower"
+    },
+    "active=false,facing=north,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower"
+    },
+    "active=true,facing=north,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_0"
+    },
+    "active=true,facing=north,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_1"
+    },
+    "active=true,facing=north,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_2"
+    },
+    "active=true,facing=north,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_3"
+    },
+    "active=false,facing=east,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 90
+    },
+    "active=false,facing=east,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 90
+    },
+    "active=false,facing=east,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 90
+    },
+    "active=false,facing=east,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 90
+    },
+    "active=true,facing=east,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+      "y": 90
+    },
+    "active=true,facing=east,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+      "y": 90
+    },
+    "active=true,facing=east,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+      "y": 90
+    },
+    "active=true,facing=east,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+      "y": 90
+    },
+    "active=false,facing=south,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 180
+    },
+    "active=false,facing=south,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 180
+    },
+    "active=false,facing=south,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 180
+    },
+    "active=false,facing=south,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 180
+    },
+    "active=true,facing=south,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+      "y": 180
+    },
+    "active=true,facing=south,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+      "y": 180
+    },
+    "active=true,facing=south,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+      "y": 180
+    },
+    "active=true,facing=south,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+      "y": 180
+    },
+    "active=false,facing=west,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 270
+    },
+    "active=false,facing=west,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 270
+    },
+    "active=false,facing=west,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 270
+    },
+    "active=false,facing=west,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower",
+      "y": 270
+    },
+    "active=true,facing=west,phase=0,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+      "y": 270
+    },
+    "active=true,facing=west,phase=1,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+      "y": 270
+    },
+    "active=true,facing=west,phase=2,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+      "y": 270
+    },
+    "active=true,facing=west,phase=3,section=lower": {
+      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+      "y": 270
+    },
+    "active=false,facing=north,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=false,facing=north,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=false,facing=north,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=false,facing=north,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=true,facing=north,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=true,facing=north,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=true,facing=north,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=true,facing=north,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper"
+    },
+    "active=false,facing=east,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=false,facing=east,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=false,facing=east,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=false,facing=east,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=true,facing=east,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=true,facing=east,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=true,facing=east,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=true,facing=east,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 90
+    },
+    "active=false,facing=south,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=false,facing=south,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=false,facing=south,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=false,facing=south,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=true,facing=south,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=true,facing=south,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=true,facing=south,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=true,facing=south,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 180
+    },
+    "active=false,facing=west,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=false,facing=west,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=false,facing=west,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=false,facing=west,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=true,facing=west,phase=0,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=true,facing=west,phase=1,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=true,facing=west,phase=2,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
+    },
+    "active=true,facing=west,phase=3,section=upper": {
+      "model": "pokelab:block/embryo_analyzer_upper",
+      "y": 270
     }
   }
 }

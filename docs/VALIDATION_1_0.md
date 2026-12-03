@@ -57,3 +57,16 @@ Sur client, ouvrir chacun des dix écrans modifiés et les trois tiers d'incubat
 | Extracteur actif et réseau énergétique | Seul le bas traite et expose les capacités | À faire |
 | Ancien monde avec machines chargées | États compacts conservés, contenu intact | À faire |
 Les tests de ressources ne remplacent pas ces essais Minecraft.
+
+### Build 73 — validation du premier équipement horizontal
+| Scénario | Résultat attendu | Statut |
+|---|---|---|
+| Pose dans les quatre directions | Les modèles se rejoignent et l'accès fonctionne | À faire |
+| Pose au bord d'un chunk, y compris coordonnées négatives | Refus sans consommation si la paire traverse la limite | À faire |
+| Cellule latérale occupée | Refus de pose sans remplacement | À faire |
+| Accès simultané par deux joueurs | Même inventaire, permissions inchangées | À faire |
+| Analyse avec alimentation de l'ancre | Un seul cycle, rapport correct | À faire |
+| Casse par chaque partie, créatif et survie | Contenu une fois, un objet maximum | À faire |
+| Deux machines voisines, orientations différentes | Pas de destruction de la mauvaise paire | À faire |
+| Rechargement, explosion, pistons et migration | Intégrité de la structure et des données | À faire |
+Tous ces essais sont indépendants des tests de géométrie et de ressources automatisés.

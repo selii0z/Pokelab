@@ -132,3 +132,7 @@ python3 tests/test_ui_rc5.py
 python3 tests/test_analysis_ui.py
 
 python3 tests/test_tall_machines.py
+
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/machine/PairFootprint.java tests/PairFootprintTest.java
+java -cp "$out" PairFootprintTest
+python3 tests/test_wide_analyzer.py
