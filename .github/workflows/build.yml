@@ -15,9 +15,18 @@ jobs:
         with:
           gradle-version: '8.12.1'
       - run: bash test-core.sh
-      - run: gradle --no-daemon build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tests/verify_release.py
+      - run: gradle --no-daemon clean build
+      - run: python3 tests/verify_release.py --jar-dir build/libs
       - uses: actions/upload-artifact@v4
         with:
-          name: pokelab-alpha
-          path: build/libs/pokelab-*.jar
+          name: pokelab-1.0-rc1
+          path: |
+            build/libs/pokelab-*.jar
+            build/libs/SHA256SUMS.txt
+            docs/INSTALLATION_RC1.md
+            docs/VALIDATION_1_0.md
           if-no-files-found: error

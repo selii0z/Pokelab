@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="pokelab"
-version="1.0.0-beta.9"
+version="1.0.0-rc.1"
 displayName="PokéLab"
-description="Independent scientific research for Cobblemon. Field research prototype."
+description="Scientific research, laboratory machines and ecology for Cobblemon. Release candidate; in-game validation pending."
 [[dependencies.pokelab]]
 modId="neoforge"
 type="required"
