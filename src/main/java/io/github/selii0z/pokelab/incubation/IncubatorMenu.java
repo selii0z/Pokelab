@@ -7,31 +7,48 @@ import net.minecraft.world.item.ItemStack;
 
 public final class IncubatorMenu extends AbstractContainerMenu {
     private final Container machine;
-    private final DataSlot energy,boost;
-    public IncubatorMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(2),DataSlot.standalone(),DataSlot.standalone());}
-    public IncubatorMenu(int id,Inventory inventory,Container machine,DataSlot energy,DataSlot boost){
-        super(LabContent.INCUBATOR_MENU.get(),id);checkContainerSize(machine,2);this.machine=machine;this.energy=energy;this.boost=boost;machine.startOpen(inventory.player);
-        addSlot(new Slot(machine,0,35,31){
-            @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
-            @Override public int getMaxStackSize(){return 1;}
-        });
-        addSlot(new Slot(machine,1,125,31){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,100+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,158));
-        addDataSlot(energy);addDataSlot(boost);
+    private final IncubatorTier tier;
+    private final DataSlot energyLow,energyHigh,boost;
+    public IncubatorMenu(int id,Inventory inventory){this(id,inventory,IncubatorTier.MK1);}
+    public IncubatorMenu(int id,Inventory inventory,IncubatorTier tier){
+        this(id,inventory,tier,new SimpleContainer(tier.eggs+1),DataSlot.standalone(),DataSlot.standalone(),DataSlot.standalone());
     }
-    public int energy(){return Math.max(0,Math.min(IncubatorEntity.CAPACITY,energy.get()));}
+    private static MenuType<IncubatorMenu> type(IncubatorTier tier){return switch(tier){
+        case MK1->LabContent.INCUBATOR_MENU.get();
+        case MK2->LabContent.INCUBATOR_2_MENU.get();
+        case MK3->LabContent.INCUBATOR_3_MENU.get();
+    };}
+    public IncubatorMenu(int id,Inventory inventory,IncubatorTier tier,Container machine,DataSlot energyLow,DataSlot energyHigh,DataSlot boost){
+        super(type(tier),id);checkContainerSize(machine,tier.eggs+1);
+        this.machine=machine;this.tier=tier;this.energyLow=energyLow;this.energyHigh=energyHigh;this.boost=boost;
+        machine.startOpen(inventory.player);
+        for(int i=0;i<tier.eggs;i++){
+            addSlot(new Slot(machine,tier.eggSlot(i),eggX(i),eggY(i)){
+                @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
+                @Override public int getMaxStackSize(){return 1;}
+            });
+        }
+        addSlot(new Slot(machine,1,137,32){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,124+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,182));
+        addDataSlot(energyLow);addDataSlot(energyHigh);addDataSlot(boost);
+    }
+    public IncubatorTier tier(){return tier;}
+    public int eggX(int index){return tier.eggs==1?51:17+(index%3)*36;}
+    public int eggY(int index){return tier.eggs==1?42:27+(index/3)*31;}
+    public int energy(){return Math.max(0,Math.min(tier.capacity,IncubatorTier.joinWords(energyLow.get(),energyHigh.get())));}
     public int boost(){return IncubationMath.restoreBoost(boost.get());}
-    public int remaining(){return EggTimer.remaining(getSlot(0).getItem());}
+    public int remaining(int index){return EggTimer.remaining(getSlot(index).getItem());}
     @Override public boolean stillValid(Player p){return machine.stillValid(p);}
     @Override public void removed(Player p){super.removed(p);machine.stopOpen(p);}
     @Override public ItemStack quickMoveStack(Player player,int index){
         if(index<0||index>=slots.size())return ItemStack.EMPTY;
         Slot slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;
         ItemStack stack=slot.getItem(),original=stack.copy();
-        if(index<2){if(!moveItemStackTo(stack,2,38,true))return ItemStack.EMPTY;}
-        else if(EggTimer.accepts(stack)){if(!moveItemStackTo(stack,0,1,false))return ItemStack.EMPTY;}
-        else if(stack.is(LabContent.THERMAL_CATALYST.get())){if(!moveItemStackTo(stack,1,2,false))return ItemStack.EMPTY;}
+        int machineSlots=tier.eggs+1;
+        if(index<machineSlots){if(!moveItemStackTo(stack,machineSlots,machineSlots+36,true))return ItemStack.EMPTY;}
+        else if(EggTimer.accepts(stack)){if(!moveItemStackTo(stack,0,tier.eggs,false))return ItemStack.EMPTY;}
+        else if(stack.is(LabContent.THERMAL_CATALYST.get())){if(!moveItemStackTo(stack,tier.eggs,machineSlots,false))return ItemStack.EMPTY;}
         else return ItemStack.EMPTY;
         if(stack.getCount()==original.getCount())return ItemStack.EMPTY;
         if(stack.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();

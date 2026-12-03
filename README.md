@@ -1,4 +1,4 @@
-# PokéLab 0.2.0-alpha — incubation expérimentale
+# PokéLab 0.2.1-alpha — incubation multi-œufs
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -42,3 +42,12 @@ Build 5 : compilation GitHub Actions réussie. Build 6 : compilation CI réussie
 - L'adaptateur consulte les composants de registre cobbreeding:timer et cobbreeding:second et ne modifie que timer. L'inspection du JAR 2.4.1 fourni montre un compteur en ticks ; compatibilité 2.2.2/Cobblemon 1.7.3 non validée. Aucun déchiffrement de données génétiques, aucune création de Pokémon, aucune réécriture des IV/nature/talent/shiny. La naissance finale est déléguée à Cobbreeding après récupération de l'œuf.
 - 20 FE/t nominal (200 FE par pas de 10 ticks), capacité 20 000 FE. Retire 20 ticks de minuterie par pas (x2 nominal) ou 40 avec catalyseur (x4). Un catalyseur donne 1200 ticks de fonctionnement accéléré (60 s à 20 TPS), stockés dans la machine, consommés seulement durant le traitement. Arrêt sans énergie, sans œuf valide, ou lorsque timer atteint zéro. Pas de chargement forcé de chunks ni traitement hors ligne. Temps affiché = compteur de base, non estimation de la durée machine.
 - Équilibrage provisoire : pas encore de verrouillage scientifique effectif sur les recettes ou de configuration. L'incubateur ne modifie aucun trait. Vérifier en jeu la compatibilité des composants et l'éclosion finale, les transferts, la conservation de l'œuf et les données de sauvegarde avant toute utilisation en production.
+
+## Build 8 — Incubateurs MK-II et MK-III
+Build 7 : compilation CI réussie. Build 8 : compilation à confirmer.
+- MK-I inchangé : 1 œuf, x2/x4, 20 FE/t par œuf, stockage 20 000 FE.
+- MK-II : 3 œufs, x4/x6, 30 FE/t par œuf (90 FE/t à pleine charge), stockage 60 000 FE.
+- MK-III : 6 œufs, x8/x12, 40 FE/t par œuf (240 FE/t à pleine charge), stockage 120 000 FE.
+- Le catalyseur accélère le lot durant 60 secondes de traitement, pas chaque œuf individuellement. Les œufs sont traités séparément ; le curseur de priorité tourne lorsqu'une partie du lot manque d'énergie. Aucun FE consommé pour les œufs prêts. Les deux mots de synchronisation FE préservent les valeurs au-delà de 32767.
+- Migration MK-I : même identifiant de bloc et de block entity, mêmes indices NBT (0 œuf, 1 catalyseur), nouvelles cases et menu selon le tier. Aucune migration des traits des œufs. Recettes d'amélioration consommant une machine vide du tier précédent ; énergie/objets perdus si la machine est cassée selon comportement normal (les objets sont déposés). Les modèles ont des plateformes distinctes mais un seul œuf représentatif en état occupé ; pas de rendu individuel des œufs.
+- Vérification requise en jeu : anciennes sauvegardes, 3/6 œufs différents, manque d'énergie, boost, sauvegarde du curseur, extraction de tous les œufs, compatibilité réelle Cobbreeding 2.2.x avec Cobblemon 1.7.3. Les recherches ne verrouillent pas encore les crafts. Aucun changement de version cible ni de données génétiques.

@@ -39,5 +39,8 @@
   "pokelab.incubator.catalyst": "Catalyseur",
   "pokelab.incubator.wait": "Insérer un œuf compatible",
   "pokelab.incubator.ready": "Prêt — reprendre l'œuf",
-  "pokelab.incubator.remaining": "Temps de base : %s s"
+  "pokelab.incubator.remaining": "Temps de base : %s s",
+  "block.pokelab.incubator_mk2": "Incubateur MK-II",
+  "block.pokelab.incubator_mk3": "Incubateur MK-III",
+  "pokelab.incubator.done": "Prêt"
 }

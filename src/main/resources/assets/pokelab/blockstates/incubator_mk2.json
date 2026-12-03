@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,occupied=false": {
+      "model": "pokelab:block/incubator_mk2"
+    },
+    "active=false,occupied=true": {
+      "model": "pokelab:block/incubator_mk2_occupied"
+    },
+    "active=true,occupied=false": {
+      "model": "pokelab:block/incubator_mk2_active"
+    },
+    "active=true,occupied=true": {
+      "model": "pokelab:block/incubator_mk2_occupied_active"
+    }
+  }
+}

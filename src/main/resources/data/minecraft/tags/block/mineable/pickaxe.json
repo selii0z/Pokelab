@@ -7,6 +7,8 @@
     "pokelab:thermal_generator",
     "pokelab:energy_cable",
     "pokelab:energy_battery",
-    "pokelab:incubator_mk1"
+    "pokelab:incubator_mk1",
+    "pokelab:incubator_mk2",
+    "pokelab:incubator_mk3"
   ]
 }
