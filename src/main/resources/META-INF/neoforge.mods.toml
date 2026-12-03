@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="pokelab"
-version="0.7.2-alpha"
+version="0.8.0-alpha"
 displayName="PokéLab"
 description="Independent scientific research for Cobblemon. Field research prototype."
 [[dependencies.pokelab]]

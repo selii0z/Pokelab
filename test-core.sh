@@ -65,3 +65,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/chromato
 java -cp "$out" ChromaticMilestoneTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/{ChromaticMilestone,CrystallizationRules}.java tests/CrystallizationTest.java
 java -cp "$out" CrystallizationTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/energy/{BatteryTier,TransferBudget}.java tests/EngineeringTest.java
+java -cp "$out" EngineeringTest

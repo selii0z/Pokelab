@@ -340,5 +340,9 @@
   "pokelab.chromatic.claim_points": "XP / RP",
   "pokelab.chromatic.claim_essence": "Essence",
   "pokelab.chromatic.essence_space": "Free a main inventory slot first.",
-  "pokelab.chromatic.essence_received": "Chromatic essence received: %s."
+  "pokelab.chromatic.essence_received": "Chromatic essence received: %s.",
+  "block.pokelab.energy_battery_mk2": "Energy battery MK2",
+  "block.pokelab.energy_battery_mk3": "Energy battery MK3",
+  "block.pokelab.advanced_energy_cable": "Reinforced energy cable",
+  "pokelab.battery.transfer": "Transfer limit: %s FE/t (each direction)."
 }

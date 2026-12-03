@@ -5,61 +5,71 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import java.util.*;
 
-/** Passive cable routing. Only a source's server tick initiates transfers.
- * Cables store no FE, have no block entities and never load chunks.
- */
+/** Passive routing, bounded to 128 loaded cables per source. Low-rate paths share a source-local allowance. */
 public final class EnergyNetwork {
-    public static final int MAX_CABLES=128;
+    public static final int MAX_CABLES=128,BASIC_RATE=160;
     private static final Direction[] DIRECTIONS=Direction.values();
     private EnergyNetwork(){}
     private record Port(BlockPos pos,Direction side){}
-    private static boolean cable(Level level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.CABLE.get());}
+    private static boolean cable(Level level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).getBlock() instanceof CableBlock;}
+    private static boolean advanced(Level level,BlockPos pos){return level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.ADVANCED_CABLE.get());}
     public static int push(Level level,BlockPos origin,Direction[] outputs,LabEnergyStorage source,int max,boolean allowBatteries){
         if(level.isClientSide)return 0;
         int available=source.extractEnergy(max,true);
         if(available<=0)return 0;
         List<BlockPos> seeds=new ArrayList<>(6);
-        Set<Port> endpoints=new LinkedHashSet<>();
+        Map<Port,Boolean> endpoints=new LinkedHashMap<>();
         for(Direction dir:outputs){
             BlockPos neighbor=origin.relative(dir);
             if(!level.hasChunkAt(neighbor))continue;
             if(cable(level,neighbor))seeds.add(neighbor);
-            else endpoints.add(new Port(neighbor,dir.getOpposite()));
+            else endpoints.put(new Port(neighbor,dir.getOpposite()),true);
         }
         var cables=BoundedNetwork.visit(seeds,p->{
             List<BlockPos> adjacent=new ArrayList<>(6);
             for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(!n.equals(origin)&&cable(level,n))adjacent.add(n);}
             return adjacent;
         },MAX_CABLES);
+        Set<BlockPos> visited=new HashSet<>(cables);
+        // Find paths that are entirely reinforced, using only the already bounded set.
+        Set<BlockPos> fast=available<=BASIC_RATE?Set.of():new HashSet<>(BoundedNetwork.visit(
+            seeds.stream().filter(p->visited.contains(p)&&advanced(level,p)).toList(),
+            p->{List<BlockPos> adjacent=new ArrayList<>(6);
+                for(Direction dir:DIRECTIONS){BlockPos n=p.relative(dir);if(visited.contains(n)&&advanced(level,n))adjacent.add(n);}
+                return adjacent;
+            },MAX_CABLES));
         for(BlockPos p:cables)for(Direction dir:DIRECTIONS){
             BlockPos n=p.relative(dir);
-            if(!n.equals(origin)&&level.hasChunkAt(n)&&!cable(level,n))endpoints.add(new Port(n,dir.getOpposite()));
+            if(!n.equals(origin)&&level.hasChunkAt(n)&&!cable(level,n))endpoints.merge(new Port(n,dir.getOpposite()),fast.contains(p),(a,b)->a||b);
         }
         List<Port> consumers=new ArrayList<>(),batteries=new ArrayList<>();
-        for(Port port:endpoints){
+        for(Port port:endpoints.keySet()){
             if(port.pos.equals(origin))continue;
-            if(level.getBlockState(port.pos).is(LabContent.BATTERY.get())){
-                if(allowBatteries)batteries.add(port);
-            }else if(level.getBlockEntity(port.pos)!=null)consumers.add(port);
+            var be=level.getBlockEntity(port.pos);
+            if(be instanceof BatteryEntity){if(allowBatteries)batteries.add(port);}
+            else if(be!=null)consumers.add(port);
         }
-        // Rotate the start position each tick; prioritize machines over buffer batteries.
+        // Prefer fast routes for each endpoint, keeping the previous consumer-before-buffer priority.
         Set<BlockPos> served=new HashSet<>();
-        int remaining=send(level,source,available,consumers,served);
-        if(remaining>0&&allowBatteries)remaining=send(level,source,remaining,batteries,served);
+        TransferBudget basic=new TransferBudget(BASIC_RATE);
+        int remaining=send(level,source,available,consumers,endpoints,true,basic,served);
+        if(remaining>0)remaining=send(level,source,remaining,consumers,endpoints,false,basic,served);
+        if(remaining>0&&allowBatteries)remaining=send(level,source,remaining,batteries,endpoints,true,basic,served);
+        if(remaining>0&&allowBatteries)remaining=send(level,source,remaining,batteries,endpoints,false,basic,served);
         return available-remaining;
     }
-    private static int send(Level level,LabEnergyStorage source,int remaining,List<Port> ports,Set<BlockPos> served){
+    private static int send(Level level,LabEnergyStorage source,int remaining,List<Port> ports,Map<Port,Boolean> paths,boolean fast,TransferBudget basic,Set<BlockPos> served){
         if(ports.isEmpty())return remaining;
-        int start=(int)Math.floorMod(level.getGameTime(),(long)ports.size());
+        long tick=level.getGameTime();int start=(int)Math.floorMod(tick,(long)ports.size());
         for(int i=0;i<ports.size()&&remaining>0;i++){
             Port port=ports.get((start+i)%ports.size());
-            if(served.contains(port.pos)||!level.hasChunkAt(port.pos))continue;
+            if(paths.get(port)!=fast||served.contains(port.pos)||!level.hasChunkAt(port.pos))continue;
             var target=level.getCapability(Capabilities.EnergyStorage.BLOCK,port.pos,port.side);
             if(target==null||!target.canReceive())continue;
-            int offered=source.extractEnergy(remaining,true);
+            int offered=source.extractEnergy(fast?remaining:basic.offer(tick,remaining),true);
             if(offered<=0)break;
             int accepted=Math.max(0,Math.min(offered,target.receiveEnergy(offered,false)));
-            if(accepted>0){source.extractEnergy(accepted,false);remaining-=accepted;served.add(port.pos);}
+            if(accepted>0){source.extractEnergy(accepted,false);remaining-=accepted;served.add(port.pos);if(!fast)basic.spend(tick,accepted);}
         }
         return remaining;
     }

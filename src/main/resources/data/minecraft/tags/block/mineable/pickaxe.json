@@ -25,6 +25,9 @@
     "pokelab:dna_extractor",
     "pokelab:genetic_station",
     "pokelab:chromatic_spectrometer",
-    "pokelab:chromatic_crystallizer"
+    "pokelab:chromatic_crystallizer",
+    "pokelab:energy_battery_mk2",
+    "pokelab:energy_battery_mk3",
+    "pokelab:advanced_energy_cable"
   ]
 }

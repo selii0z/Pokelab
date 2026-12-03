@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pokelab:block/energy_battery_mk2"
+    },
+    "facing=east": {
+      "model": "pokelab:block/energy_battery_mk2",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pokelab:block/energy_battery_mk2",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pokelab:block/energy_battery_mk2",
+      "y": 270
+    }
+  }
+}

@@ -340,5 +340,9 @@
   "pokelab.chromatic.claim_points": "XP / PR",
   "pokelab.chromatic.claim_essence": "Essence",
   "pokelab.chromatic.essence_space": "Libérez une case d'inventaire d'abord.",
-  "pokelab.chromatic.essence_received": "Essence chromatique reçue : %s."
+  "pokelab.chromatic.essence_received": "Essence chromatique reçue : %s.",
+  "block.pokelab.energy_battery_mk2": "Batterie énergétique MK2",
+  "block.pokelab.energy_battery_mk3": "Batterie énergétique MK3",
+  "block.pokelab.advanced_energy_cable": "Câble énergétique renforcé",
+  "pokelab.battery.transfer": "Débit maximal : %s FE/t (entrée et sortie)."
 }
