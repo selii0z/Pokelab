@@ -25,11 +25,15 @@ public final class RadarBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
         return level.isClientSide?null:createTickerHelper(type,LabContent.RADAR_ENTITY.get(),RadarEntity::tick);
     }
-    public static boolean allowed(ServerPlayer player){return player.getAbilities().instabuild||ResearchData.get(player.serverLevel().getServer()).read(player.getUUID()).unlocked().contains(Technology.RADAR_I);}
+    public static RadarTier tier(BlockState state){
+        return state.is(LabContent.RADAR_3.get())?RadarTier.MK3:state.is(LabContent.RADAR_2.get())?RadarTier.MK2:RadarTier.MK1;
+    }
+    public static Technology technology(RadarTier tier){return switch(tier){case MK1->Technology.RADAR_I;case MK2->Technology.RADAR_II;case MK3->Technology.RADAR_III;};}
+    public static boolean allowed(ServerPlayer player,RadarTier tier){return player.getAbilities().instabuild||ResearchData.get(player.serverLevel().getServer()).read(player.getUUID()).unlocked().contains(technology(tier));}
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(player instanceof ServerPlayer server&&level.getBlockEntity(pos) instanceof RadarEntity radar){
-            if(allowed(server))server.openMenu(radar);
-            else server.sendSystemMessage(Component.translatable("pokelab.radar.locked"));
+            if(allowed(server,radar.tier()))server.openMenu(radar);
+            else server.sendSystemMessage(Component.translatable("pokelab.radar.locked_tier",technology(radar.tier()).name()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

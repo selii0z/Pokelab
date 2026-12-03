@@ -7,8 +7,8 @@ public final class RadarMath {
     private RadarMath(){}
     public static int speciesCode(String id){return Math.max(0,SPECIES.indexOf(id));}
     public static String species(int code){return code>=1&&code<SPECIES.size()?SPECIES.get(code):"";}
-    public static boolean within(long dx,long dz){return Math.abs((double)dx)<=RANGE&&Math.abs((double)dz)<=RANGE&&(double)dx*dx+(double)dz*dz<=(double)RANGE*RANGE;}
-    public static int quantize(long offset){return (int)Math.max(-RANGE,Math.min(RANGE,Math.round(offset/(double)GRID)*GRID));}
+    public static boolean within(long dx,long dz){return RadarTier.MK1.within(dx,dz);}
+    public static int quantize(long offset){return RadarTier.MK1.quantize(offset);}
     public static int seconds(long ticks){return (int)Math.min(32767,Math.ceil(Math.max(0L,ticks)/20.0));}
     public static int band(long dx,long dz){return (int)Math.min(RANGE,Math.floor(Math.hypot(dx,dz)/128)*128);}
 }

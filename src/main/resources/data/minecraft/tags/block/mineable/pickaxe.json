@@ -12,6 +12,8 @@
     "pokelab:incubator_mk3",
     "pokelab:cryostorage",
     "pokelab:radar_mk1",
-    "pokelab:embryo_analyzer"
+    "pokelab:embryo_analyzer",
+    "pokelab:radar_mk2",
+    "pokelab:radar_mk3"
   ]
 }

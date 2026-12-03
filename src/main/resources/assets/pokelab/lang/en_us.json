@@ -103,5 +103,11 @@
   "pokelab.privacy.result.not_egg": "Hold a recognized Cobbreeding egg in your main hand.",
   "pokelab.privacy.result.plaintext": "Warning: this egg contains a plaintext properties component.",
   "pokelab.privacy.result.encrypted_field_only": "Encrypted-data field present, no plaintext properties field detected. Ciphertext validity not tested.",
-  "pokelab.privacy.result.unknown": "Unknown or unsupported egg data format."
+  "pokelab.privacy.result.unknown": "Unknown or unsupported egg data format.",
+  "block.pokelab.radar_mk2": "Radar MK-II",
+  "block.pokelab.radar_mk3": "Radar MK-III",
+  "pokelab.radar.locked_tier": "Unlock %s first.",
+  "pokelab.radar.enable": "Enable",
+  "pokelab.radar.disable": "Disable",
+  "pokelab.radar.disabled": "Standby"
 }

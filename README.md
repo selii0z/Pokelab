@@ -1,4 +1,4 @@
-# PokéLab 0.3.5-alpha — confidentialité des œufs
+# PokéLab 0.3.6-alpha — radars avancés
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -94,3 +94,9 @@ Build 15 : compilation CI réussie. Build 16 : à confirmer.
 - Vérification serveur de la configuration de chiffrement chargée au démarrage (avertissement si désactivé ou inconnu), commandes OP2 /pokelab eggprivacy status et /pokelab eggprivacy inspect. Inspecte uniquement la présence des composants en clair/chiffrés, pas leur contenu ni l'intégrité cryptographique. Pas d'audit automatique de tous les inventaires.
 - Guide docs/EGG_PRIVACY.md : sauvegarde, activation manuelle de eggEncryptionEnabled, contrôle des œufs anciens et nouveaux, désactivation des extensions d'infobulles si présentes. Aucun changement automatique de configuration, clé ou œuf. Aucune autre machine modifiée.
 - Tests Java purs de classification. CI et tests Minecraft à confirmer.
+
+## Build 17 — Radars MK-II et MK-III
+Build 16 : CI réussie. Build 17 : CI à confirmer.
+- MK-I conservé : 512 blocs, 5 FE/t, 20 000 FE, RADAR_I. MK-II : 2 048 blocs, 15 FE/t, 60 000 FE, RADAR_II. MK-III : 8 192 blocs, 40 FE/t, 120 000 FE, RADAR_III. Réception 80/160/320 FE par appel ; coût payé toutes les 20 ticks. Même quantification des offsets de 32 blocs et bandes de distance de 128 blocs. Précision visuelle dépend de l'échelle de l'écran. Nouveaux blocs, recettes de progression, modèles distincts, menus par tier et FR/EN.
+- Le serveur détermine le tier par le bloc, vérifie la recherche correspondante à l'ouverture et pendant l'utilisation, et synchronise la charge en deux mots de 16 bits. L'identifiant de block entity MK-I et la clé NBT energy restent identiques. Les anciens radars restent activés par défaut. Bouton Activer/Désactiver (tous tiers), état sauvegardé, consommation nulle et données effacées en veille. L'indicateur physique peut attendre le prochain tick de rafraîchissement.
+- La détection lit toujours l'unique essaim enregistré dans l'Overworld. Aucun chargement de chunks ni parcours d'entités ; la portée n'étend pas les apparitions naturelles. Pas de relais, d'antenne externe, de carte terrain ou de multi-signaux dans ce build. Les paramètres et textures sont provisoires. Tests Java de portée, quantification et synchronisation. Tests en jeu requis (énergie, recherches, limites, sauvegarde, veille, menus et compatibilité). Autres machines inchangées.

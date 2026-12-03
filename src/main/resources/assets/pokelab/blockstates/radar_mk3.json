@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/radar_mk3"
+    },
+    "active=true": {
+      "model": "pokelab:block/radar_mk3_active"
+    }
+  }
+}

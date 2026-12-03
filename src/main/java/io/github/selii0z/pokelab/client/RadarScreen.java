@@ -1,6 +1,7 @@
 package io.github.selii0z.pokelab.client;
 import io.github.selii0z.pokelab.ecology.*;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,14 +9,23 @@ import net.minecraft.Util;
 
 public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     private static final int CX=87,CY=104,R=65;
+    private Button toggle;
     public RadarScreen(RadarMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=308;imageHeight=200;}
-    @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+    @Override protected void init(){
+        super.init();toggle=addRenderableWidget(Button.builder(Component.translatable("pokelab.radar.disable"),b->{
+            if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);
+        }).bounds(leftPos+180,topPos+174,109,20).build());
+    }
+    @Override public void render(GuiGraphics g,int mx,int my,float dt){
+        if(toggle!=null)toggle.setMessage(Component.translatable(menu.enabled()?"pokelab.radar.disable":"pokelab.radar.enable"));
+        super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+    }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos,cx=x+CX,cy=y+CY;
         g.fill(x,y,x+imageWidth,y+imageHeight,0xff293a43);
         g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,0xff101f24);
         g.fill(x+10,y+24,x+164,y+184,0xff0a2820);
-        g.fill(x+171,y+24,x+298,y+184,0xff20363b);
+        g.fill(x+171,y+24,x+298,y+196,0xff20363b);
         for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff326d50);
         line(g,cx-R,cy,cx+R,cy,0xff326d50);line(g,cx,cy-R,cx,cy+R,0xff326d50);
         if(menu.status()!=0){
@@ -25,7 +35,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
                 line(g,cx,cy,cx+(int)Math.round(R*Math.cos(a)),cy+(int)Math.round(R*Math.sin(a)),(alpha<<24)|0x60ef9a);
             }
             if(menu.status()==2){
-                double px=menu.dx()*R/(double)RadarMath.RANGE,pz=menu.dz()*R/(double)RadarMath.RANGE;
+                double px=menu.dx()*R/(double)menu.tier().range,pz=menu.dz()*R/(double)menu.tier().range;
                 double length=Math.hypot(px,pz);
                 if(length>R){px*=R/length;pz*=R/length;}
                 int bx=cx+(int)Math.round(px),bz=cy+(int)Math.round(pz);
@@ -36,7 +46,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         }
         g.fill(cx-1,cy-1,cx+2,cy+2,0xffb3f4dc);
         g.fill(x+180,y+162,x+289,y+169,0xff14262a);
-        int width=109*menu.energy()/RadarMath.CAPACITY;
+        int width=109*menu.energy()/menu.tier().capacity;
         if(width>0)g.fill(x+180,y+162,x+180+width,y+169,0xffdcb44f);
     }
     private static void ring(GuiGraphics g,int cx,int cy,int r,int color){
@@ -53,14 +63,15 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         g.drawCenteredString(font,Component.literal("N"),CX,27,0xff84bb9e);
         g.drawCenteredString(font,Component.literal("S"),CX,174,0xff84bb9e);
         label(g,Component.literal("W"),13,CY-4,0xff84bb9e);label(g,Component.literal("E"),154,CY-4,0xff84bb9e);
-        label(g,Component.translatable("pokelab.radar.range",RadarMath.RANGE),180,32,0xffa9d8c6);
-        label(g,Component.translatable(menu.status()==0?"pokelab.radar.off":menu.status()==2?"pokelab.radar.signal":"pokelab.radar.clear"),180,49,menu.status()==2?0xffffd66b:0xffa9d8c6);
+        label(g,Component.translatable("pokelab.radar.range",menu.tier().range),180,32,0xffa9d8c6);
+        label(g,Component.literal(menu.tier().cost/20+" FE/t"),180,113,0xffa9d8c6);
+        label(g,Component.translatable(!menu.enabled()?"pokelab.radar.disabled":menu.status()==0?"pokelab.radar.off":menu.status()==2?"pokelab.radar.signal":"pokelab.radar.clear"),180,49,menu.status()==2?0xffffd66b:0xffa9d8c6);
         if(menu.status()==2){
             label(g,Component.translatable("cobblemon.species."+menu.species()+".name"),180,67,0xffe7f2ef);
-            label(g,Component.translatable("pokelab.radar.distance",menu.band(),Math.min(RadarMath.RANGE,menu.band()+128)),180,83,0xffa9d8c6);
+            label(g,Component.translatable("pokelab.radar.distance",menu.band(),menu.tier().bandEnd(menu.band())),180,83,0xffa9d8c6);
             label(g,Component.translatable("pokelab.radar.time",menu.seconds()),180,99,0xffa9d8c6);
         }
         if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,126,0xffa9d8c6);
-        label(g,Component.literal(menu.energy()+" / "+RadarMath.CAPACITY+" FE"),180,148,0xffdcb44f);
+        label(g,Component.literal(menu.energy()+" / "+menu.tier().capacity+" FE"),180,148,0xffdcb44f);
     }
 }

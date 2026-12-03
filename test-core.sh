@@ -19,9 +19,11 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/incubati
 java -cp "$out" EmbryoTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/SwarmRules.java tests/SwarmTest.java
 java -cp "$out" SwarmTest
-javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/RadarMath.java tests/RadarTest.java
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/{RadarMath,RadarTier}.java tests/RadarTest.java
 java -cp "$out" RadarTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/embryo/AnalysisRules.java tests/AnalysisTest.java
 java -cp "$out" AnalysisTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/embryo/EggPrivacyRules.java tests/EggPrivacyTest.java
 java -cp "$out" EggPrivacyTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/RadarTier.java tests/RadarTierTest.java
+java -cp "$out" RadarTierTest

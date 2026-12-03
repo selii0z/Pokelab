@@ -4,16 +4,28 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 public final class RadarMenu extends AbstractContainerMenu {
-    public static final int FIELDS=8;
+    public static final int FIELDS=10;
     private final ContainerData data;
     private final ContainerLevelAccess access;
-    public RadarMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainerData(FIELDS),ContainerLevelAccess.NULL);}
-    public RadarMenu(int id,Inventory inventory,ContainerData data,ContainerLevelAccess access){
-        super(LabContent.RADAR_MENU.get(),id);checkContainerDataCount(data,FIELDS);this.data=data;this.access=access;addDataSlots(data);
+    private final RadarTier tier;
+    private final RadarEntity radar;
+    private final Player viewer;
+    public RadarMenu(int id,Inventory inventory){this(id,inventory,RadarTier.MK1);}
+    public RadarMenu(int id,Inventory inventory,RadarTier tier){this(id,inventory,tier,new SimpleContainerData(FIELDS),ContainerLevelAccess.NULL,null);}
+    private static MenuType<RadarMenu> type(RadarTier tier){return switch(tier){
+        case MK1->LabContent.RADAR_MENU.get();case MK2->LabContent.RADAR_2_MENU.get();case MK3->LabContent.RADAR_3_MENU.get();
+    };}
+    private Block block(){return switch(tier){
+        case MK1->LabContent.RADAR.get();case MK2->LabContent.RADAR_2.get();case MK3->LabContent.RADAR_3.get();
+    };}
+    public RadarMenu(int id,Inventory inventory,RadarTier tier,ContainerData data,ContainerLevelAccess access,RadarEntity radar){
+        super(type(tier),id);checkContainerDataCount(data,FIELDS);this.data=data;this.access=access;this.tier=tier;this.radar=radar;viewer=inventory.player;addDataSlots(data);
     }
-    public int energy(){return Math.max(0,Math.min(RadarMath.CAPACITY,data.get(0)));}
+    public RadarTier tier(){return tier;}
+    public int energy(){return Math.max(0,Math.min(tier.capacity,RadarTier.joinWords(data.get(0),data.get(8))));}
     public int status(){return data.get(1);}
     public String species(){return RadarMath.species(data.get(2));}
     public int dx(){return data.get(3);}
@@ -21,8 +33,13 @@ public final class RadarMenu extends AbstractContainerMenu {
     public int seconds(){return Math.max(0,data.get(5));}
     public int band(){return Math.max(0,data.get(6));}
     public int weather(){return data.get(7);}
+    public boolean enabled(){return data.get(9)!=0;}
     @Override public boolean stillValid(Player player){
-        return stillValid(access,player,LabContent.RADAR.get())&&(!(player instanceof ServerPlayer server)||RadarBlock.allowed(server));
+        return stillValid(access,player,block())&&(!(player instanceof ServerPlayer server)||RadarBlock.allowed(server,tier));
+    }
+    @Override public boolean clickMenuButton(Player player,int id){
+        if(id!=0||radar==null||viewer!=player||!(player instanceof ServerPlayer)||!stillValid(player))return false;
+        return access.evaluate((level,pos)->level.getBlockEntity(pos)==radar&&radar.toggle(),false);
     }
     @Override public ItemStack quickMoveStack(Player player,int index){return ItemStack.EMPTY;}
 }

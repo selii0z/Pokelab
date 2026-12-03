@@ -103,5 +103,11 @@
   "pokelab.privacy.result.not_egg": "Tenez un œuf Cobbreeding reconnu en main principale.",
   "pokelab.privacy.result.plaintext": "Attention : cet œuf possède un composant de propriétés non chiffrées.",
   "pokelab.privacy.result.encrypted_field_only": "Champ chiffré présent, aucun composant de propriétés en clair détecté. Validité du chiffrement non testée.",
-  "pokelab.privacy.result.unknown": "Format de données inconnu ou non pris en charge."
+  "pokelab.privacy.result.unknown": "Format de données inconnu ou non pris en charge.",
+  "block.pokelab.radar_mk2": "Radar MK-II",
+  "block.pokelab.radar_mk3": "Radar MK-III",
+  "pokelab.radar.locked_tier": "Débloquez d'abord %s.",
+  "pokelab.radar.enable": "Activer",
+  "pokelab.radar.disable": "Désactiver",
+  "pokelab.radar.disabled": "En veille"
 }
