@@ -76,6 +76,7 @@ public final class LabContent {
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.ecology.RadarMenu>> RADAR_2_MENU=MENUS.register("radar_mk2",()->new net.minecraft.world.inventory.MenuType<>((id,inventory)->new io.github.selii0z.pokelab.ecology.RadarMenu(id,inventory,io.github.selii0z.pokelab.ecology.RadarTier.MK2),net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.ecology.RadarMenu>> RADAR_3_MENU=MENUS.register("radar_mk3",()->new net.minecraft.world.inventory.MenuType<>((id,inventory)->new io.github.selii0z.pokelab.ecology.RadarMenu(id,inventory,io.github.selii0z.pokelab.ecology.RadarTier.MK3),net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.embryo.AnalyzerMenu>> ANALYZER_MENU=MENUS.register("embryo_analyzer",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.embryo.AnalyzerMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.research.JournalMenu>> JOURNAL_MENU=MENUS.register("research_journal",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.research.JournalMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     private static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"pokelab");
     static {
         TABS.register("scientific",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.pokelab")).icon(()->new ItemStack(SCANNER.get())).displayItems((params,out)->{
@@ -102,12 +103,12 @@ public final class LabContent {
         var pokemon=target.getPokemon();
         String id=pokemon.getSpecies().getResourceIdentifier().toString();
         var research=ResearchData.get(player.serverLevel().getServer());
-        boolean first=research.observe(player.getUUID(),id);
+        boolean first=research.observe(player.getUUID(),id,pokemon.getLevel(),player.serverLevel().getServer().overworld().getGameTime());
         player.sendSystemMessage(Component.translatable("pokelab.scan.result",id,pokemon.getLevel(),first?Component.translatable("pokelab.scan.new"):Component.translatable("pokelab.scan.known")));
     }
     public static void openTablet(PlayerInteractEvent.RightClickItem event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(TABLET.get()))return;
-        if(event.getEntity() instanceof ServerPlayer player)showProfile(player);
+        if(event.getEntity() instanceof ServerPlayer player)io.github.selii0z.pokelab.research.JournalMenu.open(player,net.minecraft.world.inventory.ContainerLevelAccess.NULL,true);
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
     }
     public static void openStation(PlayerInteractEvent.RightClickBlock event){
@@ -115,12 +116,8 @@ public final class LabContent {
         var state=event.getLevel().getBlockState(event.getPos());
         if(!state.is(BENCH.get())&&!state.is(TERMINAL.get()))return;
         if(event.getEntity() instanceof ServerPlayer player){
-            showProfile(player);
-            if(state.is(TERMINAL.get())){
-                var profile=ResearchData.get(player.serverLevel().getServer()).read(player.getUUID());
-                for(Technology t:Technology.values())if(!profile.unlocked().contains(t)&&profile.unlocked().containsAll(t.prerequisites))
-                    player.sendSystemMessage(Component.translatable("pokelab.research.line",t.name(),t.cost,t.minXp,Component.translatable("pokelab.locked")));
-            }
+            if(state.is(TERMINAL.get()))io.github.selii0z.pokelab.research.JournalMenu.open(player,net.minecraft.world.inventory.ContainerLevelAccess.create(event.getLevel(),event.getPos()),false);
+            else showProfile(player);
         }
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
     }

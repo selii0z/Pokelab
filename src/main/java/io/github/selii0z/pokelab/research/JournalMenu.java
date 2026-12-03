@@ -1,0 +1,84 @@
+package io.github.selii0z.pokelab.research;
+import io.github.selii0z.pokelab.LabContent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import java.util.*;
+
+public final class JournalMenu extends AbstractContainerMenu {
+    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS);
+    private final Player viewer;
+    private final ServerPlayer server;
+    private final ContainerLevelAccess access;
+    private final boolean portable;
+    private int page,tab;
+    private long refreshed=Long.MIN_VALUE;
+    public JournalMenu(int id,Inventory inventory){this(id,inventory,null,ContainerLevelAccess.NULL,true);}
+    private JournalMenu(int id,Inventory inventory,ServerPlayer server,ContainerLevelAccess access,boolean portable){
+        super(LabContent.JOURNAL_MENU.get(),id);viewer=inventory.player;this.server=server;this.access=access;this.portable=portable;addDataSlots(data);
+        if(server!=null)refresh();
+    }
+    public static void open(ServerPlayer player,ContainerLevelAccess access,boolean portable){
+        player.openMenu(new SimpleMenuProvider((id,inventory,p)->new JournalMenu(id,inventory,player,access,portable),Component.translatable("pokelab.journal.title")));
+    }
+    private void put32(int index,int value){data.set(index,JournalRules.low(value));data.set(index+1,JournalRules.high(value));}
+    private int get32(int index){return JournalRules.join(data.get(index),data.get(index+1));}
+    private void refresh(){
+        var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
+        List<String> species=tab==0?research.observedSpecies(id):List.of();
+        int count=tab==0?species.size():Technology.values().length;
+        page=JournalRules.page(page,count);
+        data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));
+        for(int row=0;row<JournalRules.ROWS;row++){
+            int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
+            for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(index>=count)continue;
+            String name;
+            if(tab==0){
+                name=JournalRules.bounded(species.get(index));Observation o=research.observation(id,species.get(index));
+                put32(offset+JournalRules.TEXT,o.count());data.set(offset+JournalRules.TEXT+2,o.minimum());data.set(offset+JournalRules.TEXT+3,o.maximum());
+                data.set(offset+JournalRules.TEXT+4,o.count()==0?0:1);
+            }else{
+                Technology t=Technology.values()[index];name=t.name();
+                data.set(offset+JournalRules.TEXT+4,profile.unlocked().contains(t)?2:profile.unlocked().containsAll(t.prerequisites)&&profile.xp()>=t.minXp&&profile.points()>=t.cost?3:4);
+            }
+            for(int j=0;j<name.length();j++)data.set(offset+j,name.charAt(j));
+        }
+        refreshed=server.serverLevel().getGameTime();
+    }
+    @Override public void broadcastChanges(){
+        if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-refreshed>=20)refresh();
+        super.broadcastChanges();
+    }
+    @Override public boolean clickMenuButton(Player player,int id){
+        if(server==null||player!=viewer||!stillValid(player))return false;
+        switch(id){case 0->page=Math.max(0,page-1);case 1->page=Math.min(JournalRules.pages(count())-1,page+1);case 2->{tab=0;page=0;}case 3->{tab=1;page=0;}default->{return false;}}
+        refresh();return true;
+    }
+    public int tab(){return data.get(0);}
+    public int page(){return Math.max(0,get32(1));}
+    public int count(){return Math.max(0,get32(3));}
+    public int level(){return data.get(5);}
+    public int xp(){return get32(6);}
+    public int points(){return get32(8);}
+    public int known(){return Integer.bitCount(get32(10));}
+    private int offset(int row){return JournalRules.HEADER+row*JournalRules.STRIDE;}
+    public String name(int row){
+        StringBuilder s=new StringBuilder();int offset=offset(row);for(int i=0;i<JournalRules.TEXT;i++){int c=data.get(offset+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();
+    }
+    public int scans(int row){return get32(offset(row)+JournalRules.TEXT);}
+    public int min(int row){return data.get(offset(row)+JournalRules.TEXT+2);}
+    public int max(int row){return data.get(offset(row)+JournalRules.TEXT+3);}
+    public int state(int row){return data.get(offset(row)+JournalRules.TEXT+4);}
+    @Override public boolean stillValid(Player player){
+        if(server==null)return true;
+        if(player!=viewer||!player.isAlive())return false;
+        if(portable)return player.getMainHandItem().is(LabContent.TABLET.get());
+        return access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.TERMINAL.get())&&player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
+    }
+    @Override public ItemStack quickMoveStack(Player player,int index){return ItemStack.EMPTY;}
+}

@@ -8,6 +8,15 @@ public final class ResearchData extends SavedData {
     private static final Factory<ResearchData> FACTORY=new Factory<>(ResearchData::new, ResearchData::load);
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
+    private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    public List<String> observedSpecies(UUID id){return discoveries.getOrDefault(id,Set.of()).stream().sorted().toList();}
+    public Observation observation(UUID id,String species){return journal.getOrDefault(id,Map.of()).getOrDefault(species,Observation.unknown());}
+    public boolean observe(UUID id,String species,int level,long tick){
+        boolean first=observe(id,species);
+        var entries=journal.computeIfAbsent(id,k->new HashMap<>());
+        entries.put(species,entries.getOrDefault(species,Observation.unknown()).record(level,tick));
+        setDirty();return first;
+    }
     public int observedCount(UUID id){return discoveries.getOrDefault(id,Set.of()).size();}
     public boolean observe(UUID id,String species){
         if(!discoveries.computeIfAbsent(id,k->new HashSet<>()).add(species)) return false;
@@ -34,6 +43,12 @@ public final class ResearchData extends SavedData {
             Set<String> species=new HashSet<>();
             for(int i=0;i<observed.size();i++) species.add(observed.getString(i));
             data.discoveries.put(id,species);
+            var history=entry.getCompound("journal");Map<String,Observation> records=new HashMap<>();
+            for(String s:history.getAllKeys())if(species.contains(s)){
+                var t=history.getCompound(s);var o=Observation.restore(t.getInt("count"),t.getInt("min"),t.getInt("max"),t.getLong("first"),t.getLong("last"));
+                if(o.count()>0)records.put(s,o);
+            }
+            data.journal.put(id,records);
         }return data;
     }
     @Override public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){
@@ -44,7 +59,13 @@ public final class ResearchData extends SavedData {
             entry.put("unlocked",flags);
             var observed=new net.minecraft.nbt.ListTag();
             discoveries.getOrDefault(id,Set.of()).stream().sorted().forEach(s->observed.add(net.minecraft.nbt.StringTag.valueOf(s)));
-            entry.put("observed",observed);players.put(id.toString(),entry);
-        });root.putInt("schema",1);root.put("players",players);return root;
+            entry.put("observed",observed);
+            CompoundTag history=new CompoundTag();
+            journal.getOrDefault(id,Map.of()).forEach((species,o)->{
+                if(o.count()==0)return;
+                CompoundTag t=new CompoundTag();t.putInt("count",o.count());t.putInt("min",o.minimum());t.putInt("max",o.maximum());t.putLong("first",o.first());t.putLong("last",o.last());history.put(species,t);
+            });
+            entry.put("journal",history);players.put(id.toString(),entry);
+        });root.putInt("schema",2);root.put("players",players);return root;
     }
 }
