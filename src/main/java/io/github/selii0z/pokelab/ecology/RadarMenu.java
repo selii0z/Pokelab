@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class RadarMenu extends AbstractContainerMenu {
-    public static final int FIELDS=10;
+    public static final int BASE=6,STRIDE=6,FIELDS=BASE+STRIDE*SwarmRules.MAX_ACTIVE;
     private final ContainerData data;
     private final ContainerLevelAccess access;
     private final RadarTier tier;
@@ -25,15 +25,18 @@ public final class RadarMenu extends AbstractContainerMenu {
         super(type(tier),id);checkContainerDataCount(data,FIELDS);this.data=data;this.access=access;this.tier=tier;this.radar=radar;viewer=inventory.player;addDataSlots(data);
     }
     public RadarTier tier(){return tier;}
-    public int energy(){return Math.max(0,Math.min(tier.capacity,RadarTier.joinWords(data.get(0),data.get(8))));}
-    public int status(){return data.get(1);}
-    public String species(){return RadarMath.species(data.get(2));}
-    public int dx(){return data.get(3);}
-    public int dz(){return data.get(4);}
-    public int seconds(){return Math.max(0,data.get(5));}
-    public int band(){return Math.max(0,data.get(6));}
-    public int weather(){return data.get(7);}
-    public boolean enabled(){return data.get(9)!=0;}
+    public int energy(){return Math.max(0,Math.min(tier.capacity,RadarTier.joinWords(data.get(0),data.get(1))));}
+    public int status(){return data.get(2);}
+    public int weather(){return data.get(3);}
+    public boolean enabled(){return data.get(4)!=0;}
+    public int count(){return Math.max(0,Math.min(SwarmRules.MAX_ACTIVE,data.get(5)));}
+    private int value(int i,int field){return i>=0&&i<count()?data.get(BASE+i*STRIDE+field):0;}
+    public int id(int i){return value(i,0);}
+    public String species(int i){return RadarMath.species(value(i,1));}
+    public int dx(int i){return value(i,2);}
+    public int dz(int i){return value(i,3);}
+    public int seconds(int i){return Math.max(0,value(i,4));}
+    public int band(int i){return Math.max(0,value(i,5));}
     @Override public boolean stillValid(Player player){
         return stillValid(access,player,block())&&(!(player instanceof ServerPlayer server)||RadarBlock.allowed(server,tier));
     }

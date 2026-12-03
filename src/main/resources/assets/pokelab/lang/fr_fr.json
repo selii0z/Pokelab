@@ -58,7 +58,7 @@
   "pokelab.swarm.none": "Aucun essaim détecté dans un rayon de 512 blocs.",
   "pokelab.swarm.locked": "Débloquez d'abord Écologie (ECOLOGY).",
   "pokelab.swarm.status": "Essaim : %s | Env. %s–%s blocs | %s s restantes",
-  "pokelab.swarm.start_failed": "Aucun terrain chargé adapté ou essaim déjà actif. Utilisez le mode survie dans le monde principal.",
+  "pokelab.swarm.start_failed": "Terrain chargé inadapté ou limite d'essaims atteinte. Utilisez le mode survie dans le monde principal.",
   "pokelab.swarm.auto_on": "Essaims automatiques activés.",
   "pokelab.swarm.auto_off": "Essaims automatiques désactivés ; l'événement en cours continue.",
   "block.pokelab.radar_mk1": "Radar MK-I",
@@ -109,5 +109,7 @@
   "pokelab.radar.locked_tier": "Débloquez d'abord %s.",
   "pokelab.radar.enable": "Activer",
   "pokelab.radar.disable": "Désactiver",
-  "pokelab.radar.disabled": "En veille"
+  "pokelab.radar.disabled": "En veille",
+  "pokelab.radar.signals": "Signaux : %s",
+  "pokelab.radar.next": "Signal suivant"
 }

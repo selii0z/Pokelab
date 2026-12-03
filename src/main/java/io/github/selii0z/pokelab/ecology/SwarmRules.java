@@ -3,7 +3,10 @@ import java.util.List;
 /** First curated terrestrial outbreak pool. Not a replacement for Cobblemon's spawn tables. */
 public final class SwarmRules {
     public static final int DURATION=12000, INTERVAL=24000, RETRY=1200, WAVE_INTERVAL=400, BUDGET=24, WAVE_SIZE=3, RADIUS=32;
+    public static final int MAX_ACTIVE=4, MIN_SEPARATION=192, START_INTERVAL=3600, MAX_ID=32767;
     private SwarmRules(){}
+    public static int nextId(int id){return id>=1&&id<MAX_ID?id+1:1;}
+    public static boolean separated(int x,int z,int cx,int cz){return !within(x,z,cx,cz,MIN_SEPARATION-1);}
     public static List<String> species(String biome,boolean raining,boolean night){
         return switch(biome){
             case "minecraft:plains","minecraft:sunflower_plains","minecraft:meadow" -> night?List.of("hoothoot","sentret"):raining?List.of("wooper","mareep"):List.of("mareep","sentret","bunnelby");

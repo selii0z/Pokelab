@@ -58,7 +58,7 @@
   "pokelab.swarm.none": "No outbreak detected within 512 blocks.",
   "pokelab.swarm.locked": "Unlock ECOLOGY first.",
   "pokelab.swarm.status": "Outbreak: %s | Approx. %s–%s blocks | %s s remaining",
-  "pokelab.swarm.start_failed": "No suitable loaded terrain or an outbreak is already active. Use survival mode in the Overworld.",
+  "pokelab.swarm.start_failed": "No suitable loaded terrain or event limit reached. Use survival mode in the Overworld.",
   "pokelab.swarm.auto_on": "Automatic outbreaks enabled.",
   "pokelab.swarm.auto_off": "Automatic outbreaks disabled; existing event remains active.",
   "block.pokelab.radar_mk1": "Radar MK-I",
@@ -109,5 +109,7 @@
   "pokelab.radar.locked_tier": "Unlock %s first.",
   "pokelab.radar.enable": "Enable",
   "pokelab.radar.disable": "Disable",
-  "pokelab.radar.disabled": "Standby"
+  "pokelab.radar.disabled": "Standby",
+  "pokelab.radar.signals": "Signals: %s",
+  "pokelab.radar.next": "Next signal"
 }

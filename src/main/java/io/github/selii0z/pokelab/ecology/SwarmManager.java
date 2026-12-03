@@ -15,19 +15,18 @@ public final class SwarmManager {
     public static void tick(ServerTickEvent.Post event){
         ServerLevel level=event.getServer().overworld();
         long now=level.getGameTime();if(now%20!=0)return;
-        SwarmData data=SwarmData.get(level);var swarm=data.active();
-        if(swarm!=null){
+        SwarmData data=SwarmData.get(level);
+        for(var swarm:data.events()){
             if(SwarmRules.expired(now,swarm.end())){
-                data.stop(now);announce(level,"pokelab.swarm.ended");return;
+                data.expire(swarm.id());announce(level,"pokelab.swarm.ended");continue;
             }
             if(now>=swarm.nextWave()&&SwarmRules.waveLimit(swarm.spawned())>0&&nearPlayer(level,swarm.center(),96)){
                 int spawned=0;
                 for(int i=0;i<SwarmRules.waveLimit(swarm.spawned());i++)if(spawn(level,swarm))spawned++;
-                data.wave(now,spawned);
+                data.wave(swarm.id(),now,spawned);
             }
-            return;
         }
-        if(!data.automatic())return;
+        if(!data.automatic()||data.full())return;
         if(data.nextEvent()==0){data.schedule(now+SwarmRules.INTERVAL);return;}
         if(now<data.nextEvent())return;
         List<ServerPlayer> players=new ArrayList<>(level.players());
@@ -38,17 +37,17 @@ public final class SwarmManager {
     public static String biome(ServerLevel level,BlockPos pos){return level.getBiome(pos).unwrapKey().map(k->k.location().toString()).orElse("");}
     private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative();}
     public static boolean startNear(ServerLevel level,ServerPlayer player,SwarmData data){
-        if(data.active()!=null||player.serverLevel()!=level||!eligible(player))return false;
+        if(data.full()||player.serverLevel()!=level||!eligible(player))return false;
         long day=Math.floorMod(level.getDayTime(),24000L);
         for(int attempt=0;attempt<12;attempt++){
             int dx=level.random.nextInt(129)-64,dz=level.random.nextInt(129)-64;
             int distance=dx*dx+dz*dz;if(distance<24*24||distance>64*64)continue;
             BlockPos center=surface(level,player.blockPosition().offset(dx,0,dz));
-            if(center==null)continue;
+            if(center==null||!data.separated(center))continue;
             String biome=biome(level,center);var pool=SwarmRules.species(biome,level.isRaining(),day>=13000&&day<23000);
             if(pool.isEmpty())continue;
             String species=pool.get(level.random.nextInt(pool.size()));
-            data.start(species,biome,center,level.getGameTime());announce(level,"pokelab.swarm.started");return true;
+            if(data.start(species,biome,center,level.getGameTime())){announce(level,"pokelab.swarm.started");return true;}
         }
         return false;
     }

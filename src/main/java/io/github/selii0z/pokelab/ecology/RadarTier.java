@@ -11,7 +11,7 @@ public enum RadarTier {
     public boolean within(long dx,long dz){
         return Math.abs((double)dx)<=range&&Math.abs((double)dz)<=range&&(double)dx*dx+(double)dz*dz<=(double)range*range;
     }
-    public int quantize(long offset){return (int)Math.max(-range,Math.min(range,Math.round(offset/(double)grid)*grid));}
+    public int quantize(long offset){long bounded=Math.max(-range,Math.min((long)range,offset));return (int)(Math.round(bounded/(double)grid)*grid);}
     public int band(long dx,long dz){return (int)Math.min(range-distanceBand,Math.floor(Math.hypot(dx,dz)/distanceBand)*distanceBand);}
     public int bandEnd(int start){return Math.min(range,Math.max(0,start)+distanceBand);}
     public static int lowWord(int value){return value&65535;}
