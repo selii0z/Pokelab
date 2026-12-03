@@ -11,6 +11,12 @@ public final class ResearchProfile {
         // Reconstruct only technologies whose prerequisites were also saved.
         for(Technology t:Technology.values()) if(known.contains(t) && unlocked.containsAll(t.prerequisites)) unlocked.add(t);
     }
+    /** Salvage numeric balances without awarding new research or resetting claim history. */
+    public static ResearchProfile restore(long xp,long points,Collection<Technology> known){
+        long safeXp=Math.max(0,Math.min(MAX,xp));
+        long safePoints=Math.max(0,Math.min(safeXp,points));
+        return new ResearchProfile(safeXp,safePoints,known);
+    }
     public long xp(){return xp;}
     public long points(){return points;}
     public Set<Technology> unlocked(){return Set.copyOf(unlocked);}

@@ -159,11 +159,12 @@ public final class LabContent {
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
         if(!(event.getEntity() instanceof ServerPlayer player))return;
-        if(player.distanceToSqr(target)>25 || !player.hasLineOfSight(target) || player.getCooldowns().isOnCooldown(SCANNER.get()))return;
+        if(player.isSpectator()||!player.isAlive()||!target.isAlive()||player.distanceToSqr(target)>25 || !player.hasLineOfSight(target) || player.getCooldowns().isOnCooldown(SCANNER.get()))return;
         player.getCooldowns().addCooldown(SCANNER.get(),20);
         var pokemon=target.getPokemon();
         String id=pokemon.getSpecies().getResourceIdentifier().toString();
         var research=ResearchData.get(player.serverLevel().getServer());
+        if(!io.github.selii0z.pokelab.research.DiscoveryRules.valid(id)||pokemon.getLevel()<1||pokemon.getLevel()>100)return;
         boolean first=research.observe(player.getUUID(),id,pokemon.getLevel(),player.serverLevel().getServer().overworld().getGameTime());
         research.recordSpecimen(player.getUUID(),id,pokemon.getUuid(),player.getUUID().equals(pokemon.getOwnerUUID()));
         var form=pokemon.getForm();

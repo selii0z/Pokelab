@@ -111,3 +111,7 @@ python3 tests/test_scientific_sounds.py
 
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/{machine/ProcessingCycle,machine/CycleRecovery,energy/EnergyBuffer,paleontology/CleaningRules,paleontology/FossilRules,biochemistry/PurificationRules,genetics/ExtractionRules,chromatology/CrystallizationRules}.java tests/ProductionRecoveryTest.java
 java -cp "$out" ProductionRecoveryTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{Technology,ResearchProfile,DiscoveryRules,JournalRules,Mission,MissionProgress}.java tests/SurvivalProgressionTest.java
+java -cp "$out" SurvivalProgressionTest
+python3 tests/test_starter_recipes.py

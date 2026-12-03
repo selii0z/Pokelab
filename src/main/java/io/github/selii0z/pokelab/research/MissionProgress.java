@@ -14,13 +14,15 @@ public final class MissionProgress {
     }
     public void observe(String species,long today){
         advance(today);
-        if(daily.size()<Mission.DAILY.target)daily.add(species);
-        if(weekly.size()<Mission.WEEKLY.target)weekly.add(species);
+        if(species==null||species.isBlank())return;
+        if(today==day&&daily.size()<Mission.DAILY.target)daily.add(species);
+        if(weekOf(today)==week&&weekly.size()<Mission.WEEKLY.target)weekly.add(species);
     }
     public int progress(Mission m,int discoveries){return Math.min(m.target,m==Mission.DAILY?daily.size():m==Mission.WEEKLY?weekly.size():Math.max(0,discoveries));}
     public boolean claimed(Mission m){return (claimed&(1<<m.ordinal()))!=0;}
     public boolean claim(Mission m,int discoveries,long today,ResearchProfile p){
         advance(today);
+        if((m==Mission.DAILY&&today!=day)||(m==Mission.WEEKLY&&weekOf(today)!=week))return false;
         if(claimed(m)||progress(m,discoveries)<m.target||p.xp()>=ResearchProfile.MAX)return false;
         p.award(m.reward);claimed|=1<<m.ordinal();return true;
     }

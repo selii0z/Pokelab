@@ -105,6 +105,7 @@ public final class ResearchData extends SavedData {
     public List<String> observedSpecies(UUID id){return discoveries.getOrDefault(id,Set.of()).stream().sorted().toList();}
     public Observation observation(UUID id,String species){return journal.getOrDefault(id,Map.of()).getOrDefault(species,Observation.unknown());}
     public boolean observe(UUID id,String species,int level,long tick){
+        if(!DiscoveryRules.valid(species)||level<1||level>100||tick<0)return false;
         boolean first=observe(id,species);
         missions(id).observe(species,today());
         var entries=journal.computeIfAbsent(id,k->new HashMap<>());
@@ -113,8 +114,8 @@ public final class ResearchData extends SavedData {
     }
     public int observedCount(UUID id){return discoveries.getOrDefault(id,Set.of()).size();}
     public boolean observe(UUID id,String species){
-        if(!discoveries.computeIfAbsent(id,k->new HashSet<>()).add(species)) return false;
-        award(id,25); return true;
+        if(!DiscoveryRules.valid(species)||!DiscoveryRules.record(discoveries.computeIfAbsent(id,k->new HashSet<>()),species)) return false;
+        award(id,DiscoveryRules.REWARD); return true;
     }
     public static ResearchData get(MinecraftServer server){
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY,"pokelab_research");
@@ -132,7 +133,7 @@ public final class ResearchData extends SavedData {
             CompoundTag entry=players.getCompound(key);EnumSet<Technology> known=EnumSet.noneOf(Technology.class);
             CompoundTag flags=entry.getCompound("unlocked");
             for(Technology t:Technology.values())if(flags.getBoolean(t.name()))known.add(t);
-            data.profiles.put(id,new ResearchProfile(entry.getLong("xp"),entry.getLong("points"),known));
+            data.profiles.put(id,ResearchProfile.restore(entry.getLong("xp"),entry.getLong("points"),known));
             var observed=entry.getList("observed",net.minecraft.nbt.Tag.TAG_STRING);
             Set<String> species=new HashSet<>();
             for(int i=0;i<observed.size();i++) species.add(observed.getString(i));
