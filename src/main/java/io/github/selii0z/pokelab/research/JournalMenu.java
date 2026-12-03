@@ -17,7 +17,7 @@ public final class JournalMenu extends AbstractContainerMenu {
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
-    private int page,tab,result,observationPage,chromaticPage;
+    private int page,tab=LabApplication.HOME_TAB,result,observationPage,chromaticPage;
     private String chromaticSpecies="";
     private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
     private Technology selected=Technology.FOUNDATIONS;
@@ -28,7 +28,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         if(server!=null)refresh();
     }
     public static void open(ServerPlayer player,ContainerLevelAccess access,boolean portable){
-        player.openMenu(new SimpleMenuProvider((id,inventory,p)->new JournalMenu(id,inventory,player,access,portable),Component.translatable("pokelab.journal.title")));
+        player.openMenu(new SimpleMenuProvider((id,inventory,p)->new JournalMenu(id,inventory,player,access,portable),Component.translatable("pokelab.os.title")));
     }
     private void put32(int index,int value){data.set(index,JournalRules.low(value));data.set(index+1,JournalRules.high(value));}
     private int get32(int index){return JournalRules.join(data.get(index),data.get(index+1));}
@@ -48,6 +48,10 @@ public final class JournalMenu extends AbstractContainerMenu {
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
         for(int i=JournalRules.VARIANT;i<JournalRules.FIELDS;i++)data.set(i,0);
+        if(tab==LabApplication.HOME_TAB){
+            put32(JournalRules.STUDY+1,research.completedStudies(id));put32(JournalRules.STUDY+3,research.observedCount(id));
+            put32(JournalRules.FOSSIL,research.fossilDiscoveries(id).size());put32(JournalRules.FOSSIL+2,research.chromatic(id).speciesCount());
+        }
         // Reuse catalogue-only fields; no additional menu data packets.
         if(chromatic!=null){
             put32(JournalRules.FOSSIL,chromatic.speciesCount());put32(JournalRules.FOSSIL+2,chromatic.formCount());
@@ -156,6 +160,17 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
+        if(id==LabApplication.HOME_BUTTON){tab=LabApplication.HOME_TAB;page=0;result=0;refresh();return true;}
+        if(id>=LabApplication.FIRST&&id<=LabApplication.LAST){
+            if(tab!=LabApplication.HOME_TAB)return false;
+            LabApplication app=LabApplication.fromButton(id);
+            var profile=ResearchData.get(server.serverLevel().getServer()).read(server.getUUID());
+            if(app==null||!app.available(JournalRules.technologyMask(profile)))return false;
+            tab=app.tab;page=app.page();result=0;
+            if(app.branch!=null)selected=app.branch.nodes.get(0);
+            refresh();return true;
+        }
+        if(tab==LabApplication.HOME_TAB)return false;
         int maximum=tab==0||tab==5||tab==7||tab==9?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
         switch(id){
             case 0->{page=Math.max(0,page-1);result=0;}
@@ -273,7 +288,7 @@ public final class JournalMenu extends AbstractContainerMenu {
     public int state(int row){return data.get(offset(row)+JournalRules.TEXT+4);}
     @Override public boolean stillValid(Player player){
         if(server==null)return true;
-        if(player!=viewer||!player.isAlive())return false;
+        if(player!=viewer||!player.isAlive()||player.isSpectator())return false;
         if(portable)return player.getMainHandItem().is(LabContent.TABLET.get());
         return access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.TERMINAL.get())&&player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
     }
