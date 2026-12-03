@@ -1,0 +1,32 @@
+package io.github.selii0z.pokelab.security;
+import java.util.*;
+import net.minecraft.nbt.*;
+import net.minecraft.world.entity.player.Player;
+public final class MachineAccess {
+    private UUID owner;
+    private boolean shared,external;
+    private final Set<UUID> trusted=new LinkedHashSet<>();
+    public UUID owner(){return owner;}
+    public boolean shared(){return owner==null||shared;}
+    public boolean external(){return owner==null||external;}
+    public Set<UUID> trusted(){return Set.copyOf(trusted);}
+    public boolean manages(Player p){return p.hasPermissions(2)||p.getUUID().equals(owner);}
+    public boolean configures(Player p){return owner==null||manages(p)||trusted.contains(p.getUUID());}
+    public boolean accesses(Player p){return shared()||configures(p);}
+    public boolean canBreak(Player p){return owner==null||manages(p);}
+    public boolean assign(UUID id){if(owner!=null||id==null)return false;owner=id;shared=false;external=false;trusted.clear();return true;}
+    public void setShared(boolean v){shared=v;}
+    public void setExternal(boolean v){external=v;}
+    public boolean trust(UUID id){return owner!=null&&id!=null&&!owner.equals(id)&&trusted.size()<32&&trusted.add(id);}
+    public boolean revoke(UUID id){return trusted.remove(id);}
+    public void save(CompoundTag root){
+        var tag=new CompoundTag();if(owner!=null)tag.putUUID("owner",owner);
+        tag.putBoolean("shared",shared);tag.putBoolean("external",external);
+        var list=new ListTag();for(UUID id:trusted)list.add(StringTag.valueOf(id.toString()));tag.put("trusted",list);root.put("machineAccess",tag);
+    }
+    public void load(CompoundTag root){
+        var tag=root.getCompound("machineAccess");owner=tag.hasUUID("owner")?tag.getUUID("owner"):null;
+        shared=tag.getBoolean("shared");external=tag.getBoolean("external");trusted.clear();
+        var list=tag.getList("trusted",Tag.TAG_STRING);for(int i=0;i<Math.min(32,list.size());i++)try{trust(UUID.fromString(list.getString(i)));}catch(IllegalArgumentException ignored){}
+    }
+}

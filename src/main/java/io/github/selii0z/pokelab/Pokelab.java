@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @Mod("pokelab")
 public final class Pokelab {
-    public Pokelab(net.neoforged.bus.api.IEventBus modBus){ LabContent.register(modBus); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.ecology.radio.RadioLinker::interact); NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,io.github.selii0z.pokelab.embryo.EggPrivacy::tooltip); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.embryo.EggPrivacy::serverStarted); NeoForge.EVENT_BUS.addListener(this::registerCommands); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.ecology.SwarmManager::tick); NeoForge.EVENT_BUS.addListener(LabContent::scan); NeoForge.EVENT_BUS.addListener(LabContent::openTablet); NeoForge.EVENT_BUS.addListener(LabContent::openStation); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.energy.GeneratorBlock::fuel); }
+    public Pokelab(net.neoforged.bus.api.IEventBus modBus){ LabContent.register(modBus); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.security.MachineSecurity::breakBlock); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.ecology.radio.RadioLinker::interact); NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,io.github.selii0z.pokelab.embryo.EggPrivacy::tooltip); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.embryo.EggPrivacy::serverStarted); NeoForge.EVENT_BUS.addListener(this::registerCommands); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.ecology.SwarmManager::tick); NeoForge.EVENT_BUS.addListener(LabContent::scan); NeoForge.EVENT_BUS.addListener(LabContent::openTablet); NeoForge.EVENT_BUS.addListener(LabContent::openStation); NeoForge.EVENT_BUS.addListener(io.github.selii0z.pokelab.energy.GeneratorBlock::fuel); }
     private void registerCommands(RegisterCommandsEvent event){
         var root=Commands.literal("pokelab");
         root.then(Commands.literal("profile").executes(c->{
@@ -36,6 +36,7 @@ public final class Pokelab {
         root.then(io.github.selii0z.pokelab.ecology.SwarmCommands.create());
         root.then(io.github.selii0z.pokelab.embryo.EggPrivacy.command());
         root.then(io.github.selii0z.pokelab.genetics.GeneticCommands.create());
+        root.then(io.github.selii0z.pokelab.security.MachineSecurity.command());
         event.getDispatcher().register(root);
     }
 }

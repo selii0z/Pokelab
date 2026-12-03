@@ -45,9 +45,10 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
         };
     }
     private boolean canConfigure(net.minecraft.server.level.ServerPlayer p){
-        return io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
+        return machine instanceof SynthesizerEntity be&&be.security().configures(p)&&io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
     }
     @Override public void broadcastChanges(){
+        if(!viewer.level().isClientSide&&!stillValid(viewer))return;
         if(machine instanceof SynthesizerEntity be&&viewer instanceof net.minecraft.server.level.ServerPlayer p){
             config.set(0,be.automatic()?1:0);config.set(1,canConfigure(p)?1:0);config.set(2,be.faceMask());config.set(3,be.redstoneMode());config.set(4,be.signalPermits()?1:0);
         }
@@ -69,7 +70,12 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
     public int progress(){return Math.max(0,Math.min(ProcessingCycle.DURATION,progress.get()));}
     @Override public boolean stillValid(Player player){return machine.stillValid(player);}
     @Override public void removed(Player player){super.removed(player);machine.stopOpen(player);}
+    @Override public void clicked(int slot,int button,net.minecraft.world.inventory.ClickType type,Player p){
+        if(!p.level().isClientSide&&(!stillValid(p)||p.isSpectator()))return;
+        super.clicked(slot,button,type,p);
+    }
     @Override public ItemStack quickMoveStack(Player player,int index){
+        if(!player.level().isClientSide&&(!stillValid(player)||player.isSpectator()))return ItemStack.EMPTY;
         if(index<0||index>=slots.size())return ItemStack.EMPTY;
         Slot slot=slots.get(index);
         if(!slot.hasItem()||!slot.mayPickup(player))return ItemStack.EMPTY;

@@ -25,10 +25,13 @@ public final class SynthesizerBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
         return level.isClientSide?null:createTickerHelper(type,LabContent.SYNTHESIZER_ENTITY.get(),SynthesizerEntity::tick);
     }
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,net.minecraft.world.item.ItemStack stack){
+        super.setPlacedBy(level,pos,state,placer,stack);io.github.selii0z.pokelab.security.MachineSecurity.placed(level,pos,placer);
+    }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof SynthesizerEntity machine){
             // Opening always remains possible, so a previously loaded machine can be emptied.
-            server.openMenu(machine);
+            io.github.selii0z.pokelab.security.MachineSecurity.open(server,machine);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.machine;
 import io.github.selii0z.pokelab.LabContent;
+import io.github.selii0z.pokelab.security.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Slots 0–2 are the ingredient positions, slot 8 is the output. Other slots are buffer storage. */
-public final class SynthesizerEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
+public final class SynthesizerEntity extends BlockEntity implements WorldlyContainer,MenuProvider,SecuredMachine {
+    private final MachineAccess security=new MachineAccess();
+    @Override public MachineAccess security(){return security;}
     private final NonNullList<ItemStack> items=NonNullList.withSize(9,ItemStack.EMPTY);
     public static final int ENERGY_CAPACITY=20000, ENERGY_PER_TICK=20;
     private final io.github.selii0z.pokelab.energy.LabEnergyStorage energy=new io.github.selii0z.pokelab.energy.LabEnergyStorage(ENERGY_CAPACITY,80,0,this::setChanged);
@@ -31,14 +34,14 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
     private boolean automationLive(){return level!=null&&!level.isClientSide&&!isRemoved()&&level.hasChunkAt(worldPosition)&&level.getBlockEntity(worldPosition)==this;}
     public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return side==null?null:new io.github.selii0z.pokelab.automation.AutomationPort(this,this,side,8);}
     @Override public int[] getSlotsForFace(Direction side){
-        if(!automatic||side==null)return new int[0];
+        if(!automatic||side==null||!security.external())return new int[0];
         return switch(configuration.role(side.ordinal())){case 1->new int[]{0,1,2};case 2->new int[]{8};default->new int[0];};
     }
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
-        return side!=null&&automationLive()&&automatic&&progress==0&&configuration.role(side.ordinal())==1&&slot>=0&&slot<3&&canPlaceItem(slot,stack);
+        return side!=null&&security.external()&&automationLive()&&automatic&&progress==0&&configuration.role(side.ordinal())==1&&slot>=0&&slot<3&&canPlaceItem(slot,stack);
     }
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
-        return side!=null&&automationLive()&&automatic&&configuration.role(side.ordinal())==2&&slot==8;
+        return side!=null&&security.external()&&automationLive()&&automatic&&configuration.role(side.ordinal())==2&&slot==8;
     }
     public static void tick(Level level,BlockPos pos,BlockState state,SynthesizerEntity machine){
         if(level.isClientSide)return;
@@ -73,7 +76,7 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
     @Override public ItemStack removeItem(int slot,int amount){ItemStack result=ContainerHelper.removeItem(items,slot,amount);if(!result.isEmpty())setChanged();return result;}
     @Override public ItemStack removeItemNoUpdate(int slot){ItemStack result=ContainerHelper.takeItem(items,slot);if(!result.isEmpty())setChanged();return result;}
     @Override public void setItem(int slot,ItemStack stack){items.set(slot,stack);stack.limitSize(Math.min(getMaxStackSize(),stack.getMaxStackSize()));setChanged();}
-    @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
+    @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player)&&(player.level().isClientSide||security.accesses(player));}
     @Override public void clearContent(){items.clear();progress=0;setChanged();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.thermal_synthesizer");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new SynthesizerMenu(id,inventory,this,new DataSlot(){
@@ -84,9 +87,9 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
             @Override public void set(int value){/* server-owned FE */}
         });}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("progress",progress);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());
+        super.saveAdditional(tag,lookup);security.save(tag);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("progress",progress);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);progress=ProcessingCycle.restore(tag.getInt("progress"));energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):io.github.selii0z.pokelab.automation.AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));
+        super.loadAdditional(tag,lookup);security.load(tag);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);progress=ProcessingCycle.restore(tag.getInt("progress"));energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):io.github.selii0z.pokelab.automation.AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));
     }
 }

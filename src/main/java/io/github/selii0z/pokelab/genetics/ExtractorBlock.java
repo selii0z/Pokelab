@@ -24,8 +24,11 @@ public final class ExtractorBlock extends BaseEntityBlock {
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new ExtractorEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,LabContent.EXTRACTOR_ENTITY.get(),ExtractorEntity::tick);}
     public static boolean allowed(ServerPlayer player){var known=ResearchData.get(player.serverLevel().getServer()).read(player.getUUID()).unlocked();return known.contains(Technology.BIOCHEMISTRY)&&known.contains(Technology.GENETICS);}
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,net.minecraft.world.item.ItemStack stack){
+        super.setPlacedBy(level,pos,state,placer,stack);io.github.selii0z.pokelab.security.MachineSecurity.placed(level,pos,placer);
+    }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
-        if(player instanceof ServerPlayer server&&level.getBlockEntity(pos) instanceof ExtractorEntity station)server.openMenu(station);
+        if(player instanceof ServerPlayer server&&level.getBlockEntity(pos) instanceof ExtractorEntity station)io.github.selii0z.pokelab.security.MachineSecurity.open(server,station);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){

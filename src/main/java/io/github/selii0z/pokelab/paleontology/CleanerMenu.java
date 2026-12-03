@@ -19,13 +19,14 @@ public final class CleanerMenu extends AbstractContainerMenu {
         for(int c=0;c<9;c++)addSlot(new Slot(inv,c,8+c*18,182));
     }
     @Override public void broadcastChanges(){
+        if(!viewer.level().isClientSide&&!stillValid(viewer))return;
         if(machine!=null&&viewer instanceof ServerPlayer p){
             data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,CleanerBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);data.set(6,machine.faceMask());data.set(7,machine.redstoneMode());data.set(8,machine.signalPermits()?1:0);data.set(9,machine.recipeFilter());
         }
         super.broadcastChanges();
     }
     private boolean canConfigure(ServerPlayer p){
-        return CleanerBlock.allowed(p)&&io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
+        return machine!=null&&machine.security().configures(p)&&CleanerBlock.allowed(p)&&io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(machine==null||viewer!=p||!(p instanceof ServerPlayer server)||p.isSpectator()||!stillValid(p)||!CleanerBlock.allowed(server))return false;
@@ -48,7 +49,12 @@ public final class CleanerMenu extends AbstractContainerMenu {
     public boolean allowed(){return data.get(3)!=0;}
     public boolean ready(){return CleanerEntity.accepts(slots.get(0).getItem())&&!slots.get(1).hasItem();}
     @Override public boolean stillValid(Player p){return inventory.stillValid(p);}
+    @Override public void clicked(int slot,int button,net.minecraft.world.inventory.ClickType type,Player p){
+        if(!p.level().isClientSide&&(!stillValid(p)||p.isSpectator()))return;
+        super.clicked(slot,button,type,p);
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
+        if(!p.level().isClientSide&&(!stillValid(p)||p.isSpectator()))return ItemStack.EMPTY;
         if(index<0||index>=slots.size())return ItemStack.EMPTY;Slot slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(p))return ItemStack.EMPTY;
         ItemStack stack=slot.getItem(),copy=stack.copy();
         if(index<2){if(!moveItemStackTo(stack,2,slots.size(),true))return ItemStack.EMPTY;}

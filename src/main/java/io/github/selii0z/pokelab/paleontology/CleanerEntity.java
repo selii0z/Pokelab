@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.paleontology;
 import io.github.selii0z.pokelab.LabContent;
+import io.github.selii0z.pokelab.security.*;
 import io.github.selii0z.pokelab.automation.AutomationConfig;
 import io.github.selii0z.pokelab.energy.LabEnergyStorage;
 import net.minecraft.core.*;
@@ -16,7 +17,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
-public final class CleanerEntity extends BlockEntity implements WorldlyContainer,MenuProvider {
+public final class CleanerEntity extends BlockEntity implements WorldlyContainer,MenuProvider,SecuredMachine {
+    private final MachineAccess security=new MachineAccess();
+    @Override public MachineAccess security(){return security;}
     private final NonNullList<ItemStack> items=NonNullList.withSize(2,ItemStack.EMPTY);
     private final LabEnergyStorage energy=new LabEnergyStorage(CleaningRules.CAPACITY,80,0,this::setChanged);
     private int progress;
@@ -44,13 +47,13 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     private boolean automationLive(){return level!=null&&!level.isClientSide&&!isRemoved()&&level.hasChunkAt(worldPosition)&&level.getBlockEntity(worldPosition)==this;}
     public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return side==null?null:new io.github.selii0z.pokelab.automation.AutomationPort(this,this,side,1);}
     @Override public int[] getSlotsForFace(Direction side){
-        return side==null?new int[0]:configuration.slots(automatic,side.ordinal(),1);
+        return side==null||!security.external()?new int[0]:configuration.slots(automatic,side.ordinal(),1);
     }
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
-        return side!=null&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.INPUT&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,false,slot,1)&&canPlaceItem(slot,stack)&&filtered(slot,stack);
+        return side!=null&&security.external()&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.INPUT&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,false,slot,1)&&canPlaceItem(slot,stack)&&filtered(slot,stack);
     }
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
-        return side!=null&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.OUTPUT&&io.github.selii0z.pokelab.automation.AutomationRules.output(automatic,true,slot,1);
+        return side!=null&&security.external()&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.OUTPUT&&io.github.selii0z.pokelab.automation.AutomationRules.output(automatic,true,slot,1);
     }
     public LabEnergyStorage energy(){return energy;}
     public int progress(){return progress;}
@@ -100,10 +103,10 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     @Override public ItemStack removeItemNoUpdate(int i){ItemStack out=ContainerHelper.takeItem(items,i);if(!out.isEmpty()){if(i==0)reset();else setChanged();}return out;}
     @Override public void setItem(int i,ItemStack stack){if(i==0&&!ItemStack.matches(items.get(i),stack))reset();items.set(i,stack);stack.limitSize(Math.min(getMaxStackSize(),stack.getMaxStackSize()));setChanged();}
     @Override public boolean canPlaceItem(int i,ItemStack stack){return i==0&&accepts(stack);}
-    @Override public boolean stillValid(Player p){return Container.stillValidBlockEntity(this,p);}
+    @Override public boolean stillValid(Player p){return Container.stillValidBlockEntity(this,p)&&(p.level().isClientSide||security.accesses(p));}
     @Override public void clearContent(){items.clear();reset();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.sediment_cleaner");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new CleanerMenu(id,inv,this);}
-    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());tag.putInt("recipeFilter",recipeFilter);}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));recipeFilter=io.github.selii0z.pokelab.automation.RecipeFilter.restore(tag.getInt("recipeFilter"),2);reset();}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);security.save(tag);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());tag.putInt("recipeFilter",recipeFilter);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);security.load(tag);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));recipeFilter=io.github.selii0z.pokelab.automation.RecipeFilter.restore(tag.getInt("recipeFilter"),2);reset();}
 }
