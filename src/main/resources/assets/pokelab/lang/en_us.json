@@ -26,5 +26,12 @@
   "pokelab.synth.buffer": "Storage",
   "block.pokelab.thermal_generator": "Thermal generator",
   "pokelab.generator.status": "Generator: %s / %s FE | Fuel: %s ticks",
-  "pokelab.generator.busy": "Fuel already loaded."
+  "pokelab.generator.busy": "Fuel already loaded.",
+  "block.pokelab.energy_cable": "Energy cable",
+  "block.pokelab.energy_battery": "Energy battery",
+  "pokelab.battery.status": "Battery: %s / %s FE | Output: %s",
+  "pokelab.direction.north": "North",
+  "pokelab.direction.south": "South",
+  "pokelab.direction.east": "East",
+  "pokelab.direction.west": "West"
 }

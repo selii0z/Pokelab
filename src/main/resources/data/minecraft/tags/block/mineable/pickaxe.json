@@ -4,6 +4,8 @@
     "pokelab:scientific_bench",
     "pokelab:research_terminal",
     "pokelab:thermal_synthesizer",
-    "pokelab:thermal_generator"
+    "pokelab:thermal_generator",
+    "pokelab:energy_cable",
+    "pokelab:energy_battery"
   ]
 }

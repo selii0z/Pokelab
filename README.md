@@ -1,4 +1,4 @@
-# PokéLab 0.1.4-alpha — énergie FE
+# PokéLab 0.1.5-alpha — réseau énergétique
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -27,3 +27,12 @@ Java 21 et Gradle 8.12.1 : `gradle build`. GitHub Actions publie un artefact si 
 - Synthétiseur : 20 FE/t, 200 ticks soit 4 000 FE/catalyseur. Pause sur manque d'énergie, remise à zéro sur recette invalide ; stockage 20 000 FE ; affichage FE synchronisé. Les anciens blocs démarrent avec 0 FE.
 - Capacités FE NeoForge exposées (générateur extraction, synthétiseur réception). Compatibilité avec les autres mods énergétiques à tester. Pas encore de câbles ou batteries séparées. Pas de modification de version cible.
 - Test en jeu : produire un catalyseur, vider le générateur, reprendre après recharge, vérifier persistance, tester un consommateur FE externe. Les tests Java purs ne valident pas ces interactions.
+
+## Build 6 — Batteries et câbles
+Build 5 : compilation GitHub Actions réussie. Build 6 : compilation et tests en jeu à confirmer.
+- Batterie : 100 000 FE, entrée sur cinq faces, sortie sur la face avant (vers le joueur lors de la pose). Le panneau doré marque la sortie ; clic droit main vide affiche le stock et la direction. Les FE sont sauvegardés et perdus si le bloc est cassé. Limite de transfert par appel FE : 160 ; sortie automatique totale 160 FE/t.
+- Câble de cuivre : recette de 8 câbles, connexions 3D dans six directions, pas de stockage ni de block entity. Les connexions visuelles indiquent les blocs avec block entity, pas la présence effective d'un port FE.
+- Générateur et batterie parcourent au maximum 128 câbles chargés par source et par tick ; aucune création ni chargement forcé de chunks. Le réseau est recalculé pendant le transfert, pas de cache de topologie à ce stade. Pas de limite globale par câble ; le débit est limité par source. Les machines sont prioritaires, le surplus du générateur peut charger les batteries. Les batteries ne rechargent pas d'autres batteries PokéLab automatiquement ; les cycles de câbles ne multiplient pas l'énergie.
+- Interopérabilité : les sources PokéLab peuvent envoyer vers les block entities FE tierces ; les câbles n'exposent pas encore de capacité FE d'entrée pour les générateurs externes. Brancher un générateur tiers directement à une entrée de batterie ou au synthétiseur. Aucun test avec Mekanism effectué.
+- Pour charger puis distribuer : poser la batterie avec une entrée côté générateur/câbles, et la face dorée côté réseau des machines. Les réseaux d'entrée et de sortie peuvent être séparés.
+- Tests à effectuer : liaison directe, réseau en T, boucle, batterie vide/pleine, redémarrage, rupture de câble, limite de 128, déchargement de chunk, deux sources, intégration FE tierce et charge serveur. Aucun test Minecraft exécuté.
