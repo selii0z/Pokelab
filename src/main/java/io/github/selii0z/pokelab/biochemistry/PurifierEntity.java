@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class PurifierEntity extends BlockEntity implements WorldlyContainer,MenuProvider,SecuredMachine {
     private final MachineAccess security=new MachineAccess();
     @Override public MachineAccess security(){return security;}
+    @Override public boolean productionResearch(net.minecraft.server.level.ServerPlayer player){return PurifierBlock.allowed(player);}
     private final NonNullList<ItemStack> items=NonNullList.withSize(4,ItemStack.EMPTY),snapshot=NonNullList.withSize(3,ItemStack.EMPTY);
     private final LabEnergyStorage energy=new LabEnergyStorage(PurificationRules.CAPACITY,80,0,this::setChanged);
     private int progress;
@@ -53,6 +54,7 @@ public final class PurifierEntity extends BlockEntity implements WorldlyContaine
     private boolean unchanged(){for(int i=0;i<3;i++)if(!ItemStack.matches(items.get(i),snapshot.get(i)))return false;return true;}
     private void reset(){running=powered=false;progress=0;snapshot.clear();setChanged();}
     public boolean start(){
+        if(security.productionHeld())return false;
         if(running||!ready())return false;
         for(int i=0;i<3;i++)snapshot.set(i,items.get(i).copy());running=true;progress=0;setChanged();return true;
     }

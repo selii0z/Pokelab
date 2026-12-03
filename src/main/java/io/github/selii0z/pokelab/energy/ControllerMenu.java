@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public final class ControllerMenu extends AbstractContainerMenu{
-    private static final int BASE=18,TEXT=48,STRIDE=TEXT+9,HISTORY=BASE+MonitorMath.ROWS*STRIDE;
+    private static final int BASE=20,TEXT=48,STRIDE=TEXT+9,HISTORY=BASE+MonitorMath.ROWS*STRIDE;
     private final ContainerData data=new SimpleContainerData(HISTORY+MonitorHistory.LIMIT*4);
     private final MonitorHistory history=new MonitorHistory();
     private final Player viewer;private final ServerPlayer server;private final ContainerLevelAccess access;
@@ -18,6 +18,8 @@ public final class ControllerMenu extends AbstractContainerMenu{
     private long sampled=Long.MIN_VALUE;
     private int page,production=-1,consumption=-1,filter;
     private boolean historyView;
+    private LabEnergyStorage selected;
+    private final ControlTokens<LabEnergyStorage> tokens=new ControlTokens<>();
     public ControllerMenu(int id,Inventory inv){this(id,inv,null,ContainerLevelAccess.NULL);}
     public ControllerMenu(int id,Inventory inv,ServerPlayer server,ContainerLevelAccess access){
         super(LabContent.CONTROLLER_MENU.get(),id);viewer=inv.player;this.server=server;this.access=access;addDataSlots(data);
@@ -27,7 +29,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
     private int get32(int index){return (data.get(index)&65535)|((data.get(index+1)&65535)<<16);}
     private void sample(){
         access.execute((level,pos)->{
-            origin=pos;long now=level.getGameTime();var next=MonitorNetwork.read(level,pos);
+            origin=pos;long now=level.getGameTime();var next=MonitorNetwork.read(level,pos,server);
             production=consumption=-1;
             if(snapshot!=null&&now>sampled&&snapshot.machines().size()==next.machines().size()&&snapshot.limited()==next.limited()&&snapshot.unloaded()==next.unloaded()&&snapshot.cables()==next.cables()){
                 var old=new HashMap<BlockPos,MonitorNetwork.Machine>();for(var machine:snapshot.machines())old.put(machine.pos(),machine);
@@ -44,10 +46,16 @@ public final class ControllerMenu extends AbstractContainerMenu{
         });
     }
     private static long saturate(long a,long b){return a>Long.MAX_VALUE-b?Long.MAX_VALUE:a+b;}
+    private MonitorNetwork.Machine selectedMachine(){return snapshot==null||selected==null?null:snapshot.machines().stream().filter(m->m.source()==selected&&m.secure()!=null).findFirst().orElse(null);}
+    private boolean canOperate(MonitorNetwork.Machine m){return m!=null&&m.secure()!=null&&m.secure().security().configures(server)&&m.secure().productionResearch(server);}
+    private boolean canManage(MonitorNetwork.Machine m){return m!=null&&m.secure()!=null&&m.secure().security().owner()!=null&&m.secure().security().manages(server);}
     private void refresh(){
         if(snapshot==null)return;var machines=snapshot.machines();
         var visible=machines.stream().filter(machine->filter==0||filter==1&&machine.status()==MonitorNetwork.PAUSED||filter==2&&MonitorMath.low(machine.stored(),machine.capacity())).toList();
         page=Math.max(0,Math.min(MonitorMath.pages(visible.size())-1,page));
+        var detail=selectedMachine();if(detail==null)selected=null;
+        int permissions=0;if(detail!=null){var s=detail.secure().security();permissions=(canOperate(detail)?1:0)|(canManage(detail)?2:0)|(s.productionHeld()?4:0)|(s.shared()?8:0)|(s.external()?16:0);}
+        data.set(18,detail==null?0:1);data.set(19,permissions);
         int stored=0,capacity=0,active=0,paused=0,low=0;
         for(var machine:machines){stored+=machine.stored();capacity+=machine.capacity();if(machine.status()==MonitorNetwork.ACTIVE)active++;if(machine.status()==MonitorNetwork.PAUSED)paused++;if(MonitorMath.low(machine.stored(),machine.capacity()))low++;}
         data.set(0,page);data.set(1,machines.size());data.set(2,snapshot.cables());data.set(3,(snapshot.limited()?1:0)|(snapshot.unloaded()?2:0));put32(4,stored);put32(6,capacity);
@@ -60,23 +68,51 @@ public final class ControllerMenu extends AbstractContainerMenu{
         }
         for(int i=0;i<MonitorMath.ROWS;i++){
             int offset=BASE+i*STRIDE;for(int j=0;j<STRIDE;j++)data.set(offset+j,0);
-            int index=page*MonitorMath.ROWS+i;if(historyView||index>=visible.size())continue;var m=visible.get(index);
+            int index=page*MonitorMath.ROWS+i;if(historyView||detail!=null&&i!=0||detail==null&&index>=visible.size())continue;var m=detail!=null?detail:visible.get(index);
             for(int j=0;j<Math.min(TEXT,m.id().length());j++)data.set(offset+j,m.id().charAt(j));
             put32(offset+TEXT,m.stored());put32(offset+TEXT+2,m.capacity());data.set(offset+TEXT+4,m.status());
             data.set(offset+TEXT+5,m.pos().getX()-origin.getX());data.set(offset+TEXT+6,m.pos().getY()-origin.getY());data.set(offset+TEXT+7,m.pos().getZ()-origin.getZ());
+            data.set(offset+TEXT+8,m.secure()!=null?tokens.token(m.source()):0);
         }
     }
     @Override public void broadcastChanges(){if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-sampled>=MonitorMath.PERIOD)sample();super.broadcastChanges();}
     @Override public boolean clickMenuButton(Player p,int id){
         if(server==null||p!=viewer||!stillValid(p)||p.isSpectator())return false;
+        if(id>=ControlTokens.FIRST&&id<=ControlTokens.LAST){
+            if(historyView||selected!=null)return false;
+            var target=tokens.target(id);if(target==null)return false;
+            // Revalidate the live network and identity before selecting.
+            boolean ok=access.evaluate((level,pos)->MonitorNetwork.read(level,pos,server).machines().stream().anyMatch(x->x.source()==target&&x.secure()!=null),false);
+            if(!ok){sample();return false;}selected=target;sample();return true;
+        }
+        if(id>=5&&id<=10){
+            if(selected==null||historyView)return false;
+            boolean changed=access.evaluate((level,pos)->{
+                var target=MonitorNetwork.read(level,pos,server).machines().stream().filter(x->x.source()==selected&&x.secure()!=null).findFirst().orElse(null);
+                if(target==null)return false;
+                var be=level.getBlockEntity(target.pos());if(be!=target.secure())return false;
+                var s=target.secure().security();
+                if(id<=6){if(!canOperate(target))return false;s.setProductionHeld(id==5);}
+                else {if(!canManage(target))return false;if(id<=8)s.setShared(id==8);else s.setExternal(id==10);}
+                be.setChanged();return true;
+            },false);sample();return changed;
+        }
         switch(id){
-            case 0,1->{if(historyView)return false;page+=id==0?-1:1;}
-            case 2->{if(historyView)return false;filter=(filter+1)%3;page=0;}
-            case 3->{historyView=!historyView;}
+            case 4->{selected=null;}
+            case 0,1->{if(historyView||selected!=null)return false;page+=id==0?-1:1;}
+            case 2->{if(historyView||selected!=null)return false;filter=(filter+1)%3;page=0;}
+            case 3->{if(selected!=null)return false;historyView=!historyView;}
             default->{return false;}
         }
         refresh();return true;
     }
+    public boolean detailView(){return data.get(18)!=0;}
+    public boolean canOperate(){return (data.get(19)&1)!=0;}
+    public boolean canManage(){return (data.get(19)&2)!=0;}
+    public boolean held(){return (data.get(19)&4)!=0;}
+    public boolean shared(){return (data.get(19)&8)!=0;}
+    public boolean pipes(){return (data.get(19)&16)!=0;}
+    public int rowToken(int row){return data.get(offset(row)+TEXT+8);}
     public int page(){return data.get(0);}
     public int count(){return data.get(1);}
     public int visibleCount(){return data.get(15);}

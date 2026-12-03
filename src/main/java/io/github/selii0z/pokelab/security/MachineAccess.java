@@ -4,7 +4,9 @@ import net.minecraft.nbt.*;
 import net.minecraft.world.entity.player.Player;
 public final class MachineAccess {
     private UUID owner;
-    private boolean shared,external;
+    private boolean shared,external,productionHeld;
+    public boolean productionHeld(){return productionHeld;}
+    public void setProductionHeld(boolean value){productionHeld=value;}
     private final Set<UUID> trusted=new LinkedHashSet<>();
     public UUID owner(){return owner;}
     public boolean shared(){return owner==null||shared;}
@@ -21,12 +23,12 @@ public final class MachineAccess {
     public boolean revoke(UUID id){return trusted.remove(id);}
     public void save(CompoundTag root){
         var tag=new CompoundTag();if(owner!=null)tag.putUUID("owner",owner);
-        tag.putBoolean("shared",shared);tag.putBoolean("external",external);
+        tag.putBoolean("shared",shared);tag.putBoolean("external",external);tag.putBoolean("productionHeld",productionHeld);
         var list=new ListTag();for(UUID id:trusted)list.add(StringTag.valueOf(id.toString()));tag.put("trusted",list);root.put("machineAccess",tag);
     }
     public void load(CompoundTag root){
         var tag=root.getCompound("machineAccess");owner=tag.hasUUID("owner")?tag.getUUID("owner"):null;
-        shared=tag.getBoolean("shared");external=tag.getBoolean("external");trusted.clear();
+        shared=tag.getBoolean("shared");external=tag.getBoolean("external");productionHeld=tag.getBoolean("productionHeld");trusted.clear();
         var list=tag.getList("trusted",Tag.TAG_STRING);for(int i=0;i<Math.min(32,list.size());i++)try{trust(UUID.fromString(list.getString(i)));}catch(IllegalArgumentException ignored){}
     }
 }

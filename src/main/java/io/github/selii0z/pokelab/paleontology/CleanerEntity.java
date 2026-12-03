@@ -20,6 +20,7 @@ import java.util.*;
 public final class CleanerEntity extends BlockEntity implements WorldlyContainer,MenuProvider,SecuredMachine {
     private final MachineAccess security=new MachineAccess();
     @Override public MachineAccess security(){return security;}
+    @Override public boolean productionResearch(net.minecraft.server.level.ServerPlayer player){return CleanerBlock.allowed(player);}
     private final NonNullList<ItemStack> items=NonNullList.withSize(2,ItemStack.EMPTY);
     private final LabEnergyStorage energy=new LabEnergyStorage(CleaningRules.CAPACITY,80,0,this::setChanged);
     private int progress;
@@ -61,6 +62,7 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     private boolean ready(){return accepts(items.get(0))&&items.get(1).isEmpty();}
     private void reset(){running=powered=false;progress=0;snapshot=ItemStack.EMPTY;setChanged();}
     public boolean start(){
+        if(security.productionHeld())return false;
         if(running||!ready())return false;
         snapshot=items.get(0).copy();running=true;progress=0;setChanged();return true;
     }

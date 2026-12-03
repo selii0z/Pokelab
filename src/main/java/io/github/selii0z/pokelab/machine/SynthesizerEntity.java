@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class SynthesizerEntity extends BlockEntity implements WorldlyContainer,MenuProvider,SecuredMachine {
     private final MachineAccess security=new MachineAccess();
     @Override public MachineAccess security(){return security;}
+    @Override public boolean productionResearch(net.minecraft.server.level.ServerPlayer player){return true;}
     private final NonNullList<ItemStack> items=NonNullList.withSize(9,ItemStack.EMPTY);
     public static final int ENERGY_CAPACITY=20000, ENERGY_PER_TICK=20;
     private final io.github.selii0z.pokelab.energy.LabEnergyStorage energy=new io.github.selii0z.pokelab.energy.LabEnergyStorage(ENERGY_CAPACITY,80,0,this::setChanged);
@@ -46,7 +47,7 @@ public final class SynthesizerEntity extends BlockEntity implements WorldlyConta
     public static void tick(Level level,BlockPos pos,BlockState state,SynthesizerEntity machine){
         if(level.isClientSide)return;
         boolean ready=machine.canProcess();
-        boolean permitted=!machine.automatic||machine.progress>0||machine.signalPermits();
+        boolean permitted=machine.progress>0||!machine.security.productionHeld()&&(!machine.automatic||machine.signalPermits());
         int old=machine.progress;
         boolean powered=ready && permitted && machine.energy.consume(ENERGY_PER_TICK);
         if(!ready)machine.progress=0;

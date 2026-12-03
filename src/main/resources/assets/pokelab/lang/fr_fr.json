@@ -398,5 +398,21 @@
   "pokelab.automation.filter.crystallizer.0": "Toutes recettes",
   "pokelab.automation.filter.crystallizer.1": "Purification",
   "pokelab.automation.filter.crystallizer.2": "Cristallisation",
-  "pokelab.automation.filter.crystallizer.3": "Synthèse réactif"
+  "pokelab.automation.filter.crystallizer.3": "Synthèse réactif",
+  "pokelab.control.manage": "Gérer",
+  "pokelab.control.back": "Retour",
+  "pokelab.control.resume": "Autoriser les nouveaux cycles",
+  "pokelab.control.hold": "Arrêter après le cycle actuel",
+  "pokelab.control.make_private": "Rendre privée",
+  "pokelab.control.make_public": "Rendre publique",
+  "pokelab.control.pipes_off": "Bloquer les tuyaux",
+  "pokelab.control.pipes_on": "Autoriser les tuyaux",
+  "pokelab.control.held": "Nouveaux cycles interdits",
+  "pokelab.control.enabled": "Nouveaux cycles autorisés",
+  "pokelab.control.public": "Accès public",
+  "pokelab.control.private": "Accès privé",
+  "pokelab.control.pipes_enabled": "Tuyaux autorisés",
+  "pokelab.control.pipes_disabled": "Tuyaux bloqués",
+  "pokelab.control.finish_cycle": "Le cycle engagé se termine normalement.",
+  "pokelab.control.scope": "Machines reliées, chargées et autorisées uniquement."
 }
