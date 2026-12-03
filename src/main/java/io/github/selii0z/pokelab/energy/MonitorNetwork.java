@@ -47,7 +47,8 @@ public final class MonitorNetwork {
             if(viewer!=null&&secure!=null&&!secure.security().accesses(viewer))continue;
             var id=BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock());if(!id.getNamespace().equals("pokelab"))continue;
             var cap=be instanceof BatteryEntity battery?battery.telemetry():level.getCapability(Capabilities.EnergyStorage.BLOCK,pos,null);
-            if(!(cap instanceof LabEnergyStorage source))continue;
+            LabEnergyStorage source=cap instanceof LiveEnergyPort port?port.telemetry():cap instanceof LabEnergyStorage raw?raw:null;
+            if(source==null)continue;
             if(machines.size()>=MonitorMath.MACHINES){limited=true;break;}
             machines.add(new Machine(pos,id.getPath(),source,source.getEnergyStored(),source.getMaxEnergyStored(),status(be),source.generated(),source.consumed(),secure));
         }

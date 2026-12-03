@@ -193,7 +193,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         refreshed=server.serverLevel().getGameTime();
     }
     @Override public void broadcastChanges(){
-        if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-refreshed>=20)refresh();
+        if(server!=null){if(!stillValid(server))return;if(server.serverLevel().getGameTime()-refreshed>=20)refresh();}
         super.broadcastChanges();
     }
     @Override public boolean clickMenuButton(Player player,int id){
@@ -432,7 +432,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         if(server==null)return true;
         if(player!=viewer||!player.isAlive()||player.isSpectator())return false;
         if(portable)return player.getMainHandItem().is(LabContent.TABLET.get());
-        return access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.TERMINAL.get())&&player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
+        return access.evaluate((level,pos)->level==server.serverLevel()&&level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.TERMINAL.get())&&player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
     }
     @Override public ItemStack quickMoveStack(Player player,int index){return ItemStack.EMPTY;}
 }

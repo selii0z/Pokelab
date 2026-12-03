@@ -118,7 +118,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
             if(m.secure()!=null)writeName(offset+TEXT+9,m.secure().security().label());
         }
     }
-    @Override public void broadcastChanges(){if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-sampled>=MonitorMath.PERIOD)sample();super.broadcastChanges();}
+    @Override public void broadcastChanges(){if(server!=null){if(!stillValid(server))return;if(server.serverLevel().getGameTime()-sampled>=MonitorMath.PERIOD)sample();}super.broadcastChanges();}
     @Override public boolean clickMenuButton(Player p,int id){
         if(server==null||p!=viewer||!stillValid(p)||p.isSpectator())return false;
         if(id>=BulkPlan.FIRST&&id<=BulkPlan.LAST){
@@ -262,6 +262,6 @@ public final class ControllerMenu extends AbstractContainerMenu{
     public int dx(int row){return (short)data.get(offset(row)+TEXT+5);}
     public int dy(int row){return (short)data.get(offset(row)+TEXT+6);}
     public int dz(int row){return (short)data.get(offset(row)+TEXT+7);}
-    @Override public boolean stillValid(Player p){return server==null||p==viewer&&p.isAlive()&&!p.isSpectator()&&ControllerBlock.allowed(server,Technology.ENGINEERING)&&access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.CONTROLLER.get())&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);}
+    @Override public boolean stillValid(Player p){return server==null||p==viewer&&p.isAlive()&&!p.isSpectator()&&ControllerBlock.allowed(server,Technology.ENGINEERING)&&access.evaluate((level,pos)->level==server.serverLevel()&&level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.CONTROLLER.get())&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);}
     @Override public ItemStack quickMoveStack(Player p,int i){return ItemStack.EMPTY;}
 }

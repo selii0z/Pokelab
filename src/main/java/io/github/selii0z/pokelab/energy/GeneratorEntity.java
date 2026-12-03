@@ -12,6 +12,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 public final class GeneratorEntity extends BlockEntity {
     public static final int CAPACITY=20000, RATE=40, BURN_TICKS=800, OUTPUT=80;
     private final LabEnergyStorage energy=new LabEnergyStorage(CAPACITY,0,OUTPUT,this::setChanged);
+    private final TransferBudget outbound=new TransferBudget(OUTPUT);
+    private final LiveEnergyPort port=new LiveEnergyPort(this,energy,()->false,()->true,null,outbound);
+    public net.neoforged.neoforge.energy.IEnergyStorage port(){return port;}
     private int burn;
     public GeneratorEntity(BlockPos pos,BlockState state){super(LabContent.GENERATOR_ENTITY.get(),pos,state);}
     public LabEnergyStorage energy(){return energy;}
@@ -22,7 +25,9 @@ public final class GeneratorEntity extends BlockEntity {
         // Pause fuel consumption when the buffer is full. Generate only whole ticks.
         boolean active=machine.burn>0 && CAPACITY-machine.energy.getEnergyStored()>=RATE;
         if(active){if(machine.burn==BURN_TICKS)io.github.selii0z.pokelab.sound.LabSounds.start(level,pos,0.75f);machine.energy.generate(RATE);machine.burn--;machine.setChanged();if(machine.burn==0)io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,0.75f);}
-        EnergyNetwork.push(level,pos,Direction.values(),machine.energy,OUTPUT,true);
+        long now=level.getGameTime();
+        int moved=EnergyNetwork.push(level,pos,Direction.values(),machine.energy,machine.outbound.remaining(now),true);
+        machine.outbound.spend(now,moved);
         io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,active,io.github.selii0z.pokelab.sound.LabSounds.GENERATOR,0.85f);
         if(state.getValue(GeneratorBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(GeneratorBlock.ACTIVE,active),3);
     }

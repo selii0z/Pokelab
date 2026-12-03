@@ -16,7 +16,7 @@ public final class AutomationPort implements IItemHandler {
     }
     private boolean live(){
         var level=owner.getLevel();
-        return level!=null&&!level.isClientSide&&!owner.isRemoved()&&level.hasChunkAt(owner.getBlockPos())&&level.getBlockEntity(owner.getBlockPos())==owner;
+        return side!=null&&level!=null&&!level.isClientSide&&!owner.isRemoved()&&level.hasChunkAt(owner.getBlockPos())&&level.getBlockEntity(owner.getBlockPos())==owner;
     }
     // Slot numbering never changes when a cached capability's face is reconfigured.
     @Override public int getSlots(){return output+1;}
@@ -27,11 +27,11 @@ public final class AutomationPort implements IItemHandler {
     }
     @Override public int getSlotLimit(int slot){return actual(slot)<0?0:inventory.getMaxStackSize();}
     @Override public boolean isItemValid(int slot,ItemStack stack){
-        int i=actual(slot);return i>=0&&i!=output&&live()&&exposed(i)&&inventory.canPlaceItem(i,stack);
+        int i=actual(slot);return i>=0&&i!=output&&!stack.isEmpty()&&live()&&exposed(i)&&inventory.canPlaceItem(i,stack);
     }
     @Override public ItemStack insertItem(int slot,ItemStack stack,boolean simulate){
         int i=actual(slot);
-        if(i<0||stack.isEmpty()||!live()||!inventory.canPlaceItemThroughFace(i,stack,side))return stack;
+        if(i<0||i==output||stack.isEmpty()||!live()||!exposed(i)||!inventory.canPlaceItemThroughFace(i,stack,side))return stack;
         ItemStack old=inventory.getItem(i);
         int limit=Math.min(getSlotLimit(slot),stack.getMaxStackSize());
         int n=AutomationRules.accepted(old.getCount(),limit,stack.getCount(),old.isEmpty()||ItemStack.isSameItemSameComponents(old,stack));
@@ -41,7 +41,7 @@ public final class AutomationPort implements IItemHandler {
     }
     @Override public ItemStack extractItem(int slot,int amount,boolean simulate){
         int i=actual(slot);
-        if(i<0||amount<=0||!live())return ItemStack.EMPTY;
+        if(i<0||i!=output||amount<=0||!live()||!exposed(i))return ItemStack.EMPTY;
         ItemStack old=inventory.getItem(i);
         if(old.isEmpty()||!inventory.canTakeItemThroughFace(i,old,side))return ItemStack.EMPTY;
         int n=Math.min(Math.min(amount,old.getCount()),old.getMaxStackSize());
