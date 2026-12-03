@@ -10,10 +10,10 @@ public final class CollaboratorScreen extends AbstractContainerScreen<Collaborat
     private final Button[] action=new Button[CollaboratorMenu.ROWS];
     public CollaboratorScreen(CollaboratorMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=340;imageHeight=252;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
-    private Button button(String key,int x,int y,int w,int id){return addRenderableWidget(Button.builder(Component.translatable(key),b->send(id)).bounds(leftPos+x,topPos+y,w,18).build());}
+    private Button button(String key,int x,int y,int w,int id){return addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.translatable(key),b->send(id)).bounds(leftPos+x,topPos+y,w,18).build());}
     @Override protected void init(){
         super.init();trusted=button("pokelab.members.trusted",10,62,105,0);online=button("pokelab.members.online",118,62,105,1);audit=button("pokelab.audit.tab",226,62,104,5);filter=button("pokelab.audit.filter.0",212,5,118,6);
-        for(int i=0;i<action.length;i++){final int row=i;action[i]=addRenderableWidget(Button.builder(Component.empty(),b->send(menu.token(row))).bounds(leftPos+250,topPos+87+i*21,80,18).build());}
+        for(int i=0;i<action.length;i++){final int row=i;action[i]=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.empty(),b->send(menu.token(row))).bounds(leftPos+250,topPos+87+i*21,80,18).build());}
         prev=button("pokelab.journal.previous",10,226,76,2);next=button("pokelab.journal.next",254,226,76,3);button("pokelab.control.back",104,226,132,4);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
@@ -22,7 +22,7 @@ public final class CollaboratorScreen extends AbstractContainerScreen<Collaborat
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
+        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
         g.fill(x+10,y+23,x+330,y+56,0xff203740);
         for(int i=0;i<action.length;i++){int sy=y+86+i*21;g.fill(x+10,sy,x+330,sy+20,i%2==0?0xff203740:0xff19333b);
             if(!menu.name(i).isEmpty())g.fill(x+15,sy+7,x+21,sy+13,menu.tab()==2?0xff8fa9dc:menu.online(i)?0xff79d8bc:0xff899aa2);}

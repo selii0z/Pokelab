@@ -15,10 +15,10 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     private void next(){if(menu.count()>0)selectedId=menu.id((selected()+1)%menu.count());}
     public RadarScreen(RadarMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=308;imageHeight=232;}
     @Override protected void init(){
-        super.init();toggle=addRenderableWidget(Button.builder(Component.translatable("pokelab.radar.disable"),b->{
+        super.init();toggle=addRenderableWidget(LabUi.button(UiStyle.ECOLOGY,Component.translatable("pokelab.radar.disable"),b->{
             if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);
         }).bounds(leftPos+180,topPos+206,109,20).build());
-        next=addRenderableWidget(Button.builder(Component.translatable("pokelab.radar.next"),b->next()).bounds(leftPos+180,topPos+183,109,20).build());
+        next=addRenderableWidget(LabUi.button(UiStyle.ECOLOGY,Component.translatable("pokelab.radar.next"),b->next()).bounds(leftPos+180,topPos+183,109,20).build());
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(toggle!=null)toggle.setMessage(Component.translatable(menu.enabled()?"pokelab.radar.disable":"pokelab.radar.enable"));
@@ -29,6 +29,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         int x=leftPos,y=topPos,cx=x+CX,cy=y+CY;
         g.fill(x,y,x+imageWidth,y+imageHeight,0xff293a43);
         g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,0xff101f24);
+        LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.ECOLOGY.accent);
         g.fill(x+10,y+24,x+164,y+184,0xff0a2820);
         g.fill(x+171,y+24,x+298,y+228,0xff20363b);
         for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff326d50);
@@ -52,9 +53,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
             }
         }
         g.fill(cx-1,cy-1,cx+2,cy+2,0xffb3f4dc);
-        g.fill(x+180,y+174,x+289,y+181,0xff14262a);
-        int width=109*menu.energy()/menu.tier().capacity;
-        if(width>0)g.fill(x+180,y+174,x+180+width,y+181,0xffdcb44f);
+        LabUi.bar(g,x+180,y+174,109,7,menu.energy(),menu.tier().capacity,UiStyle.ENERGY);
     }
     private static int signalColor(SwarmRules.Kind kind){return switch(kind){
         case COMMON->0xff6edcc2;case STORM->0xffefc75c;case LUNAR->0xffbc9bff;case POLAR->0xff9ddcff;case EXCEPTIONAL->0xffff8978;

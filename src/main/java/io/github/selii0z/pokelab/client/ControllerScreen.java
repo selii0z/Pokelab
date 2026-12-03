@@ -12,27 +12,27 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
     public ControllerScreen(ControllerMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=340;imageHeight=252;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
-        super.init();prev=addRenderableWidget(Button.builder(Component.translatable("pokelab.journal.previous"),b->send(0)).bounds(leftPos+10,topPos+226,70,20).build());
-        next=addRenderableWidget(Button.builder(Component.translatable("pokelab.journal.next"),b->send(1)).bounds(leftPos+260,topPos+226,70,20).build());
-        filter=addRenderableWidget(Button.builder(Component.translatable("pokelab.controller.filter.0"),b->send(2)).bounds(leftPos+172,topPos+5,76,18).build());
-        history=addRenderableWidget(Button.builder(Component.translatable("pokelab.controller.history"),b->send(3)).bounds(leftPos+252,topPos+5,78,18).build());
-        for(int i=0;i<manage.length;i++){final int row=i;manage[i]=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.manage"),b->send(menu.rowToken(row))).bounds(leftPos+252,topPos+91+i*20,78,18).build());}
-        back=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.back"),b->send(4)).bounds(leftPos+10,topPos+226,100,20).build());
-        hold=addRenderableWidget(Button.builder(Component.empty(),b->send(menu.held()?6:5)).bounds(leftPos+15,topPos+132,310,20).build());
-        shared=addRenderableWidget(Button.builder(Component.empty(),b->send(menu.shared()?7:8)).bounds(leftPos+15,topPos+158,150,20).build());
-        pipes=addRenderableWidget(Button.builder(Component.empty(),b->send(menu.pipes()?9:10)).bounds(leftPos+175,topPos+158,150,20).build());
-        groups=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.groups"),b->send(11)).bounds(leftPos+90,topPos+226,160,20).build());
-        scope=addRenderableWidget(Button.builder(Component.empty(),b->send(12)).bounds(leftPos+15,topPos+96,310,20).build());
-        stopAll=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.bulk_stop"),b->send(13)).bounds(leftPos+15,topPos+152,150,20).build());
-        resumeAll=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.bulk_resume"),b->send(14)).bounds(leftPos+175,topPos+152,150,20).build());
-        confirm=addRenderableWidget(Button.builder(Component.empty(),b->send(menu.bulkTicket())).bounds(leftPos+15,topPos+184,150,20).build());
-        cancel=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.cancel"),b->send(15)).bounds(leftPos+175,topPos+184,150,20).build());
-        assignment=addRenderableWidget(Button.builder(Component.empty(),b->send(16)).bounds(leftPos+120,topPos+226,210,20).build());
-        profileToggle=addRenderableWidget(Button.builder(Component.empty(),b->send(17)).bounds(leftPos+252,topPos+5,78,18).build());
-        members=addRenderableWidget(Button.builder(Component.translatable("pokelab.members.title"),b->send(17)).bounds(leftPos+200,topPos+5,130,18).build());
-        profileChoice=addRenderableWidget(Button.builder(Component.empty(),b->send(18)).bounds(leftPos+15,topPos+96,310,20).build());
-        for(int i=0;i<5;i++){final int group=i;profileBits[i]=addRenderableWidget(Button.builder(Component.empty(),b->send(12+group)).bounds(leftPos+15+i*62,topPos+122,60,20).build());}
-        profileApply=addRenderableWidget(Button.builder(Component.translatable("pokelab.profiles.apply"),b->send(19)).bounds(leftPos+15,topPos+184,310,20).build());
+        super.init();prev=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.journal.previous"),b->send(0)).bounds(leftPos+10,topPos+226,70,20).build());
+        next=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.journal.next"),b->send(1)).bounds(leftPos+260,topPos+226,70,20).build());
+        filter=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.controller.filter.0"),b->send(2)).bounds(leftPos+172,topPos+5,76,18).build());
+        history=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.controller.history"),b->send(3)).bounds(leftPos+252,topPos+5,78,18).build());
+        for(int i=0;i<manage.length;i++){final int row=i;manage[i]=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.manage"),b->send(menu.rowToken(row))).bounds(leftPos+252,topPos+91+i*20,78,18).build());}
+        back=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.back"),b->send(4)).bounds(leftPos+10,topPos+226,100,20).build());
+        hold=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(menu.held()?6:5)).bounds(leftPos+15,topPos+132,310,20).build());
+        shared=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(menu.shared()?7:8)).bounds(leftPos+15,topPos+158,150,20).build());
+        pipes=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(menu.pipes()?9:10)).bounds(leftPos+175,topPos+158,150,20).build());
+        groups=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.groups"),b->send(11)).bounds(leftPos+90,topPos+226,160,20).build());
+        scope=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(12)).bounds(leftPos+15,topPos+96,310,20).build());
+        stopAll=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.bulk_stop"),b->send(13)).bounds(leftPos+15,topPos+152,150,20).build());
+        resumeAll=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.bulk_resume"),b->send(14)).bounds(leftPos+175,topPos+152,150,20).build());
+        confirm=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(menu.bulkTicket())).bounds(leftPos+15,topPos+184,150,20).build());
+        cancel=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.control.cancel"),b->send(15)).bounds(leftPos+175,topPos+184,150,20).build());
+        assignment=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(16)).bounds(leftPos+120,topPos+226,210,20).build());
+        profileToggle=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(17)).bounds(leftPos+252,topPos+5,78,18).build());
+        members=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.members.title"),b->send(17)).bounds(leftPos+200,topPos+5,130,18).build());
+        profileChoice=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(18)).bounds(leftPos+15,topPos+96,310,20).build());
+        for(int i=0;i<5;i++){final int group=i;profileBits[i]=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(12+group)).bounds(leftPos+15+i*62,topPos+122,60,20).build());}
+        profileApply=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.profiles.apply"),b->send(19)).bounds(leftPos+15,topPos+184,310,20).build());
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(prev!=null){boolean chart=menu.historyView(),detail=menu.detailView(),bulk=menu.bulkView(),pending=menu.bulkAction()!=0,profile=bulk&&menu.profileView();prev.visible=next.visible=filter.visible=!chart&&!detail&&!bulk;history.visible=!detail&&!bulk;
         for(int i=0;i<manage.length;i++){manage[i].visible=!chart&&!detail&&!bulk&&menu.rowToken(i)!=0;manage[i].active=manage[i].visible;}
@@ -47,7 +47,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         confirm.visible=cancel.visible=bulk&&pending;confirm.active=cancel.active=bulk&&pending;confirm.setMessage(Component.translatable("pokelab.control.confirm",menu.bulkCount()));hold.active=detail&&menu.canOperate();shared.active=pipes.active=detail&&menu.canManage();
         hold.setMessage(Component.translatable(menu.held()?"pokelab.control.resume":"pokelab.control.hold"));shared.setMessage(Component.translatable(menu.shared()?"pokelab.control.make_private":"pokelab.control.make_public"));pipes.setMessage(Component.translatable(menu.pipes()?"pokelab.control.pipes_off":"pokelab.control.pipes_on"));prev.active=menu.page()>0;next.active=menu.page()+1<MonitorMath.pages(menu.visibleCount());filter.setMessage(Component.translatable("pokelab.controller.filter."+menu.filter()));history.setMessage(Component.translatable(chart?"pokelab.controller.machines":"pokelab.controller.history"));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
+        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.ENGINEERING.accent);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
         g.fill(x+10,y+23,x+330,y+65,0xff203740);g.fill(x+15,y+39,x+325,y+45,0xff405361);
         g.fill(x+15,y+39,x+15+310*MonitorMath.percent(menu.stored(),menu.capacity())/100,y+45,0xff65c4ac);
         if(menu.detailView()||menu.bulkView()){g.fill(x+10,y+91,x+330,y+209,0xff203740);return;}

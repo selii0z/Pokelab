@@ -36,7 +36,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     public JournalScreen(JournalMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=340;imageHeight=252;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     private Button button(String key,int x,int y,int w,int id){
-        return addRenderableWidget(Button.builder(Component.translatable(key),b->send(id)).bounds(leftPos+x,topPos+y,w,20).build());
+        return addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.translatable(key),b->send(id)).bounds(leftPos+x,topPos+y,w,20).build());
     }
     private ResearchBranch branch(){return ResearchBranch.at(menu.page());}
     @Override protected void init(){
@@ -75,7 +75,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         reset=button("pokelab.os.reset",176,224,154,OsPreferences.RESET);
         for(int i=0;i<favorites.length;i++)favorites[i]=button("pokelab.os.favorite",14+(i%3)*108,84+(i/3)*32,96,OsPreferences.FAVORITE_FIRST+i);
         for(int i=0;i<quick.length;i++){
-            final int slot=i;quick[i]=addRenderableWidget(Button.builder(Component.empty(),b->{int app=menu.preferences().favoriteAt(slot);if(app>=0)send(LabApplication.values()[app].button());}).bounds(leftPos+10+i*108,topPos+46,104,18).build());
+            final int slot=i;quick[i]=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.empty(),b->{int app=menu.preferences().favoriteAt(slot);if(app>=0)send(LabApplication.values()[app].button());}).bounds(leftPos+10+i*108,topPos+46,104,18).build());
         }
         for(int i=0;i<notices.length;i++)notices[i]=button("pokelab.notice.open",250,78+i*25,78,NotificationSummary.FIRST+i);
         for(var app:LabApplication.values()){
@@ -83,16 +83,16 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             apps[i]=button("pokelab.os.app."+app.name().toLowerCase(Locale.ROOT),x+4,y+3,96,app.button());
         }
         observations=button("pokelab.chromatic.observations_short",10,48,62,2);technologies=button("pokelab.catalog.tree_short",74,48,62,3);missions=button("pokelab.mission.tab",138,48,62,4);fossils=button("pokelab.catalog.tab",202,48,62,8);chromatic=button("pokelab.chromatic.tab",266,48,64,10);
-        chromaticGoals=addRenderableWidget(Button.builder(Component.translatable("pokelab.catalog.goals"),b->send(menu.tab()==8?10:11)).bounds(leftPos+226,topPos+5,104,20).build());
+        chromaticGoals=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.translatable("pokelab.catalog.goals"),b->send(menu.tab()==8?10:11)).bounds(leftPos+226,topPos+5,104,20).build());
         chromaticBack=button("pokelab.biology.back",10,227,100,12);
         for(int i=0;i<chromaticClaims.length;i++){chromaticClaims[i]=button("pokelab.chromatic.claim_points",196,90+i*26,64,100+i);essenceClaims[i]=button("pokelab.chromatic.claim_essence",264,90+i*26,64,104+i);}
         for(int i=0;i<chromaticDetails.length;i++)chromaticDetails[i]=button("pokelab.chromatic.forms",249,76+i*17,79,110+i);
-        fossilGoals=addRenderableWidget(Button.builder(Component.translatable("pokelab.catalog.goals"),b->send(menu.tab()==6?8:9)).bounds(leftPos+226,topPos+5,104,20).build());
+        fossilGoals=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.translatable("pokelab.catalog.goals"),b->send(menu.tab()==6?8:9)).bounds(leftPos+226,topPos+5,104,20).build());
         for(int i=0;i<fossilClaims.length;i++)fossilClaims[i]=button("pokelab.mission.claim",249,94+i*30,79,100+i);
         prev=button("pokelab.journal.previous",10,205,70,0);next=button("pokelab.journal.next",260,205,70,1);
         for(int i=0;i<nodes.length;i++){
             int index=i;
-            nodes[i]=addRenderableWidget(Button.builder(Component.empty(),b->{
+            nodes[i]=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.empty(),b->{
                 if(menu.tab()==1&&index<branch().nodes.size())send(JournalRules.SELECT_BASE+branch().nodes.get(index).ordinal());
             }).bounds(leftPos+19,topPos+89+i*22,137,19).build());
         }
@@ -102,8 +102,8 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         studyButton=button("pokelab.study.goals",234,5,96,7);
         for(int i=0;i<studyClaims.length;i++)studyClaims[i]=button("pokelab.mission.claim",249,94+i*23,79,100+i);
         formNext=button("pokelab.biology.form_next",116,227,104,6);
-        shinyToggle=addRenderableWidget(Button.builder(Component.translatable("pokelab.biology.shiny_preview"),b->shinyPreview=!shinyPreview).bounds(leftPos+226,topPos+227,104,20).build());
-        unlock=addRenderableWidget(Button.builder(Component.translatable("pokelab.journal.unlock"),b->send(JournalRules.UNLOCK_BASE+menu.selected().ordinal())).bounds(leftPos+176,topPos+177,146,20).build());
+        shinyToggle=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.translatable("pokelab.biology.shiny_preview"),b->shinyPreview=!shinyPreview).bounds(leftPos+226,topPos+227,104,20).build());
+        unlock=addRenderableWidget(LabUi.button(UiStyle.RESEARCH,Component.translatable("pokelab.journal.unlock"),b->send(JournalRules.UNLOCK_BASE+menu.selected().ordinal())).bounds(leftPos+176,topPos+177,146,20).build());
     }
     private int pageCount(){return menu.tab()==0||menu.tab()==5||menu.tab()==7||menu.tab()==9?JournalRules.pages(menu.count()):menu.tab()==1?ResearchBranch.values().length:1;}
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
@@ -218,6 +218,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         boolean os=menu.tab()==LabApplication.HOME_TAB||menu.tab()==NotificationSummary.TAB||menu.tab()==OsPreferences.TAB||menu.tab()==WikiEntry.TAB||menu.tab()==CraftingPlan.TAB||menu.tab()==ResourceEntry.TAB||menu.tab()==HarvestEstimate.TAB||menu.tab()==CraftingTree.TAB;
         g.fill(x,y,x+imageWidth,y+imageHeight,os?osPalette[0]:0xff293a43);
         g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,os?osPalette[1]:0xff11262d);
+        LabUi.frame(g,x,y,imageWidth,imageHeight,os?UiStyle.frameAccent(menu.preferences().theme()):UiStyle.RESEARCH.accent);
         g.fill(x+10,y+23,x+330,y+44,os?osPalette[3]:0xff25444c);
         if(menu.tab()==CraftingTree.TAB){
             var rows=menu.treePlan().rows(menu.treeComponents());int start=menu.treePage()*CraftingTree.ROWS;

@@ -12,12 +12,12 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
     private static final String[] LABELS={"hp","attack","defence","sp_attack","sp_defence","speed"};
     public GeneticScreen(GeneticMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=308;imageHeight=220;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
-    private Button add(String label,int x,int y,int w,int id){return addRenderableWidget(Button.builder(Component.translatable(label),b->send(id)).bounds(leftPos+x,topPos+y,w,18).build());}
+    private Button add(String label,int x,int y,int w,int id){return addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.translatable(label),b->send(id)).bounds(leftPos+x,topPos+y,w,18).build());}
     @Override protected void init(){
         super.init();
         for(int i=0;i<6;i++){party[i]=add(Integer.toString(i+1),10+48*i,28,44,i);stats[i]=add("pokelab.genetic."+LABELS[i],10,64+19*i,94,10+i);}
-        apply=add("pokelab.genetic.apply",172,176,126,20);confirm=addRenderableWidget(Button.builder(Component.translatable("pokelab.genetic.confirm"),b->send(menu.token())).bounds(leftPos+172,topPos+176,126,18).build());cancel=add("pokelab.genetic.cancel",10,176,94,22);
-        history=addRenderableWidget(Button.builder(Component.translatable("pokelab.genetic.history"),b->showingHistory=!showingHistory).bounds(leftPos+218,topPos+5,80,18).build());
+        apply=add("pokelab.genetic.apply",172,176,126,20);confirm=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.translatable("pokelab.genetic.confirm"),b->send(menu.token())).bounds(leftPos+172,topPos+176,126,18).build());cancel=add("pokelab.genetic.cancel",10,176,94,22);
+        history=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.translatable("pokelab.genetic.history"),b->showingHistory=!showingHistory).bounds(leftPos+218,topPos+5,80,18).build());
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(apply!=null){
@@ -29,7 +29,7 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+308,y+220,0xff293a43);g.fill(x+2,y+2,x+306,y+218,0xff11262d);
+        int x=leftPos,y=topPos;g.fill(x,y,x+308,y+220,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.GENETICS.accent);g.fill(x+2,y+2,x+306,y+218,0xff11262d);
         if(showingHistory){for(int i=0;i<3;i++)g.fill(x+10,y+66+i*34,x+298,y+96+i*34,0xff203740);return;}
         for(int i=0;i<6;i++){
             int sy=y+68+i*19;g.fill(x+110,sy,x+264,sy+10,0xff304750);
