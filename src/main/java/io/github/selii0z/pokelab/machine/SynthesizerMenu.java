@@ -14,19 +14,21 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
     private static final int MACHINE_SLOTS=9, PLAYER_END=45;
     private final Container machine;
     private final DataSlot progress,energy;
+    private final net.minecraft.world.inventory.ContainerData config=new net.minecraft.world.inventory.SimpleContainerData(5);
+    private final Player viewer;
     // Client-only mirror, synchronized by vanilla menu packets.
     public SynthesizerMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(MACHINE_SLOTS),DataSlot.standalone(),DataSlot.standalone());}
     public SynthesizerMenu(int id,Inventory inventory,Container machine,DataSlot progress,DataSlot energy){
         super(LabContent.SYNTHESIZER_MENU.get(),id);
         checkContainerSize(machine,MACHINE_SLOTS);
-        this.machine=machine;this.progress=progress;this.energy=energy;
+        this.machine=machine;this.progress=progress;this.energy=energy;this.viewer=inventory.player;
         machine.startOpen(inventory.player);
         for(int i=0;i<3;i++) addMachineSlot(i,26+24*i,27);
         for(int i=3;i<8;i++) addMachineSlot(i,44+18*(i-3),63);
         addMachineSlot(8,134,27);
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,96+row*18));
         for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,154));
-        addDataSlot(progress);addDataSlot(energy);
+        addDataSlot(progress);addDataSlot(energy);addDataSlots(config);
     }
     private void addMachineSlot(int index,int x,int y){
         addSlot(new Slot(machine,index,x,y){
@@ -42,6 +44,27 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
             default -> false;
         };
     }
+    private boolean canConfigure(net.minecraft.server.level.ServerPlayer p){
+        return io.github.selii0z.pokelab.research.ResearchData.get(p.serverLevel().getServer()).read(p.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.ENGINEERING);
+    }
+    @Override public void broadcastChanges(){
+        if(machine instanceof SynthesizerEntity be&&viewer instanceof net.minecraft.server.level.ServerPlayer p){
+            config.set(0,be.automatic()?1:0);config.set(1,canConfigure(p)?1:0);config.set(2,be.faceMask());config.set(3,be.redstoneMode());config.set(4,be.signalPermits()?1:0);
+        }
+        super.broadcastChanges();
+    }
+    @Override public boolean clickMenuButton(Player p,int id){
+        if(p!=viewer||p.isSpectator()||!(p instanceof net.minecraft.server.level.ServerPlayer server)||!(machine instanceof SynthesizerEntity be)||!stillValid(p)||!canConfigure(server))return false;
+        if(id==1){be.toggleAutomatic();return true;}
+        if(id>=10&&id<16){be.cycleFace(id-10);return true;}
+        if(id==16){be.cycleRedstone();return true;}
+        return false;
+    }
+    public boolean automatic(){return config.get(0)!=0;}
+    public boolean canConfigure(){return config.get(1)!=0;}
+    public int faceRole(int i){return io.github.selii0z.pokelab.automation.AutomationConfig.role(config.get(2),i);}
+    public int redstoneMode(){return config.get(3);}
+    public boolean signalPermits(){return config.get(4)!=0;}
     public int energy(){return Math.max(0,Math.min(SynthesizerEntity.ENERGY_CAPACITY,energy.get()));}
     public int progress(){return Math.max(0,Math.min(ProcessingCycle.DURATION,progress.get()));}
     @Override public boolean stillValid(Player player){return machine.stillValid(player);}

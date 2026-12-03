@@ -6,10 +6,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
-    private Button start,mode,redstone;
+    private Button start,mode,redstone,recipeFilter;
     private final Button[] faces=new Button[6];
     private static final String[] DIRECTIONS={"down","up","north","south","west","east"};
-    public CleanerScreen(CleanerMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=296;imageHeight=206;inventoryLabelY=112;}
+    public CleanerScreen(CleanerMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=296;imageHeight=232;inventoryLabelY=112;}
     @Override protected void init(){
         super.init();start=addRenderableWidget(Button.builder(Component.translatable("pokelab.cleaner.start"),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);}).bounds(leftPos+8,topPos+70,78,20).build());
         mode=addRenderableWidget(Button.builder(Component.translatable("pokelab.automation.manual"),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,1);}).bounds(leftPos+90,topPos+70,78,20).build());
@@ -17,13 +17,14 @@ public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
             final int face=i;faces[i]=addRenderableWidget(Button.builder(Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,10+face);}).bounds(leftPos+182,topPos+28+i*20,106,18).build());
         }
         redstone=addRenderableWidget(Button.builder(Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,16);}).bounds(leftPos+182,topPos+166,106,20).build());
+        recipeFilter=addRenderableWidget(Button.builder(Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,17);}).bounds(leftPos+182,topPos+208,106,18).build());
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){start.active=menu.allowed()&&menu.status()==0&&menu.ready()&&!menu.automatic();mode.active=menu.canConfigure();mode.setMessage(Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"));
         for(int i=0;i<6;i++){faces[i].active=menu.canConfigure();faces[i].setMessage(Component.translatable("pokelab.automation.face",Component.translatable("pokelab.automation.direction."+DIRECTIONS[i]),Component.translatable("pokelab.automation.role."+menu.faceRole(i))));}
-        redstone.active=menu.canConfigure();redstone.setMessage(Component.translatable("pokelab.automation.redstone."+menu.redstoneMode()));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+        redstone.active=menu.canConfigure();redstone.setMessage(Component.translatable("pokelab.automation.redstone."+menu.redstoneMode()));recipeFilter.active=menu.canConfigure();recipeFilter.setMessage(Component.translatable("pokelab.automation.filter.cleaner."+menu.recipeFilter()));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     private static void slot(GuiGraphics g,int x,int y){g.fill(x-1,y-1,x+17,y+17,0xff60747a);g.fill(x,y,x+16,y+16,0xff9aafb1);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+296,y+206,0xff293a43);g.fill(x+2,y+2,x+174,y+204,0xffd0d5d4);g.fill(x+178,y+2,x+294,y+204,0xff203740);
+        int x=leftPos,y=topPos;g.fill(x,y,x+296,y+232,0xff293a43);g.fill(x+2,y+2,x+174,y+230,0xffd0d5d4);g.fill(x+178,y+2,x+294,y+230,0xff203740);
         g.fill(x+6,y+20,x+170,y+106,0xffb5c5c6);slot(g,x+27,y+34);slot(g,x+133,y+34);
         g.fill(x+55,y+39,x+121,y+45,0xff40565d);g.fill(x+55,y+39,x+55+66*menu.progress()/CleaningRules.TICKS,y+45,0xff46bc9d);
         g.fill(x+8,y+96,x+168,y+102,0xff40565d);g.fill(x+8,y+96,x+8+160*menu.energy()/CleaningRules.CAPACITY,y+102,0xffd4a84e);

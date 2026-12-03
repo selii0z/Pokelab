@@ -388,5 +388,15 @@
   "pokelab.automation.redstone.1": "Signal requis",
   "pokelab.automation.redstone.2": "Sans signal",
   "pokelab.automation.permitted": "Départ autorisé",
-  "pokelab.automation.blocked": "Départ bloqué"
+  "pokelab.automation.blocked": "Départ bloqué",
+  "pokelab.automation.filter.cleaner.0": "Tous sédiments",
+  "pokelab.automation.filter.cleaner.1": "Normaux seuls",
+  "pokelab.automation.filter.cleaner.2": "Profonds seuls",
+  "pokelab.automation.filter.extractor.0": "Toutes recettes",
+  "pokelab.automation.filter.extractor.1": "Extraction ADN",
+  "pokelab.automation.filter.extractor.2": "Stabilisation",
+  "pokelab.automation.filter.crystallizer.0": "Toutes recettes",
+  "pokelab.automation.filter.crystallizer.1": "Purification",
+  "pokelab.automation.filter.crystallizer.2": "Cristallisation",
+  "pokelab.automation.filter.crystallizer.3": "Synthèse réactif"
 }

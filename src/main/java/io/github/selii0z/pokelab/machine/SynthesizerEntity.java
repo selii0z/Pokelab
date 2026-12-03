@@ -12,18 +12,40 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Slots 0–2 are the ingredient positions, slot 8 is the output. Other slots are buffer storage. */
-public final class SynthesizerEntity extends BlockEntity implements Container, MenuProvider {
+public final class SynthesizerEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
     private final NonNullList<ItemStack> items=NonNullList.withSize(9,ItemStack.EMPTY);
     public static final int ENERGY_CAPACITY=20000, ENERGY_PER_TICK=20;
     private final io.github.selii0z.pokelab.energy.LabEnergyStorage energy=new io.github.selii0z.pokelab.energy.LabEnergyStorage(ENERGY_CAPACITY,80,0,this::setChanged);
     public io.github.selii0z.pokelab.energy.LabEnergyStorage energy(){return energy;}
     private int progress;
+    private boolean automatic;
+    private final io.github.selii0z.pokelab.automation.AutomationConfig configuration=new io.github.selii0z.pokelab.automation.AutomationConfig();
     public SynthesizerEntity(BlockPos pos,BlockState state){super(LabContent.SYNTHESIZER_ENTITY.get(),pos,state);}
+    public boolean automatic(){return automatic;}
+    public void toggleAutomatic(){automatic=!automatic;setChanged();}
+    public int faceMask(){return configuration.faces();}
+    public int redstoneMode(){return configuration.redstone();}
+    public void cycleFace(int index){configuration.cycle(index);setChanged();}
+    public void cycleRedstone(){configuration.cycleRedstone();setChanged();}
+    public boolean signalPermits(){return level!=null&&configuration.permits(level.hasNeighborSignal(worldPosition));}
+    private boolean automationLive(){return level!=null&&!level.isClientSide&&!isRemoved()&&level.hasChunkAt(worldPosition)&&level.getBlockEntity(worldPosition)==this;}
+    public net.neoforged.neoforge.items.IItemHandler itemPort(Direction side){return side==null?null:new io.github.selii0z.pokelab.automation.AutomationPort(this,this,side,8);}
+    @Override public int[] getSlotsForFace(Direction side){
+        if(!automatic||side==null)return new int[0];
+        return switch(configuration.role(side.ordinal())){case 1->new int[]{0,1,2};case 2->new int[]{8};default->new int[0];};
+    }
+    @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&automatic&&progress==0&&configuration.role(side.ordinal())==1&&slot>=0&&slot<3&&canPlaceItem(slot,stack);
+    }
+    @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
+        return side!=null&&automationLive()&&automatic&&configuration.role(side.ordinal())==2&&slot==8;
+    }
     public static void tick(Level level,BlockPos pos,BlockState state,SynthesizerEntity machine){
         if(level.isClientSide)return;
         boolean ready=machine.canProcess();
+        boolean permitted=!machine.automatic||machine.progress>0||machine.signalPermits();
         int old=machine.progress;
-        boolean powered=ready && machine.energy.consume(ENERGY_PER_TICK);
+        boolean powered=ready && permitted && machine.energy.consume(ENERGY_PER_TICK);
         if(!ready)machine.progress=0;
         else if(powered)machine.progress=ProcessingCycle.advance(old,true);
         if(ProcessingCycle.complete(machine.progress)){
@@ -62,9 +84,9 @@ public final class SynthesizerEntity extends BlockEntity implements Container, M
             @Override public void set(int value){/* server-owned FE */}
         });}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("progress",progress);tag.putInt("energy",energy.getEnergyStored());
+        super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("progress",progress);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){
-        super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);progress=ProcessingCycle.restore(tag.getInt("progress"));energy.restore(tag.getInt("energy"));
+        super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);progress=ProcessingCycle.restore(tag.getInt("progress"));energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):io.github.selii0z.pokelab.automation.AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));
     }
 }

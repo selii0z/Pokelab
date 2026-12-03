@@ -22,9 +22,18 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     private int progress;
     private boolean running,powered,automatic;
     private final AutomationConfig configuration=new AutomationConfig();
+    private int recipeFilter;
     private ItemStack snapshot=ItemStack.EMPTY;
     public CleanerEntity(BlockPos pos,BlockState state){super(LabContent.CLEANER_ENTITY.get(),pos,state);}
     public static boolean accepts(ItemStack stack){return !stack.isEmpty()&&(stack.is(LabContent.RAW_SEDIMENT.get())||stack.is(LabContent.RAW_DEEP_SEDIMENT.get()));}
+    public int recipeFilter(){return recipeFilter;}
+    public void cycleRecipeFilter(){recipeFilter=io.github.selii0z.pokelab.automation.RecipeFilter.next(recipeFilter,2);setChanged();}
+    private boolean filtered(int slot,ItemStack stack){
+        if(slot!=0)return false;
+        int recipe=stack.is(LabContent.RAW_SEDIMENT.get())?1:stack.is(LabContent.RAW_DEEP_SEDIMENT.get())?2:0;
+        return io.github.selii0z.pokelab.automation.RecipeFilter.allows(recipeFilter,recipe);
+    }
+    private boolean autoRecipeAllowed(){return filtered(0,items.get(0));}
     public int faceMask(){return configuration.faces();}
     public int redstoneMode(){return configuration.redstone();}
     public void cycleFace(int index){configuration.cycle(index);setChanged();}
@@ -38,7 +47,7 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
         return side==null?new int[0]:configuration.slots(automatic,side.ordinal(),1);
     }
     @Override public boolean canPlaceItemThroughFace(int slot,ItemStack stack,Direction side){
-        return side!=null&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.INPUT&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,false,slot,1)&&canPlaceItem(slot,stack);
+        return side!=null&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.INPUT&&io.github.selii0z.pokelab.automation.AutomationRules.input(automatic,running,false,slot,1)&&canPlaceItem(slot,stack)&&filtered(slot,stack);
     }
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction side){
         return side!=null&&automationLive()&&configuration.role(side.ordinal())==AutomationConfig.OUTPUT&&io.github.selii0z.pokelab.automation.AutomationRules.output(automatic,true,slot,1);
@@ -68,7 +77,7 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     }
     public static void tick(Level level,BlockPos pos,BlockState state,CleanerEntity machine){
         if(level.isClientSide)return;
-        if(io.github.selii0z.pokelab.automation.AutomationRules.shouldStart(machine.automatic,machine.running,level.getGameTime())&&machine.signalPermits())machine.start();
+        if(io.github.selii0z.pokelab.automation.AutomationRules.shouldStart(machine.automatic,machine.running,level.getGameTime())&&machine.signalPermits()&&machine.autoRecipeAllowed())machine.start();
         if(machine.running&&(!machine.ready()||!ItemStack.matches(machine.items.get(0),machine.snapshot)))machine.reset();
         machine.powered=machine.running&&machine.energy.consume(CleaningRules.COST);
         if(machine.powered){
@@ -95,6 +104,6 @@ public final class CleanerEntity extends BlockEntity implements WorldlyContainer
     @Override public void clearContent(){items.clear();reset();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.sediment_cleaner");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new CleanerMenu(id,inv,this);}
-    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));reset();}
+    @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);ContainerHelper.saveAllItems(tag,items,lookup);tag.putInt("energy",energy.getEnergyStored());tag.putBoolean("automatic",automatic);tag.putInt("automationFaces",configuration.faces());tag.putInt("automationRedstone",configuration.redstone());tag.putInt("recipeFilter",recipeFilter);}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);items.clear();ContainerHelper.loadAllItems(tag,items,lookup);energy.restore(tag.getInt("energy"));automatic=tag.getBoolean("automatic");configuration.restore(tag.contains("automationFaces")?tag.getInt("automationFaces"):AutomationConfig.DEFAULT_FACES,tag.getInt("automationRedstone"));recipeFilter=io.github.selii0z.pokelab.automation.RecipeFilter.restore(tag.getInt("recipeFilter"),2);reset();}
 }

@@ -137,6 +137,7 @@ public final class LabContent {
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);TABS.register(bus);bus.addListener(LabContent::registerEnergy);}
     private static void registerEnergy(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,SYNTHESIZER_ENTITY.get(),(be,side)->be.energy());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,SYNTHESIZER_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,GENERATOR_ENTITY.get(),(be,side)->be.energy());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,BATTERY_ENTITY.get(),(be,side)->be.port(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,INCUBATOR_ENTITY.get(),(be,side)->be.energy());

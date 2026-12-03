@@ -388,5 +388,15 @@
   "pokelab.automation.redstone.1": "Signal required",
   "pokelab.automation.redstone.2": "No signal",
   "pokelab.automation.permitted": "Start permitted",
-  "pokelab.automation.blocked": "Start blocked"
+  "pokelab.automation.blocked": "Start blocked",
+  "pokelab.automation.filter.cleaner.0": "All sediments",
+  "pokelab.automation.filter.cleaner.1": "Normal only",
+  "pokelab.automation.filter.cleaner.2": "Deep only",
+  "pokelab.automation.filter.extractor.0": "All recipes",
+  "pokelab.automation.filter.extractor.1": "DNA extraction",
+  "pokelab.automation.filter.extractor.2": "Stabilization",
+  "pokelab.automation.filter.crystallizer.0": "All recipes",
+  "pokelab.automation.filter.crystallizer.1": "Purification",
+  "pokelab.automation.filter.crystallizer.2": "Crystallization",
+  "pokelab.automation.filter.crystallizer.3": "Reagent synthesis"
 }

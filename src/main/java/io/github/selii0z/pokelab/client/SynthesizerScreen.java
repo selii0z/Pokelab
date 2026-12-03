@@ -2,21 +2,34 @@ package io.github.selii0z.pokelab.client;
 import io.github.selii0z.pokelab.machine.ProcessingCycle;
 import io.github.selii0z.pokelab.machine.SynthesizerMenu;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class SynthesizerScreen extends AbstractContainerScreen<SynthesizerMenu> {
+    private Button mode,redstone;
+    private final Button[] faces=new Button[6];
+    private static final String[] DIRECTIONS={"down","up","north","south","west","east"};
     public SynthesizerScreen(SynthesizerMenu menu,Inventory inventory,Component title){
-        super(menu,inventory,title);imageWidth=176;imageHeight=178;inventoryLabelY=85;
+        super(menu,inventory,title);imageWidth=296;imageHeight=216;inventoryLabelY=85;
+    }
+    private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
+    @Override protected void init(){
+        super.init();mode=addRenderableWidget(Button.builder(Component.empty(),b->send(1)).bounds(leftPos+182,topPos+8,106,18).build());
+        for(int i=0;i<6;i++){final int face=i;faces[i]=addRenderableWidget(Button.builder(Component.empty(),b->send(10+face)).bounds(leftPos+182,topPos+36+i*20,106,18).build());}
+        redstone=addRenderableWidget(Button.builder(Component.empty(),b->send(16)).bounds(leftPos+182,topPos+174,106,20).build());
     }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
+        if(mode!=null){mode.active=redstone.active=menu.canConfigure();mode.setMessage(Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"));
+            for(int i=0;i<6;i++){faces[i].active=menu.canConfigure();faces[i].setMessage(Component.translatable("pokelab.automation.face",Component.translatable("pokelab.automation.direction."+DIRECTIONS[i]),Component.translatable("pokelab.automation.role."+menu.faceRole(i))));}
+            redstone.setMessage(Component.translatable("pokelab.automation.redstone."+menu.redstoneMode()));}
         super.render(graphics,mouseX,mouseY,partialTick);renderTooltip(graphics,mouseX,mouseY);
     }
     @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
-        g.fill(x,y,x+176,y+178,0xff293a43);
-        g.fill(x+2,y+2,x+174,y+176,0xffe6eef0);
+        g.fill(x,y,x+296,y+216,0xff293a43);g.fill(x+178,y+2,x+294,y+214,0xff203740);
+        g.fill(x+2,y+2,x+174,y+214,0xffe6eef0);
         g.fill(x+5,y+20,x+171,y+82,0xffbacbd1);
         for(int i=0;i<3;i++)slot(g,x+26+i*24,y+27);
         for(int i=0;i<5;i++)slot(g,x+44+i*18,y+63);
@@ -37,6 +50,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     }
     @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
         super.renderLabels(g,mouseX,mouseY);
+        g.drawCenteredString(font,Component.translatable("pokelab.automation.signal"),235,161,0xffdceeea);
+        g.drawCenteredString(font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),235,201,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
         int percent=100*menu.progress()/ProcessingCycle.DURATION;
         g.drawString(font,Component.literal(menu.energy()+" FE"),8,53,0xff263c46,false);
         g.drawCenteredString(font,Component.literal(percent+"%"),111,43,0xff263c46);

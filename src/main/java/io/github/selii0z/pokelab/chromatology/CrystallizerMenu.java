@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 public final class CrystallizerMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(9);
+    private final ContainerData data=new SimpleContainerData(10);
     private final Container inventory;
     private final CrystallizerEntity machine;
     private final Player viewer;
@@ -20,7 +20,7 @@ public final class CrystallizerMenu extends AbstractContainerMenu {
     }
     @Override public void broadcastChanges(){
         if(machine!=null&&viewer instanceof ServerPlayer p){
-            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,CrystallizerBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);data.set(6,machine.faceMask());data.set(7,machine.redstoneMode());data.set(8,machine.signalPermits()?1:0);
+            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,CrystallizerBlock.allowed(p)?1:0);data.set(4,machine.automatic()?1:0);data.set(5,canConfigure(p)?1:0);data.set(6,machine.faceMask());data.set(7,machine.redstoneMode());data.set(8,machine.signalPermits()?1:0);data.set(9,machine.recipeFilter());
         }
         super.broadcastChanges();
     }
@@ -33,8 +33,10 @@ public final class CrystallizerMenu extends AbstractContainerMenu {
         if(id==1&&canConfigure(server)){machine.toggleAutomatic();return true;}
         if(id>=10&&id<16&&canConfigure(server)){machine.cycleFace(id-10);return true;}
         if(id==16&&canConfigure(server)){machine.cycleRedstone();return true;}
+        if(id==17&&canConfigure(server)){machine.cycleRecipeFilter();return true;}
         return false;
     }
+    public int recipeFilter(){return data.get(9);}
     public int faceRole(int i){return io.github.selii0z.pokelab.automation.AutomationConfig.role(data.get(6),i);}
     public int redstoneMode(){return data.get(7);}
     public boolean signalPermits(){return data.get(8)!=0;}
