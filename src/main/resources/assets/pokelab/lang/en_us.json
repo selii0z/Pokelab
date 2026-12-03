@@ -267,5 +267,14 @@
   "pokelab.purifier.start": "Purify",
   "pokelab.purifier.locked": "Unlock Biochemistry",
   "pokelab.purifier.working": "Purifying...",
-  "pokelab.purifier.ready": "Insert ingredients"
+  "pokelab.purifier.ready": "Insert ingredients",
+  "block.pokelab.dna_extractor": "DNA extractor",
+  "item.pokelab.dna_concentrate": "DNA concentrate",
+  "item.pokelab.genetic_reagent": "Genetic reagent",
+  "pokelab.extractor.start": "Start",
+  "pokelab.extractor.locked": "Genetics + Biochemistry",
+  "pokelab.extractor.working": "Processing...",
+  "pokelab.extractor.ready": "Insert biomaterial",
+  "pokelab.extractor.extract": "DNA extraction",
+  "pokelab.extractor.stabilize": "Reagent stabilization"
 }

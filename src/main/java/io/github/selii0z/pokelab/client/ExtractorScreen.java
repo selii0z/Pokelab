@@ -1,0 +1,32 @@
+package io.github.selii0z.pokelab.client;
+import io.github.selii0z.pokelab.genetics.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu>{
+    private Button start;
+    public ExtractorScreen(ExtractorMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=176;imageHeight=206;inventoryLabelY=112;}
+    @Override protected void init(){
+        super.init();start=addRenderableWidget(Button.builder(Component.translatable("pokelab.extractor.start"),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);}).bounds(leftPos+8,topPos+70,160,20).build());
+    }
+    @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null)start.active=menu.allowed()&&menu.status()==0&&menu.ready();super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+    private static void slot(GuiGraphics g,int x,int y){g.fill(x-1,y-1,x+17,y+17,0xff60747a);g.fill(x,y,x+16,y+16,0xff9aafb1);}
+    @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
+        int x=leftPos,y=topPos;g.fill(x,y,x+176,y+206,0xff293a43);g.fill(x+2,y+2,x+174,y+204,0xffd0d5d4);
+        g.fill(x+6,y+20,x+170,y+106,0xffb5c5c6);for(int i=0;i<3;i++)slot(g,x+17+29*i,y+34);slot(g,x+140,y+34);
+        g.fill(x+108,y+39,x+134,y+45,0xff40565d);g.fill(x+108,y+39,x+108+26*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks),y+45,0xff46bc9d);
+        g.fill(x+8,y+96,x+168,y+102,0xff40565d);g.fill(x+8,y+96,x+8+160*menu.energy()/ExtractionRules.CAPACITY,y+102,0xffd4a84e);
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)slot(g,x+8+c*18,y+124+r*18);
+        for(int c=0;c<9;c++)slot(g,x+8+c*18,y+182);
+    }
+    @Override protected void renderLabels(GuiGraphics g,int mx,int my){
+        super.renderLabels(g,mx,my);
+        g.drawString(font,Component.literal(menu.energy()+" FE"),9,22,0xff263c46,false);
+        var recipe=menu.recipe();
+        if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),17+29*i,51,0xff263c46,false);
+        String key=!menu.allowed()?"pokelab.extractor.locked":menu.status()==2?"pokelab.fossil.paused":menu.status()==1?"pokelab.extractor.working":recipe==null?"pokelab.extractor.ready":recipe==ExtractionRules.Recipe.EXTRACT?"pokelab.extractor.extract":"pokelab.extractor.stabilize";
+        g.drawCenteredString(font,Component.translatable(key),88,61,0xff263c46);
+    }
+}

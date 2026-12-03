@@ -267,5 +267,14 @@
   "pokelab.purifier.start": "Purifier",
   "pokelab.purifier.locked": "Biochimie requise",
   "pokelab.purifier.working": "Purification...",
-  "pokelab.purifier.ready": "Insérer les ingrédients"
+  "pokelab.purifier.ready": "Insérer les ingrédients",
+  "block.pokelab.dna_extractor": "Extracteur d'ADN",
+  "item.pokelab.dna_concentrate": "Concentré d'ADN",
+  "item.pokelab.genetic_reagent": "Réactif génétique",
+  "pokelab.extractor.start": "Démarrer",
+  "pokelab.extractor.locked": "Génétique + Biochimie",
+  "pokelab.extractor.working": "Traitement...",
+  "pokelab.extractor.ready": "Insérer le biomatériau",
+  "pokelab.extractor.extract": "Extraction d'ADN",
+  "pokelab.extractor.stabilize": "Stabilisation"
 }

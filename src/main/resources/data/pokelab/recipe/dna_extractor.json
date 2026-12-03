@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "GBG",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "pokelab:biomaterial_purifier"
+    },
+    "R": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "pokelab:dna_extractor",
+    "count": 1
+  }
+}

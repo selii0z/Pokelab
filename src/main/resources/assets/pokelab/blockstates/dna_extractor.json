@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/dna_extractor"
+    },
+    "active=true": {
+      "model": "pokelab:block/dna_extractor_active"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+package io.github.selii0z.pokelab.genetics;
+import io.github.selii0z.pokelab.LabContent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+public final class ExtractorMenu extends AbstractContainerMenu {
+    private final ContainerData data=new SimpleContainerData(4);
+    private final Container inventory;
+    private final ExtractorEntity machine;
+    private final Player viewer;
+    public ExtractorMenu(int id,Inventory inv){this(id,inv,null);}
+    public ExtractorMenu(int id,Inventory inv,ExtractorEntity machine){
+        super(LabContent.EXTRACTOR_MENU.get(),id);this.machine=machine;viewer=inv.player;inventory=machine==null?new SimpleContainer(4):machine;addDataSlots(data);
+        for(int i=0;i<3;i++){final int index=i;addSlot(new Slot(inventory,i,17+29*i,34){@Override public boolean mayPlace(ItemStack s){return ExtractorEntity.accepts(index,s);}});}
+        addSlot(new Slot(inventory,3,140,34){@Override public boolean mayPlace(ItemStack s){return false;}});
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inv,c+r*9+9,8+c*18,124+r*18));
+        for(int c=0;c<9;c++)addSlot(new Slot(inv,c,8+c*18,182));
+    }
+    @Override public void broadcastChanges(){
+        if(machine!=null&&viewer instanceof ServerPlayer p){
+            data.set(0,machine.energy().getEnergyStored());data.set(1,machine.progress());data.set(2,machine.status());data.set(3,ExtractorBlock.allowed(p)?1:0);
+        }
+        super.broadcastChanges();
+    }
+    @Override public boolean clickMenuButton(Player p,int id){return id==0&&machine!=null&&viewer==p&&p instanceof ServerPlayer server&&!p.isSpectator()&&stillValid(p)&&ExtractorBlock.allowed(server)&&machine.start();}
+    public int energy(){return Math.max(0,Math.min(ExtractionRules.CAPACITY,data.get(0)));}
+    public ExtractionRules.Recipe recipe(){return ExtractorEntity.recipe(slots.get(0).getItem());}
+    public int progress(){var r=recipe();return r==null?0:Math.max(0,Math.min(r.ticks,data.get(1)));}
+    public int status(){return data.get(2);}
+    public boolean allowed(){return data.get(3)!=0;}
+    public boolean ready(){var r=recipe();return r!=null&&r.ready(count(0),count(1),count(2),ExtractorEntity.matchesReagent(r,slots.get(2).getItem()),!slots.get(3).hasItem());}
+    private int count(int slot){ItemStack stack=slots.get(slot).getItem();return ExtractorEntity.accepts(slot,stack)?stack.getCount():0;}
+    @Override public boolean stillValid(Player p){return inventory.stillValid(p);}
+    @Override public ItemStack quickMoveStack(Player p,int index){
+        if(index<0||index>=slots.size())return ItemStack.EMPTY;Slot slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(p))return ItemStack.EMPTY;
+        ItemStack stack=slot.getItem(),copy=stack.copy();
+        if(index<4){if(!moveItemStackTo(stack,4,slots.size(),true))return ItemStack.EMPTY;}
+        else {int target=-1;for(int i=0;i<3;i++)if(ExtractorEntity.accepts(i,stack)){target=i;break;}if(target<0||!moveItemStackTo(stack,target,target+1,false))return ItemStack.EMPTY;}
+        if(stack.getCount()==copy.getCount())return ItemStack.EMPTY;
+        if(stack.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();
+        slot.onTake(p,stack);return copy;
+    }
+}
