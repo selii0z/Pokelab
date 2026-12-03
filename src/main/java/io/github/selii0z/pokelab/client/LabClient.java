@@ -19,5 +19,6 @@ public final class LabClient {
         event.register(LabContent.ANALYZER_MENU.get(),AnalyzerScreen::new);
         event.register(LabContent.JOURNAL_MENU.get(),JournalScreen::new);
         event.register(LabContent.FOSSIL_STATION_MENU.get(),FossilStationScreen::new);
+        event.register(LabContent.CLEANER_MENU.get(),CleanerScreen::new);
     }
 }

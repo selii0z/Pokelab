@@ -49,3 +49,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/paleonto
 java -cp "$out" FossilTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/paleontology/FossilMilestone.java tests/FossilMilestoneTest.java
 java -cp "$out" FossilMilestoneTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/paleontology/CleaningRules.java tests/CleaningTest.java
+java -cp "$out" CleaningTest

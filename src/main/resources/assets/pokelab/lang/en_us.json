@@ -251,5 +251,15 @@
   "pokelab.catalog.progress": "Current recipes: %s / %s",
   "pokelab.catalog.lifetime": "Lifetime discoveries: %s",
   "pokelab.catalog.unavailable": "Registry unavailable; showing saved discoveries.",
-  "pokelab.catalog.milestone": "Identify %s fossils"
+  "pokelab.catalog.milestone": "Identify %s fossils",
+  "block.pokelab.fossiliferous_sediment": "Fossiliferous sediment",
+  "block.pokelab.deep_fossiliferous_sediment": "Deep fossiliferous sediment",
+  "item.pokelab.raw_sediment": "Raw sediment",
+  "item.pokelab.raw_deep_sediment": "Deep sediment sample",
+  "item.pokelab.ancient_fragment": "Ancient mineral fragment",
+  "item.pokelab.preserved_biomaterial": "Preserved biomaterial",
+  "block.pokelab.sediment_cleaner": "Sediment cleaner",
+  "pokelab.cleaner.start": "Clean sample",
+  "pokelab.cleaner.working": "Cleaning...",
+  "pokelab.cleaner.ready": "Insert sample"
 }

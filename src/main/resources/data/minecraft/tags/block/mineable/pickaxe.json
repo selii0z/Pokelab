@@ -17,6 +17,9 @@
     "pokelab:radar_mk3",
     "pokelab:radio_antenna",
     "pokelab:radio_relay",
-    "pokelab:fossil_research_station"
+    "pokelab:fossil_research_station",
+    "pokelab:fossiliferous_sediment",
+    "pokelab:deep_fossiliferous_sediment",
+    "pokelab:sediment_cleaner"
   ]
 }
