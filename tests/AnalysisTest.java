@@ -10,6 +10,9 @@ public class AnalysisTest {
   if(AnalysisRules.validIv(null)!=-1||AnalysisRules.validIv(32)!=-1)throw new AssertionError();checks++;
   if(!AnalysisRules.validSlot(17)||AnalysisRules.validSlot(18))throw new AssertionError();checks++;
   if(AnalysisRules.text("x".repeat(100)).length()!=48)throw new AssertionError();checks++;
+  if(AnalysisRules.perfect(new int[]{31,31,0,31,20,1})!=3)throw new AssertionError();checks++;
+  if(AnalysisRules.perfect(new int[]{31,31,31,31,31,-1})!=-1)throw new AssertionError();checks++;
+  if(AnalysisRules.DATA_SIZE!=541)throw new AssertionError();checks++;
   System.out.println("PASS: "+checks+" checks (embryo batch analyzer)");
  }
 }

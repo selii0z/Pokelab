@@ -28,3 +28,6 @@ Conception uniquement, aucune implémentation ou modification de configuration s
 
 ## Prototype Build 13
 Machine, cycle, menu et adaptateur optionnel ajoutés. Rapports volatils, invalidation de tout le lot si changement d'œuf. Modèles provisoires. Les informations non prises en charge (aperçu 3D, talent caché, capacités héritées) restent à développer. Aucune modification du serveur ni validation en jeu. La lecture a été vérifiée sur les signatures du JAR 2.4.1 fourni, pas sur le JAR cible 2.2.2.
+
+## Build 14
+Prototype enrichi : aperçu de présentation via PokemonItem, quatre capacités enregistrées (origine héritée non certifiée), nombre d'IV parfaits, conservation des rapports des autres cases après retrait d'un œuf. Vérification de l'API optionnelle de Cobbreeding 2.2.2 par compilation. Toujours à tester en jeu.

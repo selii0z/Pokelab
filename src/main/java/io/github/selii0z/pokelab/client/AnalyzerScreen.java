@@ -9,8 +9,9 @@ import net.minecraft.Util;
 
 public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     private Button analyze;
+    private final EmbryoPreview preview=new EmbryoPreview();
     private static final String[] STATS={"hp","attack","defence","sp_attack","sp_defence","speed"};
-    public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=316;imageHeight=215;inventoryLabelY=122;}
+    public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=352;imageHeight=239;inventoryLabelY=122;}
     @Override protected void init(){
         super.init();analyze=addRenderableWidget(Button.builder(Component.translatable("pokelab.analyzer.start"),b->send(0)).bounds(leftPos+8,topPos+87,108,20).build());
     }
@@ -29,10 +30,11 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         int x=leftPos,y=topPos;
         g.fill(x,y,x+imageWidth,y+imageHeight,0xff293a43);g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,0xffdce7eb);
         g.fill(x+6,y+20,x+122,y+83,0xff334e59);
-        g.fill(x+178,y+20,x+310,y+209,0xff233940);
+        g.fill(x+178,y+20,x+346,y+233,0xff233940);
         for(int i=0;i<AnalysisRules.SLOTS;i++){
             int sx=x+8+i%6*18,sy=y+28+i/6*18;slot(g,sx,sy);
-            if(menu.selected()==i)g.fill(sx,sy+15,sx+16,sy+16,0xff55cba8);
+            if(menu.analyzed(i))g.fill(sx,sy+14,sx+16,sy+16,0xff55cba8);
+            if(menu.selected()==i){g.fill(sx-1,sy-1,sx+17,sy,0xfff0cc69);g.fill(sx-1,sy+16,sx+17,sy+17,0xfff0cc69);}
         }
         if(menu.status()==1){
             int scan=(int)((Util.getMillis()%1200)*54/1200);
@@ -43,13 +45,14 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)slot(g,x+8+c*18,y+133+r*18);
         for(int c=0;c<9;c++)slot(g,x+8+c*18,y+191);
         if(menu.reportStatus()==1)for(int i=0;i<6;i++){
-            int sy=y+92+i*12;g.fill(x+235,sy+3,x+290,sy+7,0xff14272d);
-            int iv=menu.iv(i);if(iv>=0)g.fill(x+235,sy+3,x+235+55*iv/31,sy+7,iv==31?0xff61dca6:0xff83b1c8);
+            int sy=y+92+i*12;g.fill(x+235,sy+3,x+318,sy+7,0xff14272d);
+            int iv=menu.iv(i);if(iv>=0)g.fill(x+235,sy+3,x+235+83*iv/31,sy+7,iv==31?0xff61dca6:0xff83b1c8);
         }
     }
     private static void slot(GuiGraphics g,int x,int y){g.fill(x-1,y-1,x+17,y+17,0xff617580);g.fill(x,y,x+16,y+16,0xff98aeb7);}
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key){return Component.translatable(key).getString();}
+    private String localized(String raw,String prefix,String suffix){if(raw.isEmpty()||raw.equals("?"))return "?";String id=raw.contains(":")?raw.substring(raw.indexOf(':')+1):raw;String key=prefix+id.toLowerCase(java.util.Locale.ROOT)+suffix;return net.minecraft.client.resources.language.I18n.exists(key)?tr(key):raw;}
     private String field(int n){String value=menu.text(n);return value.isEmpty()?"?":value;}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         g.drawString(font,title,8,7,0xff263c46,false);
@@ -58,23 +61,29 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         line(g,tr("pokelab.analyzer.report"),183,26,0xffa7e4d4,122);
         int status=menu.reportStatus();
         if(status!=1){line(g,tr(status==3?"pokelab.analyzer.locked":status==2?"pokelab.analyzer.unavailable":"pokelab.analyzer.select"),183,45,0xffe6eef1,122);return;}
-        line(g,field(0),183,40,0xfff0f7f8,122);
+        line(g,localized(field(0),"cobblemon.species.",".name"),183,40,0xfff0f7f8,106);
         line(g,field(1)+" / "+field(4),183,52,0xffb7ced5,122);
-        line(g,tr("pokelab.analyzer.nature")+": "+field(2),183,64,0xffb7ced5,122);
-        line(g,tr("pokelab.analyzer.ability")+": "+field(3),183,76,0xffb7ced5,122);
+        line(g,tr("pokelab.analyzer.nature")+": "+localized(field(2),"cobblemon.nature.",""),183,64,0xffb7ced5,107);
+        line(g,tr("pokelab.analyzer.ability")+": "+localized(field(3),"cobblemon.ability.",""),183,76,0xffb7ced5,107);
         int[] ivs=new int[6];
         for(int i=0;i<6;i++){
             int iv=menu.iv(i);ivs[i]=iv;
             line(g,tr("pokelab.analyzer.stat."+STATS[i]),183,92+i*12,0xffd3e6ea,48);
-            line(g,iv<0?"?":Integer.toString(iv),294,92+i*12,0xffe7f2ef,14);
+            line(g,iv<0?"?":Integer.toString(iv),323,92+i*12,0xffe7f2ef,14);
         }
         int total=AnalysisRules.total(ivs);
-        line(g,total<0?"IV: ?":String.format(java.util.Locale.ROOT,"IV: %d/186 (%.1f%%)",total,total*100/186.0),183,168,0xff78dcb2,122);
-        line(g,"Shiny: "+(field(5).equals("true")?tr("pokelab.analyzer.yes"):field(5).equals("false")?tr("pokelab.analyzer.no"):"?"),183,180,0xffd3e6ea,122);
+        line(g,total<0?"IV: ?":String.format(java.util.Locale.ROOT,"IV: %d/186 (%.1f%%)",total,total*100/186.0),183,168,0xff78dcb2,157);
+        line(g,tr("pokelab.analyzer.perfect")+": "+(total<0?"?":AnalysisRules.perfect(ivs)+"/6"),183,180,0xff78dcb2,157);
+        line(g,"Shiny: "+(field(5).equals("true")?tr("pokelab.analyzer.yes"):field(5).equals("false")?tr("pokelab.analyzer.no"):"?"),183,192,0xffd3e6ea,157);
+        preview.render(g,menu.text(0),menu.text(1),menu.text(10),menu.text(5),296,43);
+        StringBuilder moves=new StringBuilder();for(int i=6;i<10;i++){String move=menu.text(i);if(!move.isEmpty()){if(moves.length()>0)moves.append(" / ");moves.append(localized(move,"cobblemon.move.",""));}}
+        line(g,tr("pokelab.analyzer.moves"),8,211,0xff263c46,164);
+        line(g,moves.length()==0?"?":moves.toString(),8,223,0xff263c46,164);
+        if(mx>=leftPos+8&&mx<leftPos+172&&my>=topPos+211&&my<topPos+236&&moves.length()>0){g.pose().pushPose();g.pose().translate(-leftPos,-topPos,0);g.renderTooltip(font,Component.literal(moves.toString()),mx,my);g.pose().popPose();}
         int selected=menu.selected();
         if(AnalysisRules.validSlot(selected)){
             int timer=io.github.selii0z.pokelab.incubation.EggTimer.remaining(menu.getSlot(selected).getItem());
-            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+((timer+19L)/20L)+"s",183,192,0xffd3e6ea,122);
+            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+((timer+19L)/20L)+"s",183,204,0xffd3e6ea,157);
         }
     }
 }

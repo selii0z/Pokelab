@@ -88,5 +88,7 @@
   "pokelab.analyzer.stat.defence": "Defense",
   "pokelab.analyzer.stat.sp_attack": "Sp. Atk",
   "pokelab.analyzer.stat.sp_defence": "Sp. Def",
-  "pokelab.analyzer.stat.speed": "Speed"
+  "pokelab.analyzer.stat.speed": "Speed",
+  "pokelab.analyzer.perfect": "Perfect IVs",
+  "pokelab.analyzer.moves": "Recorded moves"
 }

@@ -88,5 +88,7 @@
   "pokelab.analyzer.stat.defence": "Défense",
   "pokelab.analyzer.stat.sp_attack": "Atq. Spé.",
   "pokelab.analyzer.stat.sp_defence": "Déf. Spé.",
-  "pokelab.analyzer.stat.speed": "Vitesse"
+  "pokelab.analyzer.stat.speed": "Vitesse",
+  "pokelab.analyzer.perfect": "IV parfaits",
+  "pokelab.analyzer.moves": "Capacités enregistrées"
 }

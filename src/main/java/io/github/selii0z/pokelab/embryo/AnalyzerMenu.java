@@ -31,6 +31,7 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
     public int status(){return data.get(2);}
     public int selected(){return data.get(3)-1;}
     public int reportStatus(){return data.get(4);}
+    public boolean analyzed(int i){int mask=(data.get(11)&65535)|((data.get(12)&65535)<<16);return AnalysisRules.validSlot(i)&&(mask&(1<<i))!=0;}
     public int iv(int i){return data.get(5+i);}
     public String text(int field){
         StringBuilder s=new StringBuilder();for(int i=0;i<AnalysisRules.TEXT_LENGTH;i++){
@@ -44,6 +45,8 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
             data.set(0,analyzer.energy().getEnergyStored());data.set(1,analyzer.progress());data.set(2,analyzer.status());
             data.set(3,selection+1);data.set(4,!allowed?3:report==null?0:report.available()?1:2);
             for(int i=0;i<6;i++)data.set(5+i,report==null?-1:report.ivs()[i]);
+            int mask=0;if(allowed)for(int i=0;i<AnalysisRules.SLOTS;i++)if(analyzer.report(i)!=null)mask|=1<<i;
+            data.set(11,mask&65535);data.set(12,(mask>>>16)&65535);
             for(int field=0;field<AnalysisRules.FIELDS;field++)for(int i=0;i<AnalysisRules.TEXT_LENGTH;i++)
                 data.set(AnalysisRules.BASE+field*AnalysisRules.TEXT_LENGTH+i,report==null?0:report.character(field,i));
         }

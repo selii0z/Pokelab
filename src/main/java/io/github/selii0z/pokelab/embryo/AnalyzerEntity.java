@@ -32,17 +32,32 @@ public final class AnalyzerEntity extends BlockEntity implements Container,MenuP
     }
     private void reset(){progress=0;running=false;complete=false;Arrays.fill(reports,null);snapshot.clear();}
     private void changed(){reset();setChanged();}
+    private void invalidateChanged(){
+        if(running){if(!unchanged())changed();return;}
+        if(!complete)return;
+        boolean any=false;
+        for(int i=0;i<items.size();i++){
+            if(!ItemStack.matches(items.get(i),snapshot.get(i))){reports[i]=null;snapshot.set(i,ItemStack.EMPTY);}
+            if(reports[i]!=null)any=true;
+        }
+        if(!any)reset();
+    }
+    private void slotChanged(int slot){
+        if(running)reset();
+        else if(complete){reports[slot]=null;snapshot.set(slot,ItemStack.EMPTY);invalidateChanged();}
+        setChanged();
+    }
     public boolean start(){
         if(running||isEmpty())return false;
         for(ItemStack item:items)if(!item.isEmpty()&&!EggTimer.accepts(item))return false;
         reset();for(int i=0;i<items.size();i++)snapshot.set(i,items.get(i).copy());running=true;setChanged();return true;
     }
     public EggReport report(int slot){
-        return complete&&AnalysisRules.validSlot(slot)&&unchanged()?reports[slot]:null;
+        return complete&&AnalysisRules.validSlot(slot)&&ItemStack.matches(items.get(slot),snapshot.get(slot))?reports[slot]:null;
     }
     public static void tick(Level level,BlockPos pos,BlockState state,AnalyzerEntity m){
         if(level.isClientSide)return;
-        if((m.running||m.complete)&&!m.unchanged())m.changed();
+        m.invalidateChanged();
         boolean powered=m.running&&m.energy.consume(AnalysisRules.COST);
         if(m.running){
             m.progress=AnalysisRules.advance(m.progress,true,powered);
@@ -60,9 +75,9 @@ public final class AnalyzerEntity extends BlockEntity implements Container,MenuP
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int slot){return items.get(slot);}
     @Override public boolean canPlaceItem(int slot,ItemStack stack){return AnalysisRules.validSlot(slot)&&EggTimer.accepts(stack);}
-    @Override public ItemStack removeItem(int slot,int amount){var result=ContainerHelper.removeItem(items,slot,amount);if(!result.isEmpty())changed();return result;}
-    @Override public ItemStack removeItemNoUpdate(int slot){var result=ContainerHelper.takeItem(items,slot);if(!result.isEmpty())changed();return result;}
-    @Override public void setItem(int slot,ItemStack stack){if(!ItemStack.matches(items.get(slot),stack))reset();items.set(slot,stack);setChanged();}
+    @Override public ItemStack removeItem(int slot,int amount){var result=ContainerHelper.removeItem(items,slot,amount);if(!result.isEmpty())slotChanged(slot);return result;}
+    @Override public ItemStack removeItemNoUpdate(int slot){var result=ContainerHelper.takeItem(items,slot);if(!result.isEmpty())slotChanged(slot);return result;}
+    @Override public void setItem(int slot,ItemStack stack){boolean different=!ItemStack.matches(items.get(slot),stack);items.set(slot,stack);if(different)slotChanged(slot);else setChanged();}
     @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
     @Override public void clearContent(){items.clear();changed();}
     @Override public Component getDisplayName(){return Component.translatable("block.pokelab.embryo_analyzer");}

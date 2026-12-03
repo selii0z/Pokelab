@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'net.neoforged.moddev' version '2.0.148' }
 group = 'io.github.selii0z.pokelab'
-version = '0.3.2-alpha'
+version = '0.3.3-alpha'
 base { archivesName = 'pokelab' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 neoForge {
@@ -15,6 +15,8 @@ repositories {
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 dependencies {
+    // Compile against the exact optional egg provider targeted by this integration.
+    compileOnly('maven.modrinth:ItmVb4zY:9bPk2DC3') { transitive = false }
     compileOnly('maven.modrinth:cobblemon:S1TrAn8c') { transitive = false }
     compileOnly('org.jetbrains.kotlin:kotlin-stdlib:2.0.21') { transitive = false }
 }
