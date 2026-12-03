@@ -92,5 +92,16 @@
   "pokelab.analyzer.perfect": "IV parfaits",
   "pokelab.analyzer.moves": "Capacités enregistrées",
   "pokelab.analyzer.hidden": "Talent caché",
-  "pokelab.analyzer.paused": "Pause FE"
+  "pokelab.analyzer.paused": "Pause FE",
+  "pokelab.privacy.egg": "Œuf Pokémon",
+  "pokelab.privacy.scan": "Génétique : utiliser l'analyseur embryonnaire",
+  "pokelab.privacy.config.absent": "Cobbreeding n'est pas installé.",
+  "pokelab.privacy.config.enabled": "Chiffrement Cobbreeding activé. Certains anciens œufs peuvent rester non chiffrés.",
+  "pokelab.privacy.config.disabled": "Attention : le chiffrement Cobbreeding est désactivé.",
+  "pokelab.privacy.config.unknown": "Impossible de vérifier le chiffrement Cobbreeding.",
+  "pokelab.privacy.audit_hint": "Utilisez /pokelab eggprivacy inspect avec un œuf en main principale.",
+  "pokelab.privacy.result.not_egg": "Tenez un œuf Cobbreeding reconnu en main principale.",
+  "pokelab.privacy.result.plaintext": "Attention : cet œuf possède un composant de propriétés non chiffrées.",
+  "pokelab.privacy.result.encrypted_field_only": "Champ chiffré présent, aucun composant de propriétés en clair détecté. Validité du chiffrement non testée.",
+  "pokelab.privacy.result.unknown": "Format de données inconnu ou non pris en charge."
 }

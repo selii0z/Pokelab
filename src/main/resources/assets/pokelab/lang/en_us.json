@@ -92,5 +92,16 @@
   "pokelab.analyzer.perfect": "Perfect IVs",
   "pokelab.analyzer.moves": "Recorded moves",
   "pokelab.analyzer.hidden": "Hidden ability",
-  "pokelab.analyzer.paused": "No power"
+  "pokelab.analyzer.paused": "No power",
+  "pokelab.privacy.egg": "Pokémon Egg",
+  "pokelab.privacy.scan": "Genetics: use the embryo analyzer",
+  "pokelab.privacy.config.absent": "Cobbreeding is not installed.",
+  "pokelab.privacy.config.enabled": "Cobbreeding egg encryption is enabled. Existing eggs may still contain plaintext.",
+  "pokelab.privacy.config.disabled": "Warning: Cobbreeding egg encryption is disabled.",
+  "pokelab.privacy.config.unknown": "Cannot verify Cobbreeding encryption configuration.",
+  "pokelab.privacy.audit_hint": "Use /pokelab eggprivacy inspect with an egg in your main hand.",
+  "pokelab.privacy.result.not_egg": "Hold a recognized Cobbreeding egg in your main hand.",
+  "pokelab.privacy.result.plaintext": "Warning: this egg contains a plaintext properties component.",
+  "pokelab.privacy.result.encrypted_field_only": "Encrypted-data field present, no plaintext properties field detected. Ciphertext validity not tested.",
+  "pokelab.privacy.result.unknown": "Unknown or unsupported egg data format."
 }

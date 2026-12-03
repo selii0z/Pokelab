@@ -34,3 +34,6 @@ Prototype enrichi : aperçu de présentation via PokemonItem, quatre capacités 
 
 ## Build 15
 Persistance du cycle et du masque de rapports, reconstruction côté serveur sans stocker les champs déchiffrés, talent caché diagnostiqué si non ambigu, quatre phases de balayage sur le modèle de bloc et état de pause FE dans le menu. Build 14 compilé ; Build 15 à confirmer. Test en jeu et réglage des infobulles toujours nécessaires.
+
+## Build 16
+Filtre d'infobulle et audit administrateur ajoutés. Le chiffrement natif reste indispensable ; voir EGG_PRIVACY.md pour le déploiement et les limites. Aucun changement automatique de configuration ou migration d'œufs.

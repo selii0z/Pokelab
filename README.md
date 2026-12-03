@@ -1,4 +1,4 @@
-# PokéLab 0.3.4-alpha — persistance et animation embryonnaires
+# PokéLab 0.3.5-alpha — confidentialité des œufs
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -87,3 +87,10 @@ Build 14 : CI réussie, incluant la compilation avec le pont Cobbreeding 2.2.2. 
 - Talent caché : compare le nom du talent enregistré aux définitions de Cobblemon, sans créer ni modifier de Pokémon. Si la forme est explicite, utilise cette forme ; sinon considère les formes de l'espèce. Si le nom correspond à des talents normaux et cachés, ou si aucune définition n'est résolue, indique inconnu. N'établit pas l'origine exacte d'un talent ambigu.
 - Animation physique en quatre positions de la barre de scan, via états de bloc, mouvement aller-retour par pas de cinq ticks alimentés. L'écran suit la progression serveur et affiche Pause FE en panne, bouton désactivé tant que le cycle n'est pas terminé. Modèle et textures encore provisoires.
 - Tests Java ajoutés pour masque, bornes de restauration, ambiguïté du talent, phases et taille des données. Tests Minecraft : arrêt/redémarrage à mi-cycle, déchargement/rechargement, retrait de case, œufs chiffrés, erreur API, interruption de courant, deux joueurs. La configuration des infobulles sur le serveur n'est pas modifiée. Ne pas supprimer les clés Cobbreeding. Les autres machines à œufs restent inchangées.
+
+## Build 16 — Confidentialité et audit
+Build 15 : compilation CI réussie. Build 16 : à confirmer.
+- Filtre d'infobulle à priorité LOWEST pour les œufs Cobbreeding reconnus : nom générique et indication d'utiliser l'analyseur, sans données génétiques ni temps. Contrôle cosmétique, contournable par un client modifié. Aucun changement des composants.
+- Vérification serveur de la configuration de chiffrement chargée au démarrage (avertissement si désactivé ou inconnu), commandes OP2 /pokelab eggprivacy status et /pokelab eggprivacy inspect. Inspecte uniquement la présence des composants en clair/chiffrés, pas leur contenu ni l'intégrité cryptographique. Pas d'audit automatique de tous les inventaires.
+- Guide docs/EGG_PRIVACY.md : sauvegarde, activation manuelle de eggEncryptionEnabled, contrôle des œufs anciens et nouveaux, désactivation des extensions d'infobulles si présentes. Aucun changement automatique de configuration, clé ou œuf. Aucune autre machine modifiée.
+- Tests Java purs de classification. CI et tests Minecraft à confirmer.

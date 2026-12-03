@@ -23,3 +23,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/
 java -cp "$out" RadarTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/embryo/AnalysisRules.java tests/AnalysisTest.java
 java -cp "$out" AnalysisTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/embryo/EggPrivacyRules.java tests/EggPrivacyTest.java
+java -cp "$out" EggPrivacyTest
