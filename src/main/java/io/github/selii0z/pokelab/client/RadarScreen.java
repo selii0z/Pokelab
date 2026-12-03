@@ -40,12 +40,12 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
                 line(g,cx,cy,cx+(int)Math.round(R*Math.cos(a)),cy+(int)Math.round(R*Math.sin(a)),(alpha<<24)|0x60ef9a);
             }
             if(menu.status()==2)for(int i=0;i<menu.count();i++){
-                double px=menu.dx(i)*R/(double)menu.tier().range,pz=menu.dz(i)*R/(double)menu.tier().range;
+                double px=menu.dx(i)*R/(double)menu.scale(),pz=menu.dz(i)*R/(double)menu.scale();
                 double length=Math.hypot(px,pz);
                 if(length>R){px*=R/length;pz*=R/length;}
                 int bx=cx+(int)Math.round(px),bz=cy+(int)Math.round(pz);
                 int pulse=6+(int)((Util.getMillis()%1000)*5/1000);
-                ring(g,bx,bz,pulse,i==selected()?0xffa18036:0xff367d69);ring(g,bx,bz,4,i==selected()?0xffffd66b:0xff6edcc2);
+                ring(g,bx,bz,pulse,i==selected()?0xffa18036:menu.remote(i)?0xff5578a8:0xff367d69);ring(g,bx,bz,4,i==selected()?0xffffd66b:menu.remote(i)?0xff8db8ec:0xff6edcc2);
                 g.fill(bx-1,bz-1,bx+2,bz+2,0xffffe2a0);
             }
         }
@@ -70,12 +70,14 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         label(g,Component.literal("W"),13,CY-4,0xff84bb9e);label(g,Component.literal("E"),154,CY-4,0xff84bb9e);
         label(g,Component.translatable("pokelab.radar.range",menu.tier().range),180,32,0xffa9d8c6);
         label(g,Component.literal(menu.tier().cost/20+" FE/t"),180,113,0xffa9d8c6);
-        if(menu.count()>0)label(g,Component.literal("#"+menu.id(selected())+"  "+(selected()+1)+"/"+menu.count()),20,195,0xffe5cb82);
+        if(menu.tier()!=RadarTier.MK1){label(g,Component.translatable("pokelab.radio.nodes",menu.networkNodes(),menu.networkAntennas()),15,183,0xffa9d8c6);}
+        if(menu.scale()!=menu.tier().range)label(g,Component.translatable("pokelab.radio.scale",menu.scale()),15,207,0xff8db8ec);
+        if(menu.count()>0)label(g,Component.literal("#"+menu.id(selected())+"  "+(selected()+1)+"/"+menu.count()+(menu.remote(selected())?" RF":"")),15,195,0xffe5cb82);
         label(g,Component.translatable(!menu.enabled()?"pokelab.radar.disabled":menu.status()==0?"pokelab.radar.off":menu.status()==2?"pokelab.radar.signals":"pokelab.radar.clear",menu.count()),180,49,menu.status()==2?0xffffd66b:0xffa9d8c6);
         if(menu.status()==2&&menu.count()>0){
             int i=selected();
             label(g,Component.translatable("cobblemon.species."+menu.species(i)+".name"),180,67,0xffe7f2ef);
-            label(g,Component.translatable("pokelab.radar.distance",menu.band(i),menu.tier().bandEnd(menu.band(i))),180,83,0xffa9d8c6);
+            label(g,Component.translatable("pokelab.radar.distance",menu.band(i),menu.remote(i)?Math.min(menu.scale(),menu.band(i)+128):Math.min(menu.tier().range,menu.band(i)+128)),180,83,0xffa9d8c6);
             label(g,Component.translatable("pokelab.radar.time",menu.seconds(i)),180,99,0xffa9d8c6);
         }
         if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,126,0xffa9d8c6);

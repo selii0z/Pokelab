@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    " R ",
+    " I "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "R": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "I": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "pokelab:radio_linker",
+    "count": 1
+  }
+}

@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class RadarMenu extends AbstractContainerMenu {
-    public static final int BASE=6,STRIDE=6,FIELDS=BASE+STRIDE*SwarmRules.MAX_ACTIVE;
+    public static final int BASE=8,STRIDE=7,FIELDS=BASE+STRIDE*SwarmRules.MAX_ACTIVE;
     private final ContainerData data;
     private final ContainerLevelAccess access;
     private final RadarTier tier;
@@ -30,6 +30,9 @@ public final class RadarMenu extends AbstractContainerMenu {
     public int weather(){return data.get(3);}
     public boolean enabled(){return data.get(4)!=0;}
     public int count(){return Math.max(0,Math.min(SwarmRules.MAX_ACTIVE,data.get(5)));}
+    public int networkNodes(){return Math.max(0,data.get(6));}
+    public int networkAntennas(){return Math.max(0,data.get(7));}
+    public int scale(){for(int i=0;i<count();i++)if(remote(i))return io.github.selii0z.pokelab.ecology.radio.RadioRules.MAX_RANGE;return tier.range;}
     private int value(int i,int field){return i>=0&&i<count()?data.get(BASE+i*STRIDE+field):0;}
     public int id(int i){return value(i,0);}
     public String species(int i){return RadarMath.species(value(i,1));}
@@ -37,6 +40,7 @@ public final class RadarMenu extends AbstractContainerMenu {
     public int dz(int i){return value(i,3);}
     public int seconds(int i){return Math.max(0,value(i,4));}
     public int band(int i){return Math.max(0,value(i,5));}
+    public boolean remote(int i){return value(i,6)!=0;}
     @Override public boolean stillValid(Player player){
         return stillValid(access,player,block())&&(!(player instanceof ServerPlayer server)||RadarBlock.allowed(server,tier));
     }

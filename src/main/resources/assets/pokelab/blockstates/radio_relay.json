@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/radio_relay"
+    },
+    "active=true": {
+      "model": "pokelab:block/radio_relay_active"
+    }
+  }
+}

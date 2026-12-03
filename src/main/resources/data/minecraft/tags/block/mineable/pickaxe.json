@@ -14,6 +14,8 @@
     "pokelab:radar_mk1",
     "pokelab:embryo_analyzer",
     "pokelab:radar_mk2",
-    "pokelab:radar_mk3"
+    "pokelab:radar_mk3",
+    "pokelab:radio_antenna",
+    "pokelab:radio_relay"
   ]
 }
