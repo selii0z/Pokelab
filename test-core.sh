@@ -59,3 +59,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/genetics
 java -cp "$out" OptimizationTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/genetics/{OptimizationRules,EditConfirmation,EditRecord}.java tests/GeneticAuditTest.java
 java -cp "$out" GeneticAuditTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/{ChromaticLog,ChromaticScan}.java tests/ChromaticTest.java
+java -cp "$out" ChromaticTest

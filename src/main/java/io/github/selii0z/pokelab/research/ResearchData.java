@@ -9,6 +9,15 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,io.github.selii0z.pokelab.chromatology.ChromaticLog> chromatic=new HashMap<>();
+    public io.github.selii0z.pokelab.chromatology.ChromaticLog chromatic(UUID id){return chromatic.computeIfAbsent(id,k->new io.github.selii0z.pokelab.chromatology.ChromaticLog());}
+    public io.github.selii0z.pokelab.chromatology.ChromaticLog.Result recordChromatic(UUID id,String species,String form){
+        if(!read(id).unlocked().contains(Technology.CHROMATOLOGY))return io.github.selii0z.pokelab.chromatology.ChromaticLog.Result.INVALID;
+        var result=chromatic(id).record(species,form);
+        if(result==io.github.selii0z.pokelab.chromatology.ChromaticLog.Result.NEW_SPECIES)award(id,io.github.selii0z.pokelab.chromatology.ChromaticLog.REWARD);
+        if(result==io.github.selii0z.pokelab.chromatology.ChromaticLog.Result.NEW_FORM)setDirty();
+        return result;
+    }
     private final Map<UUID,Set<String>> fossils=new HashMap<>();
     private final Map<UUID,Integer> fossilMilestones=new HashMap<>();
     public Set<String> fossilDiscoveries(UUID id){return Set.copyOf(fossils.getOrDefault(id,Set.of()));}
@@ -141,6 +150,12 @@ public final class ResearchData extends SavedData {
             data.studies.put(id,progress);
             Set<String> fossils=new HashSet<>();for(String fossil:strings(entry,"fossils",4096))io.github.selii0z.pokelab.paleontology.FossilRules.record(fossils,fossil);data.fossils.put(id,fossils);
             data.fossilMilestones.put(id,io.github.selii0z.pokelab.paleontology.FossilMilestone.safeFlags(entry.getInt("fossilMilestones")));
+            var chromaticTag=entry.getCompound("chromatic");
+            var log=data.chromatic(id);
+            for(String speciesId:chromaticTag.getAllKeys()){
+                if(log.speciesCount()>=io.github.selii0z.pokelab.chromatology.ChromaticLog.MAX_SPECIES)break;
+                for(String form:strings(chromaticTag,speciesId,io.github.selii0z.pokelab.chromatology.ChromaticLog.MAX_FORMS))log.record(speciesId,form);
+            }
             if(entry.contains("missions")){
                 var m=entry.getCompound("missions");
                 data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
@@ -167,9 +182,12 @@ public final class ResearchData extends SavedData {
             CompoundTag studyTags=new CompoundTag();studies.getOrDefault(id,Map.of()).forEach((species,study)->{
                 CompoundTag t=new CompoundTag();t.put("specimens",tags(study.specimens().stream().map(UUID::toString).toList()));t.putBoolean("owned",study.owned());t.putInt("claimed",study.flags());studyTags.put(species,t);
             });entry.put("studies",studyTags);entry.put("fossils",tags(fossils.getOrDefault(id,Set.of())));entry.putInt("fossilMilestones",fossilMilestones(id));
+            CompoundTag chromaticTag=new CompoundTag();
+            var chromaticLog=chromatic.get(id);if(chromaticLog!=null)chromaticLog.entries().forEach((speciesId,forms)->chromaticTag.put(speciesId,tags(forms)));
+            entry.put("chromatic",chromaticTag);
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",8);root.put("players",players);return root;
+        });root.putInt("schema",9);root.put("players",players);return root;
     }
 }

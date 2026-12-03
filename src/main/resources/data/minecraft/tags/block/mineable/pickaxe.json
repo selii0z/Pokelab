@@ -23,6 +23,7 @@
     "pokelab:sediment_cleaner",
     "pokelab:biomaterial_purifier",
     "pokelab:dna_extractor",
-    "pokelab:genetic_station"
+    "pokelab:genetic_station",
+    "pokelab:chromatic_spectrometer"
   ]
 }

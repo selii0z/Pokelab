@@ -303,5 +303,20 @@
   "pokelab.genetic.applied": "Appliquée",
   "pokelab.genetic.uncertain": "Incertaine / réservée",
   "pokelab.genetic.audit_note": "Le compteur suit le Pokémon toute sa vie.",
-  "pokelab.genetic.result.4": "Rouvrir la station pour confirmer."
+  "pokelab.genetic.result.4": "Rouvrir la station pour confirmer.",
+  "block.pokelab.chromatic_spectrometer": "Spectromètre chromatique",
+  "pokelab.chromatic.locked": "Débloquez Chromatologie.",
+  "pokelab.chromatic.choose": "Choisir un Pokémon de l'équipe",
+  "pokelab.chromatic.normal": "Apparence normale",
+  "pokelab.chromatic.shiny": "Apparence shiny",
+  "pokelab.chromatic.start": "Analyser",
+  "pokelab.chromatic.cancel": "Annuler",
+  "pokelab.chromatic.scanning": "Analyse chromatique...",
+  "pokelab.chromatic.ready": "Spécimen shiny détecté",
+  "pokelab.chromatic.need_shiny": "Sélectionner un Pokémon shiny rappelé.",
+  "pokelab.chromatic.collection": "Espèces analysées : %s | formes : %s",
+  "pokelab.chromatic.result.1": "Nouvelle espèce : jusqu'à +200 XP / PR",
+  "pokelab.chromatic.result.2": "Nouvelle forme enregistrée",
+  "pokelab.chromatic.result.3": "Déjà analysé",
+  "pokelab.chromatic.result.4": "Analyse annulée ou indisponible"
 }
