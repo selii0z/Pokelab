@@ -8,7 +8,8 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
-    private Button prev,next,observations,technologies,unlock,missions,back,formNext,shinyToggle;
+    private Button prev,next,observations,technologies,unlock,missions,back,formNext,shinyToggle,studyButton;
+    private final Button[] studyClaims=new Button[StudyGoal.values().length];
     private boolean shinyPreview;
     private final Button[] dossiers=new Button[JournalRules.ROWS];
     private final EmbryoPreview preview=new EmbryoPreview();
@@ -35,6 +36,8 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         for(int i=0;i<claims.length;i++)claims[i]=button("pokelab.mission.claim",249,75+i*20,79,100+i);
         for(int i=0;i<dossiers.length;i++)dossiers[i]=button("pokelab.biology.view",270,77+i*17,60,120+i);
         back=button("pokelab.biology.back",10,227,100,5);
+        studyButton=button("pokelab.study.goals",234,5,96,7);
+        for(int i=0;i<studyClaims.length;i++)studyClaims[i]=button("pokelab.mission.claim",249,94+i*23,79,140+i);
         formNext=button("pokelab.biology.form_next",116,227,104,6);
         shinyToggle=addRenderableWidget(Button.builder(Component.translatable("pokelab.biology.shiny_preview"),b->shinyPreview=!shinyPreview).bounds(leftPos+226,topPos+227,104,20).build());
         unlock=addRenderableWidget(Button.builder(Component.translatable("pokelab.journal.unlock"),b->send(JournalRules.UNLOCK_BASE+menu.selected().ordinal())).bounds(leftPos+176,topPos+177,146,20).build());
@@ -44,7 +47,10 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         if(prev!=null){
             boolean tree=menu.tab()==1;
             boolean detail=menu.tab()==3;
-            prev.visible=!detail;next.visible=!detail;back.visible=detail;back.active=detail;
+            boolean study=menu.tab()==4;
+            prev.visible=!detail&&!study;next.visible=!detail&&!study;back.visible=detail||study;back.active=detail||study;
+            studyButton.visible=detail;studyButton.active=detail;
+            for(int i=0;i<studyClaims.length;i++){studyClaims[i].visible=study;studyClaims[i].active=study&&menu.state(i)==3;studyClaims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
             prev.active=menu.page()>0;next.active=menu.page()+1<pageCount();
             for(int i=0;i<dossiers.length;i++){dossiers[i].visible=menu.tab()==0&&!menu.name(i).isEmpty();dossiers[i].active=dossiers[i].visible&&JournalRules.known(menu.mask(),Technology.BIOLOGY);}
             if(detail&&(!menu.name(0).equals(cachedSpecies)||!menu.form().equals(cachedForm))){
@@ -79,6 +85,13 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
                 int sy=y+92+i*12;g.fill(x+224,sy+3,x+302,sy+7,0xff13272c);
                 int stat=dossier.stats()[i];if(stat>=0)g.fill(x+224,sy+3,x+224+78*Math.min(255,stat)/255,sy+7,0xff65c4ac);
             }
+        }else if(menu.tab()==4){
+            for(int i=0;i<studyClaims.length;i++){
+                int sy=y+94+i*23;StudyGoal goal=StudyGoal.values()[i];
+                g.fill(x+10,sy,x+330,sy+22,0xff203b42);
+                g.fill(x+154,sy+15,x+238,sy+19,0xff13272c);
+                g.fill(x+154,sy+15,x+154+84*Math.min(goal.target,Math.max(0,menu.scans(i)))/goal.target,sy+19,goal.core?0xff65c4ac:0xffe6c46a);
+            }
         }else if(menu.tab()==2){
             for(int i=0;i<claims.length;i++){
                 int sy=y+75+i*20;Mission mission=Mission.values()[i];
@@ -112,7 +125,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     }
     private String outcome(ResearchProfile.Result result){return tr("pokelab.journal.outcome."+result.name().toLowerCase(Locale.ROOT));}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        line(g,title.getString(),10,9,0xffd5f3ec,320);
+        line(g,title.getString(),10,9,0xffd5f3ec,menu.tab()==3?218:320);
         line(g,tr("pokelab.journal.level",menu.level()),14,30,0xffa5e3d4,70);
         line(g,"XP: "+menu.xp(),91,30,0xffd0e7e4,110);
         line(g,"PR: "+menu.points(),210,30,0xffedcc78,114);
@@ -127,8 +140,19 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             if(menu.count()==0)line(g,tr("pokelab.journal.empty"),15,82,0xffa4c4c6,306);
             line(g,tr("pokelab.journal.total",menu.count()),10,184,0xffa5d6cb,320);
             if(!JournalRules.known(menu.mask(),Technology.BIOLOGY))line(g,tr("pokelab.biology.locked"),10,195,0xffe6c46a,320);
+            else line(g,tr("pokelab.study.summary",menu.completedStudies(),menu.studyTotal()),10,237,0xffa5d6cb,320);
         }else if(menu.tab()==3){
             renderDossier(g,mx,my);
+        }else if(menu.tab()==4){
+            line(g,speciesName(menu.name(0)),10,75,0xffdceeea,160);
+            line(g,tr("pokelab.study.percent",menu.studyPercent()),176,75,0xff6edcb5,150);
+            for(int i=0;i<studyClaims.length;i++){
+                StudyGoal goal=StudyGoal.values()[i];int y=98+i*23;
+                line(g,tr("pokelab.study."+goal.name().toLowerCase(Locale.ROOT)),15,y,goal.core?0xffdceeea:0xffe6c46a,135);
+                line(g,menu.scans(i)+"/"+goal.target,154,y,0xffa5e3d4,42);
+                line(g,"+"+goal.reward+" PR",194,y,0xffedcc78,50);
+            }
+            line(g,tr("pokelab.study.optional"),10,213,0xffa5d6cb,320);
         }else if(menu.tab()==2){
             for(int i=0;i<claims.length;i++){
                 Mission mission=Mission.values()[i];int y=78+i*20;
@@ -152,7 +176,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             var result=menu.result();
             line(g,result!=null?outcome(result):outcome(menu.eligibility(t)),176,158,color(t),146);
         }
-        if(menu.tab()!=3)g.drawCenteredString(font,Component.literal(tr("pokelab.journal.page",menu.page()+1,pageCount())),170,211,0xffc7e9df);
+        if(menu.tab()!=3&&menu.tab()!=4)g.drawCenteredString(font,Component.literal(tr("pokelab.journal.page",menu.page()+1,pageCount())),170,211,0xffc7e9df);
     }
 
     private String localized(String key,String fallback){return net.minecraft.client.resources.language.I18n.exists(key)?tr(key):fallback;}

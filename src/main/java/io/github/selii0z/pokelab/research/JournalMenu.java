@@ -31,7 +31,7 @@ public final class JournalMenu extends AbstractContainerMenu {
     private int get32(int index){return JournalRules.join(data.get(index),data.get(index+1));}
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
-        if(tab==3&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
+        if((tab==3||tab==4)&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
         List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:1;
         page=tab==0?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
@@ -47,10 +47,24 @@ public final class JournalMenu extends AbstractContainerMenu {
             data.set(JournalRules.VARIANT+JournalRules.TEXT+1,forms.size());
             data.set(JournalRules.VARIANT+JournalRules.TEXT+2,log.flags(selectedForm));
         }
-        List<String> habitats=tab==3?research.habitats(id,selectedSpecies):List.of();
+        if(tab==0){
+            put32(JournalRules.STUDY+1,research.completedStudies(id));put32(JournalRules.STUDY+3,research.observedCount(id));
+        }else if(tab==3||tab==4)data.set(JournalRules.STUDY,research.studyPercent(id,selectedSpecies));
+        List<String> habitats=tab==3||tab==4?research.habitats(id,selectedSpecies):List.of();
+        SpeciesStudy study=tab==4?research.study(id,selectedSpecies):null;
+        VariantLog variants=tab==4?research.variants(id,selectedSpecies):null;
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==4){
+                StudyGoal goal=StudyGoal.at(row);
+                if(row==0){String text=JournalRules.bounded(selectedSpecies);for(int j=0;j<text.length();j++)data.set(offset+j,text.charAt(j));}
+                if(goal!=null){
+                    int progress=study.progress(goal,habitats.size(),variants);put32(offset+JournalRules.TEXT,progress);
+                    data.set(offset+JournalRules.TEXT+4,study.claimed(goal)?2:progress>=goal.target&&profile.xp()<ResearchProfile.MAX?3:4);
+                }
+                continue;
+            }
             if(tab==3){
                 String text=row==0?selectedSpecies:row<=habitats.size()?habitats.get(row-1):"";
                 if(row==0){
@@ -91,9 +105,16 @@ public final class JournalMenu extends AbstractContainerMenu {
             case 2->{tab=0;page=0;result=0;}
             case 3->{tab=1;page=0;result=0;}
             case 4->{tab=2;page=0;result=0;}
-            case 5->{if(tab!=3)return false;tab=0;page=observationPage;result=0;}
+            case 5->{if(tab==4){tab=3;page=0;}else if(tab==3){tab=0;page=observationPage;}else return false;result=0;}
+            case 7->{if(tab!=3||!ResearchData.get(server.serverLevel().getServer()).read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;tab=4;page=0;}
             case 6->{if(tab!=3)return false;var research=ResearchData.get(server.serverLevel().getServer());if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;var forms=research.variants(server.getUUID(),selectedSpecies).forms();selectedForm=forms.get((Math.max(0,forms.indexOf(selectedForm))+1)%forms.size());}
             default->{
+                if(tab==4){
+                    StudyGoal goal=StudyGoal.at(id-140);if(goal==null)return false;
+                    boolean ok=ResearchData.get(server.serverLevel().getServer()).claimStudy(server.getUUID(),selectedSpecies,goal);
+                    server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",goal.reward));
+                    refresh();return true;
+                }
                 if(tab==0){
                     int row=id-120;
                     if(row<0||row>=JournalRules.ROWS)return false;
@@ -148,6 +169,9 @@ public final class JournalMenu extends AbstractContainerMenu {
     public int formIndex(){return Math.max(0,data.get(JournalRules.VARIANT+JournalRules.TEXT));}
     public int formCount(){return Math.max(1,Math.min(VariantLog.LIMIT+1,data.get(JournalRules.VARIANT+JournalRules.TEXT+1)));}
     public int formFlags(){return data.get(JournalRules.VARIANT+JournalRules.TEXT+2)&3;}
+    public int studyPercent(){return Math.max(0,Math.min(100,data.get(JournalRules.STUDY)));}
+    public int completedStudies(){return Math.max(0,get32(JournalRules.STUDY+1));}
+    public int studyTotal(){return Math.max(0,get32(JournalRules.STUDY+3));}
     public int scans(int row){return get32(offset(row)+JournalRules.TEXT);}
     public int min(int row){return data.get(offset(row)+JournalRules.TEXT+2);}
     public int max(int row){return data.get(offset(row)+JournalRules.TEXT+3);}

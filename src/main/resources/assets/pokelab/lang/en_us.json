@@ -219,5 +219,14 @@
   "pokelab.biology.shiny_seen": "Shiny observed",
   "pokelab.biology.normal_seen": "Normal observed",
   "pokelab.biology.evolutions": "Direct evolutions",
-  "pokelab.biology.no_evolution": "None listed"
+  "pokelab.biology.no_evolution": "None listed",
+  "pokelab.study.goals": "Study goals",
+  "pokelab.study.specimens": "3 distinct Pokemon",
+  "pokelab.study.habitats": "2 observed biomes",
+  "pokelab.study.owned": "Study your own Pokemon",
+  "pokelab.study.alternate": "Bonus: alternate form",
+  "pokelab.study.shiny": "Bonus: shiny observed",
+  "pokelab.study.percent": "Study: %s%%",
+  "pokelab.study.summary": "Completed studies: %s / %s discoveries",
+  "pokelab.study.optional": "Gold objectives are optional bonuses."
 }

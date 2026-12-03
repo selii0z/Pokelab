@@ -219,5 +219,14 @@
   "pokelab.biology.shiny_seen": "Shiny observé",
   "pokelab.biology.normal_seen": "Normal observé",
   "pokelab.biology.evolutions": "Évolutions directes",
-  "pokelab.biology.no_evolution": "Aucune répertoriée"
+  "pokelab.biology.no_evolution": "Aucune répertoriée",
+  "pokelab.study.goals": "Objectifs",
+  "pokelab.study.specimens": "3 Pokémon distincts",
+  "pokelab.study.habitats": "2 biomes observés",
+  "pokelab.study.owned": "Étudier un Pokémon à soi",
+  "pokelab.study.alternate": "Bonus : forme alternative",
+  "pokelab.study.shiny": "Bonus : shiny observé",
+  "pokelab.study.percent": "Étude : %s%%",
+  "pokelab.study.summary": "Études complètes : %s / %s découvertes",
+  "pokelab.study.optional": "Les objectifs dorés sont des bonus facultatifs."
 }

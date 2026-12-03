@@ -9,6 +9,25 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,Map<String,SpeciesStudy>> studies=new HashMap<>();
+    public SpeciesStudy study(UUID id,String species){
+        var study=studies.getOrDefault(id,Map.of()).get(species);return study==null?new SpeciesStudy():study;
+    }
+    public void recordSpecimen(UUID id,String species,UUID pokemon,boolean owned){
+        if(!discoveries.getOrDefault(id,Set.of()).contains(species))return;
+        if(studies.computeIfAbsent(id,k->new HashMap<>()).computeIfAbsent(species,k->new SpeciesStudy()).observe(pokemon,owned))setDirty();
+    }
+    public int studyPercent(UUID id,String species){return study(id,species).percent(habitats(id,species).size(),variants(id,species));}
+    public int completedStudies(UUID id){
+        int completed=0;for(String s:discoveries.getOrDefault(id,Set.of()))if(studyPercent(id,s)==100)completed++;return completed;
+    }
+    public boolean claimStudy(UUID id,String species,StudyGoal goal){
+        if(!discoveries.getOrDefault(id,Set.of()).contains(species))return false;
+        var p=read(id);if(!p.unlocked().contains(Technology.BIOLOGY))return false;
+        var study=studies.computeIfAbsent(id,k->new HashMap<>()).computeIfAbsent(species,k->new SpeciesStudy());
+        boolean ok=study.claim(goal,habitats(id,species).size(),variants(id,species),p);
+        if(ok)setDirty();return ok;
+    }
     private final Map<UUID,Map<String,VariantLog>> variants=new HashMap<>();
     public VariantLog variants(UUID id,String species){
         var log=variants.getOrDefault(id,Map.of()).get(species);return log==null?new VariantLog():log;
@@ -97,6 +116,13 @@ public final class ResearchData extends SavedData {
                 if(!log.entries().isEmpty())forms.put(s,log);
             }
             data.variants.put(id,forms);
+            Map<String,SpeciesStudy> progress=new HashMap<>();var allStudies=entry.getCompound("studies");
+            for(String s:allStudies.getAllKeys())if(species.contains(s)){
+                var t=allStudies.getCompound(s);List<UUID> ids=new ArrayList<>();
+                for(String value:strings(t,"specimens",StudyGoal.SPECIMENS.target))try{ids.add(UUID.fromString(value));}catch(IllegalArgumentException ignored){}
+                progress.put(s,SpeciesStudy.restore(ids,t.getBoolean("owned"),t.getInt("claimed")));
+            }
+            data.studies.put(id,progress);
             if(entry.contains("missions")){
                 var m=entry.getCompound("missions");
                 data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
@@ -120,9 +146,12 @@ public final class ResearchData extends SavedData {
             entry.put("journal",history);
             CompoundTag locations=new CompoundTag();habitats.getOrDefault(id,Map.of()).forEach((species,log)->{if(!log.entries().isEmpty())locations.put(species,tags(log.entries()));});entry.put("habitats",locations);
             CompoundTag formTags=new CompoundTag();variants.getOrDefault(id,Map.of()).forEach((species,log)->{CompoundTag t=new CompoundTag();log.entries().forEach(t::putInt);formTags.put(species,t);});entry.put("variants",formTags);
+            CompoundTag studyTags=new CompoundTag();studies.getOrDefault(id,Map.of()).forEach((species,study)->{
+                CompoundTag t=new CompoundTag();t.put("specimens",tags(study.specimens().stream().map(UUID::toString).toList()));t.putBoolean("owned",study.owned());t.putInt("claimed",study.flags());studyTags.put(species,t);
+            });entry.put("studies",studyTags);
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",5);root.put("players",players);return root;
+        });root.putInt("schema",6);root.put("players",players);return root;
     }
 }
