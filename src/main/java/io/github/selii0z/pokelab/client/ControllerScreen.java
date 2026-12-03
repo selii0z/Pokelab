@@ -31,8 +31,8 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(prev!=null){boolean chart=menu.historyView(),detail=menu.detailView(),bulk=menu.bulkView(),pending=menu.bulkAction()!=0;prev.visible=next.visible=filter.visible=!chart&&!detail&&!bulk;history.visible=!detail&&!bulk;
         for(int i=0;i<manage.length;i++){manage[i].visible=!chart&&!detail&&!bulk&&menu.rowToken(i)!=0;manage[i].active=manage[i].visible;}
         hold.visible=shared.visible=pipes.visible=detail;back.visible=back.active=detail||bulk;
-        groups.visible=groups.active=!chart&&!detail&&!bulk;assignment.visible=detail;assignment.active=detail&&menu.canOperate();assignment.setMessage(Component.translatable("pokelab.control.assignment",Component.translatable("pokelab.control.group."+menu.machineGroup())));
-        scope.visible=bulk;scope.active=bulk&&!pending;scope.setMessage(Component.translatable(menu.groupScope()==0?"pokelab.control.all_groups":"pokelab.control.group."+menu.groupScope()));
+        groups.visible=groups.active=!chart&&!detail&&!bulk;assignment.visible=detail;assignment.active=detail&&menu.canOperate();assignment.setMessage(Component.literal(font.plainSubstrByWidth(tr("pokelab.control.assignment",groupTitle(menu.machineGroup(),false)),198)));
+        scope.visible=bulk;scope.active=bulk&&!pending;scope.setMessage(Component.literal(font.plainSubstrByWidth(groupTitle(menu.groupScope(),true),298)));
         stopAll.visible=resumeAll.visible=bulk&&!pending;stopAll.active=bulk&&!pending&&!menu.bulkExhausted()&&menu.groupCount()>menu.groupHeld();resumeAll.active=bulk&&!pending&&!menu.bulkExhausted()&&menu.groupHeld()>0;
         confirm.visible=cancel.visible=bulk&&pending;confirm.active=cancel.active=bulk&&pending;confirm.setMessage(Component.translatable("pokelab.control.confirm",menu.bulkCount()));hold.active=detail&&menu.canOperate();shared.active=pipes.active=detail&&menu.canManage();
         hold.setMessage(Component.translatable(menu.held()?"pokelab.control.resume":"pokelab.control.hold"));shared.setMessage(Component.translatable(menu.shared()?"pokelab.control.make_private":"pokelab.control.make_public"));pipes.setMessage(Component.translatable(menu.pipes()?"pokelab.control.pipes_off":"pokelab.control.pipes_on"));prev.active=menu.page()>0;next.active=menu.page()+1<MonitorMath.pages(menu.visibleCount());filter.setMessage(Component.translatable("pokelab.controller.filter."+menu.filter()));history.setMessage(Component.translatable(chart?"pokelab.controller.machines":"pokelab.controller.history"));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
@@ -56,6 +56,11 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         for(int i=0;i<MonitorMath.ROWS;i++){int sy=y+91+i*20;g.fill(x+10,sy,x+330,sy+19,i%2==0?0xff203740:0xff19333b);
             g.fill(x+155,sy+12,x+243,sy+16,0xff405361);g.fill(x+155,sy+12,x+155+88*MonitorMath.percent(menu.stored(i),menu.capacity(i))/100,sy+16,MonitorMath.low(menu.stored(i),menu.capacity(i))?0xffe6c46a:0xff65c4ac);}
     }
+    private String groupTitle(int group,boolean all){
+        String base=tr(group==0&&all?"pokelab.control.all_groups":"pokelab.control.group."+group);
+        return group==0||menu.groupLabel().isEmpty()?base:base+" : "+menu.groupLabel();
+    }
+    private String machineTitle(int row){String label=menu.machineLabel(row);return label.isEmpty()?tr("block.pokelab."+menu.name(row)):label;}
     private int scale(){int max=10;for(int i=0;i<MonitorHistory.LIMIT;i++)max=Math.max(max,Math.max(menu.historyProduction(i),menu.historyConsumption(i)));return max;}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     private String rate(int n){return n<0?"—":String.format(java.util.Locale.ROOT,"%.1f FE/t",n/10.0);}
@@ -74,11 +79,11 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
             line(g,tr("pokelab.control.scope"),10,214,0xffa5d6cb,320);return;
         }
         if(menu.detailView()){
-            line(g,tr("block.pokelab."+menu.name(0)),15,96,0xffdceeea,310);
+            line(g,machineTitle(0),15,96,0xffdceeea,310);
             line(g,menu.stored(0)+" / "+menu.capacity(0)+" FE | "+tr("pokelab.controller.status."+menu.status(0)),15,108,0xffa5d6cb,310);
             line(g,tr(menu.held()?"pokelab.control.held":"pokelab.control.enabled")+(menu.collectiveHeld()?" | "+tr("pokelab.control.collective_held"):""),15,120,menu.held()||menu.collectiveHeld()?0xffe6c46a:0xff79d8bc,310);
             line(g,tr(menu.shared()?"pokelab.control.public":"pokelab.control.private")+" | "+tr(menu.pipes()?"pokelab.control.pipes_enabled":"pokelab.control.pipes_disabled"),15,184,0xffdceeea,310);
-            line(g,tr("pokelab.control.finish_cycle"),15,196,0xffa5d6cb,310);
+            line(g,menu.machineLabel(0).isEmpty()?tr("pokelab.control.finish_cycle"):tr("block.pokelab."+menu.name(0)),15,196,0xffa5d6cb,310);
             line(g,tr("pokelab.control.scope"),10,214,0xffa5d6cb,320);return;
         }
         if(menu.historyView()){
@@ -92,7 +97,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         }
         for(int i=0;i<MonitorMath.ROWS;i++){
             String name=menu.name(i);if(name.isEmpty())continue;int y=94+i*20;
-            line(g,tr("block.pokelab."+name),15,y,0xffdceeea,138);
+            line(g,machineTitle(i),15,y,0xffdceeea,138);
             line(g,menu.dx(i)+","+menu.dy(i)+","+menu.dz(i),15,y+9,0xff9ec6c5,138);
             line(g,menu.stored(i)+"/"+menu.capacity(i),155,y,0xffdceeea,88);
             int status=menu.status(i);line(g,tr("pokelab.controller.status."+status),menu.rowToken(i)!=0?94:250,menu.rowToken(i)!=0?y+9:y, status==1?0xff78d8ba:status==2?0xffe6c46a:0xff9ec6c5,menu.rowToken(i)!=0?58:77);

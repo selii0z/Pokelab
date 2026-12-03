@@ -39,9 +39,14 @@ public final class MachineSecurity {
     }
     public static LiteralArgumentBuilder<CommandSourceStack> command(){
         var pos=Commands.argument("pos",BlockPosArgument.blockPos());
+        pos.then(Commands.literal("name")
+            .then(Commands.literal("clear").executes(c->{var t=target(c);t.manage();t.access().setLabel("");return t.changed(c);}))
+            .then(Commands.literal("set").then(Commands.argument("label",com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c->{
+                var t=target(c);t.manage();if(!t.access().setLabel(com.mojang.brigadier.arguments.StringArgumentType.getString(c,"label")))throw new SimpleCommandExceptionType(Component.translatable("pokelab.names.invalid",io.github.selii0z.pokelab.energy.LabNames.LIMIT)).create();return t.changed(c);
+            }))));
         pos.then(Commands.literal("status").executes(c->{
             var t=target(c);var a=t.access();if(!a.accesses(t.actor()))throw DENIED.create();
-            c.getSource().sendSuccess(()->Component.literal("Owner: "+a.owner()+" | Shared: "+a.shared()+" | Pipes: "+a.external()),false);
+            c.getSource().sendSuccess(()->Component.literal("Name: "+a.label()+" | Owner: "+a.owner()+" | Shared: "+a.shared()+" | Pipes: "+a.external()),false);
             if(a.manages(t.actor()))for(var id:a.trusted())c.getSource().sendSuccess(()->Component.literal("Trusted: "+id),false);return 1;
         }));
         pos.then(Commands.literal("assign").requires(s->s.hasPermission(2)).then(Commands.argument("player",EntityArgument.player()).executes(c->{var t=target(c);if(!t.actor().hasPermissions(2)||!t.access().assign(EntityArgument.getPlayer(c,"player").getUUID()))throw DENIED.create();return t.changed(c);})));

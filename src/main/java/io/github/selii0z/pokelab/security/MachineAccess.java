@@ -4,6 +4,9 @@ import net.minecraft.nbt.*;
 import net.minecraft.world.entity.player.Player;
 public final class MachineAccess {
     private UUID owner;
+    private String label="";
+    public String label(){return label;}
+    public boolean setLabel(String raw){String value=io.github.selii0z.pokelab.energy.LabNames.validate(raw);if(value==null)return false;label=value;return true;}
     private boolean shared,external,productionHeld,collectiveHeld;
     private int productionGroup;
     public boolean productionHeld(){return io.github.selii0z.pokelab.energy.ProductionGroups.held(productionHeld,collectiveHeld);}
@@ -29,12 +32,12 @@ public final class MachineAccess {
     public boolean revoke(UUID id){return trusted.remove(id);}
     public void save(CompoundTag root){
         var tag=new CompoundTag();if(owner!=null)tag.putUUID("owner",owner);
-        tag.putBoolean("shared",shared);tag.putBoolean("external",external);tag.putBoolean("productionHeld",productionHeld);tag.putBoolean("collectiveHeld",collectiveHeld);tag.putInt("productionGroup",productionGroup);
+        tag.putBoolean("shared",shared);tag.putBoolean("external",external);tag.putBoolean("productionHeld",productionHeld);tag.putBoolean("collectiveHeld",collectiveHeld);tag.putInt("productionGroup",productionGroup);tag.putString("label",label);
         var list=new ListTag();for(UUID id:trusted)list.add(StringTag.valueOf(id.toString()));tag.put("trusted",list);root.put("machineAccess",tag);
     }
     public void load(CompoundTag root){
         var tag=root.getCompound("machineAccess");owner=tag.hasUUID("owner")?tag.getUUID("owner"):null;
-        shared=tag.getBoolean("shared");external=tag.getBoolean("external");productionHeld=tag.getBoolean("productionHeld");collectiveHeld=tag.getBoolean("collectiveHeld");productionGroup=io.github.selii0z.pokelab.energy.ProductionGroups.restore(tag.getInt("productionGroup"));trusted.clear();
+        shared=tag.getBoolean("shared");external=tag.getBoolean("external");productionHeld=tag.getBoolean("productionHeld");collectiveHeld=tag.getBoolean("collectiveHeld");productionGroup=io.github.selii0z.pokelab.energy.ProductionGroups.restore(tag.getInt("productionGroup"));label=io.github.selii0z.pokelab.energy.LabNames.restore(tag.getString("label"));trusted.clear();
         var list=tag.getList("trusted",Tag.TAG_STRING);for(int i=0;i<Math.min(32,list.size());i++)try{trust(UUID.fromString(list.getString(i)));}catch(IllegalArgumentException ignored){}
     }
 }

@@ -433,5 +433,7 @@
   "pokelab.control.pending_resume": "Release %s machines? Confirm within 10 s.",
   "pokelab.control.reopen": "Reopen controller for more confirmations.",
   "pokelab.control.collective_held": "Group hold",
-  "pokelab.control.bulk_done": "Group command updated %s machines."
+  "pokelab.control.bulk_done": "Group command updated %s machines.",
+  "pokelab.names.invalid": "Invalid label (maximum %s characters, plain text).",
+  "pokelab.names.updated": "Group label updated."
 }

@@ -37,6 +37,7 @@ public final class Pokelab {
         root.then(io.github.selii0z.pokelab.embryo.EggPrivacy.command());
         root.then(io.github.selii0z.pokelab.genetics.GeneticCommands.create());
         root.then(io.github.selii0z.pokelab.security.MachineSecurity.command());
+        root.then(io.github.selii0z.pokelab.energy.GroupNamesCommands.create());
         event.getDispatcher().register(root);
     }
 }

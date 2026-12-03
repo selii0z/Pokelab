@@ -433,5 +433,7 @@
   "pokelab.control.pending_resume": "Relancer %s machines ? Confirmer sous 10 s.",
   "pokelab.control.reopen": "Rouvrir le contrôleur pour confirmer à nouveau.",
   "pokelab.control.collective_held": "Arrêt collectif",
-  "pokelab.control.bulk_done": "Commande collective : %s machines modifiées."
+  "pokelab.control.bulk_done": "Commande collective : %s machines modifiées.",
+  "pokelab.names.invalid": "Nom invalide (%s caractères maximum, texte simple).",
+  "pokelab.names.updated": "Nom du groupe mis à jour."
 }

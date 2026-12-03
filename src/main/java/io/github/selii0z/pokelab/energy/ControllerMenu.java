@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public final class ControllerMenu extends AbstractContainerMenu{
-    private static final int BASE=29,TEXT=48,STRIDE=TEXT+9,HISTORY=BASE+MonitorMath.ROWS*STRIDE;
-    private final ContainerData data=new SimpleContainerData(HISTORY+MonitorHistory.LIMIT*4);
+    private static final int BASE=29,TEXT=48,STRIDE=TEXT+9+LabNames.LIMIT,HISTORY=BASE+MonitorMath.ROWS*STRIDE,NAMES=HISTORY+MonitorHistory.LIMIT*4;
+    private final ContainerData data=new SimpleContainerData(NAMES+LabNames.LIMIT);
     private final MonitorHistory history=new MonitorHistory();
     private final Player viewer;private final ServerPlayer server;private final ContainerLevelAccess access;
     private MonitorNetwork.Snapshot snapshot;
@@ -58,6 +58,12 @@ public final class ControllerMenu extends AbstractContainerMenu{
         return machines.stream().filter(x->x.secure().security().collectiveHeld()!=hold).map(MonitorNetwork.Machine::source).toList();
     }
     private long now(){return server.serverLevel().getGameTime();}
+    private void writeName(int offset,String name){
+        for(int i=0;i<LabNames.LIMIT;i++)data.set(offset+i,i<name.length()?name.charAt(i):0);
+    }
+    private String readName(int offset){
+        StringBuilder s=new StringBuilder();for(int i=0;i<LabNames.LIMIT;i++){int c=data.get(offset+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();
+    }
     private void refresh(){
         if(snapshot==null)return;var machines=snapshot.machines();
         var visible=machines.stream().filter(machine->filter==0||filter==1&&machine.status()==MonitorNetwork.PAUSED||filter==2&&MonitorMath.low(machine.stored(),machine.capacity())).toList();
@@ -71,6 +77,8 @@ public final class ControllerMenu extends AbstractContainerMenu{
         data.set(20,groupScope);data.set(21,targets.size());data.set(22,stopped);data.set(23,bulkView?1:0);
         data.set(24,bulk.ticket()==0?0:bulk.hold()?1:2);data.set(25,bulk.ticket());data.set(26,bulk.count());
         data.set(27,detail==null?0:detail.secure().security().productionGroup());data.set(28,bulk.exhausted()?1:0);
+        int group=detail!=null?detail.secure().security().productionGroup():groupScope;
+        writeName(NAMES,GroupNamesData.get(server.serverLevel().getServer()).name(server.getUUID(),group));
         int stored=0,capacity=0,active=0,paused=0,low=0;
         for(var machine:machines){stored+=machine.stored();capacity+=machine.capacity();if(machine.status()==MonitorNetwork.ACTIVE)active++;if(machine.status()==MonitorNetwork.PAUSED)paused++;if(MonitorMath.low(machine.stored(),machine.capacity()))low++;}
         data.set(0,page);data.set(1,machines.size());data.set(2,snapshot.cables());data.set(3,(snapshot.limited()?1:0)|(snapshot.unloaded()?2:0));put32(4,stored);put32(6,capacity);
@@ -88,6 +96,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
             put32(offset+TEXT,m.stored());put32(offset+TEXT+2,m.capacity());data.set(offset+TEXT+4,m.status());
             data.set(offset+TEXT+5,m.pos().getX()-origin.getX());data.set(offset+TEXT+6,m.pos().getY()-origin.getY());data.set(offset+TEXT+7,m.pos().getZ()-origin.getZ());
             data.set(offset+TEXT+8,m.secure()!=null?tokens.token(m.source()):0);
+            if(m.secure()!=null)writeName(offset+TEXT+9,m.secure().security().label());
         }
     }
     @Override public void broadcastChanges(){if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-sampled>=MonitorMath.PERIOD)sample();super.broadcastChanges();}
@@ -153,6 +162,8 @@ public final class ControllerMenu extends AbstractContainerMenu{
         }
         refresh();return true;
     }
+    public String machineLabel(int row){return readName(offset(row)+TEXT+9);}
+    public String groupLabel(){return readName(NAMES);}
     public boolean bulkView(){return data.get(23)!=0;}
     public int groupScope(){return data.get(20);}
     public int groupCount(){return data.get(21);}
