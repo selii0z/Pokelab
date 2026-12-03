@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "pokelab:block/embryo_analyzer"
+    },
+    "active=true": {
+      "model": "pokelab:block/embryo_analyzer_active"
+    }
+  }
+}

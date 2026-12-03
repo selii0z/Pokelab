@@ -24,3 +24,7 @@ Conception uniquement, aucune implémentation ou modification de configuration s
 - https://modrinth.com/mod/cobbreeding/version/2.2.2 — version Cobblemon 1.7.
 - https://github.com/JustAHuman-xD/MoreCobblemonTweaks/blob/1.21.1/README.md — infobulles enrichies.
 - https://github.com/RapidMesck/cobblemon_incubator — référence d'interface et lecture de données d'œufs. Ne pas présumer que l'API de la branche actuelle est compatible.
+
+
+## Prototype Build 13
+Machine, cycle, menu et adaptateur optionnel ajoutés. Rapports volatils, invalidation de tout le lot si changement d'œuf. Modèles provisoires. Les informations non prises en charge (aperçu 3D, talent caché, capacités héritées) restent à développer. Aucune modification du serveur ni validation en jeu. La lecture a été vérifiée sur les signatures du JAR 2.4.1 fourni, pas sur le JAR cible 2.2.2.

@@ -71,5 +71,22 @@
   "pokelab.radar.time": "Remaining: %s s",
   "pokelab.radar.weather.0": "Weather: clear",
   "pokelab.radar.weather.1": "Weather: rain",
-  "pokelab.radar.weather.2": "Weather: storm"
+  "pokelab.radar.weather.2": "Weather: storm",
+  "block.pokelab.embryo_analyzer": "Embryo analyzer",
+  "pokelab.analyzer.start": "Analyze",
+  "pokelab.analyzer.report": "Report",
+  "pokelab.analyzer.locked": "Unlock research",
+  "pokelab.analyzer.unavailable": "Unavailable",
+  "pokelab.analyzer.select": "Select an analyzed egg",
+  "pokelab.analyzer.nature": "Nature",
+  "pokelab.analyzer.ability": "Ability",
+  "pokelab.analyzer.yes": "Yes",
+  "pokelab.analyzer.no": "No",
+  "pokelab.analyzer.timer": "Hatch time",
+  "pokelab.analyzer.stat.hp": "HP",
+  "pokelab.analyzer.stat.attack": "Attack",
+  "pokelab.analyzer.stat.defence": "Defense",
+  "pokelab.analyzer.stat.sp_attack": "Sp. Atk",
+  "pokelab.analyzer.stat.sp_defence": "Sp. Def",
+  "pokelab.analyzer.stat.speed": "Speed"
 }
