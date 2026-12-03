@@ -23,8 +23,11 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+308,y+224,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.CHROMATIC.accent);g.fill(x+2,y+2,x+306,y+222,0xff11262d);
-        g.fill(x+10,y+65,x+150,y+147,0xff203740);g.fill(x+158,y+65,x+298,y+147,0xff2b354b);
+        int x=leftPos,y=topPos;
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.CHROMATIC.accent);
+        LabUi.panel(g,x+7,y+47,294,15,0xff526f7c);
+        LabUi.panel(g,x+7,y+198,294,21,UiStyle.CHROMATIC.accent);
+        LabUi.panel(g,x+10,y+65,140,82,UiStyle.RESEARCH.accent);LabUi.panel(g,x+158,y+65,140,82,UiStyle.CHROMATIC.accent);
         LabUi.bar(g,x+10,y+157,288,7,menu.progress(),ChromaticLog.TICKS,UiStyle.CHROMATIC.accent);
         if(menu.running()){int beam=menu.progress()%20*52/20;g.fill(x+165,y+89+beam,x+291,y+90+beam,0xffcfb3ed);}
     }

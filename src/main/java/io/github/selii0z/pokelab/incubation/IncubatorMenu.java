@@ -28,9 +28,9 @@ public final class IncubatorMenu extends AbstractContainerMenu {
                 @Override public int getMaxStackSize(){return 1;}
             });
         }
-        addSlot(new Slot(machine,1,137,32){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,124+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,182));
+        addSlot(new Slot(machine,1,158,32){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,24+col*18,124+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,24+col*18,182));
         addDataSlot(energyLow);addDataSlot(energyHigh);addDataSlot(boost);
     }
     public IncubatorTier tier(){return tier;}

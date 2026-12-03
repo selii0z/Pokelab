@@ -29,11 +29,13 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+308,y+220,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.GENETICS.accent);g.fill(x+2,y+2,x+306,y+218,0xff11262d);
-        if(showingHistory){for(int i=0;i<3;i++)g.fill(x+10,y+66+i*34,x+298,y+96+i*34,0xff203740);return;}
+        int x=leftPos,y=topPos;
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.GENETICS.accent);
+        LabUi.panel(g,x+7,y+47,294,15,0xff526f7c);
+        LabUi.panel(g,x+7,y+198,294,17,UiStyle.GENETICS.accent);
+        if(showingHistory){for(int i=0;i<3;i++)LabUi.panel(g,x+10,y+66+i*34,288,30,UiStyle.GENETICS.accent);return;}
         for(int i=0;i<6;i++){
-            int sy=y+68+i*19;g.fill(x+110,sy,x+264,sy+10,0xff304750);
-            int v=Math.max(0,Math.min(31,menu.iv(i)));g.fill(x+110,sy,x+110+154*v/31,sy+10,menu.stat()==i?0xffd5ba74:0xff60c2a9);
+            int sy=y+68+i*19;int v=Math.max(0,Math.min(31,menu.iv(i)));LabUi.bar(g,x+110,sy,154,10,v,31,menu.stat()==i?UiStyle.ENERGY:UiStyle.GENETICS.accent);
         }
     }
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}

@@ -41,3 +41,6 @@ Comparer beta.8 et beta.9 sur deux copies identiques d'un monde de test, mêmes 
 
 ### Build 66 — barrière de publication RC1
 Le workflow doit réussir tous les tests existants, verify_release.py avant compilation, clean build, verify_release.py sur le JAR, puis publier l'artefact avec SHA256SUMS.txt. La barrière statique ne charge pas Minecraft. Les critères de passage à 1.0 stable restent les essais réels du protocole, avec résultats documentés et aucun défaut bloquant. Aucun essai en jeu déclaré réussi à cette étape. Guide de démarrage : INSTALLATION_RC1.md.
+
+### Build 68 — validation visuelle RC3
+Sur client, ouvrir chacun des dix écrans modifiés et les trois tiers d'incubateurs, à plusieurs échelles GUI et en FR/EN. Vérifier que les slots de l'incubateur et du synthétiseur correspondent aux objets et aux zones cliquables (clic, Maj-clic, glisser), que la station fossile ne chevauche plus l'inventaire, que les libellés d'énergie, d'état et de rapports restent lisibles. Essayer les rapports non vides, les aperçus Pokemon, les attaques et IV, les recettes avec et sans énergie, les filtres et les boutons de production, le changement de taille de fenêtre. Avec les accessoires d'inventaire du modpack, vérifier la zone latérale et les infobulles. Tests réels en attente.
