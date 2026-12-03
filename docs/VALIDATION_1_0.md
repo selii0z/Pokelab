@@ -83,3 +83,16 @@ Tous ces essais sont indépendants des tests de géométrie et de ressources aut
 | Explosion, redémarrage, pistons, voisins | Pas d'orphelin, pas de duplication ni de perte d'inventaire | À faire |
 | MK-I, MK-II et anciens blocs MK-III | Restent compacts, données préservées | À faire |
 Les tests de géométrie ne démontrent pas les comportements de Minecraft ou des mods tiers.
+
+### Build 75 — structures 2x2x2
+| Scénario | Résultat attendu | Statut |
+|---|---|---|
+| Pose dans les quatre directions | Huit cellules et un seul appareil | À faire |
+| Obstacle en haut ou en bas, hauteur maximale, bord de chunk | Refus de pose sans remplacement | À faire |
+| Clic sur chaque cellule | Menu unique, permissions existantes | À faire |
+| Cristalliseur alimenté et automatisé depuis ancre | Une seule production et un coût FE inchangé | À faire |
+| Radar MK-III alimenté, relais, portée | Un seul cycle et portée nominale inchangée | À faire |
+| États actif/inactif et rechargement | Console et module supérieur cohérents | À faire |
+| Casse par les huit cellules et explosions | Pas de duplication ni de perte de contenu | À faire |
+| Structures adjacentes, pistons, sauvegarde et migration | Intégrité, anciennes machines compactes | À faire |
+Ces essais sont nécessaires en complément de la compilation et des tests de géométrie.

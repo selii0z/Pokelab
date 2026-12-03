@@ -140,3 +140,7 @@ python3 tests/test_wide_analyzer.py
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/machine/SquareFootprint.java tests/SquareFootprintTest.java
 java -cp "$out" SquareFootprintTest
 python3 tests/test_square_machines.py
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/machine/CubeFootprint.java tests/CubeFootprintTest.java
+java -cp "$out" CubeFootprintTest
+python3 tests/test_cube_machines.py

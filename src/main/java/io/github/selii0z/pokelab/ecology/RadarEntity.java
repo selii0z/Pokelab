@@ -52,7 +52,9 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
         if(radar.signals.stream().anyMatch(signal->previousSignals.stream().noneMatch(old->old.id()==signal.id())))
             io.github.selii0z.pokelab.sound.LabSounds.play(level,pos,io.github.selii0z.pokelab.sound.LabSounds.SIGNAL,0.6f,1.2f);
         boolean active=radar.status!=0;
-        if(state.getValue(RadarBlock.ACTIVE)!=active)level.setBlock(pos,state.setValue(RadarBlock.ACTIVE,active),3);
+        BlockState appearance=state.setValue(RadarBlock.ACTIVE,active);
+        if(!appearance.equals(state))level.setBlock(pos,appearance,3);
+        if(state.getBlock() instanceof RadarBlock block)block.updateHead(level,pos,appearance,RadarBlock.ACTIVE);
     }
     private int value(int index){
         if(index< RadarMenu.BASE)return switch(index){

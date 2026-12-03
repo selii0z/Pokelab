@@ -95,7 +95,9 @@ public final class CrystallizerEntity extends BlockEntity implements WorldlyCont
             }
         }
         io.github.selii0z.pokelab.sound.LabSounds.ambient(level,pos,machine.powered,io.github.selii0z.pokelab.sound.LabSounds.CRYSTALLIZER,1.3f);
-        if(state.getValue(CrystallizerBlock.ACTIVE)!=machine.powered)level.setBlock(pos,state.setValue(CrystallizerBlock.ACTIVE,machine.powered),3);
+        BlockState appearance=state.setValue(CrystallizerBlock.ACTIVE,machine.powered);
+        if(!appearance.equals(state))level.setBlock(pos,appearance,3);
+        if(state.getBlock() instanceof CrystallizerBlock block)block.updateHead(level,pos,appearance,CrystallizerBlock.ACTIVE);
     }
     @Override public int getContainerSize(){return items.size();}
     @Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
