@@ -1,4 +1,4 @@
-# PokéLab 0.2.1-alpha — incubation multi-œufs
+# PokéLab 0.2.2-alpha — diagnostic et cryostockage
 Mod NeoForge indépendant de PokéWorld et PokéSafari. Minecraft 1.21.1, Java 21, NeoForge 21.1.249, Cobblemon 1.7.3. Aucun changement de dépendance cible.
 ## État
 - Build 1 et 2 : compilation CI réussie. Build 3 : 27 vérifications Java réussies, échec de compileJava dû à la signature de ChestMenu.oneRow.
@@ -44,10 +44,16 @@ Build 5 : compilation GitHub Actions réussie. Build 6 : compilation CI réussie
 - Équilibrage provisoire : pas encore de verrouillage scientifique effectif sur les recettes ou de configuration. L'incubateur ne modifie aucun trait. Vérifier en jeu la compatibilité des composants et l'éclosion finale, les transferts, la conservation de l'œuf et les données de sauvegarde avant toute utilisation en production.
 
 ## Build 8 — Incubateurs MK-II et MK-III
-Build 7 : compilation CI réussie. Build 8 : compilation à confirmer.
+Build 7 : compilation CI réussie. Build 8 : compilation CI réussie.
 - MK-I inchangé : 1 œuf, x2/x4, 20 FE/t par œuf, stockage 20 000 FE.
 - MK-II : 3 œufs, x4/x6, 30 FE/t par œuf (90 FE/t à pleine charge), stockage 60 000 FE.
 - MK-III : 6 œufs, x8/x12, 40 FE/t par œuf (240 FE/t à pleine charge), stockage 120 000 FE.
 - Le catalyseur accélère le lot durant 60 secondes de traitement, pas chaque œuf individuellement. Les œufs sont traités séparément ; le curseur de priorité tourne lorsqu'une partie du lot manque d'énergie. Aucun FE consommé pour les œufs prêts. Les deux mots de synchronisation FE préservent les valeurs au-delà de 32767.
 - Migration MK-I : même identifiant de bloc et de block entity, mêmes indices NBT (0 œuf, 1 catalyseur), nouvelles cases et menu selon le tier. Aucune migration des traits des œufs. Recettes d'amélioration consommant une machine vide du tier précédent ; énergie/objets perdus si la machine est cassée selon comportement normal (les objets sont déposés). Les modèles ont des plateformes distinctes mais un seul œuf représentatif en état occupé ; pas de rendu individuel des œufs.
 - Vérification requise en jeu : anciennes sauvegardes, 3/6 œufs différents, manque d'énergie, boost, sauvegarde du curseur, extraction de tous les œufs, compatibilité réelle Cobbreeding 2.2.x avec Cobblemon 1.7.3. Les recherches ne verrouillent pas encore les crafts. Aucun changement de version cible ni de données génétiques.
+
+## Build 9 — Scanner embryonnaire et cryoconservateur
+- Scanner : clic droit en main principale avec un œuf compatible en main secondaire. Requiert EMBRYO_SCAN (coût 180 PR, XP 250, prérequis INCUBATION) sauf mode créatif. Rapport dans le chat : nom affiché de l'objet, compteur de base arrondi en secondes, prêt/en développement. Pas de décodage de l'espèce cachée, des IV, de la nature, du talent ou du shiny. Aucun gain de recherche répétable. Pas de mutation de l'œuf.
+- Cryoconservateur : stockage passif spécialisé de 18 œufs individuels, menu personnalisé, compteur stockés/prêts, indicateur vert sous les œufs prêts, Maj-clic, sauvegarde NBT complète, restitution à la destruction. Pas de consommation FE ni de tick, et pas de mécanisme de gel supplémentaire par rapport à un coffre ordinaire (les œufs Cobbreeding n'incubent pas normalement en inventaire de bloc). Aucun filtrage des traits, aucune perte volontaire de données ni transformation. Pas de verrouillage scientifique du stockage.
+- Inspection locale du JAR Cobbreeding 2.4.1 : signatures de composants NAME, TIMER, SECOND, EGG_INFO, POKEMON_PROPERTIES, VERSION, classes PokemonEgg et EggUtilities ; seules les données publiques timer/second et le nom affiché sont utilisés. Aucun code tiers copié. Compatibilité 2.2.2 NeoForge pour Cobblemon 1.7 à vérifier en jeu.
+- Tests Java ajoutés pour arrondi et bornes de slots. Tests en jeu requis : refus des objets ordinaires, insertion/retrait, conservation exacte de tous les composants, sauvegarde/reprise, destruction, scanner verrouillé/déverrouillé et œufs prêts. Compilation Build 9 à confirmer.

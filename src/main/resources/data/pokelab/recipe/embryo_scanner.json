@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " GE",
+    " CS",
+    " I "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "E": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "pokelab:scientific_circuit"
+    },
+    "S": {
+      "item": "pokelab:field_scanner"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "pokelab:embryo_scanner",
+    "count": 1
+  }
+}

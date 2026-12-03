@@ -42,5 +42,15 @@
   "pokelab.incubator.remaining": "Base time: %s s",
   "block.pokelab.incubator_mk2": "Incubator MK-II",
   "block.pokelab.incubator_mk3": "Incubator MK-III",
-  "pokelab.incubator.done": "Ready"
+  "pokelab.incubator.done": "Ready",
+  "block.pokelab.cryostorage": "Cryostorage",
+  "item.pokelab.embryo_scanner": "Embryo scanner",
+  "pokelab.embryo.locked": "Unlock EMBRYO_SCAN in scientific research first.",
+  "pokelab.embryo.invalid": "Hold a compatible egg in your offhand.",
+  "pokelab.embryo.title": "Embryo report: %s",
+  "pokelab.embryo.timer": "Base hatch time remaining: %s s",
+  "pokelab.embryo.ready": "Status: ready for hatching.",
+  "pokelab.embryo.developing": "Status: developing.",
+  "pokelab.embryo.read_only": "Read-only diagnostic; genetics not decoded.",
+  "pokelab.cryo.count": "%s/18 stored | %s ready"
 }

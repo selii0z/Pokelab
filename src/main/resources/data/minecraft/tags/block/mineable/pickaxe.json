@@ -9,6 +9,7 @@
     "pokelab:energy_battery",
     "pokelab:incubator_mk1",
     "pokelab:incubator_mk2",
-    "pokelab:incubator_mk3"
+    "pokelab:incubator_mk3",
+    "pokelab:cryostorage"
   ]
 }
