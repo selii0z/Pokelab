@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.Util;
 
 public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
-    private static final int CX=87,CY=104,R=65;
+    private static final int CX=87,CY=106,R=63;
     private Button toggle,next;
     private int selectedId;
     private int selected(){for(int i=0;i<menu.count();i++)if(menu.id(i)==selectedId)return i;selectedId=menu.count()>0?menu.id(0):0;return 0;}
@@ -27,11 +27,17 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos,cx=x+CX,cy=y+CY;
-        g.fill(x,y,x+imageWidth,y+imageHeight,0xff293a43);
-        g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,0xff101f24);
-        LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.ECOLOGY.accent);
-        g.fill(x+10,y+24,x+164,y+184,0xff0a2820);
-        g.fill(x+171,y+24,x+298,y+228,0xff20363b);
+        LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.ECOLOGY.accent);
+        LabUi.panel(g,x+8,y+30,158,150,UiStyle.ECOLOGY.accent);
+        g.fill(x+12,y+32,x+163,y+179,0xff081e1a);
+        for(int gx=20;gx<163;gx+=12)g.fill(x+gx,y+34,x+gx+1,y+178,0xff102f28);
+        for(int gy=34;gy<178;gy+=12)g.fill(x+12,y+gy,x+163,y+gy+1,0xff102f28);
+        LabUi.panel(g,x+8,y+185,158,39,0xff526f7c);
+        LabUi.panel(g,x+171,y+30,129,117,UiStyle.ECOLOGY.accent);
+        LabUi.panel(g,x+171,y+150,129,78,UiStyle.ENERGY);
+        g.fill(x+180,y+63,x+290,y+64,0xff344b56);
+        g.fill(x+180,y+119,x+290,y+120,0xff344b56);
+        g.enableScissor(x+12,y+32,x+163,y+179);
         for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff326d50);
         line(g,cx-R,cy,cx+R,cy,0xff326d50);line(g,cx,cy-R,cx,cy+R,0xff326d50);
         if(menu.status()!=0){
@@ -53,6 +59,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
             }
         }
         g.fill(cx-1,cy-1,cx+2,cy+2,0xffb3f4dc);
+        g.disableScissor();
         LabUi.bar(g,x+180,y+174,109,7,menu.energy(),menu.tier().capacity,UiStyle.ENERGY);
     }
     private static int signalColor(SwarmRules.Kind kind){return switch(kind){
@@ -66,26 +73,29 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         int dx=Math.abs(x2-x),sx=x<x2?1:-1,dy=-Math.abs(y2-y),sy=y<y2?1:-1,err=dx+dy;
         while(true){g.fill(x,y,x+1,y+1,color);if(x==x2&&y==y2)break;int e=err*2;if(e>=dy){err+=dy;x+=sx;}if(e<=dx){err+=dx;y+=sy;}}
     }
-    private void label(GuiGraphics g,Component text,int x,int y,int color){g.drawString(font,text,x,y,color,false);}
+    private void label(GuiGraphics g,Component text,int x,int y,int color){LabUi.text(g,font,text,x,y,x>=180?110:145,color);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        label(g,title,10,8,0xffc7e9df);
-        g.drawCenteredString(font,Component.literal("N"),CX,27,0xff84bb9e);
-        g.drawCenteredString(font,Component.literal("S"),CX,174,0xff84bb9e);
-        label(g,Component.literal("W"),13,CY-4,0xff84bb9e);label(g,Component.literal("E"),154,CY-4,0xff84bb9e);
-        label(g,Component.translatable("pokelab.radar.range",menu.tier().range),180,32,0xffa9d8c6);
+        label(g,title,12,10,UiStyle.TEXT);
+        LabUi.text(g,font,Component.literal("RF / "+menu.tier().name()),240,10,57,UiStyle.ECOLOGY.accent);
+        LabUi.centered(g,font,Component.literal("N"),CX,34,10,0xff84bb9e);
+        LabUi.centered(g,font,Component.literal("S"),CX,171,10,0xff84bb9e);
+        label(g,Component.literal("W"),14,CY-4,0xff84bb9e);label(g,Component.literal("E"),154,CY-4,0xff84bb9e);
+        label(g,Component.translatable("pokelab.radar.range",menu.tier().range),180,37,0xffa9d8c6);
         label(g,Component.literal(menu.tier().cost/20+" FE/t"),180,125,0xffa9d8c6);
-        if(menu.tier()!=RadarTier.MK1){label(g,Component.translatable("pokelab.radio.nodes",menu.networkNodes(),menu.networkAntennas()),15,183,0xffa9d8c6);}
-        if(menu.scale()!=menu.tier().range)label(g,Component.translatable("pokelab.radio.scale",menu.scale()),15,207,0xff8db8ec);
-        if(menu.count()>0)label(g,Component.literal("#"+menu.id(selected())+"  "+(selected()+1)+"/"+menu.count()+(menu.remote(selected())?" RF":"")),15,195,0xffe5cb82);
-        label(g,Component.translatable(!menu.enabled()?"pokelab.radar.disabled":menu.status()==0?"pokelab.radar.off":menu.status()==2?"pokelab.radar.signals":"pokelab.radar.clear",menu.count()),180,49,menu.status()==2?0xffffd66b:0xffa9d8c6);
+        if(menu.tier()!=RadarTier.MK1){label(g,Component.translatable("pokelab.radio.nodes",menu.networkNodes(),menu.networkAntennas()),15,190,0xffa9d8c6);}
+        if(menu.scale()!=menu.tier().range)label(g,Component.translatable("pokelab.radio.scale",menu.scale()),15,214,0xff8db8ec);
+        if(menu.count()>0)label(g,Component.literal("#"+menu.id(selected())+"  "+(selected()+1)+"/"+menu.count()+(menu.remote(selected())?" RF":"")),15,202,0xffe5cb82);
+        label(g,Component.translatable(!menu.enabled()?"pokelab.radar.disabled":menu.status()==0?"pokelab.radar.off":menu.status()==2?"pokelab.radar.signals":"pokelab.radar.clear",menu.count()),180,50,menu.status()==2?0xffffd66b:0xffa9d8c6);
         if(menu.status()==2&&menu.count()>0){
             int i=selected();
-            label(g,Component.translatable("cobblemon.species."+menu.species(i)+".name"),180,67,0xffe7f2ef);
-            label(g,Component.translatable("pokelab.radar.distance",menu.band(i),menu.remote(i)?Math.min(menu.scale(),menu.band(i)+128):Math.min(menu.tier().range,menu.band(i)+128)),180,83,0xffa9d8c6);
-            label(g,Component.translatable("pokelab.radar.time",menu.seconds(i)),180,99,0xffa9d8c6);
-            label(g,Component.translatable("pokelab.swarm.kind."+menu.kind(i).code),180,111,signalColor(menu.kind(i)));
+            label(g,Component.translatable("cobblemon.species."+menu.species(i)+".name"),180,68,0xffe7f2ef);
+            label(g,Component.translatable("pokelab.radar.distance",menu.band(i),menu.remote(i)?Math.min(menu.scale(),menu.band(i)+128):Math.min(menu.tier().range,menu.band(i)+128)),180,81,0xffa9d8c6);
+            label(g,Component.translatable("pokelab.radar.time",menu.seconds(i)),180,94,0xffa9d8c6);
+            label(g,Component.translatable("pokelab.swarm.kind."+menu.kind(i).code),180,107,signalColor(menu.kind(i)));
         }
-        if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,138,0xffa9d8c6);
+        if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,136,0xffa9d8c6);
+        if(menu.status()!=2||menu.count()==0)LabUi.centered(g,font,Component.translatable(menu.status()==0?"pokelab.ui.radar_wait":"pokelab.ui.radar_search"),235,89,108,UiStyle.MUTED);
+        if(menu.tier()==RadarTier.MK1)label(g,Component.translatable("pokelab.ui.radar_local"),15,190,UiStyle.MUTED);
         label(g,Component.literal(menu.energy()+" / "+menu.tier().capacity+" FE"),180,160,0xffdcb44f);
     }
 }

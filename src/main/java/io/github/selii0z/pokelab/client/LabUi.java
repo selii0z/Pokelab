@@ -14,6 +14,31 @@ public final class LabUi {
         g.fill(x,y+h-1,x+18,y+h,accent);g.fill(x,y+h-10,x+1,y+h,accent);
         g.fill(x+w-18,y+h-1,x+w,y+h,accent);g.fill(x+w-1,y+h-10,x+w,y+h,accent);
     }
+    /** Dark instrument housing; local coordinates are translated by each screen. */
+    public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent){
+        g.fill(x,y,x+w,y+h,0xff08131a);
+        g.fill(x+1,y+1,x+w-1,y+h-1,0xff334a54);
+        g.fill(x+3,y+3,x+w-3,y+h-3,0xff101f29);
+        g.fill(x+4,y+4,x+w-4,y+26,0xff1a303b);
+        g.fill(x+4,y+25,x+w-4,y+26,accent);
+        frame(g,x,y,w,h,accent);
+    }
+    public static void panel(GuiGraphics g,int x,int y,int w,int h,int accent){
+        g.fill(x,y,x+w,y+h,0xff344b56);
+        g.fill(x+1,y+1,x+w-1,y+h-1,0xff172832);
+        g.fill(x+1,y+1,x+3,y+h-1,accent);
+    }
+    public static void socket(GuiGraphics g,int x,int y,int accent){
+        g.fill(x-1,y-1,x+17,y+17,0xff516976);
+        g.fill(x,y,x+16,y+16,0xff0a161f);
+        g.fill(x,y+15,x+16,y+16,accent);
+    }
+    public static void text(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
+        g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color,false);
+    }
+    public static void centered(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
+        String s=font.plainSubstrByWidth(value.getString(),Math.max(0,max));g.drawString(font,s,x-font.width(s)/2,y,color,false);
+    }
     public static void bar(GuiGraphics g,int x,int y,int w,int h,long value,long maximum,int color){
         if(w<=0||h<=0)return;
         g.fill(x,y,x+w,y+h,UiStyle.TRACK);

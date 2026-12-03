@@ -23,11 +23,9 @@ public final class SynthesizerMenu extends AbstractContainerMenu {
         checkContainerSize(machine,MACHINE_SLOTS);
         this.machine=machine;this.progress=progress;this.energy=energy;this.viewer=inventory.player;
         machine.startOpen(inventory.player);
-        for(int i=0;i<3;i++) addMachineSlot(i,26+24*i,27);
-        for(int i=3;i<8;i++) addMachineSlot(i,44+18*(i-3),63);
-        addMachineSlot(8,134,27);
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,8+col*18,96+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,154));
+        for(int i=0;i<MACHINE_SLOTS;i++) addMachineSlot(i,SynthesizerLayout.machineX(i),SynthesizerLayout.machineY(i));
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,SynthesizerLayout.playerX(row*9+col),SynthesizerLayout.playerY(row*9+col)));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,SynthesizerLayout.playerX(27+col),SynthesizerLayout.playerY(27+col)));
         addDataSlot(progress);addDataSlot(energy);addDataSlots(config);
     }
     private void addMachineSlot(int index,int x,int y){

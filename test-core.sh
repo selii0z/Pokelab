@@ -121,3 +121,6 @@ java -cp "$out" MultiplayerSessionTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/{energy/TraversalMemo,energy/BoundedNetwork,research/SpeciesStudy,research/StudyGoal,research/VariantLog,research/HabitatLog,research/ResearchProfile,research/Technology}.java tests/PerformanceRulesTest.java
 java -cp "$out" PerformanceRulesTest
+
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/machine/SynthesizerLayout.java tests/SynthesizerLayoutTest.java
+java -cp "$out" SynthesizerLayoutTest

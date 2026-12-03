@@ -693,5 +693,16 @@
   "subtitles.pokelab.ui.click": "Interface scientifique : clic",
   "pokelab.config.ambience": "Volume des machines",
   "pokelab.config.signals": "Volume des signaux scientifiques",
-  "pokelab.config.interface": "Volume de l'interface"
+  "pokelab.config.interface": "Volume de l'interface",
+  "pokelab.ui.inputs": "Entrées",
+  "pokelab.ui.output": "Sortie",
+  "pokelab.ui.synth_recipe": "Fiole + blaze + redstone",
+  "pokelab.ui.automation": "Automatisation",
+  "pokelab.ui.apps": "Applications scientifiques",
+  "pokelab.ui.branch": "Recherche",
+  "pokelab.ui.available": "Disponible",
+  "pokelab.ui.tech_count": "Technologies : %s / %s",
+  "pokelab.ui.radar_wait": "Alimentation requise",
+  "pokelab.ui.radar_search": "Zone surveillée",
+  "pokelab.ui.radar_local": "Détection locale"
 }
