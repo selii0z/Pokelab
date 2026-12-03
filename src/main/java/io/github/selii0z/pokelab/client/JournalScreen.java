@@ -8,7 +8,8 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
-    private Button prev,next,observations,technologies,unlock;
+    private Button prev,next,observations,technologies,unlock,missions;
+    private final Button[] claims=new Button[Mission.values().length];
     private final Button[] nodes=new Button[5];
     public JournalScreen(JournalMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=340;imageHeight=232;}
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
@@ -17,7 +18,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     }
     private ResearchBranch branch(){return ResearchBranch.at(menu.page());}
     @Override protected void init(){
-        super.init();observations=button("pokelab.journal.observations",10,48,156,2);technologies=button("pokelab.journal.tree",174,48,156,3);
+        super.init();observations=button("pokelab.journal.observations",10,48,100,2);technologies=button("pokelab.journal.tree",120,48,100,3);missions=button("pokelab.mission.tab",230,48,100,4);
         prev=button("pokelab.journal.previous",10,205,70,0);next=button("pokelab.journal.next",260,205,70,1);
         for(int i=0;i<nodes.length;i++){
             int index=i;
@@ -25,13 +26,15 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
                 if(menu.tab()==1&&index<branch().nodes.size())send(JournalRules.SELECT_BASE+branch().nodes.get(index).ordinal());
             }).bounds(leftPos+19,topPos+89+i*22,137,19).build());
         }
+        for(int i=0;i<claims.length;i++)claims[i]=button("pokelab.mission.claim",249,75+i*20,79,100+i);
         unlock=addRenderableWidget(Button.builder(Component.translatable("pokelab.journal.unlock"),b->send(JournalRules.UNLOCK_BASE+menu.selected().ordinal())).bounds(leftPos+176,topPos+177,146,20).build());
     }
-    private int pageCount(){return menu.tab()==0?JournalRules.pages(menu.count()):ResearchBranch.values().length;}
+    private int pageCount(){return menu.tab()==0?JournalRules.pages(menu.count()):menu.tab()==1?ResearchBranch.values().length:1;}
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(prev!=null){
             boolean tree=menu.tab()==1;
-            prev.active=menu.page()>0;next.active=menu.page()+1<pageCount();observations.active=tree;technologies.active=!tree;
+            prev.active=menu.page()>0;next.active=menu.page()+1<pageCount();observations.active=menu.tab()!=0;technologies.active=!tree;missions.active=menu.tab()!=2;
+            for(int i=0;i<claims.length;i++){claims[i].visible=menu.tab()==2;claims[i].active=menu.tab()==2&&menu.state(i)==3;claims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
             for(int i=0;i<nodes.length;i++){
                 Button b=nodes[i];b.visible=tree&&i<branch().nodes.size();
                 if(b.visible){Technology t=branch().nodes.get(i);b.setMessage(Component.literal(font.plainSubstrByWidth(tech(t),129)));b.active=t!=menu.selected();}
@@ -49,6 +52,13 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         if(menu.tab()==0){
             for(int i=0;i<JournalRules.ROWS;i++){
                 int sy=y+78+i*17;g.fill(x+10,sy,x+330,sy+16,i%2==0?0xff203b42:0xff19333b);
+            }
+        }else if(menu.tab()==2){
+            for(int i=0;i<claims.length;i++){
+                int sy=y+75+i*20;Mission mission=Mission.values()[i];
+                g.fill(x+10,sy,x+330,sy+19,0xff203b42);
+                g.fill(x+155,sy+13,x+237,sy+17,0xff13272c);
+                g.fill(x+155,sy+13,x+155+82*Math.min(mission.target,Math.max(0,menu.scans(i)))/mission.target,sy+17,menu.state(i)==2?0xff648c86:0xff6edcb5);
             }
         }else{
             g.fill(x+168,y+73,x+330,y+201,0xff203b42);
@@ -90,6 +100,14 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             }
             if(menu.count()==0)line(g,tr("pokelab.journal.empty"),15,82,0xffa4c4c6,306);
             line(g,tr("pokelab.journal.total",menu.count()),10,184,0xffa5d6cb,320);
+        }else if(menu.tab()==2){
+            for(int i=0;i<claims.length;i++){
+                Mission mission=Mission.values()[i];int y=78+i*20;
+                line(g,tr("pokelab.mission."+mission.name().toLowerCase(Locale.ROOT)),15,y,0xffdceeea,135);
+                line(g,menu.scans(i)+"/"+mission.target,155,y,0xffa5e3d4,46);
+                line(g,"+"+mission.reward+" PR",198,y,0xffedcc78,48);
+            }
+            line(g,tr("pokelab.mission.reset"),10,199,0xffa5d6cb,320);
         }else{
             line(g,tr("pokelab.branch."+branch().name().toLowerCase(Locale.ROOT)),10,75,0xffa5e3d4,150);
             Technology t=menu.selected();

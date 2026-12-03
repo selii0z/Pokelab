@@ -37,3 +37,5 @@ javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokel
 java -cp "$out" JournalTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{ResearchBranch,JournalRules,ResearchProfile,Technology}.java tests/ResearchTreeTest.java
 java -cp "$out" ResearchTreeTest
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{Mission,MissionProgress,ResearchProfile,Technology}.java tests/MissionTest.java
+java -cp "$out" MissionTest

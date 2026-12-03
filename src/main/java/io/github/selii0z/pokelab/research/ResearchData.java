@@ -9,10 +9,30 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,MissionProgress> missions=new HashMap<>();
+    private static long today(){return java.time.LocalDate.now(java.time.ZoneOffset.UTC).toEpochDay();}
+    public MissionProgress missions(UUID id){
+        var m=missions.computeIfAbsent(id,k->new MissionProgress());
+        if(m.advance(today()))setDirty();return m;
+    }
+    public boolean claim(UUID id,Mission mission){
+        var p=profiles.computeIfAbsent(id,k->new ResearchProfile());
+        var m=missions(id);
+        boolean ok=m.claim(mission,observedCount(id),today(),p);setDirty();return ok;
+    }
+    private static List<String> strings(CompoundTag t,String key,int limit){
+        var list=t.getList(key,net.minecraft.nbt.Tag.TAG_STRING);List<String> result=new ArrayList<>();
+        for(int i=0;i<Math.min(limit,list.size());i++)result.add(list.getString(i));
+        return result;
+    }
+    private static net.minecraft.nbt.ListTag tags(Collection<String> values){
+        var list=new net.minecraft.nbt.ListTag();values.stream().sorted().forEach(s->list.add(net.minecraft.nbt.StringTag.valueOf(s)));return list;
+    }
     public List<String> observedSpecies(UUID id){return discoveries.getOrDefault(id,Set.of()).stream().sorted().toList();}
     public Observation observation(UUID id,String species){return journal.getOrDefault(id,Map.of()).getOrDefault(species,Observation.unknown());}
     public boolean observe(UUID id,String species,int level,long tick){
         boolean first=observe(id,species);
+        missions(id).observe(species,today());
         var entries=journal.computeIfAbsent(id,k->new HashMap<>());
         entries.put(species,entries.getOrDefault(species,Observation.unknown()).record(level,tick));
         setDirty();return first;
@@ -49,6 +69,10 @@ public final class ResearchData extends SavedData {
                 if(o.count()>0)records.put(s,o);
             }
             data.journal.put(id,records);
+            if(entry.contains("missions")){
+                var m=entry.getCompound("missions");
+                data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
+            }
         }return data;
     }
     @Override public CompoundTag save(CompoundTag root,HolderLookup.Provider lookup){
@@ -65,7 +89,10 @@ public final class ResearchData extends SavedData {
                 if(o.count()==0)return;
                 CompoundTag t=new CompoundTag();t.putInt("count",o.count());t.putInt("min",o.minimum());t.putInt("max",o.maximum());t.putLong("first",o.first());t.putLong("last",o.last());history.put(species,t);
             });
-            entry.put("journal",history);players.put(id.toString(),entry);
-        });root.putInt("schema",2);root.put("players",players);return root;
+            entry.put("journal",history);
+            MissionProgress m=missions.get(id);
+            if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
+            players.put(id.toString(),entry);
+        });root.putInt("schema",3);root.put("players",players);return root;
     }
 }

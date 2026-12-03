@@ -31,13 +31,23 @@ public final class JournalMenu extends AbstractContainerMenu {
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         List<String> species=tab==0?research.observedSpecies(id):List.of();
-        int count=tab==0?species.size():ResearchBranch.values().length;
-        page=tab==0?JournalRules.page(page,count):ResearchBranch.at(page).ordinal();
+        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:Mission.values().length;
+        page=tab==0?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==2){
+                Mission mission=Mission.at(row);
+                if(mission!=null){
+                    int progress=missions.progress(mission,research.observedCount(id));
+                    put32(offset+JournalRules.TEXT,progress);
+                    data.set(offset+JournalRules.TEXT+4,missions.claimed(mission)?2:progress>=mission.target&&profile.xp()<ResearchProfile.MAX?3:4);
+                }
+                continue;
+            }
             if(tab!=0||index>=count)continue;
             String name=JournalRules.bounded(species.get(index));Observation o=research.observation(id,species.get(index));
             put32(offset+JournalRules.TEXT,o.count());data.set(offset+JournalRules.TEXT+2,o.minimum());data.set(offset+JournalRules.TEXT+3,o.maximum());
@@ -53,13 +63,21 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
-        int maximum=tab==0?JournalRules.pages(count())-1:ResearchBranch.values().length-1;
+        int maximum=tab==0?JournalRules.pages(count())-1:tab==1?ResearchBranch.values().length-1:0;
         switch(id){
             case 0->{page=Math.max(0,page-1);result=0;}
             case 1->{page=Math.min(maximum,page+1);result=0;}
             case 2->{tab=0;page=0;result=0;}
             case 3->{tab=1;page=0;result=0;}
+            case 4->{tab=2;page=0;result=0;}
             default->{
+                if(tab==2){
+                    Mission mission=Mission.at(id-100);
+                    if(mission==null)return false;
+                    boolean ok=ResearchData.get(server.serverLevel().getServer()).claim(server.getUUID(),mission);
+                    server.sendSystemMessage(Component.translatable(ok?"pokelab.mission.reward":"pokelab.mission.not_ready",mission.reward));
+                    refresh();return true;
+                }
                 if(tab!=1)return false;
                 if(id>=JournalRules.SELECT_BASE&&id<JournalRules.UNLOCK_BASE){
                     Technology t=JournalRules.technology(id-JournalRules.SELECT_BASE);

@@ -186,5 +186,17 @@
   "pokelab.branch.paleontology": "Paleontology",
   "pokelab.branch.biology": "Biology",
   "pokelab.branch.biochemistry": "Biochemistry",
-  "pokelab.branch.engineering": "Engineering"
+  "pokelab.branch.engineering": "Engineering",
+  "pokelab.mission.tab": "Missions",
+  "pokelab.mission.daily": "Daily: 5 species",
+  "pokelab.mission.weekly": "Weekly: 25 species",
+  "pokelab.mission.discover_10": "Discover 10 species",
+  "pokelab.mission.discover_50": "Discover 50 species",
+  "pokelab.mission.discover_100": "Discover 100 species",
+  "pokelab.mission.discover_250": "Discover 250 species",
+  "pokelab.mission.claim": "Claim",
+  "pokelab.mission.claimed": "Claimed",
+  "pokelab.mission.reward": "Mission reward: up to %s XP and RP.",
+  "pokelab.mission.not_ready": "Mission unavailable or already claimed.",
+  "pokelab.mission.reset": "Daily reset 00:00 UTC; weekly Monday."
 }
