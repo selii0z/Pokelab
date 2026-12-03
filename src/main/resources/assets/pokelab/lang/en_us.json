@@ -359,5 +359,15 @@
   "pokelab.controller.status.4": "Unknown",
   "pokelab.controller.empty": "No connected energy machines.",
   "pokelab.controller.partial": "Partial coverage: scan limit or unloaded chunks.",
-  "pokelab.controller.note": "Internal FE rates; positions relative to controller."
+  "pokelab.controller.note": "Internal FE rates; positions relative to controller.",
+  "pokelab.controller.filter.0": "All",
+  "pokelab.controller.filter.1": "Paused",
+  "pokelab.controller.filter.2": "Low FE",
+  "pokelab.controller.history": "History",
+  "pokelab.controller.machines": "Machines",
+  "pokelab.controller.scale": "Chart maximum: %s",
+  "pokelab.controller.samples": "%s / 30 valid intervals (20 ticks each)",
+  "pokelab.controller.waiting": "Waiting for a stable sample",
+  "pokelab.controller.balance": "Internal balance: %s",
+  "pokelab.controller.no_alerts": "No machines match this filter."
 }

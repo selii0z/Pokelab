@@ -359,5 +359,15 @@
   "pokelab.controller.status.4": "Inconnu",
   "pokelab.controller.empty": "Aucune machine énergétique raccordée.",
   "pokelab.controller.partial": "Couverture partielle : limite ou chunks non chargés.",
-  "pokelab.controller.note": "Débits FE internes ; positions relatives au contrôleur."
+  "pokelab.controller.note": "Débits FE internes ; positions relatives au contrôleur.",
+  "pokelab.controller.filter.0": "Toutes",
+  "pokelab.controller.filter.1": "En pause",
+  "pokelab.controller.filter.2": "FE faibles",
+  "pokelab.controller.history": "Historique",
+  "pokelab.controller.machines": "Machines",
+  "pokelab.controller.scale": "Maximum graphique : %s",
+  "pokelab.controller.samples": "%s / 30 intervalles valides (20 ticks chacun)",
+  "pokelab.controller.waiting": "En attente d'un relevé stable",
+  "pokelab.controller.balance": "Bilan interne : %s",
+  "pokelab.controller.no_alerts": "Aucune machine ne correspond au filtre."
 }

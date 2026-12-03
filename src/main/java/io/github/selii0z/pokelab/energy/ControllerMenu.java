@@ -9,13 +9,15 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public final class ControllerMenu extends AbstractContainerMenu{
-    private static final int BASE=16,TEXT=48,STRIDE=TEXT+9;
-    private final ContainerData data=new SimpleContainerData(BASE+MonitorMath.ROWS*STRIDE);
+    private static final int BASE=18,TEXT=48,STRIDE=TEXT+9,HISTORY=BASE+MonitorMath.ROWS*STRIDE;
+    private final ContainerData data=new SimpleContainerData(HISTORY+MonitorHistory.LIMIT*4);
+    private final MonitorHistory history=new MonitorHistory();
     private final Player viewer;private final ServerPlayer server;private final ContainerLevelAccess access;
     private MonitorNetwork.Snapshot snapshot;
     private BlockPos origin=BlockPos.ZERO;
     private long sampled=Long.MIN_VALUE;
-    private int page,production=-1,consumption=-1;
+    private int page,production=-1,consumption=-1,filter;
+    private boolean historyView;
     public ControllerMenu(int id,Inventory inv){this(id,inv,null,ContainerLevelAccess.NULL);}
     public ControllerMenu(int id,Inventory inv,ServerPlayer server,ContainerLevelAccess access){
         super(LabContent.CONTROLLER_MENU.get(),id);viewer=inv.player;this.server=server;this.access=access;addDataSlots(data);
@@ -27,7 +29,7 @@ public final class ControllerMenu extends AbstractContainerMenu{
         access.execute((level,pos)->{
             origin=pos;long now=level.getGameTime();var next=MonitorNetwork.read(level,pos);
             production=consumption=-1;
-            if(snapshot!=null&&now>sampled&&snapshot.machines().size()==next.machines().size()){
+            if(snapshot!=null&&now>sampled&&snapshot.machines().size()==next.machines().size()&&snapshot.limited()==next.limited()&&snapshot.unloaded()==next.unloaded()&&snapshot.cables()==next.cables()){
                 var old=new HashMap<BlockPos,MonitorNetwork.Machine>();for(var machine:snapshot.machines())old.put(machine.pos(),machine);
                 long gen=0,use=0;boolean stable=true;
                 for(var machine:next.machines()){
@@ -37,28 +39,51 @@ public final class ControllerMenu extends AbstractContainerMenu{
                 }
                 if(stable){production=MonitorMath.rate10(gen,now-sampled);consumption=MonitorMath.rate10(use,now-sampled);}
             }
+            history.add(production,consumption);
             snapshot=next;sampled=now;refresh();
         });
     }
     private static long saturate(long a,long b){return a>Long.MAX_VALUE-b?Long.MAX_VALUE:a+b;}
     private void refresh(){
-        if(snapshot==null)return;var machines=snapshot.machines();page=Math.max(0,Math.min(MonitorMath.pages(machines.size())-1,page));
+        if(snapshot==null)return;var machines=snapshot.machines();
+        var visible=machines.stream().filter(machine->filter==0||filter==1&&machine.status()==MonitorNetwork.PAUSED||filter==2&&MonitorMath.low(machine.stored(),machine.capacity())).toList();
+        page=Math.max(0,Math.min(MonitorMath.pages(visible.size())-1,page));
         int stored=0,capacity=0,active=0,paused=0,low=0;
         for(var machine:machines){stored+=machine.stored();capacity+=machine.capacity();if(machine.status()==MonitorNetwork.ACTIVE)active++;if(machine.status()==MonitorNetwork.PAUSED)paused++;if(MonitorMath.low(machine.stored(),machine.capacity()))low++;}
         data.set(0,page);data.set(1,machines.size());data.set(2,snapshot.cables());data.set(3,(snapshot.limited()?1:0)|(snapshot.unloaded()?2:0));put32(4,stored);put32(6,capacity);
-        put32(8,production);put32(10,consumption);data.set(12,active);data.set(13,paused);data.set(14,low);
+        put32(8,production);put32(10,consumption);data.set(12,active);data.set(13,paused);data.set(14,low);data.set(15,visible.size());data.set(16,filter);data.set(17,historyView?1:0);
+        var samples=history.samples();
+        // Negative values mark empty sample positions; no history is transmitted until requested.
+        for(int i=0;i<MonitorHistory.LIMIT;i++){
+            var s=historyView&&i<samples.size()?samples.get(i):null;
+            put32(HISTORY+i*4,s==null?-1:s.production());put32(HISTORY+i*4+2,s==null?-1:s.consumption());
+        }
         for(int i=0;i<MonitorMath.ROWS;i++){
             int offset=BASE+i*STRIDE;for(int j=0;j<STRIDE;j++)data.set(offset+j,0);
-            int index=page*MonitorMath.ROWS+i;if(index>=machines.size())continue;var m=machines.get(index);
+            int index=page*MonitorMath.ROWS+i;if(historyView||index>=visible.size())continue;var m=visible.get(index);
             for(int j=0;j<Math.min(TEXT,m.id().length());j++)data.set(offset+j,m.id().charAt(j));
             put32(offset+TEXT,m.stored());put32(offset+TEXT+2,m.capacity());data.set(offset+TEXT+4,m.status());
             data.set(offset+TEXT+5,m.pos().getX()-origin.getX());data.set(offset+TEXT+6,m.pos().getY()-origin.getY());data.set(offset+TEXT+7,m.pos().getZ()-origin.getZ());
         }
     }
     @Override public void broadcastChanges(){if(server!=null&&stillValid(server)&&server.serverLevel().getGameTime()-sampled>=MonitorMath.PERIOD)sample();super.broadcastChanges();}
-    @Override public boolean clickMenuButton(Player p,int id){if(server==null||p!=viewer||!stillValid(p)||p.isSpectator()||(id!=0&&id!=1))return false;page+=id==0?-1:1;refresh();return true;}
+    @Override public boolean clickMenuButton(Player p,int id){
+        if(server==null||p!=viewer||!stillValid(p)||p.isSpectator())return false;
+        switch(id){
+            case 0,1->{if(historyView)return false;page+=id==0?-1:1;}
+            case 2->{if(historyView)return false;filter=(filter+1)%3;page=0;}
+            case 3->{historyView=!historyView;}
+            default->{return false;}
+        }
+        refresh();return true;
+    }
     public int page(){return data.get(0);}
     public int count(){return data.get(1);}
+    public int visibleCount(){return data.get(15);}
+    public int filter(){return data.get(16);}
+    public boolean historyView(){return data.get(17)!=0;}
+    public int historyProduction(int i){return get32(HISTORY+i*4);}
+    public int historyConsumption(int i){return get32(HISTORY+i*4+2);}
     public int cables(){return data.get(2);}
     public int flags(){return data.get(3);}
     public int stored(){return get32(4);}
