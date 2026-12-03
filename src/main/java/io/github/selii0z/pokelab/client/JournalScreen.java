@@ -11,10 +11,12 @@ import java.util.Locale;
 
 public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     private Button home,notifications,settings,theme,reset,wiki,wikiLink,plan,planBack,minus,plus,minusEight,plusEight,planReset;
+    private Button resources,resourcePrev,resourceNext,resourceLink,calculator,resourceBack,harvestBack,harvestType,harvestMinus,harvestPlus,harvestMinusLarge,harvestPlusLarge;
     private final Button[] wikiEntries=new Button[WikiEntry.values().length];
     private final Button[] favorites=new Button[12],quick=new Button[OsPreferences.LIMIT];
     // Frame, background, panel and header for each dark OS theme.
     private static final int[][] PALETTES={{0xff293a43,0xff11262d,0xff203b42,0xff25444c},{0xff41435d,0xff202036,0xff35334d,0xff413b59},{0xff514536,0xff292318,0xff413728,0xff51432b},{0xff354b40,0xff14291f,0xff263e30,0xff31513d}};
+    private static String percent(double p){return p>=1?"100% (rounded)":String.format(Locale.ROOT,"%.2f%%",p*100);}
     private int[] palette(){return PALETTES[menu.preferences().theme()];}
     private final Button[] notices=new Button[NotificationSummary.Category.values().length];
     private final Button[] apps=new Button[LabApplication.values().length];
@@ -44,6 +46,18 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         wiki=button("pokelab.wiki.title",235,224,95,WikiEntry.OPEN);
         for(var e:WikiEntry.values())wikiEntries[e.ordinal()]=button("pokelab.wiki.short."+e.id,10,53+e.ordinal()*21,110,WikiEntry.SELECT+e.ordinal());
         wikiLink=button("pokelab.wiki.link",130,207,200,WikiEntry.LINK);
+        resources=button("pokelab.resource.title",200,5,130,ResourceEntry.OPEN);
+        resourcePrev=button("pokelab.journal.previous",10,225,78,ResourceEntry.PREVIOUS);
+        resourceNext=button("pokelab.journal.next",252,225,78,ResourceEntry.NEXT);
+        resourceLink=button("pokelab.resource.machine",10,183,155,ResourceEntry.LINK);
+        calculator=button("pokelab.resource.calculator",175,183,155,ResourceEntry.CALCULATOR);
+        resourceBack=button("pokelab.plan.back",112,225,116,HarvestEstimate.BACK);
+        harvestBack=button("pokelab.resource.back",10,225,130,HarvestEstimate.BACK);
+        harvestType=button("pokelab.resource.normal",10,52,320,HarvestEstimate.SWITCH);
+        harvestMinusLarge=button("pokelab.resource.minus100",10,82,52,HarvestEstimate.MINUS_LARGE);
+        harvestMinus=button("pokelab.resource.minus10",67,82,46,HarvestEstimate.MINUS);
+        harvestPlus=button("pokelab.resource.plus10",227,82,46,HarvestEstimate.PLUS);
+        harvestPlusLarge=button("pokelab.resource.plus100",278,82,52,HarvestEstimate.PLUS_LARGE);
         plan=button("pokelab.plan.open",246,76,80,CraftingPlan.OPEN);
         planBack=button("pokelab.plan.back",10,225,96,CraftingPlan.BACK);
         minusEight=button("pokelab.plan.minus_eight",10,72,48,CraftingPlan.MINUS_EIGHT);
@@ -91,6 +105,17 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             boolean desktop=menu.tab()==LabApplication.HOME_TAB;
             boolean inbox=menu.tab()==NotificationSummary.TAB;
             boolean prefs=menu.tab()==OsPreferences.TAB,guide=menu.tab()==WikiEntry.TAB,planning=menu.tab()==CraftingPlan.TAB;var preferences=menu.preferences();
+            boolean resource=menu.tab()==ResourceEntry.TAB,harvest=menu.tab()==HarvestEstimate.TAB;
+            resources.visible=resources.active=guide;
+            resourcePrev.visible=resourceNext.visible=resourceBack.visible=calculator.visible=resource;
+            resourcePrev.active=resource&&menu.page()>0;resourceNext.active=resource&&menu.page()<ResourceEntry.values().length-1;
+            resourceBack.active=calculator.active=resource;
+            resourceLink.visible=resource;resourceLink.active=resource&&ResourceEntry.at(menu.page()).linked()!=null;
+            harvestBack.visible=harvestType.visible=harvestMinus.visible=harvestPlus.visible=harvestMinusLarge.visible=harvestPlusLarge.visible=harvest;
+            harvestBack.active=harvestType.active=harvest;
+            harvestType.setMessage(Component.translatable(menu.harvestDeep()?"pokelab.resource.deep":"pokelab.resource.normal"));
+            harvestMinus.active=harvestMinusLarge.active=harvest&&menu.harvestQuantity()>1;
+            harvestPlus.active=harvestPlusLarge.active=harvest&&menu.harvestQuantity()<HarvestEstimate.MAX;
             plan.visible=plan.active=guide;planBack.visible=planBack.active=planning;
             minus.visible=minusEight.visible=plus.visible=plusEight.visible=planReset.visible=planning;
             minus.active=minusEight.active=planning&&menu.planQuantity()>1;
@@ -115,7 +140,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             notifications.visible=notifications.active=desktop;notifications.setMessage(Component.translatable("pokelab.notice.badge",desktop?menu.notificationTotal():0));
             for(int i=0;i<notices.length;i++){notices[i].visible=inbox;notices[i].active=inbox&&menu.scans(i)>0;}
             for(var app:LabApplication.values()){Button b=apps[app.ordinal()];b.visible=desktop;b.active=desktop&&app.available(menu.mask());}
-            observations.visible=technologies.visible=missions.visible=fossils.visible=chromatic.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning;
+            observations.visible=technologies.visible=missions.visible=fossils.visible=chromatic.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning&&!resource&&!harvest;
             boolean tree=menu.tab()==1;
             boolean detail=menu.tab()==3;
             boolean study=menu.tab()==4;
@@ -130,7 +155,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             fossils.active=JournalRules.known(menu.mask(),Technology.PALEONTOLOGY)&&!fossilView;
             fossilGoals.visible=fossilView;fossilGoals.active=fossilView;fossilGoals.setMessage(Component.translatable(menu.tab()==6?"pokelab.catalog.tab":"pokelab.catalog.goals"));
             for(int i=0;i<fossilClaims.length;i++){fossilClaims[i].visible=menu.tab()==6;fossilClaims[i].active=menu.tab()==6&&menu.state(i)==3;fossilClaims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
-            prev.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning&&!detail&&!study;next.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning&&!detail&&!study;back.visible=detail||study;back.active=detail||study;
+            prev.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning&&!resource&&!harvest&&!detail&&!study;next.visible=!desktop&&!inbox&&!prefs&&!guide&&!planning&&!resource&&!harvest&&!detail&&!study;back.visible=detail||study;back.active=detail||study;
             studyButton.visible=detail;studyButton.active=detail;
             for(int i=0;i<studyClaims.length;i++){studyClaims[i].visible=study;studyClaims[i].active=study&&menu.state(i)==3;studyClaims[i].setMessage(Component.translatable(menu.state(i)==2?"pokelab.mission.claimed":"pokelab.mission.claim"));}
             prev.active=menu.page()>0;next.active=menu.page()+1<pageCount();
@@ -171,10 +196,22 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
         int[] osPalette=palette();
-        boolean os=menu.tab()==LabApplication.HOME_TAB||menu.tab()==NotificationSummary.TAB||menu.tab()==OsPreferences.TAB||menu.tab()==WikiEntry.TAB||menu.tab()==CraftingPlan.TAB;
+        boolean os=menu.tab()==LabApplication.HOME_TAB||menu.tab()==NotificationSummary.TAB||menu.tab()==OsPreferences.TAB||menu.tab()==WikiEntry.TAB||menu.tab()==CraftingPlan.TAB||menu.tab()==ResourceEntry.TAB||menu.tab()==HarvestEstimate.TAB;
         g.fill(x,y,x+imageWidth,y+imageHeight,os?osPalette[0]:0xff293a43);
         g.fill(x+2,y+2,x+imageWidth-2,y+imageHeight-2,os?osPalette[1]:0xff11262d);
         g.fill(x+10,y+23,x+330,y+44,os?osPalette[3]:0xff25444c);
+        if(menu.tab()==ResourceEntry.TAB){
+            g.fill(x+10,y+50,x+330,y+175,osPalette[2]);
+            var stack=wikiStack("pokelab:"+ResourceEntry.at(menu.page()).id);
+            if(!stack.isEmpty())g.renderItem(stack,x+17,y+56);
+            return;
+        }
+        if(menu.tab()==HarvestEstimate.TAB){
+            g.fill(x+10,y+108,x+330,y+211,osPalette[2]);
+            g.fill(x+20,y+151,x+320,y+158,0xff54646c);
+            int filled=(int)Math.floor(300*HarvestEstimate.atLeastOne(menu.harvestDeep(),menu.harvestQuantity()));
+            g.fill(x+20,y+151,x+20+filled,y+158,0xff79d8bc);return;
+        }
         if(menu.tab()==CraftingPlan.TAB){
             var rows=menu.planRequirements();
             for(int i=0;i<rows.size();i++){
@@ -294,6 +331,23 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         line(g,tr("pokelab.journal.level",menu.level()),14,30,0xffa5e3d4,70);
         line(g,"XP: "+menu.xp(),91,30,0xffd0e7e4,110);
         line(g,"PR: "+menu.points(),210,30,0xffedcc78,114);
+        if(menu.tab()==ResourceEntry.TAB){
+            var entry=ResourceEntry.at(menu.page());var stack=wikiStack("pokelab:"+entry.id);
+            line(g,stack.isEmpty()?entry.id:stack.getHoverName().getString(),40,60,0xffdceeea,282);
+            for(int i=0;i<5;i++)line(g,tr("pokelab.resource."+entry.id+"."+i),18,85+i*16,0xffdceeea,304);
+            line(g,tr("pokelab.resource.page",entry.ordinal()+1,ResourceEntry.values().length),10,211,0xffa5d6cb,320);return;
+        }
+        if(menu.tab()==HarvestEstimate.TAB){
+            boolean deep=menu.harvestDeep();int n=menu.harvestQuantity();
+            g.drawCenteredString(font,Component.literal(Integer.toString(n)),170,88,0xffe6c46a);
+            line(g,tr("pokelab.resource.rate",percent(HarvestEstimate.probability(deep))),20,115,0xffdceeea,300);
+            line(g,tr("pokelab.resource.mean",String.format(Locale.ROOT,"%.2f",HarvestEstimate.expected(deep,n))),20,127,0xffdceeea,300);
+            line(g,tr("pokelab.resource.chance",percent(HarvestEstimate.atLeastOne(deep,n))),20,139,0xff79d8bc,300);
+            line(g,tr("pokelab.resource.confidence",HarvestEstimate.forConfidence(deep,.95)),20,166,0xffdceeea,300);
+            line(g,tr("pokelab.resource.energy",HarvestEstimate.energy(n)),20,178,0xffdceeea,300);
+            line(g,tr("pokelab.resource.duration",HarvestEstimate.seconds(n)),20,190,0xffdceeea,300);
+            line(g,tr("pokelab.resource.warning"),10,214,0xffa5d6cb,320);return;
+        }
         if(menu.tab()==CraftingPlan.TAB){
             var entry=WikiEntry.at(menu.page());var rows=menu.planRequirements();
             if(entry==null)return;

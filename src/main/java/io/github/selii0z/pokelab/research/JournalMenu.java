@@ -12,12 +12,15 @@ import io.github.selii0z.pokelab.paleontology.*;
 import io.github.selii0z.pokelab.chromatology.*;
 
 public final class JournalMenu extends AbstractContainerMenu {
-    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+3+CraftingPlan.ROWS*2);
+    private final ContainerData data=new SimpleContainerData(JournalRules.FIELDS+5+CraftingPlan.ROWS*2);
     private final Player viewer;
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
     private int page,tab=LabApplication.HOME_TAB,result,observationPage,chromaticPage,planQuantity=1;
+    private int harvestQuantity=100,resourceReturn;
+    private boolean harvestDeep;
+    private static final int HARVEST=JournalRules.FIELDS+3+CraftingPlan.ROWS*2;
     private String chromaticSpecies="";
     private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
     private Technology selected=Technology.FOUNDATIONS;
@@ -56,13 +59,14 @@ public final class JournalMenu extends AbstractContainerMenu {
         FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:tab==7||tab==9?chromaticRows.size():tab==8?ChromaticMilestone.values().length:1;
-        page=tab==WikiEntry.TAB||tab==CraftingPlan.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        page=tab==ResourceEntry.TAB?ResourceEntry.at(page).ordinal():tab==WikiEntry.TAB||tab==CraftingPlan.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         data.set(JournalRules.FIELDS+2,tab==CraftingPlan.TAB?planQuantity:1);
         for(int i=0;i<CraftingPlan.ROWS;i++)put32(JournalRules.FIELDS+3+i*2,0);
         if(tab==CraftingPlan.TAB){
             var rows=CraftingPlan.requirements(WikiEntry.at(page),planQuantity,this::inventoryCount);
             for(int i=0;i<rows.size();i++)put32(JournalRules.FIELDS+3+i*2,rows.get(i).owned());
         }
+        data.set(HARVEST,harvestQuantity);data.set(HARVEST+1,harvestDeep?1:0);
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
@@ -186,6 +190,30 @@ public final class JournalMenu extends AbstractContainerMenu {
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
         if(id==WikiEntry.OPEN&&tab==LabApplication.HOME_TAB){tab=WikiEntry.TAB;page=0;result=0;refresh();return true;}
+        if(tab==WikiEntry.TAB&&id==ResourceEntry.OPEN){tab=ResourceEntry.TAB;resourceReturn=page;page=0;refresh();return true;}
+        if(tab==ResourceEntry.TAB&&id!=LabApplication.HOME_BUTTON){
+            switch(id){
+                case ResourceEntry.PREVIOUS->page=ResourceEntry.at(page-1).ordinal();
+                case ResourceEntry.NEXT->page=ResourceEntry.at(page+1).ordinal();
+                case ResourceEntry.LINK->{var link=ResourceEntry.at(page).linked();if(link==null)return false;tab=WikiEntry.TAB;page=link.ordinal();}
+                case ResourceEntry.CALCULATOR->{tab=HarvestEstimate.TAB;page=0;harvestQuantity=100;harvestDeep=false;}
+                case HarvestEstimate.BACK->{tab=WikiEntry.TAB;page=resourceReturn;}
+                default->{return false;}
+            }
+            refresh();return true;
+        }
+        if(tab==HarvestEstimate.TAB&&id!=LabApplication.HOME_BUTTON){
+            switch(id){
+                case HarvestEstimate.SWITCH->harvestDeep=!harvestDeep;
+                case HarvestEstimate.MINUS->harvestQuantity=HarvestEstimate.adjust(harvestQuantity,-10);
+                case HarvestEstimate.PLUS->harvestQuantity=HarvestEstimate.adjust(harvestQuantity,10);
+                case HarvestEstimate.MINUS_LARGE->harvestQuantity=HarvestEstimate.adjust(harvestQuantity,-100);
+                case HarvestEstimate.PLUS_LARGE->harvestQuantity=HarvestEstimate.adjust(harvestQuantity,100);
+                case HarvestEstimate.BACK->{tab=ResourceEntry.TAB;page=ResourceEntry.PRESERVED_BIOMATERIAL.ordinal();}
+                default->{return false;}
+            }
+            refresh();return true;
+        }
         if(tab==WikiEntry.TAB&&id==CraftingPlan.OPEN){tab=CraftingPlan.TAB;planQuantity=1;refresh();return true;}
         if(tab==CraftingPlan.TAB&&id!=LabApplication.HOME_BUTTON){
             switch(id){
@@ -323,6 +351,8 @@ public final class JournalMenu extends AbstractContainerMenu {
         }
         refresh();return true;
     }
+    public int harvestQuantity(){return HarvestEstimate.quantity(data.get(HARVEST));}
+    public boolean harvestDeep(){return data.get(HARVEST+1)!=0;}
     public int planQuantity(){return CraftingPlan.quantity(data.get(JournalRules.FIELDS+2));}
     public java.util.List<CraftingPlan.Requirement> planRequirements(){
         if(tab()!=CraftingPlan.TAB)return java.util.List.of();
