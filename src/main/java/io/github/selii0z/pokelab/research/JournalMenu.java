@@ -48,7 +48,7 @@ public final class JournalMenu extends AbstractContainerMenu {
         FossilCatalog.View catalog=tab==5?FossilCatalog.read(fossilDiscoveries):null;
         List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:tab==5?catalog.rows().size():tab==6?FossilMilestone.values().length:tab==7||tab==9?chromaticRows.size():tab==8?ChromaticMilestone.values().length:1;
-        page=tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
+        page=tab==WikiEntry.TAB?Math.max(0,Math.min(WikiEntry.values().length-1,page)):tab==0||tab==5||tab==7||tab==9?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
@@ -171,6 +171,13 @@ public final class JournalMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||!stillValid(player))return false;
         if(player.isSpectator())return false;
+        if(id==WikiEntry.OPEN&&tab==LabApplication.HOME_TAB){tab=WikiEntry.TAB;page=0;result=0;refresh();return true;}
+        if(tab==WikiEntry.TAB&&id!=LabApplication.HOME_BUTTON){
+            WikiEntry entry=WikiEntry.at(id-WikiEntry.SELECT);
+            if(id==WikiEntry.LINK){var current=WikiEntry.at(page);entry=current==null?null:current.linked();}
+            if(entry==null)return false;
+            page=entry.ordinal();refresh();return true;
+        }
         if(id==OsPreferences.OPEN&&tab==LabApplication.HOME_TAB){tab=OsPreferences.TAB;page=0;result=0;refresh();return true;}
         if(tab==OsPreferences.TAB&&id!=LabApplication.HOME_BUTTON){
             var preferences=OsPreferencesData.get(server.serverLevel().getServer());UUID playerId=server.getUUID();

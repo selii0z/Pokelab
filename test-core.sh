@@ -95,3 +95,5 @@ javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokel
 java -cp "$out" NotificationSummaryTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/OsPreferences.java tests/OsPreferencesTest.java
 java -cp "$out" OsPreferencesTest
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/WikiEntry.java tests/WikiEntryTest.java
+java -cp "$out" WikiEntryTest
