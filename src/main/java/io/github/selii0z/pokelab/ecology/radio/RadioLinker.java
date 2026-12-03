@@ -21,9 +21,10 @@ public final class RadioLinker {
         if(event.getHand()!=InteractionHand.MAIN_HAND||!event.getItemStack().is(LabContent.RADIO_LINKER.get()))return;
         event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
         if(!(event.getEntity() instanceof ServerPlayer player))return;
+        if(!player.isAlive()||player.isSpectator())return;
         if(!RadarBlock.allowed(player,RadarTier.MK2)){message(player,"locked");return;}
         var level=player.serverLevel();var pos=event.getPos();
-        if(!level.hasChunkAt(pos))return;
+        if(!level.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>64)return;
         var be=level.getBlockEntity(pos);
         RadioEntity node=be instanceof RadioEntity r?r:null;
         RadarEntity radar=be instanceof RadarEntity r?r:null;

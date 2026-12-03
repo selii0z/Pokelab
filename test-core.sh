@@ -115,3 +115,6 @@ java -cp "$out" ProductionRecoveryTest
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/research/{Technology,ResearchProfile,DiscoveryRules,JournalRules,Mission,MissionProgress}.java tests/SurvivalProgressionTest.java
 java -cp "$out" SurvivalProgressionTest
 python3 tests/test_starter_recipes.py
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/{security/SessionRules,genetics/EditConfirmation,genetics/OptimizationRules,chromatology/ChromaticScan,chromatology/ChromaticLog}.java tests/MultiplayerSessionTest.java
+java -cp "$out" MultiplayerSessionTest

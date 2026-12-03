@@ -8,7 +8,7 @@ public final class EditConfirmation {
     private long opened;
     private Selection selection;
     public int arm(Selection current,long now){
-        if(token!=0||next>LAST||current==null||current.pokemon()==null||!OptimizationRules.canApply(current.stat(),current.iv(),current.used()))return 0;
+        if(now<0||token!=0||next>LAST||current==null||current.pokemon()==null||!OptimizationRules.canApply(current.stat(),current.iv(),current.used()))return 0;
         selection=current;opened=now;return token=next++;
     }
     public boolean valid(Selection current,long now){return token!=0&&now>=opened&&now-opened<TTL&&selection.equals(current);}

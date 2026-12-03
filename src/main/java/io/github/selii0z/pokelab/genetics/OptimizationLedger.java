@@ -16,7 +16,7 @@ public final class OptimizationLedger extends SavedData {
     public boolean capacity(UUID id){return !sealed&&(used.containsKey(id)||used.size()<OptimizationRules.MAX_RECORDS);}
     public EditRecord record(UUID id,int index){return history.getOrDefault(id,Map.of()).get(index);}
     public EditRecord reserve(UUID id,int prior,int stat,int before,UUID player,long tick){
-        if(!capacity(id))return null;
+        if(id==null||player==null||tick<0||!capacity(id))return null;
         int n=OptimizationRules.used(count(id),prior);
         if(!OptimizationRules.canApply(stat,before,n))return null;
         EditRecord entry=new EditRecord(n+1,stat,before,player,tick,EditRecord.RESERVED);
@@ -30,7 +30,11 @@ public final class OptimizationLedger extends SavedData {
         var ledger=new OptimizationLedger();ledger.sealed=root.getBoolean("sealed");
         var records=root.getCompound("records");
         if(records.getAllKeys().size()>OptimizationRules.MAX_RECORDS){ledger.sealed=true;return ledger;}
-        for(String key:records.getAllKeys())try{ledger.used.put(UUID.fromString(key),OptimizationRules.clamp(records.getInt(key)));}catch(IllegalArgumentException ex){ledger.sealed=true;}
+        for(String key:records.getAllKeys())try{
+            UUID id=UUID.fromString(key);int count=records.getInt(key);
+            if(!records.contains(key,Tag.TAG_INT)||count<0||count>OptimizationRules.LIMIT){ledger.sealed=true;continue;}
+            ledger.used.merge(id,count,Math::max);
+        }catch(IllegalArgumentException ex){ledger.sealed=true;}
         var all=root.getCompound("history");
         for(String key:all.getAllKeys())try{
             UUID id=UUID.fromString(key);if(!ledger.used.containsKey(id)){ledger.sealed=true;continue;}

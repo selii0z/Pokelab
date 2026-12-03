@@ -55,7 +55,7 @@ public final class SpectrometerMenu extends AbstractContainerMenu {
         for(int i=0;i<6;i++)data.set(10+i,pokemon(i)!=null?1:0);
         writeText(BASE,TEXT,sample==null?"":sample.species());writeText(BASE+TEXT,FORM,sample==null?"":sample.form());
     }
-    @Override public void broadcastChanges(){if(server!=null&&stillValid(server))refresh();else scan.cancel();super.broadcastChanges();}
+    @Override public void broadcastChanges(){if(server!=null){if(!stillValid(server)){scan.cancel();return;}refresh();}super.broadcastChanges();}
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||player.isSpectator()||!stillValid(player))return false;
         if(id>=0&&id<6){
@@ -78,7 +78,7 @@ public final class SpectrometerMenu extends AbstractContainerMenu {
     public String species(){return readText(BASE,TEXT);}
     public String form(){return readText(BASE+TEXT,FORM);}
     @Override public boolean stillValid(Player p){
-        return server==null||p==viewer&&p.isAlive()&&!p.isSpectator()&&SpectrometerBlock.allowed(server,Technology.CHROMATOLOGY)&&access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.SPECTROMETER.get())&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
+        return server==null||io.github.selii0z.pokelab.security.PhysicalSession.valid(viewer,p,access,LabContent.SPECTROMETER.get(),null)&&SpectrometerBlock.allowed(server,Technology.CHROMATOLOGY);
     }
     @Override public void removed(Player p){scan.cancel();super.removed(p);}
     @Override public ItemStack quickMoveStack(Player p,int i){return ItemStack.EMPTY;}

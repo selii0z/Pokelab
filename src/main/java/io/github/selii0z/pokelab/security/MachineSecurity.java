@@ -20,7 +20,7 @@ public final class MachineSecurity {
         if(!level.isClientSide&&placer instanceof ServerPlayer player&&level.getBlockEntity(pos) instanceof SecuredMachine machine&&machine.security().assign(player.getUUID())){machine.security().record(player,MachineAudit.Kind.ASSIGN,player.getGameProfile().getName());level.getBlockEntity(pos).setChanged();}
     }
     public static void open(ServerPlayer player,BlockEntity block){
-        if(block instanceof SecuredMachine secure&&secure.security().accesses(player)&&block instanceof net.minecraft.world.MenuProvider provider&&!player.isSpectator())player.openMenu(provider);
+        if(block instanceof SecuredMachine secure&&secure.security().accesses(player)&&block instanceof net.minecraft.world.MenuProvider provider&&player.isAlive()&&!player.isSpectator())player.openMenu(provider);
         else player.sendSystemMessage(Component.literal("Accès refusé / Access denied"));
     }
     public static void breakBlock(BlockEvent.BreakEvent event){
@@ -34,7 +34,7 @@ public final class MachineSecurity {
     }
     private static Target target(CommandContext<CommandSourceStack> c) throws CommandSyntaxException{
         var player=c.getSource().getPlayerOrException();var pos=BlockPosArgument.getBlockPos(c,"pos");var level=player.serverLevel();
-        if(player.isSpectator()||!level.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>64)throw INVALID.create();
+        if(!player.isAlive()||player.isSpectator()||!level.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>64)throw INVALID.create();
         var be=level.getBlockEntity(pos);if(!(be instanceof SecuredMachine secure))throw INVALID.create();return new Target(player,be,secure.security());
     }
     public static LiteralArgumentBuilder<CommandSourceStack> command(){

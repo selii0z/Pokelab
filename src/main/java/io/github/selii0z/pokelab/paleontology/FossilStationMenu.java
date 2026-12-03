@@ -22,6 +22,7 @@ public final class FossilStationMenu extends AbstractContainerMenu {
     }
     private void text(int field,String value){for(int i=0;i<FossilRules.TEXT;i++)data.set(BASE+field*FossilRules.TEXT+i,i<value.length()?value.charAt(i):0);}
     @Override public void broadcastChanges(){
+        if(station!=null&&!stillValid(viewer))return;
         if(station!=null&&viewer instanceof ServerPlayer p){
             boolean allowed=stillValid(p)&&FossilStationBlock.allowed(p);var report=allowed?station.report():null;
             data.set(0,station.energy().getEnergyStored());data.set(1,station.progress());data.set(2,station.status());data.set(3,allowed?1:0);data.set(4,report==null?0:report.status());
@@ -41,8 +42,13 @@ public final class FossilStationMenu extends AbstractContainerMenu {
     public int result(){return data.get(4);}
     public boolean registered(){return data.get(5)!=0;}
     public String text(int field){StringBuilder s=new StringBuilder();for(int i=0;i<FossilRules.TEXT;i++){int c=data.get(BASE+field*FossilRules.TEXT+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();}
-    @Override public boolean stillValid(Player p){return inventory.stillValid(p);}
+    @Override public boolean stillValid(Player p){return station==null||station.getLevel()!=null&&io.github.selii0z.pokelab.security.PhysicalSession.valid(viewer,p,ContainerLevelAccess.create(station.getLevel(),station.getBlockPos()),LabContent.FOSSIL_STATION.get(),station);}
+    @Override public void clicked(int slot,int button,ClickType type,Player p){
+        if(!p.level().isClientSide&&!stillValid(p))return;
+        super.clicked(slot,button,type,p);
+    }
     @Override public ItemStack quickMoveStack(Player p,int index){
+        if(!p.level().isClientSide&&!stillValid(p))return ItemStack.EMPTY;
         if(index<0||index>=slots.size())return ItemStack.EMPTY;Slot slot=slots.get(index);if(!slot.hasItem())return ItemStack.EMPTY;
         ItemStack stack=slot.getItem(),copy=stack.copy();
         if(index<2){if(!moveItemStackTo(stack,2,slots.size(),true))return ItemStack.EMPTY;}

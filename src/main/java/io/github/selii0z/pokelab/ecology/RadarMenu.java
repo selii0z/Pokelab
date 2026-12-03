@@ -43,8 +43,9 @@ public final class RadarMenu extends AbstractContainerMenu {
     public SwarmRules.Kind kind(int i){return SwarmRules.Kind.fromCode(value(i,7));}
     public boolean remote(int i){return value(i,6)!=0;}
     @Override public boolean stillValid(Player player){
-        return stillValid(access,player,block())&&(!(player instanceof ServerPlayer server)||RadarBlock.allowed(server,tier));
+        return radar==null||io.github.selii0z.pokelab.security.PhysicalSession.valid(viewer,player,access,block(),radar)&&RadarBlock.allowed((ServerPlayer)player,tier);
     }
+    @Override public void broadcastChanges(){if(radar!=null&&!stillValid(viewer))return;super.broadcastChanges();}
     @Override public boolean clickMenuButton(Player player,int id){
         if(id!=0||radar==null||viewer!=player||!(player instanceof ServerPlayer)||!stillValid(player))return false;
         return access.evaluate((level,pos)->level.getBlockEntity(pos)==radar&&radar.toggle(),false);

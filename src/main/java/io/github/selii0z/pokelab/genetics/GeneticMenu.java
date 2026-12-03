@@ -62,7 +62,7 @@ public final class GeneticMenu extends AbstractContainerMenu {
         String name=p==null?"":p.getSpecies().getResourceIdentifier().toString();
         for(int i=0;i<TEXT;i++)data.set(BASE+i,i<name.length()?name.charAt(i):0);
     }
-    @Override public void broadcastChanges(){if(server!=null&&stillValid(server))refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){if(server!=null){if(!stillValid(server)){confirmation.cancel();return;}refresh();}super.broadcastChanges();}
     @Override public boolean clickMenuButton(Player player,int id){
         if(server==null||player!=viewer||player.isSpectator()||!stillValid(player)||!GeneticStationBlock.allowed(server,Technology.GENETICS))return false;
         if(confirmation.token()!=0&&id!=22&&(id<EditConfirmation.FIRST||id>EditConfirmation.LAST))return false;
@@ -110,7 +110,8 @@ public final class GeneticMenu extends AbstractContainerMenu {
     public int historyStatus(int i){return data.get(HISTORY+i*3+2);}
     public String species(){StringBuilder s=new StringBuilder();for(int i=0;i<TEXT;i++){int c=data.get(BASE+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();}
     @Override public boolean stillValid(Player p){
-        return server==null||p==viewer&&p.isAlive()&&GeneticStationBlock.allowed(server,Technology.GENETICS)&&access.evaluate((level,pos)->level.hasChunkAt(pos)&&level.getBlockState(pos).is(LabContent.GENETIC_STATION.get())&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64,false);
+        return server==null||io.github.selii0z.pokelab.security.PhysicalSession.valid(viewer,p,access,LabContent.GENETIC_STATION.get(),null)&&GeneticStationBlock.allowed(server,Technology.GENETICS);
     }
+    @Override public void removed(Player p){confirmation.cancel();super.removed(p);}
     @Override public ItemStack quickMoveStack(Player p,int i){return ItemStack.EMPTY;}
 }
