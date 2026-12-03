@@ -44,3 +44,16 @@ Le workflow doit réussir tous les tests existants, verify_release.py avant comp
 
 ### Build 68 — validation visuelle RC3
 Sur client, ouvrir chacun des dix écrans modifiés et les trois tiers d'incubateurs, à plusieurs échelles GUI et en FR/EN. Vérifier que les slots de l'incubateur et du synthétiseur correspondent aux objets et aux zones cliquables (clic, Maj-clic, glisser), que la station fossile ne chevauche plus l'inventaire, que les libellés d'énergie, d'état et de rapports restent lisibles. Essayer les rapports non vides, les aperçus Pokemon, les attaques et IV, les recettes avec et sans énergie, les filtres et les boutons de production, le changement de taille de fenêtre. Avec les accessoires d'inventaire du modpack, vérifier la zone latérale et les infobulles. Tests réels en attente.
+
+### Build 72 — essais multiblocs à effectuer
+| Scénario | Résultat attendu | Statut |
+|---|---|---|
+| Pose libre des deux machines | Deux blocs et un inventaire | À faire |
+| Plafond, entité, bordure, limite de hauteur | Pose refusée sans perte d'objet | À faire |
+| Casse par le haut / bas en survie | Une machine si outil adapté, contenu une seule fois | À faire |
+| Casse en créatif, explosion touchant les deux cellules | Pas de duplication | À faire |
+| Piston, remplacement et destruction simultanée | Pas de partie mobile ni contenu dupliqué | À faire |
+| Rechargement, sauvegarde, deux joueurs ouvrant chaque partie | Inventaire unique et état cohérent | À faire |
+| Extracteur actif et réseau énergétique | Seul le bas traite et expose les capacités | À faire |
+| Ancien monde avec machines chargées | États compacts conservés, contenu intact | À faire |
+Les tests de ressources ne remplacent pas ces essais Minecraft.

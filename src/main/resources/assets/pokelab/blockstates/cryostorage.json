@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "section=compact": {
       "model": "pokelab:block/cryostorage"
+    },
+    "section=lower": {
+      "model": "pokelab:block/cryostorage_lower"
+    },
+    "section=upper": {
+      "model": "pokelab:block/cryostorage_upper"
     }
   }
 }

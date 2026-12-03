@@ -1,10 +1,22 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,section=compact": {
       "model": "pokelab:block/dna_extractor"
     },
-    "active=true": {
+    "active=true,section=compact": {
       "model": "pokelab:block/dna_extractor_active"
+    },
+    "active=false,section=lower": {
+      "model": "pokelab:block/dna_extractor_lower"
+    },
+    "active=true,section=lower": {
+      "model": "pokelab:block/dna_extractor_lower_active"
+    },
+    "active=false,section=upper": {
+      "model": "pokelab:block/dna_extractor_upper"
+    },
+    "active=true,section=upper": {
+      "model": "pokelab:block/dna_extractor_upper"
     }
   }
 }
