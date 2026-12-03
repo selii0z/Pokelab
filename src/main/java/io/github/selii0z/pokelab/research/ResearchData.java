@@ -9,6 +9,14 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,Map<String,VariantLog>> variants=new HashMap<>();
+    public VariantLog variants(UUID id,String species){
+        var log=variants.getOrDefault(id,Map.of()).get(species);return log==null?new VariantLog():log;
+    }
+    public void recordVariant(UUID id,String species,String form,boolean shiny){
+        if(!discoveries.getOrDefault(id,Set.of()).contains(species))return;
+        if(variants.computeIfAbsent(id,k->new HashMap<>()).computeIfAbsent(species,k->new VariantLog()).record(form,shiny))setDirty();
+    }
     private final Map<UUID,Map<String,HabitatLog>> habitats=new HashMap<>();
     public List<String> habitats(UUID id,String species){
         var log=habitats.getOrDefault(id,Map.of()).get(species);return log==null?List.of():log.entries();
@@ -82,6 +90,13 @@ public final class ResearchData extends SavedData {
                 HabitatLog log=new HabitatLog();for(String biome:strings(locations,s,HabitatLog.LIMIT))log.record(biome);if(!log.entries().isEmpty())logs.put(s,log);
             }
             data.habitats.put(id,logs);
+            Map<String,VariantLog> forms=new HashMap<>();var allVariants=entry.getCompound("variants");
+            for(String s:allVariants.getAllKeys())if(species.contains(s)){
+                VariantLog log=new VariantLog();var saved=allVariants.getCompound(s);
+                for(String form:saved.getAllKeys())log.merge(form,saved.getInt(form));
+                if(!log.entries().isEmpty())forms.put(s,log);
+            }
+            data.variants.put(id,forms);
             if(entry.contains("missions")){
                 var m=entry.getCompound("missions");
                 data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
@@ -104,9 +119,10 @@ public final class ResearchData extends SavedData {
             });
             entry.put("journal",history);
             CompoundTag locations=new CompoundTag();habitats.getOrDefault(id,Map.of()).forEach((species,log)->{if(!log.entries().isEmpty())locations.put(species,tags(log.entries()));});entry.put("habitats",locations);
+            CompoundTag formTags=new CompoundTag();variants.getOrDefault(id,Map.of()).forEach((species,log)->{CompoundTag t=new CompoundTag();log.entries().forEach(t::putInt);formTags.put(species,t);});entry.put("variants",formTags);
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",4);root.put("players",players);return root;
+        });root.putInt("schema",5);root.put("players",players);return root;
     }
 }

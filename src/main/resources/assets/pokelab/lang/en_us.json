@@ -210,5 +210,14 @@
   "pokelab.biology.abilities": "Abilities [H] hidden",
   "pokelab.biology.habitats": "Observed biomes (max 5)",
   "pokelab.biology.no_habitats": "No recorded biome",
-  "pokelab.biology.unavailable": "Species data unavailable"
+  "pokelab.biology.unavailable": "Species data unavailable",
+  "pokelab.biology.form_next": "Next form",
+  "pokelab.biology.shiny_preview": "Shiny preview",
+  "pokelab.biology.normal_preview": "Normal preview",
+  "pokelab.biology.form_unknown": "Form not recorded",
+  "pokelab.biology.both_seen": "Normal + shiny seen",
+  "pokelab.biology.shiny_seen": "Shiny observed",
+  "pokelab.biology.normal_seen": "Normal observed",
+  "pokelab.biology.evolutions": "Direct evolutions",
+  "pokelab.biology.no_evolution": "None listed"
 }

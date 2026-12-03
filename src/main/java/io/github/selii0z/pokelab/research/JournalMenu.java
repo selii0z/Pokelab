@@ -16,7 +16,7 @@ public final class JournalMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
     private final boolean portable;
     private int page,tab,result,observationPage;
-    private String selectedSpecies="";
+    private String selectedSpecies="",selectedForm=VariantLog.STANDARD;
     private Technology selected=Technology.FOUNDATIONS;
     private long refreshed=Long.MIN_VALUE;
     public JournalMenu(int id,Inventory inventory){this(id,inventory,null,ContainerLevelAccess.NULL,true);}
@@ -31,13 +31,22 @@ public final class JournalMenu extends AbstractContainerMenu {
     private int get32(int index){return JournalRules.join(data.get(index),data.get(index+1));}
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
-        List<String> species=tab==0?research.observedSpecies(id):List.of();
         if(tab==3&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
+        List<String> species=tab==0?research.observedSpecies(id):List.of();
         int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:1;
         page=tab==0?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
+        for(int i=JournalRules.VARIANT;i<JournalRules.FIELDS;i++)data.set(i,0);
+        if(tab==3){
+            var log=research.variants(id,selectedSpecies);var forms=log.forms();
+            int index=forms.indexOf(selectedForm);if(index<0){selectedForm=VariantLog.STANDARD;index=0;}
+            for(int i=0;i<selectedForm.length()&&i<JournalRules.TEXT;i++)data.set(JournalRules.VARIANT+i,selectedForm.charAt(i));
+            data.set(JournalRules.VARIANT+JournalRules.TEXT,index);
+            data.set(JournalRules.VARIANT+JournalRules.TEXT+1,forms.size());
+            data.set(JournalRules.VARIANT+JournalRules.TEXT+2,log.flags(selectedForm));
+        }
         List<String> habitats=tab==3?research.habitats(id,selectedSpecies):List.of();
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
@@ -83,6 +92,7 @@ public final class JournalMenu extends AbstractContainerMenu {
             case 3->{tab=1;page=0;result=0;}
             case 4->{tab=2;page=0;result=0;}
             case 5->{if(tab!=3)return false;tab=0;page=observationPage;result=0;}
+            case 6->{if(tab!=3)return false;var research=ResearchData.get(server.serverLevel().getServer());if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;var forms=research.variants(server.getUUID(),selectedSpecies).forms();selectedForm=forms.get((Math.max(0,forms.indexOf(selectedForm))+1)%forms.size());}
             default->{
                 if(tab==0){
                     int row=id-120;
@@ -91,7 +101,7 @@ public final class JournalMenu extends AbstractContainerMenu {
                     if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;
                     var species=research.observedSpecies(server.getUUID());int index=page*JournalRules.ROWS+row;
                     if(index<0||index>=species.size())return false;
-                    selectedSpecies=species.get(index);observationPage=page;tab=3;page=0;result=0;
+                    selectedSpecies=species.get(index);selectedForm=VariantLog.STANDARD;observationPage=page;tab=3;page=0;result=0;
                     refresh();return true;
                 }
                 if(tab==2){
@@ -132,6 +142,12 @@ public final class JournalMenu extends AbstractContainerMenu {
     public String name(int row){
         StringBuilder s=new StringBuilder();int offset=offset(row);for(int i=0;i<JournalRules.TEXT;i++){int c=data.get(offset+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();
     }
+    public String form(){
+        StringBuilder s=new StringBuilder();for(int i=0;i<JournalRules.TEXT;i++){int c=data.get(JournalRules.VARIANT+i)&65535;if(c==0)break;s.append((char)c);}return s.toString();
+    }
+    public int formIndex(){return Math.max(0,data.get(JournalRules.VARIANT+JournalRules.TEXT));}
+    public int formCount(){return Math.max(1,Math.min(VariantLog.LIMIT+1,data.get(JournalRules.VARIANT+JournalRules.TEXT+1)));}
+    public int formFlags(){return data.get(JournalRules.VARIANT+JournalRules.TEXT+2)&3;}
     public int scans(int row){return get32(offset(row)+JournalRules.TEXT);}
     public int min(int row){return data.get(offset(row)+JournalRules.TEXT+2);}
     public int max(int row){return data.get(offset(row)+JournalRules.TEXT+3);}

@@ -210,5 +210,14 @@
   "pokelab.biology.abilities": "Talents [H] caché",
   "pokelab.biology.habitats": "Biomes observés (max 5)",
   "pokelab.biology.no_habitats": "Aucun biome enregistré",
-  "pokelab.biology.unavailable": "Données indisponibles"
+  "pokelab.biology.unavailable": "Données indisponibles",
+  "pokelab.biology.form_next": "Forme suivante",
+  "pokelab.biology.shiny_preview": "Aperçu shiny",
+  "pokelab.biology.normal_preview": "Aperçu normal",
+  "pokelab.biology.form_unknown": "Forme non enregistrée",
+  "pokelab.biology.both_seen": "Normal + shiny observés",
+  "pokelab.biology.shiny_seen": "Shiny observé",
+  "pokelab.biology.normal_seen": "Normal observé",
+  "pokelab.biology.evolutions": "Évolutions directes",
+  "pokelab.biology.no_evolution": "Aucune répertoriée"
 }

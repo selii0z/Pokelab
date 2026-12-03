@@ -104,6 +104,8 @@ public final class LabContent {
         String id=pokemon.getSpecies().getResourceIdentifier().toString();
         var research=ResearchData.get(player.serverLevel().getServer());
         boolean first=research.observe(player.getUUID(),id,pokemon.getLevel(),player.serverLevel().getServer().overworld().getGameTime());
+        var form=pokemon.getForm();
+        if(form!=null)research.recordVariant(player.getUUID(),id,form==pokemon.getSpecies().getStandardForm()?io.github.selii0z.pokelab.research.VariantLog.STANDARD:form.getName(),pokemon.getShiny());
         if(player.serverLevel().hasChunkAt(target.blockPosition()))player.serverLevel().getBiome(target.blockPosition()).unwrapKey().ifPresent(key->research.recordHabitat(player.getUUID(),id,key.location().toString()));
         player.sendSystemMessage(Component.translatable("pokelab.scan.result",id,pokemon.getLevel(),first?Component.translatable("pokelab.scan.new"):Component.translatable("pokelab.scan.known")));
     }
