@@ -104,6 +104,7 @@ public final class LabContent {
         String id=pokemon.getSpecies().getResourceIdentifier().toString();
         var research=ResearchData.get(player.serverLevel().getServer());
         boolean first=research.observe(player.getUUID(),id,pokemon.getLevel(),player.serverLevel().getServer().overworld().getGameTime());
+        if(player.serverLevel().hasChunkAt(target.blockPosition()))player.serverLevel().getBiome(target.blockPosition()).unwrapKey().ifPresent(key->research.recordHabitat(player.getUUID(),id,key.location().toString()));
         player.sendSystemMessage(Component.translatable("pokelab.scan.result",id,pokemon.getLevel(),first?Component.translatable("pokelab.scan.new"):Component.translatable("pokelab.scan.known")));
     }
     public static void openTablet(PlayerInteractEvent.RightClickItem event){

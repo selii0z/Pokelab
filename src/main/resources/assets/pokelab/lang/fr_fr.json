@@ -198,5 +198,17 @@
   "pokelab.mission.claimed": "Reçue",
   "pokelab.mission.reward": "Récompense : jusqu'à %s XP et PR.",
   "pokelab.mission.not_ready": "Mission indisponible ou déjà réclamée.",
-  "pokelab.mission.reset": "Jour : minuit UTC ; semaine : lundi."
+  "pokelab.mission.reset": "Jour : minuit UTC ; semaine : lundi.",
+  "pokelab.biology.view": "Étudier",
+  "pokelab.biology.back": "Retour",
+  "pokelab.biology.locked": "Débloquez Biologie pour étudier les espèces.",
+  "pokelab.biology.standard": "Forme standard",
+  "pokelab.biology.height": "Taille : %s m",
+  "pokelab.biology.weight": "Poids : %s kg",
+  "pokelab.biology.stats": "Statistiques de base",
+  "pokelab.biology.total": "Total : %s",
+  "pokelab.biology.abilities": "Talents [H] caché",
+  "pokelab.biology.habitats": "Biomes observés (max 5)",
+  "pokelab.biology.no_habitats": "Aucun biome enregistré",
+  "pokelab.biology.unavailable": "Données indisponibles"
 }

@@ -15,7 +15,8 @@ public final class JournalMenu extends AbstractContainerMenu {
     private final ServerPlayer server;
     private final ContainerLevelAccess access;
     private final boolean portable;
-    private int page,tab,result;
+    private int page,tab,result,observationPage;
+    private String selectedSpecies="";
     private Technology selected=Technology.FOUNDATIONS;
     private long refreshed=Long.MIN_VALUE;
     public JournalMenu(int id,Inventory inventory){this(id,inventory,null,ContainerLevelAccess.NULL,true);}
@@ -31,14 +32,25 @@ public final class JournalMenu extends AbstractContainerMenu {
     private void refresh(){
         var research=ResearchData.get(server.serverLevel().getServer());UUID id=server.getUUID();var profile=research.read(id);
         List<String> species=tab==0?research.observedSpecies(id):List.of();
-        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:Mission.values().length;
+        if(tab==3&&!profile.unlocked().contains(Technology.BIOLOGY)){tab=0;page=observationPage;}
+        int count=tab==0?species.size():tab==1?ResearchBranch.values().length:tab==2?Mission.values().length:1;
         page=tab==0?JournalRules.page(page,count):tab==1?ResearchBranch.at(page).ordinal():0;
         MissionProgress missions=tab==2?research.missions(id):null;
         if(tab==1&&!ResearchBranch.at(page).contains(selected))selected=ResearchBranch.at(page).nodes.get(0);
         data.set(0,tab);put32(1,page);put32(3,count);data.set(5,profile.level());put32(6,(int)profile.xp());put32(8,(int)profile.points());put32(10,JournalRules.technologyMask(profile));data.set(12,selected.ordinal());data.set(13,result);
+        List<String> habitats=tab==3?research.habitats(id,selectedSpecies):List.of();
         for(int row=0;row<JournalRules.ROWS;row++){
             int index=page*JournalRules.ROWS+row,offset=JournalRules.HEADER+row*JournalRules.STRIDE;
             for(int j=0;j<JournalRules.STRIDE;j++)data.set(offset+j,0);
+            if(tab==3){
+                String text=row==0?selectedSpecies:row<=habitats.size()?habitats.get(row-1):"";
+                if(row==0){
+                    Observation o=research.observation(id,selectedSpecies);
+                    put32(offset+JournalRules.TEXT,o.count());data.set(offset+JournalRules.TEXT+2,o.minimum());data.set(offset+JournalRules.TEXT+3,o.maximum());
+                }
+                text=JournalRules.bounded(text);for(int j=0;j<text.length();j++)data.set(offset+j,text.charAt(j));
+                continue;
+            }
             if(tab==2){
                 Mission mission=Mission.at(row);
                 if(mission!=null){
@@ -70,7 +82,18 @@ public final class JournalMenu extends AbstractContainerMenu {
             case 2->{tab=0;page=0;result=0;}
             case 3->{tab=1;page=0;result=0;}
             case 4->{tab=2;page=0;result=0;}
+            case 5->{if(tab!=3)return false;tab=0;page=observationPage;result=0;}
             default->{
+                if(tab==0){
+                    int row=id-120;
+                    if(row<0||row>=JournalRules.ROWS)return false;
+                    var research=ResearchData.get(server.serverLevel().getServer());
+                    if(!research.read(server.getUUID()).unlocked().contains(Technology.BIOLOGY))return false;
+                    var species=research.observedSpecies(server.getUUID());int index=page*JournalRules.ROWS+row;
+                    if(index<0||index>=species.size())return false;
+                    selectedSpecies=species.get(index);observationPage=page;tab=3;page=0;result=0;
+                    refresh();return true;
+                }
                 if(tab==2){
                     Mission mission=Mission.at(id-100);
                     if(mission==null)return false;

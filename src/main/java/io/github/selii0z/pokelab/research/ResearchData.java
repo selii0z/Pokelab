@@ -9,6 +9,14 @@ public final class ResearchData extends SavedData {
     private final Map<UUID,ResearchProfile> profiles=new HashMap<>();
     private final Map<UUID,Set<String>> discoveries=new HashMap<>();
     private final Map<UUID,Map<String,Observation>> journal=new HashMap<>();
+    private final Map<UUID,Map<String,HabitatLog>> habitats=new HashMap<>();
+    public List<String> habitats(UUID id,String species){
+        var log=habitats.getOrDefault(id,Map.of()).get(species);return log==null?List.of():log.entries();
+    }
+    public void recordHabitat(UUID id,String species,String biome){
+        if(!discoveries.getOrDefault(id,Set.of()).contains(species))return;
+        if(habitats.computeIfAbsent(id,k->new HashMap<>()).computeIfAbsent(species,k->new HabitatLog()).record(biome))setDirty();
+    }
     private final Map<UUID,MissionProgress> missions=new HashMap<>();
     private static long today(){return java.time.LocalDate.now(java.time.ZoneOffset.UTC).toEpochDay();}
     public MissionProgress missions(UUID id){
@@ -69,6 +77,11 @@ public final class ResearchData extends SavedData {
                 if(o.count()>0)records.put(s,o);
             }
             data.journal.put(id,records);
+            Map<String,HabitatLog> logs=new HashMap<>();var locations=entry.getCompound("habitats");
+            for(String s:locations.getAllKeys())if(species.contains(s)){
+                HabitatLog log=new HabitatLog();for(String biome:strings(locations,s,HabitatLog.LIMIT))log.record(biome);if(!log.entries().isEmpty())logs.put(s,log);
+            }
+            data.habitats.put(id,logs);
             if(entry.contains("missions")){
                 var m=entry.getCompound("missions");
                 data.missions.put(id,MissionProgress.restore(m.getLong("day"),m.getLong("week"),m.getInt("claimed"),strings(m,"daily",Mission.DAILY.target),strings(m,"weekly",Mission.WEEKLY.target)));
@@ -90,9 +103,10 @@ public final class ResearchData extends SavedData {
                 CompoundTag t=new CompoundTag();t.putInt("count",o.count());t.putInt("min",o.minimum());t.putInt("max",o.maximum());t.putLong("first",o.first());t.putLong("last",o.last());history.put(species,t);
             });
             entry.put("journal",history);
+            CompoundTag locations=new CompoundTag();habitats.getOrDefault(id,Map.of()).forEach((species,log)->{if(!log.entries().isEmpty())locations.put(species,tags(log.entries()));});entry.put("habitats",locations);
             MissionProgress m=missions.get(id);
             if(m!=null){CompoundTag t=new CompoundTag();t.putLong("day",m.day());t.putLong("week",m.week());t.putInt("claimed",m.flags());t.put("daily",tags(m.daily()));t.put("weekly",tags(m.weekly()));entry.put("missions",t);}
             players.put(id.toString(),entry);
-        });root.putInt("schema",3);root.put("players",players);return root;
+        });root.putInt("schema",4);root.put("players",players);return root;
     }
 }

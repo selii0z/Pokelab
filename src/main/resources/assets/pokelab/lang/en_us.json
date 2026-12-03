@@ -198,5 +198,17 @@
   "pokelab.mission.claimed": "Claimed",
   "pokelab.mission.reward": "Mission reward: up to %s XP and RP.",
   "pokelab.mission.not_ready": "Mission unavailable or already claimed.",
-  "pokelab.mission.reset": "Daily reset 00:00 UTC; weekly Monday."
+  "pokelab.mission.reset": "Daily reset 00:00 UTC; weekly Monday.",
+  "pokelab.biology.view": "Study",
+  "pokelab.biology.back": "Back",
+  "pokelab.biology.locked": "Unlock Biology to study species.",
+  "pokelab.biology.standard": "Standard form",
+  "pokelab.biology.height": "Height: %s m",
+  "pokelab.biology.weight": "Weight: %s kg",
+  "pokelab.biology.stats": "Base stats",
+  "pokelab.biology.total": "Total: %s",
+  "pokelab.biology.abilities": "Abilities [H] hidden",
+  "pokelab.biology.habitats": "Observed biomes (max 5)",
+  "pokelab.biology.no_habitats": "No recorded biome",
+  "pokelab.biology.unavailable": "Species data unavailable"
 }
