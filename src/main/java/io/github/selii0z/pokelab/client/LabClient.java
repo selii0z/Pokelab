@@ -26,5 +26,6 @@ public final class LabClient {
         event.register(LabContent.SPECTROMETER_MENU.get(),SpectrometerScreen::new);
         event.register(LabContent.CRYSTALLIZER_MENU.get(),CrystallizerScreen::new);
         event.register(LabContent.CONTROLLER_MENU.get(),ControllerScreen::new);
+        event.register(LabContent.COLLABORATOR_MENU.get(),CollaboratorScreen::new);
     }
 }

@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 public final class ControllerScreen extends AbstractContainerScreen<ControllerMenu>{
-    private Button prev,next,filter,history,back,hold,shared,pipes,groups,scope,stopAll,resumeAll,confirm,cancel,assignment,profileToggle,profileChoice,profileApply;
+    private Button prev,next,filter,history,back,hold,shared,pipes,groups,scope,stopAll,resumeAll,confirm,cancel,assignment,profileToggle,profileChoice,profileApply,members;
     private final Button[] profileBits=new Button[5];
     private final Button[] manage=new Button[MonitorMath.ROWS];
     public ControllerScreen(ControllerMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=340;imageHeight=252;}
@@ -29,6 +29,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         cancel=addRenderableWidget(Button.builder(Component.translatable("pokelab.control.cancel"),b->send(15)).bounds(leftPos+175,topPos+184,150,20).build());
         assignment=addRenderableWidget(Button.builder(Component.empty(),b->send(16)).bounds(leftPos+120,topPos+226,210,20).build());
         profileToggle=addRenderableWidget(Button.builder(Component.empty(),b->send(17)).bounds(leftPos+252,topPos+5,78,18).build());
+        members=addRenderableWidget(Button.builder(Component.translatable("pokelab.members.title"),b->send(17)).bounds(leftPos+200,topPos+5,130,18).build());
         profileChoice=addRenderableWidget(Button.builder(Component.empty(),b->send(18)).bounds(leftPos+15,topPos+96,310,20).build());
         for(int i=0;i<5;i++){final int group=i;profileBits[i]=addRenderableWidget(Button.builder(Component.empty(),b->send(12+group)).bounds(leftPos+15+i*62,topPos+122,60,20).build());}
         profileApply=addRenderableWidget(Button.builder(Component.translatable("pokelab.profiles.apply"),b->send(19)).bounds(leftPos+15,topPos+184,310,20).build());
@@ -37,7 +38,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         for(int i=0;i<manage.length;i++){manage[i].visible=!chart&&!detail&&!bulk&&menu.rowToken(i)!=0;manage[i].active=manage[i].visible;}
         hold.visible=shared.visible=pipes.visible=detail;back.visible=back.active=detail||bulk;
         groups.visible=groups.active=!chart&&!detail&&!bulk;assignment.visible=detail;assignment.active=detail&&menu.canOperate();assignment.setMessage(Component.literal(font.plainSubstrByWidth(tr("pokelab.control.assignment",groupTitle(menu.machineGroup(),false)),198)));
-        profileToggle.visible=bulk;profileToggle.active=bulk&&!pending;profileToggle.setMessage(Component.translatable(profile?"pokelab.profiles.groups":"pokelab.profiles.tab"));
+        members.visible=detail;members.active=detail&&menu.canManage();profileToggle.visible=bulk;profileToggle.active=bulk&&!pending;profileToggle.setMessage(Component.translatable(profile?"pokelab.profiles.groups":"pokelab.profiles.tab"));
         profileChoice.visible=profile;profileChoice.active=profile&&!pending;profileChoice.setMessage(Component.translatable("pokelab.profiles.name."+menu.profileIndex()));
         for(int i=0;i<5;i++){profileBits[i].visible=profile;profileBits[i].active=profile&&!pending&&ProductionProfiles.custom(menu.profileIndex());profileBits[i].setMessage(Component.translatable(ProductionProfiles.held(menu.profileMaskValue(),i)?"pokelab.profiles.bit_stop":"pokelab.profiles.bit_run",i));}
         profileApply.visible=profile&&!pending;profileApply.active=profile&&!pending&&!menu.bulkExhausted()&&menu.profileStops()+menu.profileResumes()>0;

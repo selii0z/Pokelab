@@ -448,5 +448,20 @@
   "pokelab.profiles.bit_run": "%s: RUN",
   "pokelab.profiles.legend": "0 = unassigned | 1–4 = groups",
   "pokelab.profiles.changes": "Changes: %s hold / %s release",
-  "pokelab.profiles.pending": "Confirm within 10 seconds (individual holds preserved)."
+  "pokelab.profiles.pending": "Confirm within 10 seconds (individual holds preserved).",
+  "pokelab.members.title": "Collaborators",
+  "pokelab.members.trusted": "Trusted players",
+  "pokelab.members.online": "Add players",
+  "pokelab.members.owner": "Owner: %s",
+  "pokelab.members.count": "Trusted: %s / 32",
+  "pokelab.members.grant": "Authorize",
+  "pokelab.members.revoke": "Revoke",
+  "pokelab.members.connected": "Online",
+  "pokelab.members.offline": "Offline",
+  "pokelab.members.empty": "No players in this list.",
+  "pokelab.members.note": "Owner / administrators only. Changes apply immediately.",
+  "pokelab.members.reopen": "Reopen this menu for more actions.",
+  "pokelab.members.result.1": "Player authorized.",
+  "pokelab.members.result.2": "Permission revoked.",
+  "pokelab.members.result.3": "Action no longer available."
 }

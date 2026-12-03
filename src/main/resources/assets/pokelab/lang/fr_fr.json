@@ -448,5 +448,20 @@
   "pokelab.profiles.bit_run": "%s : ON",
   "pokelab.profiles.legend": "0 = sans groupe | 1–4 = groupes",
   "pokelab.profiles.changes": "Modifications : %s arrêts / %s reprises",
-  "pokelab.profiles.pending": "Confirmer sous 10 s (arrêts individuels conservés)."
+  "pokelab.profiles.pending": "Confirmer sous 10 s (arrêts individuels conservés).",
+  "pokelab.members.title": "Collaborateurs",
+  "pokelab.members.trusted": "Joueurs autorisés",
+  "pokelab.members.online": "Ajouter un joueur",
+  "pokelab.members.owner": "Propriétaire : %s",
+  "pokelab.members.count": "Autorisés : %s / 32",
+  "pokelab.members.grant": "Autoriser",
+  "pokelab.members.revoke": "Retirer",
+  "pokelab.members.connected": "En ligne",
+  "pokelab.members.offline": "Hors ligne",
+  "pokelab.members.empty": "Aucun joueur dans cette liste.",
+  "pokelab.members.note": "Propriétaire / administrateurs. Effet immédiat.",
+  "pokelab.members.reopen": "Rouvrir ce menu pour poursuivre.",
+  "pokelab.members.result.1": "Joueur autorisé.",
+  "pokelab.members.result.2": "Autorisation retirée.",
+  "pokelab.members.result.3": "Action devenue indisponible."
 }

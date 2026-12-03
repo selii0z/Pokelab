@@ -85,3 +85,5 @@ javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/energy/L
 java -cp "$out" LabNamesTest
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/energy/{ProductionGroups,ProductionProfiles}.java tests/ProductionProfilesTest.java
 java -cp "$out" ProductionProfilesTest
+javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/security/MemberActions.java tests/MemberActionsTest.java
+java -cp "$out" MemberActionsTest

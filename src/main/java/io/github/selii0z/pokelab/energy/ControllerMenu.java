@@ -146,6 +146,12 @@ public final class ControllerMenu extends AbstractContainerMenu{
             },false);sample();return ok;
         }
         if(id==11){if(historyView||selected!=null||bulkView)return false;bulkView=true;profileView=false;cancelPlan();sample();return true;}
+        if(id==17&&selected!=null&&!bulkView&&!historyView){
+            var machine=access.evaluate((level,pos)->MonitorNetwork.read(level,pos,server).machines().stream().filter(x->x.source()==selected&&canManage(x)).findFirst().orElse(null),null);
+            if(machine==null){sample();return false;}
+            server.openMenu(new net.minecraft.world.SimpleMenuProvider((menuId,inv,player)->new io.github.selii0z.pokelab.security.CollaboratorMenu(menuId,inv,server,access,machine.source(),machine.pos()),net.minecraft.network.chat.Component.translatable("pokelab.members.title")));
+            return true;
+        }
         if(id==17){if(!bulkView||bulk.ticket()!=0)return false;profileView=!profileView;cancelPlan();sample();return true;}
         if(profileView&&bulkView&&id!=4){
             if(id==18&&bulk.ticket()==0){profileIndex=(profileIndex+1)%ProductionProfiles.COUNT;sample();return true;}
