@@ -7,6 +7,9 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid="pokelab",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class LabClient {
+    @SubscribeEvent public static void registerRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event){
+        event.registerBlockEntityRenderer(LabContent.EXCEPTIONAL_CHAMBER_ENTITY.get(),ExceptionalChamberRenderer::new);
+    }
     @SubscribeEvent public static void registerScreens(RegisterMenuScreensEvent event){
         event.register(LabContent.SYNTHESIZER_MENU.get(),SynthesizerScreen::new);
         event.register(LabContent.INCUBATOR_MENU.get(),IncubatorScreen::new);

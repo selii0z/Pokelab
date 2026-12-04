@@ -54,7 +54,16 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
             &&(side==net.minecraft.core.Direction.DOWN||side==getBlockState().getValue(ExceptionalChamberBlockBase.FACING));
     }
     public static void tick(net.minecraft.world.level.Level level,BlockPos pos,BlockState state,ExceptionalChamberEntity machine){
-        if(level.isClientSide||!machine.intact()||!machine.storage.locked())return;
+        if(level.isClientSide)return;
+        // Presentation state only; no inventory or owner data is sent to clients.
+        if(Math.floorMod(level.getGameTime()+pos.asLong(),10)==0){
+            boolean powered=machine.intact()&&machine.energy()>0;
+            BlockState current=level.getBlockState(pos);
+            if(current.getBlock() instanceof ExceptionalChamberBlock&&ExceptionalChamberBlockBase.controller(current)
+                    &&current.getValue(ExceptionalChamberBlock.POWERED)!=powered)
+                level.setBlock(pos,current.setValue(ExceptionalChamberBlock.POWERED,powered),net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+        if(!machine.storage.locked()||!machine.intact())return;
         // Never start or resume production until an approved server policy exists.
         machine.storage.tick(null,new ExceptionalCycle.Gate(false,false,false,false,false),s->false,level.registryAccess());
     }
