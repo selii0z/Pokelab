@@ -29,21 +29,13 @@ public final class GeneratorBlock extends io.github.selii0z.pokelab.machine.Squa
     }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
         BlockPos base=machinePosition(level,pos,state);
-        if(base!=null&&player instanceof ServerPlayer server && level.getBlockEntity(base) instanceof GeneratorEntity generator)generator.report(server);
+        if(base!=null&&player instanceof ServerPlayer server && level.getBlockEntity(base) instanceof GeneratorEntity generator)server.openMenu(generator);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
-    public static void fuel(PlayerInteractEvent.RightClickBlock event){
-        if(event.getHand()!=InteractionHand.MAIN_HAND||event.getEntity().isShiftKeyDown()||!event.getLevel().getBlockState(event.getPos()).is(LabContent.GENERATOR.get()))return;
-        var stack=event.getItemStack();if(!stack.is(Items.COAL)&&!stack.is(Items.CHARCOAL))return;
-        event.setCancellationResult(InteractionResult.SUCCESS);event.setCanceled(true);
-        BlockState clicked=event.getLevel().getBlockState(event.getPos());
-        if(!(clicked.getBlock() instanceof GeneratorBlock block))return;
-        BlockPos base=block.machinePosition(event.getLevel(),event.getPos(),clicked);
-        if(base!=null&&event.getEntity() instanceof ServerPlayer player && event.getLevel().getBlockEntity(base) instanceof GeneratorEntity generator){
-            if(generator.ignite()){if(!player.getAbilities().instabuild)stack.shrink(1);}
-            else player.sendSystemMessage(Component.translatable("pokelab.generator.busy"));
-            generator.report(player);
-        }
+    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
+        if(!level.isClientSide&&!state.is(next.getBlock())&&!satellite(state)&&level.getBlockEntity(pos) instanceof GeneratorEntity generator)
+            net.minecraft.world.Containers.dropContents(level,pos,generator);
+        super.onRemove(state,level,pos,next,moving);
     }
     @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
         if(level.isClientSide && !satellite(state) && state.getValue(ACTIVE) && random.nextInt(5)==0 && level.isEmptyBlock(pos.above())){

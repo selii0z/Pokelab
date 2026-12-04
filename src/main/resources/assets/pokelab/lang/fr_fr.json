@@ -803,5 +803,20 @@
   "pokelab.wiki.exceptional_chamber.3": "Entrée FE active à la pose.",
   "pokelab.exceptional.power_on": "Entrée FE : ON",
   "pokelab.exceptional.power_off": "Entrée FE : OFF",
-  "pokelab.exceptional.power_hint": "Le propriétaire peut autoriser ou couper l'entrée d'énergie. Façade ou dessous du contrôleur."
+  "pokelab.exceptional.power_hint": "Le propriétaire peut autoriser ou couper l'entrée d'énergie. Façade ou dessous du contrôleur.",
+  "pokelab.generator.ui.fuel": "Combustible",
+  "pokelab.generator.ui.fuel_types": "Charbon / charbon de bois",
+  "pokelab.generator.ui.pause": "Suspendre",
+  "pokelab.generator.ui.resume": "Reprendre",
+  "pokelab.generator.ui.toggle_hint": "Suspend uniquement la combustion ; la réserve reste disponible.",
+  "pokelab.generator.ui.paused": "Suspendu",
+  "pokelab.generator.ui.full": "Réserve pleine",
+  "pokelab.generator.ui.empty": "Sans combustible",
+  "pokelab.generator.ui.running": "Production active",
+  "pokelab.generator.ui.current": "Combustion actuelle",
+  "pokelab.generator.ui.remaining": "Autonomie totale",
+  "pokelab.generator.ui.estimate": "À 20 TPS, hors pauses",
+  "pokelab.generator.ui.rate": "Production : %s FE/t",
+  "pokelab.generator.ui.output": "Sortie max : %s FE/t",
+  "pokelab.generator.ui.saved": "Réserve conservée"
 }

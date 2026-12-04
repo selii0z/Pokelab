@@ -42,6 +42,6 @@ typ=(src/"LabTypography.java").read_text()
 assert "withFont(" not in typ and "toUpperCase(" not in typ
 assert typ.count("LabUi.text(g,font,value,x,y,max,color);")==2
 screens=list(src.glob("*Screen.java"))
-assert len(screens)==16 and any(p.name=="ExceptionalChamberScreen.java" for p in screens)
+assert len(screens)==17 and any(p.name=="ExceptionalChamberScreen.java" for p in screens)
 assert all("LabUi.heading(g,font,title," in p.read_text() for p in screens)
-print("PASS: 64 retained display glyphs, uniform native font, 16 screen headings and width guards")
+print("PASS: 64 retained display glyphs, uniform native font, 17 screen headings and width guards")

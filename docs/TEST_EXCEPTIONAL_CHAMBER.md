@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.4 — validation expérimentale
+# PokéLab 1.1.0-alpha.5 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -74,3 +74,7 @@ Police Minecraft native uniforme. Texture métallique partagée redessinée en p
 ## Alpha.4 — entrées FE et radar
 
 Toutes les faces des 16 blocs consommateurs exposent la réserve du contrôleur, y compris les cellules secondaires. Débit partagé par machine et tick, déduplication des contrôleurs dans le routage et la télémétrie. La batterie conserve sa sortie orientée et ses cinq entrées ; aucun changement aux générateurs. Les câbles internes restent passifs ; utiliser un câble FE tiers ou une batterie pour une source externe. Radar : grille statique moins dense, aucun balayage ou pulse clignotant. Test en jeu nécessaire, notamment après reconnexion des câbles tiers.
+
+## Alpha.5 — générateur thermique
+
+Clic droit sur toute cellule du générateur : menu de 4 piles de charbon/charbon de bois, combustion automatique, pause manuelle, réserve 100000 FE (ancienne énergie et combustion préservées), 40 FE/t produits, 80 FE/t sortie max. Arrêt de combustion si réserve pleine, sortie toujours disponible. Temps estimé à 20 TPS hors pauses. Inventaire sauvegardé et rendu à la casse. Aucun nouveau combustible ni automation d'items ajoutés. Vérifier en jeu la pose, le menu, les transferts, la pause, le redémarrage et la casse d'une cellule secondaire.

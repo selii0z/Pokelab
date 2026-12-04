@@ -803,5 +803,20 @@
   "pokelab.wiki.exceptional_chamber.3": "FE input enabled on placement.",
   "pokelab.exceptional.power_on": "FE input: ON",
   "pokelab.exceptional.power_off": "FE input: OFF",
-  "pokelab.exceptional.power_hint": "The owner can enable or disable energy input. Front or bottom of controller."
+  "pokelab.exceptional.power_hint": "The owner can enable or disable energy input. Front or bottom of controller.",
+  "pokelab.generator.ui.fuel": "Fuel",
+  "pokelab.generator.ui.fuel_types": "Coal / charcoal",
+  "pokelab.generator.ui.pause": "Pause",
+  "pokelab.generator.ui.resume": "Resume",
+  "pokelab.generator.ui.toggle_hint": "Pauses combustion only; stored FE remain available.",
+  "pokelab.generator.ui.paused": "Paused",
+  "pokelab.generator.ui.full": "Buffer full",
+  "pokelab.generator.ui.empty": "No fuel",
+  "pokelab.generator.ui.running": "Generating",
+  "pokelab.generator.ui.current": "Current burn",
+  "pokelab.generator.ui.remaining": "Total burn time",
+  "pokelab.generator.ui.estimate": "20 TPS, excluding pauses",
+  "pokelab.generator.ui.rate": "Generation: %s FE/t",
+  "pokelab.generator.ui.output": "Max output: %s FE/t",
+  "pokelab.generator.ui.saved": "Buffer preserved"
 }

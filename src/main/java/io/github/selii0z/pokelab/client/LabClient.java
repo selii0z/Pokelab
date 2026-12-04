@@ -12,6 +12,7 @@ public final class LabClient {
     }
     @SubscribeEvent public static void registerScreens(RegisterMenuScreensEvent event){
         event.register(LabContent.SYNTHESIZER_MENU.get(),SynthesizerScreen::new);
+        event.register(LabContent.GENERATOR_MENU.get(),GeneratorScreen::new);
         event.register(LabContent.INCUBATOR_MENU.get(),IncubatorScreen::new);
         event.register(LabContent.INCUBATOR_2_MENU.get(),IncubatorScreen::new);
         event.register(LabContent.INCUBATOR_3_MENU.get(),IncubatorScreen::new);

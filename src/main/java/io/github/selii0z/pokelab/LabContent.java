@@ -139,6 +139,7 @@ public final class LabContent {
     }
     private LabContent(){}
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.security.CollaboratorMenu>> COLLABORATOR_MENU=MENUS.register("collaborators",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.security.CollaboratorMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.energy.GeneratorMenu>> GENERATOR_MENU=MENUS.register("thermal_generator",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.energy.GeneratorMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);TABS.register(bus);bus.addListener(LabContent::registerEnergy);}
     private static void registerEnergy(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
         io.github.selii0z.pokelab.energy.MachineEnergyPorts.register(event);
