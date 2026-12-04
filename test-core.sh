@@ -151,3 +151,5 @@ python3 tests/test_port_markers.py
 
 python3 tests/test_oriented_resources.py
 python3 tests/test_custom_items.py
+
+python3 tests/test_ui_symbols.py

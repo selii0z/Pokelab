@@ -23,8 +23,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override protected void init(){
         super.init();
-        recipeTab=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.ui.process_tab"),b->configuration=false).bounds(leftPos+205,topPos+35,60,18).build());
-        configTab=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.ui.config_tab"),b->configuration=true).bounds(leftPos+267,topPos+35,60,18).build());
+        recipeTab=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.ui.process_tab"),b->configuration=false).bounds(leftPos+205,topPos+35,60,18).tab().build());
+        configTab=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.translatable("pokelab.ui.config_tab"),b->configuration=true).bounds(leftPos+267,topPos+35,60,18).tab().build());
         mode=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(1)).bounds(leftPos+207,topPos+55,113,18).build());
         for(int i=0;i<6;i++){final int face=i;faces[i]=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(10+face)).bounds(leftPos+207,topPos+87+i*18,113,17).build());}
         redstone=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(16)).bounds(leftPos+207,topPos+209,113,18).build());

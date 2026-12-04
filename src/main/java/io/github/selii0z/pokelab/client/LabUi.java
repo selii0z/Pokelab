@@ -49,20 +49,29 @@ public final class LabUi {
         int n=UiStyle.fillWidth(w,value,maximum);
         if(n>0){g.fill(x,y,x+n,y+h,color);if(h>=4)g.fill(x,y,x+n,y+1,0x55ffffff);}
     }
+    /** Chamfered corners and a single subtle outline at native GUI scale. */
+    public static void surface(GuiGraphics g,int x,int y,int w,int h,int edge,int top,int bottom){
+        if(w<6||h<6){g.fill(x,y,x+w,y+h,edge);return;}
+        g.fill(x+2,y,x+w-2,y+h,edge);
+        g.fill(x,y+2,x+w,y+h-2,edge);
+        g.fill(x+1,y+1,x+w-1,y+h-1,edge);
+        g.fillGradient(x+2,y+1,x+w-2,y+h-1,top,bottom);
+        g.fillGradient(x+1,y+2,x+2,y+h-2,top,bottom);
+        g.fillGradient(x+w-2,y+2,x+w-1,y+h-2,top,bottom);
+    }
     /** Whole-tile button: icon and status are part of the actual interactive widget. */
     public static Button application(int x,int y,int w,int h,Component name,Component status,int glyph,int accent,Button.OnPress press){
         return new Button(x,y,w,h,name,press,supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
                 boolean focus=active&&isHoveredOrFocused();
                 int a=active?accent:0xff74838c;
-                g.fill(getX(),getY(),getX()+w,getY()+h,focus?a:0xff334954);
-                g.fillGradient(getX()+1,getY()+1,getX()+w-1,getY()+h-1,focus?0xff365363:0xff243745,focus?0xff263c49:0xff192833);
-                g.fillGradient(getX()+4,getY()+5,getX()+24,getY()+h-5,0xff13232e,0xff0c1821);
-                g.fill(getX()+4,getY()+5,getX()+24,getY()+6,a);
-                LabGlyph.draw(g,glyph,getX()+6,getY()+8,a);
+                surface(g,getX(),getY(),w,h,focus?a:0xff334653,focus?0xff304655:0xff202f3b,focus?0xff263945:0xff192632);
+                surface(g,getX()+4,getY()+5,22,h-10,0xff304554,0xff172732,0xff12202b);
+                LabSymbols.draw(g,glyph,getX()+6,getY()+7,18,a);
                 var font=Minecraft.getInstance().font;
-                LabUi.text(g,font,getMessage(),getX()+27,getY()+7,w-30,active?UiStyle.TEXT:UiStyle.MUTED);
-                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),getX()+27,getY()+19,w-30,a);
+                LabUi.text(g,font,getMessage(),getX()+29,getY()+7,w-32,active?UiStyle.TEXT:UiStyle.MUTED);
+                g.fill(getX()+29,getY()+21,getX()+32,getY()+24,a);
+                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),getX()+35,getY()+19,w-38,active?UiStyle.MUTED:a);
             }
         };
     }
@@ -78,15 +87,16 @@ public final class LabUi {
     public static Builder button(UiStyle style,Component text,Button.OnPress press){return new Builder(style,text,press);}
     public static final class Builder{
         private final UiStyle style;private final Component text;private final Button.OnPress press;
-        private int x,y,w=150,h=20;
+        private int x,y,w=150,h=20;private boolean tab;
         private Builder(UiStyle style,Component text,Button.OnPress press){this.style=style;this.text=text;this.press=press;}
         public Builder bounds(int x,int y,int w,int h){this.x=x;this.y=y;this.w=w;this.h=h;return this;}
-        public Button build(){Button b=new ScientificButton(x,y,w,h,text,press,style);if(!text.getString().isBlank())b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(text));return b;}
+        public Builder tab(){tab=true;return this;}
+        public Button build(){Button b=new ScientificButton(x,y,w,h,text,press,style,tab);if(!text.getString().isBlank())b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(text));return b;}
     }
     private static final class ScientificButton extends Button {
-        private final UiStyle style;
-        private ScientificButton(int x,int y,int w,int h,Component text,OnPress press,UiStyle style){
-            super(x,y,w,h,text,press,supplier->supplier.get());this.style=style;
+        private final UiStyle style;private final boolean tab;
+        private ScientificButton(int x,int y,int w,int h,Component text,OnPress press,UiStyle style,boolean tab){
+            super(x,y,w,h,text,press,supplier->supplier.get());this.style=style;this.tab=tab;
         }
         @Override public void playDownSound(net.minecraft.client.sounds.SoundManager handler){
             handler.play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(io.github.selii0z.pokelab.sound.LabSounds.CLICK.get(),1.35f));
@@ -94,8 +104,14 @@ public final class LabUi {
         @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float delta){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             boolean focused=active&&isHoveredOrFocused();
-            g.fill(x,y,x+w,y+h,focused?style.accent:active?UiStyle.BORDER:0xff43525a);
-            g.fillGradient(x+1,y+1,x+w-1,y+h-1,!active?0xff27343e:focused?0xff3d5665:0xff2e4352,!active?0xff1c2831:focused?0xff2b414f:0xff223541);
+            if(tab){
+                boolean selected=!active;
+                surface(g,x,y,w,h,selected?style.accent:focused?0xff64808f:0xff354956,selected?0xff304c5a:0xff202f3b,selected?0xff253b49:0xff192733);
+                if(selected)g.fill(x+3,y+h-3,x+w-3,y+h-1,style.accent);
+                renderScrollingString(g,Minecraft.getInstance().font,4,selected||focused?UiStyle.TEXT:UiStyle.MUTED);
+                return;
+            }
+            surface(g,x,y,w,h,focused?style.accent:active?0xff4b626e:0xff384753,!active?0xff26323c:focused?0xff3a5161:0xff2d414f,!active?0xff1d2831:focused?0xff293c49:0xff23313d);
             if(active)g.fill(x+3,y+h-3,x+Math.min(w-3,focused?w-3:19),y+h-2,style.accent);
             // Vanilla scrolling label preserves long translations and keyboard narration.
             renderScrollingString(g,Minecraft.getInstance().font,4,active?UiStyle.TEXT:UiStyle.MUTED);

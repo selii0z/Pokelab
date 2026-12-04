@@ -15,8 +15,8 @@ public final class PurifierScreen extends AbstractContainerScreen<PurifierMenu>{
     public PurifierScreen(PurifierMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=320;imageHeight=206;inventoryLabelY=112;}
     @Override protected void init(){
         super.init();
-        recipeTab=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.ui.process_tab"),b->configuration=false).bounds(leftPos+185,topPos+8,63,18).build());
-        configTab=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.ui.config_tab"),b->configuration=true).bounds(leftPos+250,topPos+8,64,18).build());
+        recipeTab=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.ui.process_tab"),b->configuration=false).bounds(leftPos+185,topPos+8,63,18).tab().build());
+        configTab=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.ui.config_tab"),b->configuration=true).bounds(leftPos+250,topPos+8,64,18).tab().build());
         start=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.purifier.start"),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);}).bounds(leftPos+8,topPos+70,78,20).build());
         mode=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.translatable("pokelab.automation.manual"),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,1);}).bounds(leftPos+90,topPos+70,78,20).build());
         for(int i=0;i<6;i++){

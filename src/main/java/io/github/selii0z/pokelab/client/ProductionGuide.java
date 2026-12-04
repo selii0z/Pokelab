@@ -25,19 +25,18 @@ final class ProductionGuide {
         LabUi.text(g,font,Component.translatable("pokelab.ui.recipe_book"),x+8,y,116,UiStyle.TEXT);
         for(int i=0;i<recipes.length;i++){
             Recipe r=recipes[i];int sy=y+13+i*51;
-            g.fill(x+5,sy,x+130,sy+48,0xff101f29);
-            g.fill(x+5,sy,x+7,sy+48,accent);
+            LabUi.surface(g,x+5,sy,125,48,0xff344653,0xff1b2c38,0xff14212c);
+            g.fill(x+7,sy+4,x+8,sy+13,accent);
             LabUi.text(g,font,Component.translatable(r.label),x+10,sy+4,116,accent);
             for(int j=0;j<r.inputs.length;j++)drawIcon(g,font,r.inputs[j],x+10+j*22,sy+16);
-            g.fill(x+78,sy+23,x+91,sy+25,accent);g.fill(x+88,sy+21,x+90,sy+23,accent);g.fill(x+88,sy+25,x+90,sy+27,accent);
+            g.fill(x+78,sy+23,x+91,sy+24,accent);for(int j=0;j<4;j++){g.fill(x+88+j,sy+20+j,x+89+j,sy+21+j,accent);g.fill(x+88+j,sy+26-j,x+89+j,sy+27-j,accent);}
             drawIcon(g,font,r.output,x+104,sy+16);
-            LabUi.text(g,font,Component.literal((r.ticks/20)+" s  /  "+(r.ticks*r.cost)+" FE"),x+10,sy+35,116,UiStyle.MUTED);
+            LabUi.text(g,font,Component.literal((r.ticks/20)+" s  ·  "+String.format(java.util.Locale.ROOT,"%,d",r.ticks*r.cost).replace(',', ' ')+" FE"),x+10,sy+35,116,UiStyle.MUTED);
         }
     }
     private void drawIcon(GuiGraphics g,Font font,Ingredient item,int x,int y){
         ItemStack stack=item.stack();if(stack.isEmpty())return;
-        g.fill(x-1,y-1,x+17,y+17,0xff344b56);
-        g.fill(x,y,x+16,y+16,0xff0a161f);
+        LabUi.socket(g,x,y,0xff314955);
         g.renderItem(stack,x,y);g.renderItemDecorations(font,stack,x,y);
         hover.add(new Icon(stack,x,y));
     }
