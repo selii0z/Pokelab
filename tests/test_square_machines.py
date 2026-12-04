@@ -1,4 +1,5 @@
 """State/resource checks for the 2x2 prototype; not a runtime test."""
+from model_states import base_variants
 from pathlib import Path
 import json,itertools
 root=Path("src/main/resources/assets/pokelab")
@@ -6,7 +7,7 @@ java=Path("src/main/java/io/github/selii0z/pokelab")
 rot={"north":0,"east":90,"south":180,"west":270}
 for name in ["incubator_mk1","incubator_mk2","incubator_mk3","thermal_generator"]:
     inc=name.startswith("incubator")
-    states=json.loads((root/"blockstates"/(name+".json")).read_text())["variants"]
+    states=base_variants(root/"blockstates"/(name+".json"))
     assert len(states)==(112 if inc else 56)
     for active,facing,occupied,part in itertools.product(["false","true"],rot,["false","true"] if inc else ["false"],range(7)):
         key=f"active={active},facing={facing}"+(f",occupied={occupied}" if inc else "")+f",part={part}"

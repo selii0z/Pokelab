@@ -60,7 +60,7 @@ public final class CrystallizerScreen extends AbstractContainerScreen<Crystalliz
             LabUi.centered(g,font,Component.translatable("pokelab.automation.signal"),251,153,122,UiStyle.TEXT);
             LabUi.centered(g,font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),251,192,122,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
         }
-        LabUi.text(g,font,Component.literal(menu.energy()+" / "+CrystallizationRules.CAPACITY+" FE"),9,22,160,UiStyle.ENERGY);
+        LabUi.text(g,font,LabUi.energy(menu.energy(),CrystallizationRules.CAPACITY),9,22,160,UiStyle.ENERGY);
         var recipe=menu.recipe();
         if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),17+29*i,51,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks))+"%"),121,51,28,UiStyle.MUTED);

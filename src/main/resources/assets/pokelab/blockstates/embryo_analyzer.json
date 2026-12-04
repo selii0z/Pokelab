@@ -1,364 +1,1210 @@
 {
-  "variants": {
-    "active=false,facing=north,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=false,facing=north,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=false,facing=north,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=false,facing=north,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer"
-    },
-    "active=true,facing=north,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_0"
-    },
-    "active=true,facing=north,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_1"
-    },
-    "active=true,facing=north,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_2"
-    },
-    "active=true,facing=north,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_3"
-    },
-    "active=false,facing=east,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 90
-    },
-    "active=false,facing=east,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 90
-    },
-    "active=false,facing=east,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 90
-    },
-    "active=false,facing=east,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 90
-    },
-    "active=true,facing=east,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_0",
-      "y": 90
-    },
-    "active=true,facing=east,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_1",
-      "y": 90
-    },
-    "active=true,facing=east,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_2",
-      "y": 90
-    },
-    "active=true,facing=east,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_3",
-      "y": 90
-    },
-    "active=false,facing=south,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 180
-    },
-    "active=false,facing=south,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 180
-    },
-    "active=false,facing=south,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 180
-    },
-    "active=false,facing=south,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 180
-    },
-    "active=true,facing=south,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_0",
-      "y": 180
-    },
-    "active=true,facing=south,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_1",
-      "y": 180
-    },
-    "active=true,facing=south,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_2",
-      "y": 180
-    },
-    "active=true,facing=south,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_3",
-      "y": 180
-    },
-    "active=false,facing=west,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 270
-    },
-    "active=false,facing=west,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 270
-    },
-    "active=false,facing=west,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 270
-    },
-    "active=false,facing=west,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer",
-      "y": 270
-    },
-    "active=true,facing=west,phase=0,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_0",
-      "y": 270
-    },
-    "active=true,facing=west,phase=1,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_1",
-      "y": 270
-    },
-    "active=true,facing=west,phase=2,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_2",
-      "y": 270
-    },
-    "active=true,facing=west,phase=3,section=compact": {
-      "model": "pokelab:block/embryo_analyzer_scan_3",
-      "y": 270
-    },
-    "active=false,facing=north,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower"
-    },
-    "active=false,facing=north,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower"
-    },
-    "active=false,facing=north,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower"
-    },
-    "active=false,facing=north,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower"
-    },
-    "active=true,facing=north,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_0"
-    },
-    "active=true,facing=north,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_1"
-    },
-    "active=true,facing=north,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_2"
-    },
-    "active=true,facing=north,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_3"
-    },
-    "active=false,facing=east,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 90
-    },
-    "active=false,facing=east,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 90
-    },
-    "active=false,facing=east,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 90
-    },
-    "active=false,facing=east,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 90
-    },
-    "active=true,facing=east,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
-      "y": 90
-    },
-    "active=true,facing=east,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
-      "y": 90
-    },
-    "active=true,facing=east,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
-      "y": 90
-    },
-    "active=true,facing=east,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
-      "y": 90
-    },
-    "active=false,facing=south,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 180
-    },
-    "active=false,facing=south,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 180
-    },
-    "active=false,facing=south,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 180
-    },
-    "active=false,facing=south,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 180
-    },
-    "active=true,facing=south,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
-      "y": 180
-    },
-    "active=true,facing=south,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
-      "y": 180
-    },
-    "active=true,facing=south,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
-      "y": 180
-    },
-    "active=true,facing=south,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
-      "y": 180
-    },
-    "active=false,facing=west,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 270
-    },
-    "active=false,facing=west,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 270
-    },
-    "active=false,facing=west,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 270
-    },
-    "active=false,facing=west,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower",
-      "y": 270
-    },
-    "active=true,facing=west,phase=0,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_0",
-      "y": 270
-    },
-    "active=true,facing=west,phase=1,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_1",
-      "y": 270
-    },
-    "active=true,facing=west,phase=2,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_2",
-      "y": 270
-    },
-    "active=true,facing=west,phase=3,section=lower": {
-      "model": "pokelab:block/embryo_analyzer_lower_scan_3",
-      "y": 270
-    },
-    "active=false,facing=north,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=false,facing=north,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=false,facing=north,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=false,facing=north,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=true,facing=north,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=true,facing=north,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=true,facing=north,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=true,facing=north,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper"
-    },
-    "active=false,facing=east,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=false,facing=east,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=false,facing=east,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=false,facing=east,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=true,facing=east,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=true,facing=east,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=true,facing=east,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=true,facing=east,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 90
-    },
-    "active=false,facing=south,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=false,facing=south,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=false,facing=south,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=false,facing=south,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=true,facing=south,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=true,facing=south,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=true,facing=south,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=true,facing=south,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 180
-    },
-    "active=false,facing=west,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=false,facing=west,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=false,facing=west,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=false,facing=west,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=true,facing=west,phase=0,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=true,facing=west,phase=1,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=true,facing=west,phase=2,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
-    },
-    "active=true,facing=west,phase=3,section=upper": {
-      "model": "pokelab:block/embryo_analyzer_upper",
-      "y": 270
+  "multipart": [
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_0"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_1"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_2"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_3"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "0",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "1",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "2",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "3",
+        "section": "compact"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_scan_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_0"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_1"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_2"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_3"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "0",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "1",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "2",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "3",
+        "section": "lower"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_lower_scan_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "north",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "north",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper"
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "east",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "east",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "south",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "south",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "false",
+        "facing": "west",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "0",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "1",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "2",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "active": "true",
+        "facing": "west",
+        "phase": "3",
+        "section": "upper"
+      },
+      "apply": {
+        "model": "pokelab:block/embryo_analyzer_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "section": "lower",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_left"
+      }
+    },
+    {
+      "when": {
+        "section": "lower",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "section": "lower",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "section": "lower",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "section": "upper",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_right"
+      }
+    },
+    {
+      "when": {
+        "section": "upper",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "section": "upper",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "section": "upper",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/analyzer_right",
+        "y": 270
+      }
     }
-  }
+  ]
 }

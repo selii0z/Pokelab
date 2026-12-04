@@ -43,6 +43,12 @@ public final class LabUi {
     public static void centered(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         String s=font.plainSubstrByWidth(value.getString(),Math.max(0,max));g.drawString(font,s,x-font.width(s)/2,y,color,false);
     }
+    public static String amount(long value){
+        return String.format(java.util.Locale.ROOT,"%,d",value).replace(',', ' ');
+    }
+    public static Component energy(long current,long capacity){
+        return Component.literal(amount(current)+" / "+amount(capacity)+" FE");
+    }
     public static void bar(GuiGraphics g,int x,int y,int w,int h,long value,long maximum,int color){
         if(w<=0||h<=0)return;
         g.fill(x,y,x+w,y+h,UiStyle.TRACK);

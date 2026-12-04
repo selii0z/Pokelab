@@ -36,6 +36,6 @@ public final class IncubatorScreen extends AbstractContainerScreen<IncubatorMenu
         }
         LabUi.centered(g,font,Component.literal("x"+(menu.boost()>0?menu.tier().boostSpeed:menu.tier().speed)),166,52,66,UiStyle.TEXT);
         LabUi.centered(g,font,Component.literal((menu.boost()+19)/20+"s"),166,64,66,UiStyle.MUTED);
-        LabUi.text(g,font,Component.literal(menu.energy()+" / "+menu.tier().capacity+" FE"),12,91,184,UiStyle.ENERGY);
+        LabUi.text(g,font,LabUi.energy(menu.energy(),menu.tier().capacity),12,91,184,UiStyle.ENERGY);
     }
 }

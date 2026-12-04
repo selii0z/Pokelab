@@ -1,4 +1,5 @@
 """Static regression checks for the two-cell prototype. No Minecraft runtime."""
+from model_states import base_variants
 import json
 from pathlib import Path
 src=Path("src/main/java/io/github/selii0z/pokelab")
@@ -20,7 +21,7 @@ for name,java,entity,states in [
     assert "upper(state)?null:new "+entity in code
     assert "machinePosition(level,pos,state)" in code
     assert "!upper(state)" in code
-    bs=json.loads((res/"assets/pokelab/blockstates"/(name+".json")).read_text())["variants"]
+    bs=base_variants(res/"assets/pokelab/blockstates"/(name+".json"))
     assert len(bs)==states
     for section in ["compact","lower","upper"]:
         matching=[v for k,v in bs.items() if "section="+section in k]

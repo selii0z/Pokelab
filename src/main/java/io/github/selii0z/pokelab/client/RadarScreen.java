@@ -97,6 +97,6 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,136,0xffa9d8c6);
         if(menu.status()!=2||menu.count()==0)LabUi.centered(g,font,Component.translatable(menu.status()==0?"pokelab.ui.radar_wait":"pokelab.ui.radar_search"),235,89,108,UiStyle.MUTED);
         if(menu.tier()==RadarTier.MK1)label(g,Component.translatable("pokelab.ui.radar_local"),15,190,UiStyle.MUTED);
-        label(g,Component.literal(menu.energy()+" / "+menu.tier().capacity+" FE"),180,160,0xffdcb44f);
+        label(g,LabUi.energy(menu.energy(),menu.tier().capacity),180,160,0xffdcb44f);
     }
 }

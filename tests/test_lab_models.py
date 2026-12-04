@@ -1,4 +1,5 @@
 """Resource-level checks for the RC4 instrument models, no Minecraft renderer."""
+from model_states import base_variants
 import itertools
 import json
 import pathlib
@@ -36,7 +37,7 @@ for style,names in families.items():
     for name in names:
         variants=list(models.glob(name+".json"))+list(models.glob(name+"_*.json"))
         assert variants
-        state=json.loads((root/"blockstates"/(name+".json")).read_text())
+        state={"variants":base_variants(root/"blockstates"/(name+".json"))}
         for entry in state.get("variants",{}).values():
             for value in (entry if isinstance(entry,list) else [entry]):
                 assert (models/(value["model"].split("/")[-1]+".json")) in variants

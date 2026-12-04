@@ -1,9 +1,10 @@
 """Resource/state coverage and source wiring checks. Not an in-game test."""
+from model_states import base_variants
 from pathlib import Path
 import json,itertools
 root=Path("src/main/resources/assets/pokelab")
 java=Path("src/main/java/io/github/selii0z/pokelab")
-bs=json.loads((root/"blockstates/embryo_analyzer.json").read_text())["variants"]
+bs=base_variants(root/"blockstates/embryo_analyzer.json")
 rot={"north":0,"east":90,"south":180,"west":270}
 assert len(bs)==96
 for active,facing,phase,section in itertools.product(["false","true"],rot,range(4),["compact","lower","upper"]):

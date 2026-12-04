@@ -1,3 +1,4 @@
+from model_states import base_variants
 import json, pathlib, struct, zlib
 root = pathlib.Path("src/main/resources/assets/pokelab")
 styles = dict(thermal_generator="engineering", thermal_synthesizer="engineering", sediment_cleaner="paleontology", biomaterial_purifier="biochemistry", dna_extractor="genetics", chromatic_crystallizer="chromatic", lab_controller="engineering", genetic_station="genetics", chromatic_spectrometer="chromatic")
@@ -23,7 +24,7 @@ for style in set(styles.values()):
     assert len(set(raw)) > 30
     assert raw[0] == 0
 for name,style in styles.items():
-    state=json.loads((root/"blockstates"/f"{name}.json").read_text())
+    state={"variants":base_variants(root/"blockstates"/f"{name}.json")}
     models=[]
     for suffix in ("",) if name in static else ("","_active"):
         path=name+suffix

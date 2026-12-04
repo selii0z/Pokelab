@@ -45,7 +45,7 @@ public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
         LabUi.centered(g,font,Component.translatable("pokelab.automation.faces"),251,12,122,0xffdceeea);
         LabUi.centered(g,font,Component.translatable("pokelab.automation.signal"),251,153,122,0xffdceeea);
         LabUi.centered(g,font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),251,192,122,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
-        LabUi.text(g,font,Component.literal(menu.energy()+" / "+CleaningRules.CAPACITY+" FE"),9,22,160,UiStyle.ENERGY);
+        LabUi.text(g,font,LabUi.energy(menu.energy(),CleaningRules.CAPACITY),9,22,160,UiStyle.ENERGY);
         LabUi.status(g,font,10,56,158,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(1).hasItem(),menu.ready(),menu.energy(),CleaningRules.COST,menu.automatic(),menu.signalPermits()));
     }
 }
