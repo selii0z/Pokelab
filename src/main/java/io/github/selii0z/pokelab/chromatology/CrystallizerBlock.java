@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.chromatology;
 import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.machine.LabVisuals;
 import io.github.selii0z.pokelab.LabContent;
 import io.github.selii0z.pokelab.research.*;
 import net.minecraft.core.BlockPos;
@@ -38,8 +39,6 @@ public final class CrystallizerBlock extends io.github.selii0z.pokelab.machine.C
         super.onRemove(state,level,pos,next,moving);
     }
     @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
-        if(level.isClientSide && (state.getValue(PART)==0||state.getValue(PART)==5) && state.getValue(ACTIVE) && random.nextInt(5)==0 && level.isEmptyBlock(pos.above())){
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD,pos.getX()+0.3+random.nextDouble()*0.4,pos.getY()+1.03,pos.getZ()+0.3+random.nextDouble()*0.4,0.0,0.025,0.0);
-        }
+        if((state.getValue(PART)==0||state.getValue(PART)==5)&&state.getValue(ACTIVE))LabVisuals.above(level,pos,1,random,LabVisuals.Style.CHROMATIC);
     }
 }

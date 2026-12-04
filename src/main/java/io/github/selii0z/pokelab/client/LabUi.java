@@ -87,6 +87,10 @@ public final class LabUi {
     public static void status(GuiGraphics g,net.minecraft.client.gui.Font font,int x,int y,int w,MachineIndicator state){
         int color=state.color;
         g.fill(x,y+1,x+6,y+7,0xff0a161f);
+        if(state==MachineIndicator.ACTIVE){
+            int alpha=32+(int)(24*(1+Math.cos((net.minecraft.Util.getMillis()%1600)*Math.PI*2/1600.0)));
+            g.fill(x-1,y,x+7,y+8,(alpha<<24)|(color&0xffffff));
+        }
         g.fill(x+1,y+2,x+5,y+6,color);
         text(g,font,Component.translatable("pokelab.ui.state."+state.key),x+10,y,w-10,color);
     }

@@ -155,3 +155,5 @@ python3 tests/test_custom_items.py
 python3 tests/test_ui_symbols.py
 
 python3 tests/test_glass_layers.py
+
+python3 tests/test_lab_visuals.py

@@ -22,9 +22,17 @@ final class AnalysisDisplay {
     }
     static void scan(GuiGraphics g,int x,int y,int w,int h,int progress,int accent){
         if(w<4||h<5)return;
-        int line=y+2+Math.floorMod(progress,40)*(h-4)/40;
-        g.fill(x+1,line-1,x+w-1,line+2,0x307bded6);
-        g.fill(x+1,line,x+w-1,line+1,accent);
+        // Triangle wave driven by synchronized progress; no movement when the cycle pauses.
+        int phase=Math.floorMod(progress,80);
+        int step=phase<=40?phase:80-phase;
+        int line=y+2+step*(h-5)/40;
+        for(int d=-4;d<=4;d++){
+            int py=line+d;
+            if(py<=y||py>=y+h-1)continue;
+            int color=d==0?accent:((32-6*Math.abs(d))<<24)|(accent&0xffffff);
+            g.fill(x+1,py,x+w-1,py+1,color);
+        }
+        g.fill(x+2,line,x+5,line+1,0xffffffff);
     }
     static void stat(GuiGraphics g,int x,int y,int w,int value,int accent){
         int v=Math.max(0,Math.min(31,value));

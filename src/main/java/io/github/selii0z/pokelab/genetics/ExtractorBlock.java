@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.genetics;
 import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.machine.LabVisuals;
 import io.github.selii0z.pokelab.LabContent;
 import io.github.selii0z.pokelab.research.*;
 import net.minecraft.core.BlockPos;
@@ -38,8 +39,6 @@ public final class ExtractorBlock extends io.github.selii0z.pokelab.machine.Tall
     }
     @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
         int height=state.getValue(SECTION)==io.github.selii0z.pokelab.machine.MachineSection.LOWER?2:1;
-        if(level.isClientSide && !upper(state) && state.getValue(ACTIVE) && random.nextInt(5)==0 && level.isEmptyBlock(pos.above(height))){
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD,pos.getX()+0.3+random.nextDouble()*0.4,pos.getY()+height+0.03,pos.getZ()+0.3+random.nextDouble()*0.4,0.0,0.025,0.0);
-        }
+        if(!upper(state)&&state.getValue(ACTIVE))LabVisuals.above(level,pos,height,random,LabVisuals.Style.GENETICS);
     }
 }

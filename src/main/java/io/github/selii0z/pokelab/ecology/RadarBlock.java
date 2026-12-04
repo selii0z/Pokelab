@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.ecology;
 import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.machine.LabVisuals;
 import io.github.selii0z.pokelab.LabContent;
 import io.github.selii0z.pokelab.research.*;
 import net.minecraft.core.BlockPos;
@@ -38,5 +39,8 @@ public final class RadarBlock extends io.github.selii0z.pokelab.machine.CubeMach
             else server.sendSystemMessage(Component.translatable("pokelab.radar.locked_tier",technology(radar.tier()).name()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+    @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
+        if((state.getValue(PART)==0||state.getValue(PART)==5)&&state.getValue(ACTIVE))LabVisuals.above(level,pos,1,random,LabVisuals.Style.ECOLOGY);
     }
 }

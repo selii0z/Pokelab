@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.embryo;
 import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.machine.LabVisuals;
 import io.github.selii0z.pokelab.LabContent;
 import io.github.selii0z.pokelab.research.*;
 import net.minecraft.core.BlockPos;
@@ -39,5 +40,8 @@ public final class AnalyzerBlock extends io.github.selii0z.pokelab.machine.WideM
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
         if(!upper(state)&&!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof AnalyzerEntity analyzer)Containers.dropContents(level,pos,analyzer);
         super.onRemove(state,level,pos,replacement,moving);
+    }
+    @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
+        if(!upper(state)&&state.getValue(ACTIVE))LabVisuals.front(level,pos,state.getValue(FACING),random,LabVisuals.Style.INCUBATION);
     }
 }

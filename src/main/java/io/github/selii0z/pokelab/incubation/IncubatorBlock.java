@@ -1,5 +1,6 @@
 package io.github.selii0z.pokelab.incubation;
 import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.machine.LabVisuals;
 import io.github.selii0z.pokelab.LabContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,5 +34,8 @@ public final class IncubatorBlock extends io.github.selii0z.pokelab.machine.Squa
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState replacement,boolean moving){
         if(!satellite(state)&&!state.is(replacement.getBlock())&&!level.isClientSide&&level.getBlockEntity(pos) instanceof IncubatorEntity machine)Containers.dropContents(level,pos,machine);
         super.onRemove(state,level,pos,replacement,moving);
+    }
+    @Override public void animateTick(BlockState state,Level level,BlockPos pos,net.minecraft.util.RandomSource random){
+        if(!satellite(state)&&state.getValue(ACTIVE))LabVisuals.front(level,pos,state.getValue(FACING),random,LabVisuals.Style.INCUBATION);
     }
 }
