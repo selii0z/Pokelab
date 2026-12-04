@@ -23,10 +23,10 @@ jobs:
       - run: python3 tests/verify_release.py --jar-dir build/libs
       - uses: actions/upload-artifact@v4
         with:
-          name: pokelab-1.0-rc20
+          name: pokelab-1.1.0-alpha.1
           path: |
             build/libs/pokelab-*.jar
             build/libs/SHA256SUMS.txt
-            docs/INSTALLATION_RC20.md
-            docs/VALIDATION_1_0.md
+            docs/TEST_EXCEPTIONAL_CHAMBER.md
+            docs/RAID_DENS_0_11_7.md
           if-no-files-found: error

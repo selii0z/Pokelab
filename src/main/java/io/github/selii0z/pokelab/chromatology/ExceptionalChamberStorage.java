@@ -68,7 +68,10 @@ final class ExceptionalChamberStorage {
     ItemStack takeOutput(int count){
         if(locked()||count<=0||items.get(OUTPUT).isEmpty())return ItemStack.EMPTY;
         ItemStack result=items.get(OUTPUT).split(count);
-        if(!result.isEmpty())changedReservation();
+        if(!result.isEmpty()){
+            if(items.get(OUTPUT).isEmpty())state=State.IDLE;
+            changedReservation();
+        }
         return result;
     }
     /** Explicit cancellation only after caller checks machine permissions. No refund of spent FE. */
@@ -82,7 +85,7 @@ final class ExceptionalChamberStorage {
     static ItemStack output(String id){
         if(ExceptionalCrystallizationRules.RAID.equals(id))return RaidDensNativeOutput.freshCrystal();
         if(!registered(id))return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)).getDefaultInstance();
     }
     private Gate gate(Gate supplied){
         return new Gate(supplied.unlocked(),supplied.balanceApproved(),supplied.dependenciesVerified(),
@@ -209,6 +212,6 @@ final class ExceptionalChamberStorage {
                 pending=ExceptionalCheckpointNbt.read(root.getCompound("exceptionalCycle")).orElse(null);
             if(pending==null)invalid=true;
         }
-        state=invalid?State.INVALID:pending!=null?State.BLOCKED:State.IDLE;
+        state=invalid?State.INVALID:pending!=null?State.BLOCKED:outputEmpty()?State.IDLE:State.COMPLETE;
     }
 }

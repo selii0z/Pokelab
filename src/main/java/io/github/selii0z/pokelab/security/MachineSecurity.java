@@ -29,9 +29,15 @@ public final class MachineSecurity {
         if(state.getBlock() instanceof io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlock block
                 &&!io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlockBase.compact(state)){
             if(!io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlockBase.controller(state)){
+                // An administrator can remove an orphan only when no matching controller exists.
+                if(event.getPlayer().hasPermissions(2)&&event.getLevel() instanceof Level level
+                    &&block.controllerPosition(level,event.getPos(),state)==null)return;
                 event.setCanceled(true);
                 event.getPlayer().sendSystemMessage(Component.translatable("pokelab.exceptional.break_controller"));
                 return;
+            }
+            if(!(event.getLevel().getBlockEntity(event.getPos()) instanceof SecuredMachine)&&!event.getPlayer().hasPermissions(2)){
+                event.setCanceled(true);event.getPlayer().sendSystemMessage(Component.literal("Accès refusé / Access denied"));return;
             }
         }
         if(event.getLevel().getBlockEntity(event.getPos()) instanceof SecuredMachine secure&&!secure.security().canBreak(event.getPlayer())){

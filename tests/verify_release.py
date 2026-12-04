@@ -12,7 +12,7 @@ ROOT = pathlib.Path("src/main/resources")
 JAVA = pathlib.Path("src/main/java/io/github/selii0z/pokelab")
 ASSETS = "assets/pokelab/"
 DATA = "data/pokelab/"
-VERSION = "1.0.0-rc.20"
+VERSION = "1.1.0-alpha.1"
 
 def require(condition, message):
     if not condition:
@@ -82,7 +82,7 @@ def verify_sources():
 
 def verify_jar(paths, jar_dir):
     jars = list(jar_dir.glob("*.jar"))
-    require([p.name for p in jars] == [f"pokelab-{VERSION}.jar"], "Expected exactly one installable RC20 JAR: "+str(jars))
+    require([p.name for p in jars] == [f"pokelab-{VERSION}.jar"], "Expected exactly one installable alpha JAR: "+str(jars))
     jar = jars[0]
     with zipfile.ZipFile(jar) as z:
         names = [entry.filename for entry in z.infolist() if not entry.is_dir()]

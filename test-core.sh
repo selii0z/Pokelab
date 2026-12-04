@@ -203,3 +203,6 @@ java -cp "$out" ExceptionalIngredientPolicyTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" tests/ExceptionalVisualTest.java
 java -cp "$out" ExceptionalVisualTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" tests/ExceptionalChainTest.java
+java -cp "$out" ExceptionalChainTest

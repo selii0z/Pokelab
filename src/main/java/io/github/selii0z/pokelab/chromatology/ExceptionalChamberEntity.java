@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Sole controller. Production remains disabled until qualified recipes exist. */
+/** Sole controller. Provisional production requires explicit server opt-in. */
 public final class ExceptionalChamberEntity extends BlockEntity implements SecuredMachine,net.minecraft.world.MenuProvider {
     private final MachineAccess access=new MachineAccess();
     private final ExceptionalChamberStorage storage=new ExceptionalChamberStorage(this::setChanged);
@@ -163,8 +163,9 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         boolean allowed=r!=null&&canInspect(p)&&access.configures(p);
         boolean researched=p instanceof ServerPlayer server&&allowed&&productionResearch(server);
         boolean enabled=ExceptionalChamberConfig.ENABLED.get();
-        boolean deps=enabled&&allowed&&dependencies(r);
-        boolean ready=deps&&!storage.locked()&&storage.enoughInputs(r);
+        boolean preflight=enabled&&allowed&&researched&&!storage.locked()&&!access.productionHeld()&&storage.outputEmpty();
+        boolean deps=preflight&&dependencies(r);
+        boolean ready=deps&&raidAllowed(r)&&storage.enoughInputs(r);
         return ExceptionalProductionPolicy.decide(new ExceptionalProductionPolicy.Checks(allowed,storage.locked(),access.productionHeld(),storage.outputEmpty(),
             researched,enabled,deps,r!=null&&r.requiresRaidPlacement(),raidAllowed(r),ready,r!=null&&storage.energy()>=r.energyPerTick()));
     }
