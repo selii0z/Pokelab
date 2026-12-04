@@ -200,8 +200,8 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         }
         if(menu.tab()==CraftingPlan.TAB){
             var rows=menu.planRequirements();
-            for(int i=0;i<rows.size();i++){int sy=topPos+108+i*21;
-                if(mx>=leftPos+12&&mx<leftPos+31&&my>=sy&&my<sy+19){var stack=wikiStack(rows.get(i).item());if(!stack.isEmpty())g.renderTooltip(font,stack,mx,my);return;}
+            for(int i=0;i<rows.size();i++){int sy=topPos+108+i*18;
+                if(mx>=leftPos+12&&mx<leftPos+31&&my>=sy&&my<sy+18){var stack=wikiStack(rows.get(i).item());if(!stack.isEmpty())g.renderTooltip(font,stack,mx,my);return;}
             }
         }
         if(menu.tab()==WikiEntry.TAB){var entry=WikiEntry.at(menu.page());if(entry!=null){
@@ -228,7 +228,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             var rows=menu.treePlan().rows(menu.treeComponents());int start=menu.treePage()*CraftingTree.ROWS;
             for(int i=0;i<CraftingTree.ROWS&&start+i<rows.size();i++){
                 var row=rows.get(start+i);int sy=y+78+i*21;
-                g.fill(x+10,sy,x+330,sy+19,osPalette[2]);
+                g.fill(x+10,sy,x+330,sy+18,osPalette[2]);
                 var stack=wikiStack(row.item());if(!stack.isEmpty())g.renderItem(stack,x+13,sy+1);
                 g.fill(x+32,sy+16,x+178,sy+18,0xff54646c);
                 int filled=(int)(146L*row.used()/Math.max(1,row.needed()));
@@ -250,7 +250,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         if(menu.tab()==CraftingPlan.TAB){
             var rows=menu.planRequirements();
             for(int i=0;i<rows.size();i++){
-                var row=rows.get(i);int sy=y+108+i*21;
+                var row=rows.get(i);int sy=y+108+i*18;
                 g.fill(x+10,sy,x+330,sy+19,osPalette[2]);
                 var stack=wikiStack(row.item());if(!stack.isEmpty())g.renderItem(stack,x+13,sy+1);
                 g.fill(x+32,sy+16,x+178,sy+18,0xff54646c);
@@ -419,7 +419,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             line(g,tr("pokelab.plan.owned"),236,98,0xffa5d6cb,44);
             line(g,tr("pokelab.plan.missing"),284,98,0xffa5d6cb,46);
             for(int i=0;i<rows.size();i++){
-                var row=rows.get(i);int sy=112+i*21;var stack=wikiStack(row.item());
+                var row=rows.get(i);int sy=112+i*18;var stack=wikiStack(row.item());
                 line(g,stack.isEmpty()?row.item():stack.getHoverName().getString(),34,sy,0xffdceeea,145);
                 line(g,Integer.toString(row.needed()),184,sy,0xffdceeea,48);
                 line(g,Integer.toString(row.owned()),236,sy,0xffa5d6cb,44);
@@ -427,7 +427,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             }
             boolean ready=CraftingPlan.complete(rows);
             line(g,tr(ready?"pokelab.plan.ready":"pokelab.plan.incomplete",CraftingPlan.craftable(rows)),10,216,ready?0xff79d8bc:0xffe6c46a,320);
-            line(g,tr("pokelab.plan.note"),10,207,0xffa5d6cb,320);
+            if(rows.size()<=5)line(g,tr("pokelab.plan.note"),10,207,0xffa5d6cb,320);
             return;
         }
         if(menu.tab()==WikiEntry.TAB){
