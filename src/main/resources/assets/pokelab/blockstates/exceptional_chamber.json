@@ -1,88 +1,2032 @@
 {
-  "variants": {
-    "part=0": {
-      "model": "pokelab:block/exceptional_chamber_controller"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "0"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_compact"
+      }
     },
-    "part=1": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_compact",
+        "y": 90
+      }
     },
-    "part=2": {
-      "model": "pokelab:block/exceptional_chamber_controller"
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_compact",
+        "y": 180
+      }
     },
-    "part=3": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_compact",
+        "y": 270
+      }
     },
-    "part=4": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_1"
+      }
     },
-    "part=5": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_1"
+      }
     },
-    "part=6": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_1",
+        "y": 90
+      }
     },
-    "part=7": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "east",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_1",
+        "y": 90
+      }
     },
-    "part=8": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_1",
+        "y": 180
+      }
     },
-    "part=9": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "south",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_1",
+        "y": 180
+      }
     },
-    "part=10": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_1",
+        "y": 270
+      }
     },
-    "part=11": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "west",
+        "part": "1"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_1",
+        "y": 270
+      }
     },
-    "part=12": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_2"
+      }
     },
-    "part=13": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "north",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_2"
+      }
     },
-    "part=14": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_2",
+        "y": 90
+      }
     },
-    "part=15": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "east",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_2",
+        "y": 90
+      }
     },
-    "part=16": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_2",
+        "y": 180
+      }
     },
-    "part=17": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "south",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_2",
+        "y": 180
+      }
     },
-    "part=18": {
-      "model": "pokelab:block/exceptional_chamber_glass"
+    {
+      "when": {
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_2",
+        "y": 270
+      }
     },
-    "part=19": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "west",
+        "part": "2"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_2",
+        "y": 270
+      }
     },
-    "part=20": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_3"
+      }
     },
-    "part=21": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "north",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_3"
+      }
     },
-    "part=22": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_3",
+        "y": 90
+      }
     },
-    "part=23": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "east",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_3",
+        "y": 90
+      }
     },
-    "part=24": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_3",
+        "y": 180
+      }
     },
-    "part=25": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "south",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_3",
+        "y": 180
+      }
     },
-    "part=26": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_3",
+        "y": 270
+      }
     },
-    "part=27": {
-      "model": "pokelab:block/exceptional_chamber_shell"
+    {
+      "when": {
+        "facing": "west",
+        "part": "3"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "4"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "5"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "5"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "5"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "5"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "6"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "7"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "8"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "9"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "10"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "11"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "12"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "13"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "14"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "14"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "14"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "14"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "15"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_16"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_16"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_16",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_16",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_16",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_16",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_16",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "16"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_16",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_17"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_17"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_17",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_17",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_17",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_17",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_17",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "17"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_17",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_18"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_18"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_18",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_18",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_18",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_18",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_18",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "18"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_18",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_19"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_19"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_19",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_19",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_19",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_19",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_19",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "19"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_19",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_20"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_20"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_20",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_20",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_20",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_20",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_20",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "20"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_20",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_21"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_21"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_21",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_21",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_21",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_21",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_21",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "21"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_21",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_22"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_22"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_22",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_22",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_22",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_22",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_22",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "22"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_22",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "23"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_23"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "23"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_23",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "23"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_23",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "23"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_23",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_24"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_24"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_24",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_24",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_24",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_24",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_24",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "24"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_24",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_25"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_25"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_25",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_25",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_25",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_25",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_25",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "25"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_25",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_26"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_26"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_26",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_26",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_26",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_26",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_26",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "26"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_26",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_27"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_27"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_27",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_27",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_27",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_27",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/exceptional_chamber_part_27",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "27"
+      },
+      "apply": {
+        "model": "pokelab:block/glass/exceptional_chamber_27",
+        "y": 270
+      }
     }
-  }
+  ]
 }
