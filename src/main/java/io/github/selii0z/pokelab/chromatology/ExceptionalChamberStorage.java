@@ -43,6 +43,18 @@ final class ExceptionalChamberStorage {
     int energy(){return energy.stored();}
     int progress(){return active!=null?active.progress():pending!=null?pending.progress():0;}
     State state(){return state;}
+    String recipeId(){return active!=null?active.recipe().id():pending!=null?pending.recipeId():"";}
+    boolean outputEmpty(){return items.get(OUTPUT).isEmpty();}
+    boolean enoughInputs(Recipe recipe){
+        for(var ingredient:recipe.ingredients()){
+            int missing=ingredient.count();
+            for(int i=0;i<INPUTS&&missing>0;i++)
+                if(ExceptionalNativeIngredients.check(ingredient.item(),items.get(i))==ExceptionalIngredientPolicy.Result.ELIGIBLE)
+                    missing-=items.get(i).getCount();
+            if(missing>0)return false;
+        }
+        return true;
+    }
     ItemStack item(int slot){return items.get(slot).copy();}
     int receive(int amount,boolean simulate){
         int n=energy.receive(Math.min(RECEIVE,amount),simulate);
@@ -63,11 +75,11 @@ final class ExceptionalChamberStorage {
     void cancel(){
         active=null;pending=null;invalid=false;state=State.IDLE;changedReservation();
     }
-    private static boolean registered(String id){
+    static boolean registered(String id){
         ResourceLocation key=ResourceLocation.tryParse(id);
         return key!=null&&BuiltInRegistries.ITEM.containsKey(key)&&BuiltInRegistries.ITEM.get(key)!=Items.AIR;
     }
-    private static ItemStack output(String id){
+    static ItemStack output(String id){
         if(ExceptionalCrystallizationRules.RAID.equals(id))return RaidDensNativeOutput.freshCrystal();
         if(!registered(id))return ItemStack.EMPTY;
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));

@@ -26,7 +26,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
             recipes[i]=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"recipe."+i),b->send(20+selected))
                 .bounds(leftPos+180,topPos+26+i*20,160,18).tab().build());
         }
-        start=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"disabled"),b->send(0))
+        start=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"disabled"),b->send(menu.startArmed()?menu.confirmationToken():0))
             .bounds(leftPos+180,topPos+220,160,22).build());
         start.active=false;
         for(Button page:pages)LabUi.hint(page,PREFIX+"quick_move_hint");
@@ -42,7 +42,12 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         for(int i=0;i<2;i++)if(pages[i]!=null)pages[i].active=menu.page()!=i;
         for(int i=0;i<3;i++)if(recipes[i]!=null)recipes[i].active=menu.selection()!=i;
         boolean recovery=menu.canRecover(),armed=menu.confirmationToken()!=0;
-        start.visible=!recovery;recover.visible=recovery;dismiss.visible=recovery&&armed;
+        boolean launching=menu.startArmed();
+        start.visible=!recovery;start.active=menu.productionEnabled()&&!menu.locked()&&menu.getCarried().isEmpty();
+        start.setX(leftPos+(launching?232:180));start.setWidth(launching?108:160);
+        start.setMessage(Component.translatable(PREFIX+(launching?"confirm_start":menu.locked()?"cycle_locked":menu.productionEnabled()?"start":"decision."+menu.decision().name().toLowerCase(java.util.Locale.ROOT))));
+        LabUi.hint(start,PREFIX+(launching?"start_warning":"decision."+menu.decision().name().toLowerCase(java.util.Locale.ROOT)));
+        recover.visible=recovery;dismiss.visible=armed&&(recovery||launching);
         recover.setX(leftPos+(armed?232:180));
         recover.setWidth(armed?108:160);
         recover.setMessage(Component.translatable(PREFIX+(armed?"confirm_recovery":"recover")));
@@ -83,7 +88,11 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.text(g,font,Component.translatable(PREFIX+"estimate",summary.minutes(),summary.energyPerTick()),184,193,152,UiStyle.MUTED);
         if(menu.confirmationToken()!=0)
             LabUi.text(g,font,Component.translatable(PREFIX+"confirm_time",(menu.confirmationTicks()+19)/20),184,205,152,0xffe6c46a);
-        else LabUi.text(g,font,Component.translatable(PREFIX+"estimate_cost",LabUi.amount(summary.energy())),184,205,152,VIOLET);
+        else if(menu.locked()&&menu.activeRecipeIndex()>=0){
+            var active=ExceptionalRecipeGuide.PREVIEW.get(menu.activeRecipeIndex());
+            int percent=(int)Math.min(100,(long)menu.progress()*100/active.durationTicks());
+            LabUi.text(g,font,Component.translatable(PREFIX+"cycle_progress",menu.activeRecipeIndex()+1,percent,Component.translatable(PREFIX+"state."+menu.cycleState())),184,205,152,VIOLET);
+        }else LabUi.text(g,font,Component.translatable(PREFIX+"estimate_cost",LabUi.amount(summary.energy())),184,205,152,VIOLET);
     }
     private Component itemName(String id){
         var key=net.minecraft.resources.ResourceLocation.tryParse(id);

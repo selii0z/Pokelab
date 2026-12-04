@@ -73,8 +73,20 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
                 io.github.selii0z.pokelab.sound.LabSounds.play(level,pos,io.github.selii0z.pokelab.sound.LabSounds.EXCEPTIONAL_CHIME,.16f,1.22f);
         }
         if(!machine.storage.locked()||!machine.intact())return;
-        // Never start or resume production until an approved server policy exists.
-        machine.storage.tick(null,new ExceptionalCycle.Gate(false,false,false,false,false),s->false,level.registryAccess());
+        var recipe=machine.activeRecipe();
+        var gate=machine.cycleGate(recipe);
+        var before=machine.storage.state();
+        // Eligibility is evaluated lazily only on resume/completion, not each production tick.
+        var eligible=new java.util.function.Predicate<ExceptionalCycle.Stack>(){
+            private java.util.function.Predicate<ExceptionalCycle.Stack> cached;
+            @Override public boolean test(ExceptionalCycle.Stack stack){
+                if(cached==null)cached=machine.storage.qualifiedInputs(level.registryAccess());
+                return cached.test(stack);
+            }
+        };
+        machine.storage.tick(recipe,gate,eligible,level.registryAccess());
+        if(before!=ExceptionalChamberStorage.State.COMPLETE&&machine.storage.state()==ExceptionalChamberStorage.State.COMPLETE)
+            io.github.selii0z.pokelab.sound.LabSounds.complete(level,pos,.9f);
     }
     private static final net.minecraft.core.particles.DustParticleOptions VIOLET=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.72f,.28f,.98f),.65f);
     private static final net.minecraft.core.particles.DustParticleOptions PALE=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.93f,.68f,1f),.4f);
@@ -111,6 +123,53 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         return canInspect(player)?new ExceptionalChamberMenu(id,inv,this):null;
     }
     boolean locked(){return storage.locked();}
+    private ExceptionalCrystallizationRules.Recipe recipe(int index){
+        return index>=0&&index<ExceptionalRecipeGuide.PREVIEW.size()?ExceptionalRecipeGuide.PREVIEW.get(index):null;
+    }
+    private ExceptionalCrystallizationRules.Recipe activeRecipe(){
+        for(var r:ExceptionalRecipeGuide.PREVIEW)if(r.id().equals(storage.recipeId()))return r;
+        return null;
+    }
+    int activeIndex(){var r=activeRecipe();return r==null?-1:ExceptionalRecipeGuide.PREVIEW.indexOf(r);}
+    int cycleState(){return storage.state().ordinal();}
+    private boolean dependencies(ExceptionalCrystallizationRules.Recipe recipe){
+        if(recipe==null||!RaidDensNativeOutput.versionMatches()
+            ||!net.neoforged.fml.ModList.get().isLoaded("pokecontracts"))return false;
+        if(!recipe.available(ExceptionalChamberStorage::registered,true))return false;
+        var shard=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(ExceptionalCrystallizationRules.SHARD)).getDefaultInstance();
+        if(ExceptionalNativeIngredients.check(ExceptionalCrystallizationRules.SHARD,shard)!=ExceptionalIngredientPolicy.Result.ELIGIBLE)return false;
+        var result=ExceptionalChamberStorage.output(recipe.output());
+        return !result.isEmpty()&&result.getCount()==1;
+    }
+    private boolean raidAllowed(ExceptionalCrystallizationRules.Recipe r){
+        return r!=null&&(!r.requiresRaidPlacement()||ExceptionalChamberConfig.NATIVE_RAID_TEST.get());
+    }
+    private ExceptionalCycle.Gate cycleGate(ExceptionalCrystallizationRules.Recipe r){
+        // Research was verified on the server before reserving ingredients.
+        // Reopening the GUI or disconnecting does not revoke a legitimate cycle.
+        boolean enabled=ExceptionalChamberConfig.ENABLED.get()&&!access.productionHeld();
+        return new ExceptionalCycle.Gate(true,enabled,enabled&&dependencies(r),raidAllowed(r),storage.outputEmpty());
+    }
+    ExceptionalProductionPolicy.Decision startDecision(Player p,int index){
+        var r=recipe(index);
+        boolean allowed=r!=null&&canInspect(p)&&access.configures(p);
+        boolean researched=p instanceof ServerPlayer server&&allowed&&productionResearch(server);
+        boolean enabled=ExceptionalChamberConfig.ENABLED.get();
+        boolean deps=enabled&&allowed&&dependencies(r);
+        boolean ready=deps&&!storage.locked()&&storage.enoughInputs(r);
+        return ExceptionalProductionPolicy.decide(new ExceptionalProductionPolicy.Checks(allowed,storage.locked(),access.productionHeld(),storage.outputEmpty(),
+            researched,enabled,deps,r!=null&&r.requiresRaidPlacement(),raidAllowed(r),ready,r!=null&&storage.energy()>=r.energyPerTick()));
+    }
+    boolean startCycle(Player p,int index,long revision){
+        if(storage.revision()!=revision||startDecision(p,index)!=ExceptionalProductionPolicy.Decision.READY)return false;
+        var r=recipe(index);
+        boolean started;
+        try{
+            started=storage.start(r,cycleGate(r),storage.qualifiedInputs(level.registryAccess()),level.registryAccess());
+        }catch(RuntimeException ex){return false;}
+        if(started)io.github.selii0z.pokelab.sound.LabSounds.start(level,worldPosition,.85f);
+        return started;
+    }
     long reservationRevision(){return storage.revision();}
     boolean canRecover(Player p){
         return canInspect(p)&&access.manages(p)&&storage.locked();
