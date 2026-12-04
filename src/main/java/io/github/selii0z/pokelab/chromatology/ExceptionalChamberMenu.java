@@ -46,6 +46,23 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     public boolean locked(){return data.get(6)!=0;}
     public boolean researched(){return data.get(7)!=0;}
     public boolean productionEnabled(){return false;}
+    public ExceptionalRecipeGuide.Summary preview(){
+        var counts=new java.util.HashMap<String,Integer>();
+        for(int i=0;i<INPUTS;i++){
+            // Count both pages, not the player cursor or output.
+            ItemStack stack=getSlot(i).getItem();
+            if(!stack.isEmpty())counts.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),Integer::sum);
+        }
+        return ExceptionalRecipeGuide.describe(ExceptionalRecipeGuide.PREVIEW.get(selection()),counts,ExceptionalChamberMenu::registered);
+    }
+    private static boolean registered(String id){
+        var key=net.minecraft.resources.ResourceLocation.tryParse(id);
+        return key!=null&&net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key)
+            &&net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)!=net.minecraft.world.item.Items.AIR;
+    }
+    public int occupiedInputs(){
+        int n=0;for(int i=0;i<INPUTS;i++)if(getSlot(i).hasItem())n++;return n;
+    }
     @Override public boolean stillValid(Player p){return p==viewer&&(machine==null?p.level().isClientSide:machine.canInspect(p));}
     @Override public void broadcastChanges(){
         if(machine!=null){

@@ -757,5 +757,14 @@
   "pokelab.exceptional.start": "Cristalliser",
   "pokelab.exceptional.disabled": "Recettes désactivées",
   "subtitles.pokelab.machine.exceptional_hum": "Résonance de la chambre",
-  "subtitles.pokelab.machine.exceptional_chime": "Tintement cristallin"
+  "subtitles.pokelab.machine.exceptional_chime": "Tintement cristallin",
+  "pokelab.exceptional.occupied": "Stockage : %s / %s",
+  "pokelab.exceptional.ids_present": "IDs présents",
+  "pokelab.exceptional.ids_missing": "IDs absents",
+  "pokelab.exceptional.estimate": "Est. %s min · %s FE/t",
+  "pokelab.exceptional.estimate_cost": "Coût estimé : %s FE",
+  "pokelab.exceptional.preview_only": "Catalogue provisoire : fabrication désactivée. Les quantités ne certifient pas les composants.",
+  "pokelab.exceptional.raid_shard": "Fragment de raid",
+  "pokelab.exceptional.ingredient_detail": "%s : %s / %s (manque %s)",
+  "pokelab.exceptional.ingredient_unresolved": "%s : identifiant non résolu"
 }
