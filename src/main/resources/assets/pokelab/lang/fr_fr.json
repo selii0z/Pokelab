@@ -805,7 +805,7 @@
   "pokelab.exceptional.power_off": "Entrée FE : OFF",
   "pokelab.exceptional.power_hint": "Le propriétaire peut autoriser ou couper l'entrée d'énergie. Façade ou dessous du contrôleur.",
   "pokelab.generator.ui.fuel": "Combustible",
-  "pokelab.generator.ui.fuel_types": "Charbon / charbon de bois",
+  "pokelab.generator.ui.fuel_types": "Charbon, blocs, lave",
   "pokelab.generator.ui.pause": "Suspendre",
   "pokelab.generator.ui.resume": "Reprendre",
   "pokelab.generator.ui.toggle_hint": "Suspend uniquement la combustion ; la réserve reste disponible.",
@@ -818,5 +818,18 @@
   "pokelab.generator.ui.estimate": "À 20 TPS, hors pauses",
   "pokelab.generator.ui.rate": "Production : %s FE/t",
   "pokelab.generator.ui.output": "Sortie max : %s FE/t",
-  "pokelab.generator.ui.saved": "Réserve conservée"
+  "pokelab.generator.ui.saved": "Réserve conservée",
+  "pokelab.radar.direction": "Direction : %s",
+  "pokelab.radar.zoom.local": "Zoom local",
+  "pokelab.radar.zoom.full": "Vue générale",
+  "pokelab.radar.compass.0": "Nord",
+  "pokelab.radar.compass.1": "Nord-est",
+  "pokelab.radar.compass.2": "Est",
+  "pokelab.radar.compass.3": "Sud-est",
+  "pokelab.radar.compass.4": "Sud",
+  "pokelab.radar.compass.5": "Sud-ouest",
+  "pokelab.radar.compass.6": "Ouest",
+  "pokelab.radar.compass.7": "Nord-ouest",
+  "pokelab.radar.compass.8": "Sur place",
+  "pokelab.generator.ui.lava": "Lave : %s / 8000 mB"
 }

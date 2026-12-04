@@ -143,13 +143,10 @@ public final class LabContent {
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);TABS.register(bus);bus.addListener(LabContent::registerEnergy);}
     private static void registerEnergy(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
         io.github.selii0z.pokelab.energy.MachineEnergyPorts.register(event);
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,SYNTHESIZER_ENTITY.get(),(be,side)->be.itemPort(side));
+        io.github.selii0z.pokelab.energy.GeneratorResourcePorts.register(event);
+        io.github.selii0z.pokelab.automation.MachineItemPorts.register(event);
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,GENERATOR_ENTITY.get(),(be,side)->be.port());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,BATTERY_ENTITY.get(),(be,side)->be.port(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CLEANER_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,PURIFIER_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,EXTRACTOR_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CRYSTALLIZER_ENTITY.get(),(be,side)->be.itemPort(side));
     }
     public static void scan(PlayerInteractEvent.EntityInteract event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;

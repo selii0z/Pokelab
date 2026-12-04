@@ -28,9 +28,10 @@ public final class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu
         LabUi.panel(g,x+8,y+116,178,94,0xff526f7c);
         LabUi.panel(g,x+190,y+30,118,180,ACCENT);
         for(int i=0;i<GeneratorRules.SLOTS;i++)LabUi.socket(g,x+16+i*18,y+48,ACCENT);
+        LabUi.socket(g,x+144,y+48,0xff526f7c);
         for(int i=0;i<36;i++)LabUi.socket(g,x+16+i%9*18,y+(i<27?135+i/9*18:193),0xff526f7c);
         LabUi.bar(g,x+16,y+94,162,7,menu.energy(),GeneratorRules.CAPACITY,UiStyle.ENERGY);
-        LabUi.bar(g,x+198,y+80,102,5,menu.burn(),GeneratorRules.BURN_TICKS,ACCENT);
+        LabUi.bar(g,x+198,y+80,102,5,menu.burn(),menu.burnTotal(),ACCENT);
     }
     private void label(GuiGraphics g,String key,int x,int y,int max,int color,Object... args){LabUi.text(g,font,Component.translatable(P+key,args),x,y,max,color);}
     private static String time(int ticks){int s=GeneratorRules.seconds(ticks);return String.format(java.util.Locale.ROOT,"%02d:%02d:%02d",s/3600,s/60%60,s%60);}
@@ -49,6 +50,6 @@ public final class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu
         label(g,"estimate",198,118,102,UiStyle.MUTED);
         label(g,"rate",198,139,102,ACCENT,GeneratorRules.RATE);
         label(g,"output",198,152,102,UiStyle.TEXT,GeneratorRules.OUTPUT);
-        label(g,"saved",198,167,102,UiStyle.MUTED);
+        label(g,"lava",198,167,102,UiStyle.MUTED,menu.lava());
     }
 }

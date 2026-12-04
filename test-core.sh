@@ -211,3 +211,6 @@ python3 tests/test_all_face_energy.py
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/energy/GeneratorRules.java tests/GeneratorRulesTest.java
 java -cp "$out" GeneratorRulesTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/RadarGuidance.java tests/RadarGuidanceTest.java
+java -cp "$out" RadarGuidanceTest

@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.5 — validation expérimentale
+# PokéLab 1.1.0-alpha.6 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -78,3 +78,7 @@ Toutes les faces des 16 blocs consommateurs exposent la réserve du contrôleur,
 ## Alpha.5 — générateur thermique
 
 Clic droit sur toute cellule du générateur : menu de 4 piles de charbon/charbon de bois, combustion automatique, pause manuelle, réserve 100000 FE (ancienne énergie et combustion préservées), 40 FE/t produits, 80 FE/t sortie max. Arrêt de combustion si réserve pleine, sortie toujours disponible. Temps estimé à 20 TPS hors pauses. Inventaire sauvegardé et rendu à la casse. Aucun nouveau combustible ni automation d'items ajoutés. Vérifier en jeu la pose, le menu, les transferts, la pause, le redémarrage et la casse d'une cellule secondaire.
+
+## Alpha.6 — radar, combustibles et entrées d'objets
+
+Radar : secteur cardinal serveur (8 directions, sur place) et zoom local, aucune coordonnée exacte. Générateur : charbon, charbon de bois, bloc de charbon (8000 ticks), seau de lave (20000 ticks), sortie seau vide et réservoir de lave 8000 mB sauvegardé. Entrée standard NeoForge IFluidHandler sur toutes les cellules du générateur. Entrées IItemHandler pour les machines de traitement, incubation, cryostockage, analyse, fossiles et chambre exceptionnelle. Les machines sécurisées gardent leurs permissions et faces configurées ; les nouvelles entrées d'oeufs et échantillons sont en insertion seule, et les analyses sont bloquées pendant et après un résultat jusqu'à retrait manuel. Chambre : ingrédients qualifiés uniquement, pas d'insertion pendant cycle ni extraction automatique. Test Minecraft avec Create et entonnoirs requis.

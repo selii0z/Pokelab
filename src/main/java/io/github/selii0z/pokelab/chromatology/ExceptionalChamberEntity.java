@@ -196,6 +196,30 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
     ItemStack item(int slot){return storage.item(slot);}
     boolean setInput(Player p,int slot,ItemStack value){return canInspect(p)&&storage.setInput(slot,value);}
     ItemStack takeOutput(Player p,int amount){return canInspect(p)?storage.takeOutput(amount):ItemStack.EMPTY;}
+    public net.neoforged.neoforge.items.IItemHandler automationItems(){
+        return new net.neoforged.neoforge.items.IItemHandler(){
+            private boolean live(){return portLive()&&!storage.locked()&&!access.productionHeld();}
+            private boolean valid(int i){return i>=0&&i<ExceptionalChamberStorage.INPUTS;}
+            public int getSlots(){return ExceptionalChamberStorage.INPUTS;}
+            public int getSlotLimit(int i){return valid(i)?64:0;}
+            public ItemStack getStackInSlot(int i){return live()&&valid(i)?storage.item(i):ItemStack.EMPTY;}
+            public boolean isItemValid(int i,ItemStack s){
+                if(!live()||!valid(i)||s.isEmpty())return false;
+                String id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+                return ExceptionalRecipeGuide.PREVIEW.stream().anyMatch(r->r.ingredients().stream().anyMatch(a->a.item().equals(id)))
+                    &&ExceptionalNativeIngredients.check(id,s)==ExceptionalIngredientPolicy.Result.ELIGIBLE;
+            }
+            public ItemStack insertItem(int i,ItemStack s,boolean simulate){
+                if(!isItemValid(i,s))return s;var old=storage.item(i);
+                if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,s))return s;
+                int n=Math.min(s.getCount(),Math.max(0,Math.min(64,s.getMaxStackSize())-old.getCount()));
+                if(n<=0)return s;
+                if(!simulate&&!storage.setInput(i,s.copyWithCount(old.getCount()+n)))return s;
+                return n==s.getCount()?ItemStack.EMPTY:s.copyWithCount(s.getCount()-n);
+            }
+            public ItemStack extractItem(int i,int n,boolean simulate){return ItemStack.EMPTY;}
+        };
+    }
     public int energy(){return storage.energy();}
     public int progress(){return storage.progress();}
     void releaseInventory(){

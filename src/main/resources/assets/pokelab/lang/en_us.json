@@ -805,7 +805,7 @@
   "pokelab.exceptional.power_off": "FE input: OFF",
   "pokelab.exceptional.power_hint": "The owner can enable or disable energy input. Front or bottom of controller.",
   "pokelab.generator.ui.fuel": "Fuel",
-  "pokelab.generator.ui.fuel_types": "Coal / charcoal",
+  "pokelab.generator.ui.fuel_types": "Coal, blocks, lava",
   "pokelab.generator.ui.pause": "Pause",
   "pokelab.generator.ui.resume": "Resume",
   "pokelab.generator.ui.toggle_hint": "Pauses combustion only; stored FE remain available.",
@@ -818,5 +818,18 @@
   "pokelab.generator.ui.estimate": "20 TPS, excluding pauses",
   "pokelab.generator.ui.rate": "Generation: %s FE/t",
   "pokelab.generator.ui.output": "Max output: %s FE/t",
-  "pokelab.generator.ui.saved": "Buffer preserved"
+  "pokelab.generator.ui.saved": "Buffer preserved",
+  "pokelab.radar.direction": "Direction: %s",
+  "pokelab.radar.zoom.local": "Local zoom",
+  "pokelab.radar.zoom.full": "Full range",
+  "pokelab.radar.compass.0": "North",
+  "pokelab.radar.compass.1": "Northeast",
+  "pokelab.radar.compass.2": "East",
+  "pokelab.radar.compass.3": "Southeast",
+  "pokelab.radar.compass.4": "South",
+  "pokelab.radar.compass.5": "Southwest",
+  "pokelab.radar.compass.6": "West",
+  "pokelab.radar.compass.7": "Northwest",
+  "pokelab.radar.compass.8": "Here",
+  "pokelab.generator.ui.lava": "Lava: %s / 8000 mB"
 }
