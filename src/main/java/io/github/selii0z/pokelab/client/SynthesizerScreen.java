@@ -28,6 +28,7 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
         mode=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(1)).bounds(leftPos+207,topPos+55,113,18).build());
         for(int i=0;i<6;i++){final int face=i;faces[i]=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(10+face)).bounds(leftPos+207,topPos+87+i*18,113,17).build());}
         redstone=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(16)).bounds(leftPos+207,topPos+209,113,18).build());
+        LabUi.hint(mode,"pokelab.ui.hint.mode");for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(mode!=null){recipeTab.active=configuration;configTab.active=!configuration;mode.visible=redstone.visible=configuration;mode.active=redstone.active=configuration&&menu.canConfigure();mode.setMessage(Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"));

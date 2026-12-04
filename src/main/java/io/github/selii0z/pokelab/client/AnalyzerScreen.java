@@ -13,6 +13,7 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=352;imageHeight=252;inventoryLabelY=122;}
     @Override protected void init(){
         super.init();analyze=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.translatable("pokelab.analyzer.start"),b->send(0)).bounds(leftPos+8,topPos+87,108,20).build());
+        LabUi.hint(analyze,"pokelab.ui.hint.analyze");
     }
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override public boolean mouseClicked(double x,double y,int button){

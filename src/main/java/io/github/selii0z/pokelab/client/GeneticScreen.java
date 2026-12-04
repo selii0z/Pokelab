@@ -18,6 +18,7 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
         for(int i=0;i<6;i++){party[i]=add(Integer.toString(i+1),10+48*i,28,44,i);stats[i]=add("pokelab.genetic."+LABELS[i],10,64+19*i,94,10+i);}
         apply=add("pokelab.genetic.apply",172,176,126,20);confirm=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.translatable("pokelab.genetic.confirm"),b->send(menu.token())).bounds(leftPos+172,topPos+176,126,18).build());cancel=add("pokelab.genetic.cancel",10,176,94,22);
         history=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.translatable("pokelab.genetic.history"),b->showingHistory=!showingHistory).bounds(leftPos+218,topPos+5,80,18).build());
+        for(Button b:party)LabUi.hint(b,"pokelab.ui.hint.party");for(Button b:stats)LabUi.hint(b,"pokelab.ui.hint.stat");LabUi.hint(apply,"pokelab.ui.hint.apply");LabUi.hint(confirm,"pokelab.ui.hint.confirm");LabUi.hint(cancel,"pokelab.ui.hint.cancel");LabUi.hint(history,"pokelab.ui.hint.history");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(apply!=null){

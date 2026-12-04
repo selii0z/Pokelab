@@ -35,7 +35,7 @@ for name,style in styles.items():
             assert all(0<=a<b<=16 for a,b in zip(e["from"],e["to"]))
             assert set(e["faces"])=={"north","south","east","west","up","down"}
             for face in e["faces"].values():
-                assert face["texture"] in {"#atlas", "#motion"}
+                assert face["texture"] in {"#atlas", "#motion", "#port"}
                 if face["texture"] == "#motion":
                     assert suffix == "_active" or name in static
                     assert m["textures"]["motion"] == "pokelab:block/scientific_"+style+"_motion"

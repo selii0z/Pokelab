@@ -13,6 +13,7 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
     @Override protected void init(){
         super.init();scan=addRenderableWidget(LabUi.button(UiStyle.PALEONTOLOGY,Component.translatable("pokelab.fossil.scan"),b->send(0)).bounds(leftPos+8,topPos+68,132,20).build());
         register=addRenderableWidget(LabUi.button(UiStyle.PALEONTOLOGY,Component.translatable("pokelab.fossil.register"),b->send(1)).bounds(leftPos+190,topPos+174,134,20).build());
+        LabUi.hint(scan,"pokelab.ui.hint.fossil_scan");LabUi.hint(register,"pokelab.ui.hint.register");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(scan!=null){scan.active=menu.allowed()&&menu.status()!=1&&menu.status()!=2;register.active=menu.allowed()&&menu.result()==FossilReport.COMPLETE&&!menu.registered();}super.render(g,mx,my,dt);renderTooltip(g,mx,my);

@@ -19,6 +19,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
             if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);
         }).bounds(leftPos+180,topPos+206,109,20).build());
         next=addRenderableWidget(LabUi.button(UiStyle.ECOLOGY,Component.translatable("pokelab.radar.next"),b->next()).bounds(leftPos+180,topPos+183,109,20).build());
+        LabUi.hint(toggle,"pokelab.ui.hint.radar");LabUi.hint(next,"pokelab.ui.hint.next");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(toggle!=null)toggle.setMessage(Component.translatable(menu.enabled()?"pokelab.radar.disable":"pokelab.radar.enable"));

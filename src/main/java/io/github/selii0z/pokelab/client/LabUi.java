@@ -65,13 +65,22 @@ public final class LabUi {
             }
         };
     }
+    public static void hint(Button button,String key){
+        button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable(key)));
+    }
+    public static void status(GuiGraphics g,net.minecraft.client.gui.Font font,int x,int y,int w,MachineIndicator state){
+        int color=state.color;
+        g.fill(x,y+1,x+6,y+7,0xff0a161f);
+        g.fill(x+1,y+2,x+5,y+6,color);
+        text(g,font,Component.translatable("pokelab.ui.state."+state.key),x+10,y,w-10,color);
+    }
     public static Builder button(UiStyle style,Component text,Button.OnPress press){return new Builder(style,text,press);}
     public static final class Builder{
         private final UiStyle style;private final Component text;private final Button.OnPress press;
         private int x,y,w=150,h=20;
         private Builder(UiStyle style,Component text,Button.OnPress press){this.style=style;this.text=text;this.press=press;}
         public Builder bounds(int x,int y,int w,int h){this.x=x;this.y=y;this.w=w;this.h=h;return this;}
-        public Button build(){return new ScientificButton(x,y,w,h,text,press,style);}
+        public Button build(){Button b=new ScientificButton(x,y,w,h,text,press,style);if(!text.getString().isBlank())b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(text));return b;}
     }
     private static final class ScientificButton extends Button {
         private final UiStyle style;

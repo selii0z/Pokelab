@@ -23,6 +23,10 @@ public final class PurifierScreen extends AbstractContainerScreen<PurifierMenu>{
             final int face=i;faces[i]=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,10+face);}).bounds(leftPos+190,topPos+28+i*20,122,18).build());
         }
         redstone=addRenderableWidget(LabUi.button(UiStyle.BIOCHEMISTRY,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,16);}).bounds(leftPos+190,topPos+166,122,20).build());
+        LabUi.hint(start,"pokelab.ui.hint.start");LabUi.hint(mode,"pokelab.ui.hint.mode");
+        for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");
+        LabUi.hint(redstone,"pokelab.ui.hint.redstone");
+        LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){recipeTab.active=configuration;configTab.active=!configuration;
         for(Button face:faces)face.visible=configuration;
@@ -56,7 +60,6 @@ public final class PurifierScreen extends AbstractContainerScreen<PurifierMenu>{
         LabUi.text(g,font,Component.literal(menu.energy()+" / "+PurificationRules.CAPACITY+" FE"),9,22,160,UiStyle.ENERGY);
         for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+PurificationRules.required(i)),17+29*i,51,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/PurificationRules.TICKS)+"%"),121,51,28,UiStyle.MUTED);
-        String key=!menu.allowed()?"pokelab.purifier.locked":menu.status()==2?"pokelab.fossil.paused":menu.status()==1?"pokelab.purifier.working":"pokelab.purifier.ready";
-        LabUi.centered(g,font,Component.translatable(key),88,61,160,menu.allowed()?UiStyle.TEXT:UiStyle.ENERGY);
+        LabUi.status(g,font,10,61,158,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(3).hasItem(),menu.ready(),menu.energy(),PurificationRules.COST,menu.automatic(),menu.signalPermits()));
     }
 }

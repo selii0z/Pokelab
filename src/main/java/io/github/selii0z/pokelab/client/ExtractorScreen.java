@@ -25,6 +25,10 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
         }
         redstone=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,16);}).bounds(leftPos+190,topPos+166,122,20).build());
         recipeFilter=addRenderableWidget(LabUi.button(UiStyle.GENETICS,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,17);}).bounds(leftPos+190,topPos+208,122,18).build());
+        LabUi.hint(start,"pokelab.ui.hint.start");LabUi.hint(mode,"pokelab.ui.hint.mode");
+        for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");
+        LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeFilter,"pokelab.ui.hint.filter");
+        LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){recipeTab.active=configuration;configTab.active=!configuration;
         for(Button face:faces)face.visible=configuration;
@@ -59,7 +63,6 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
         var recipe=menu.recipe();
         if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),17+29*i,51,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks))+"%"),121,51,28,UiStyle.MUTED);
-        String key=!menu.allowed()?"pokelab.extractor.locked":menu.status()==2?"pokelab.fossil.paused":menu.status()==1?"pokelab.extractor.working":recipe==null?"pokelab.extractor.ready":recipe==ExtractionRules.Recipe.EXTRACT?"pokelab.extractor.extract":"pokelab.extractor.stabilize";
-        LabUi.centered(g,font,Component.translatable(key),88,61,160,menu.allowed()?UiStyle.TEXT:UiStyle.ENERGY);
+        LabUi.status(g,font,10,61,158,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(3).hasItem(),menu.ready(),menu.energy(),menu.recipe()==null?0:menu.recipe().cost,menu.automatic(),menu.signalPermits()));
     }
 }

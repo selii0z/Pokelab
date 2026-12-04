@@ -16,6 +16,7 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
     @Override protected void init(){
         super.init();for(int i=0;i<6;i++)party[i]=add(Integer.toString(i+1),10+48*i,28,44,i);
         start=add("pokelab.chromatic.start",158,178,140,10);cancel=add("pokelab.chromatic.cancel",10,178,140,11);
+        for(Button b:party)LabUi.hint(b,"pokelab.ui.hint.party");LabUi.hint(start,"pokelab.ui.hint.chromatic");LabUi.hint(cancel,"pokelab.ui.hint.cancel");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(start!=null){for(int i=0;i<6;i++)party[i].active=!menu.running()&&menu.occupied(i)&&menu.slot()!=i;

@@ -18,6 +18,10 @@ public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
         }
         redstone=addRenderableWidget(LabUi.button(UiStyle.PALEONTOLOGY,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,16);}).bounds(leftPos+190,topPos+166,122,20).build());
         recipeFilter=addRenderableWidget(LabUi.button(UiStyle.PALEONTOLOGY,Component.empty(),b->{if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,17);}).bounds(leftPos+190,topPos+208,122,18).build());
+        LabUi.hint(start,"pokelab.ui.hint.start");LabUi.hint(mode,"pokelab.ui.hint.mode");
+        for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");
+        LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeFilter,"pokelab.ui.hint.filter");
+        
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){start.active=menu.allowed()&&menu.status()==0&&menu.ready()&&!menu.automatic();mode.active=menu.canConfigure();mode.setMessage(Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"));
         for(int i=0;i<6;i++){faces[i].active=menu.canConfigure();faces[i].setMessage(Component.translatable("pokelab.automation.face",Component.translatable("pokelab.automation.direction."+DIRECTIONS[i]),Component.translatable("pokelab.automation.role."+menu.faceRole(i))));}
@@ -42,7 +46,6 @@ public final class CleanerScreen extends AbstractContainerScreen<CleanerMenu>{
         LabUi.centered(g,font,Component.translatable("pokelab.automation.signal"),251,153,122,0xffdceeea);
         LabUi.centered(g,font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),251,192,122,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
         LabUi.text(g,font,Component.literal(menu.energy()+" / "+CleaningRules.CAPACITY+" FE"),9,22,160,UiStyle.ENERGY);
-        String key=!menu.allowed()?"pokelab.fossil.locked":menu.status()==2?"pokelab.fossil.paused":menu.status()==1?"pokelab.cleaner.working":"pokelab.cleaner.ready";
-        LabUi.centered(g,font,Component.translatable(key),88,56,160,menu.allowed()?UiStyle.TEXT:UiStyle.ENERGY);
+        LabUi.status(g,font,10,56,158,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(1).hasItem(),menu.ready(),menu.energy(),CleaningRules.COST,menu.automatic(),menu.signalPermits()));
     }
 }
