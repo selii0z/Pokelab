@@ -1,0 +1,110 @@
+package io.github.selii0z.pokelab.chromatology;
+
+import io.github.selii0z.pokelab.LabContent;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+
+/** Each viewer has independent page and catalogue selection. Server owns mutations. */
+public final class ExceptionalChamberMenu extends AbstractContainerMenu {
+    public static final int PAGE_SIZE=54, INPUTS=108, OUTPUT=108, MACHINE_SLOTS=109, CAPACITY=5_000_000;
+    private final ExceptionalChamberEntity machine;
+    private final Player viewer;
+    private final SimpleContainer display;
+    private final ContainerData data=new SimpleContainerData(8);
+    public ExceptionalChamberMenu(int id,Inventory inventory){this(id,inventory,null);}
+    public ExceptionalChamberMenu(int id,Inventory inventory,ExceptionalChamberEntity machine){
+        super(LabContent.EXCEPTIONAL_CHAMBER_MENU.get(),id);
+        this.machine=machine;viewer=inventory.player;
+        display=machine==null?new SimpleContainer(MACHINE_SLOTS):new SimpleContainer(MACHINE_SLOTS){
+            @Override public ItemStack getItem(int index){return machine.item(index);}
+        };
+        addDataSlots(data);
+        for(int i=0;i<INPUTS;i++){
+            final int index=i;
+            int local=i%PAGE_SIZE;
+            addSlot(new Slot(display,i,8+(local%9)*18,52+(local/9)*18){
+                @Override public boolean isActive(){return index/PAGE_SIZE==page();}
+                @Override public boolean mayPlace(ItemStack s){return isActive()&&!locked();}
+                @Override public boolean mayPickup(Player p){return isActive()&&!locked();}
+            });
+        }
+        addSlot(new Slot(display,OUTPUT,242,149){
+            @Override public boolean mayPlace(ItemStack s){return false;}
+            @Override public boolean mayPickup(Player p){return !locked();}
+        });
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)
+            addSlot(new Slot(inventory,9+row*9+col,8+col*18,172+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,8+col*18,230));
+    }
+    public int page(){return Math.max(0,Math.min(1,data.get(0)));}
+    public int selection(){return Math.max(0,Math.min(2,data.get(1)));}
+    public int energy(){return Math.min(CAPACITY,ExceptionalCycle.fromWords(data.get(2),data.get(3)));}
+    public int progress(){return ExceptionalCycle.fromWords(data.get(4),data.get(5));}
+    public boolean locked(){return data.get(6)!=0;}
+    public boolean researched(){return data.get(7)!=0;}
+    public boolean productionEnabled(){return false;}
+    @Override public boolean stillValid(Player p){return p==viewer&&(machine==null?p.level().isClientSide:machine.canInspect(p));}
+    @Override public void broadcastChanges(){
+        if(machine!=null){
+            if(!stillValid(viewer))return;
+            int e=machine.energy(),p=machine.progress();
+            data.set(2,ExceptionalCycle.lowWord(e));data.set(3,ExceptionalCycle.highWord(e));
+            data.set(4,ExceptionalCycle.lowWord(p));data.set(5,ExceptionalCycle.highWord(p));
+            data.set(6,machine.locked()?1:0);
+            data.set(7,viewer instanceof net.minecraft.server.level.ServerPlayer server&&machine.productionResearch(server)?1:0);
+        }
+        super.broadcastChanges();
+    }
+    @Override public boolean clickMenuButton(Player p,int id){
+        if(machine==null||!stillValid(p))return false;
+        if(id==10||id==11){data.set(0,id-10);broadcastChanges();return true;}
+        if(id>=20&&id<=22){data.set(1,id-20);broadcastChanges();return true;}
+        // No production path until recipes, components and native placement are qualified.
+        return false;
+    }
+    private boolean writeInput(int slot,ItemStack stack){
+        if(machine!=null)return machine.setInput(viewer,slot,stack);
+        display.setItem(slot,stack);return true;
+    }
+    private ItemStack takeOutput(int count){
+        if(machine!=null)return machine.takeOutput(viewer,count);
+        return display.removeItem(OUTPUT,count);
+    }
+    @Override public void clicked(int index,int button,ClickType type,Player p){
+        if(!stillValid(p))return;
+        // No hidden-slot, drag, double-click, hotbar-swap or quick-move paths.
+        if(type!=ClickType.PICKUP||button<0||button>1)return;
+        if(index<0||index>=MACHINE_SLOTS){super.clicked(index,button,type,p);return;}
+        if(locked()||(machine!=null&&machine.locked())||!getSlot(index).isActive())return;
+        ItemStack stored=getSlot(index).getItem().copy(),held=getCarried().copy();
+        if(index==OUTPUT){
+            if(stored.isEmpty()||(!held.isEmpty()&&!ItemStack.isSameItemSameComponents(stored,held)))return;
+            int available=held.isEmpty()?stored.getMaxStackSize():held.getMaxStackSize()-held.getCount();
+            int amount=Math.min(available,button==0?stored.getCount():(stored.getCount()+1)/2);
+            if(amount<=0)return;
+            ItemStack taken=takeOutput(amount);
+            if(taken.isEmpty())return;
+            if(held.isEmpty())held=taken;else held.grow(taken.getCount());
+            setCarried(held);return;
+        }
+        if(held.isEmpty()){
+            if(stored.isEmpty())return;
+            ItemStack taken=stored.split(button==0?stored.getCount():(stored.getCount()+1)/2);
+            if(writeInput(index,stored))setCarried(taken);
+        }else if(stored.isEmpty()||ItemStack.isSameItemSameComponents(held,stored)){
+            int capacity=held.getMaxStackSize()-(stored.isEmpty()?0:stored.getCount());
+            int amount=Math.min(capacity,button==0?held.getCount():1);
+            if(amount<=0)return;
+            ItemStack next=stored.isEmpty()?held.copyWithCount(amount):stored.copy();
+            if(!stored.isEmpty())next.grow(amount);
+            held.shrink(amount);
+            if(writeInput(index,next))setCarried(held.isEmpty()?ItemStack.EMPTY:held);
+        }else if(button==0&&held.getCount()<=held.getMaxStackSize()){
+            if(writeInput(index,held))setCarried(stored);
+        }
+    }
+    @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
+}

@@ -32,7 +32,7 @@ public final class ExceptionalChamberBlock extends ExceptionalChamberBlockBase {
         if(player instanceof ServerPlayer server){
             BlockPos main=controllerPosition(level,pos,state);
             if(main!=null&&level.getBlockEntity(main) instanceof ExceptionalChamberEntity chamber&&chamber.canInspect(server))
-                server.sendSystemMessage(Component.translatable("pokelab.exceptional.status",chamber.energy(),chamber.progress()));
+                server.openMenu(chamber);
             else server.sendSystemMessage(Component.translatable("pokelab.exceptional.unavailable"));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

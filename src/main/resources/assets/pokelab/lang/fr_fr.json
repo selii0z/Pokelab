@@ -748,5 +748,12 @@
   "block.pokelab.exceptional_chamber": "Chambre de cristallisation exceptionnelle",
   "pokelab.exceptional.status": "Chambre expérimentale — %s FE | %s ticks. Fabrications désactivées.",
   "pokelab.exceptional.unavailable": "Chambre incomplète ou accès refusé.",
-  "pokelab.exceptional.break_controller": "Démonte la chambre depuis le contrôleur en façade."
+  "pokelab.exceptional.break_controller": "Démonte la chambre depuis le contrôleur en façade.",
+  "pokelab.exceptional.ingredients": "Ingrédients",
+  "pokelab.exceptional.recipe.0": "Cristal SAPHXR",
+  "pokelab.exceptional.recipe.1": "Noyau SAPHXR",
+  "pokelab.exceptional.recipe.2": "Pierre de raid",
+  "pokelab.exceptional.output": "Sortie",
+  "pokelab.exceptional.start": "Cristalliser",
+  "pokelab.exceptional.disabled": "Recettes désactivées"
 }

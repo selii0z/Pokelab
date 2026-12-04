@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Sole controller. Production remains disabled until qualified recipes exist. */
-public final class ExceptionalChamberEntity extends BlockEntity implements SecuredMachine {
+public final class ExceptionalChamberEntity extends BlockEntity implements SecuredMachine,net.minecraft.world.MenuProvider {
     private final MachineAccess access=new MachineAccess();
     private final ExceptionalChamberStorage storage=new ExceptionalChamberStorage(this::setChanged);
     public ExceptionalChamberEntity(BlockPos pos,BlockState state){
@@ -32,6 +32,14 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
             &&!player.isSpectator()&&player.distanceToSqr(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)<=64
             &&intact()&&access.accesses(player);
     }
+    @Override public net.minecraft.network.chat.Component getDisplayName(){return net.minecraft.network.chat.Component.translatable("block.pokelab.exceptional_chamber");}
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id,net.minecraft.world.entity.player.Inventory inv,Player player){
+        return canInspect(player)?new ExceptionalChamberMenu(id,inv,this):null;
+    }
+    boolean locked(){return storage.locked();}
+    ItemStack item(int slot){return storage.item(slot);}
+    boolean setInput(Player p,int slot,ItemStack value){return canInspect(p)&&storage.setInput(slot,value);}
+    ItemStack takeOutput(Player p,int amount){return canInspect(p)?storage.takeOutput(amount):ItemStack.EMPTY;}
     public int energy(){return storage.energy();}
     public int progress(){return storage.progress();}
     void releaseInventory(){

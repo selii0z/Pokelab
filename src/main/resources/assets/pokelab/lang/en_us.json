@@ -748,5 +748,12 @@
   "block.pokelab.exceptional_chamber": "Exceptional Crystallization Chamber",
   "pokelab.exceptional.status": "Experimental chamber — %s FE | %s ticks. Production disabled.",
   "pokelab.exceptional.unavailable": "Chamber incomplete or access denied.",
-  "pokelab.exceptional.break_controller": "Dismantle the chamber from its front controller."
+  "pokelab.exceptional.break_controller": "Dismantle the chamber from its front controller.",
+  "pokelab.exceptional.ingredients": "Ingredients",
+  "pokelab.exceptional.recipe.0": "SAPHXR Crystal",
+  "pokelab.exceptional.recipe.1": "SAPHXR Core",
+  "pokelab.exceptional.recipe.2": "Raid stone",
+  "pokelab.exceptional.output": "Output",
+  "pokelab.exceptional.start": "Crystallize",
+  "pokelab.exceptional.disabled": "Recipes disabled"
 }
