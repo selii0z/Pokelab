@@ -33,6 +33,9 @@ final class ExceptionalChamberStorage {
     private Snapshot active;
     private ExceptionalCheckpoint.Saved pending;
     private boolean invalid;
+    private long revision;
+    long revision(){return revision;}
+    private void changedReservation(){revision=Math.incrementExact(revision);dirty.run();}
     private State state=State.IDLE;
 
     ExceptionalChamberStorage(Runnable dirty){this.dirty=java.util.Objects.requireNonNull(dirty);}
@@ -48,17 +51,17 @@ final class ExceptionalChamberStorage {
     }
     boolean setInput(int slot,ItemStack stack){
         if(slot<0||slot>=INPUTS||locked()||stack.getCount()>stack.getMaxStackSize())return false;
-        items.set(slot,stack.copy());dirty.run();return true;
+        items.set(slot,stack.copy());changedReservation();return true;
     }
     ItemStack takeOutput(int count){
         if(locked()||count<=0||items.get(OUTPUT).isEmpty())return ItemStack.EMPTY;
         ItemStack result=items.get(OUTPUT).split(count);
-        if(!result.isEmpty())dirty.run();
+        if(!result.isEmpty())changedReservation();
         return result;
     }
     /** Explicit cancellation only after caller checks machine permissions. No refund of spent FE. */
     void cancel(){
-        active=null;pending=null;invalid=false;state=State.IDLE;dirty.run();
+        active=null;pending=null;invalid=false;state=State.IDLE;changedReservation();
     }
     private static boolean registered(String id){
         ResourceLocation key=ResourceLocation.tryParse(id);
@@ -107,7 +110,7 @@ final class ExceptionalChamberStorage {
                     ExceptionalChamberStorage::registered,eligible).orElse(null);
         }catch(RuntimeException ex){return false;}
         if(active==null)return false;
-        state=State.RUNNING;dirty.run();return true;
+        state=State.RUNNING;changedReservation();return true;
     }
     /** Missing approval/dependency or output occupied pauses without discarding the checkpoint. */
     void tick(Recipe approved,Gate supplied,Predicate<Stack> eligible,HolderLookup.Provider lookup){
@@ -154,14 +157,14 @@ final class ExceptionalChamberStorage {
         }catch(RuntimeException ex){state=State.BLOCKED;return;}
         // Publish the replacement and clear the reservation on the server thread
         // before any dirty callback or external observer can run.
-        items=next;active=null;pending=null;state=State.COMPLETE;dirty.run();
+        items=next;active=null;pending=null;state=State.COMPLETE;changedReservation();
     }
     List<ItemStack> drain(){
         var drops=new ArrayList<ItemStack>();
         for(ItemStack item:items)if(!item.isEmpty())drops.add(item.copy());
         items=NonNullList.withSize(INPUTS+1,ItemStack.EMPTY);
         active=null;pending=null;invalid=false;state=State.IDLE;energy.restore(0);
-        dirty.run();return drops;
+        changedReservation();return drops;
     }
     void save(CompoundTag root,HolderLookup.Provider lookup){
         ContainerHelper.saveAllItems(root,items,lookup);
@@ -171,6 +174,7 @@ final class ExceptionalChamberStorage {
         if(saved!=null)root.put("exceptionalCycle",ExceptionalCheckpointNbt.write(saved));
     }
     void load(CompoundTag root,HolderLookup.Provider lookup){
+        revision=Math.incrementExact(revision);
         items=NonNullList.withSize(INPUTS+1,ItemStack.EMPTY);
         ContainerHelper.loadAllItems(root,items,lookup);
         energy.restore(root.getInt("exceptionalEnergy"));

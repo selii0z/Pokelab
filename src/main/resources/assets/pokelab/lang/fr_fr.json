@@ -766,5 +766,10 @@
   "pokelab.exceptional.preview_only": "Catalogue provisoire : fabrication désactivée. Les quantités ne certifient pas les composants.",
   "pokelab.exceptional.raid_shard": "Fragment de raid",
   "pokelab.exceptional.ingredient_detail": "%s : %s / %s (manque %s)",
-  "pokelab.exceptional.ingredient_unresolved": "%s : identifiant non résolu"
+  "pokelab.exceptional.ingredient_unresolved": "%s : identifiant non résolu",
+  "pokelab.exceptional.recover": "Récupérer le cycle",
+  "pokelab.exceptional.dismiss": "Retour",
+  "pokelab.exceptional.confirm_recovery": "Confirmer",
+  "pokelab.exceptional.recover_warning": "Annulation : ingrédients conservés, progression et FE dépensés perdus.",
+  "pokelab.exceptional.confirm_time": "Confirmer sous %s s"
 }

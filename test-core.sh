@@ -191,3 +191,6 @@ python3 tests/test_exceptional_console.py
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalRecipeGuide.java tests/ExceptionalRecipeGuideTest.java
 java -cp "$out" ExceptionalRecipeGuideTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/{ExceptionalConfirmation,ExceptionalProductionPolicy}.java tests/ExceptionalConfirmationTest.java
+java -cp "$out" ExceptionalConfirmationTest

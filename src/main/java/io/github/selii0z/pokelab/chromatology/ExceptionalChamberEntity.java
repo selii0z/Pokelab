@@ -111,6 +111,15 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         return canInspect(player)?new ExceptionalChamberMenu(id,inv,this):null;
     }
     boolean locked(){return storage.locked();}
+    long reservationRevision(){return storage.revision();}
+    boolean canRecover(Player p){
+        return canInspect(p)&&access.manages(p)&&storage.locked();
+    }
+    boolean recover(Player p,long expectedRevision){
+        if(!canRecover(p)||expectedRevision!=storage.revision())return false;
+        // Ingredients were reserved, never debited. Spent FE are not refunded.
+        storage.cancel();return true;
+    }
     ItemStack item(int slot){return storage.item(slot);}
     boolean setInput(Player p,int slot,ItemStack value){return canInspect(p)&&storage.setInput(slot,value);}
     ItemStack takeOutput(Player p,int amount){return canInspect(p)?storage.takeOutput(amount):ItemStack.EMPTY;}

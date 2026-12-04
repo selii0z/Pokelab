@@ -13,7 +13,21 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     private final ExceptionalChamberEntity machine;
     private final Player viewer;
     private final SimpleContainer display;
-    private final ContainerData data=new SimpleContainerData(8);
+    private final ContainerData data=new SimpleContainerData(11);
+    private final ExceptionalConfirmation confirmation=new ExceptionalConfirmation();
+    private static final int ARM_CANCEL=30,DISMISS=31;
+    private ExceptionalConfirmation.Selection cancelSelection(){
+        return new ExceptionalConfirmation.Selection(ExceptionalConfirmation.Action.CANCEL,selection(),machine.reservationRevision());
+    }
+    private void refreshConfirmation(){
+        if(!machine.canRecover(viewer)||!confirmation.valid(cancelSelection(),viewer.level().getGameTime()))confirmation.clear();
+        data.set(8,machine.canRecover(viewer)?1:0);
+        data.set(9,confirmation.token());
+        data.set(10,confirmation.remaining(viewer.level().getGameTime()));
+    }
+    public boolean canRecover(){return data.get(8)!=0;}
+    public int confirmationToken(){return data.get(9);}
+    public int confirmationTicks(){return data.get(10);}
     public ExceptionalChamberMenu(int id,Inventory inventory){this(id,inventory,null);}
     public ExceptionalChamberMenu(int id,Inventory inventory,ExceptionalChamberEntity machine){
         super(LabContent.EXCEPTIONAL_CHAMBER_MENU.get(),id);
@@ -45,7 +59,7 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     public int progress(){return ExceptionalCycle.fromWords(data.get(4),data.get(5));}
     public boolean locked(){return data.get(6)!=0;}
     public boolean researched(){return data.get(7)!=0;}
-    public boolean productionEnabled(){return false;}
+    public boolean productionEnabled(){return ExceptionalProductionPolicy.enabled();}
     public ExceptionalRecipeGuide.Summary preview(){
         var counts=new java.util.HashMap<String,Integer>();
         for(int i=0;i<INPUTS;i++){
@@ -72,13 +86,26 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
             data.set(4,ExceptionalCycle.lowWord(p));data.set(5,ExceptionalCycle.highWord(p));
             data.set(6,machine.locked()?1:0);
             data.set(7,viewer instanceof net.minecraft.server.level.ServerPlayer server&&machine.productionResearch(server)?1:0);
+            refreshConfirmation();
         }
         super.broadcastChanges();
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(machine==null||!stillValid(p))return false;
-        if(id==10||id==11){data.set(0,id-10);broadcastChanges();return true;}
-        if(id>=20&&id<=22){data.set(1,id-20);broadcastChanges();return true;}
+        if(id==10||id==11){confirmation.clear();data.set(0,id-10);broadcastChanges();return true;}
+        if(id>=20&&id<=22){confirmation.clear();data.set(1,id-20);broadcastChanges();return true;}
+        if(id==DISMISS){confirmation.clear();broadcastChanges();return true;}
+        if(id==ARM_CANCEL){
+            if(!machine.canRecover(p))return false;
+            int token=confirmation.arm(cancelSelection(),p.level().getGameTime());
+            broadcastChanges();return token!=0;
+        }
+        if(id>=ExceptionalConfirmation.FIRST&&id<=ExceptionalConfirmation.LAST){
+            var selection=cancelSelection();
+            boolean valid=confirmation.consume(id,selection,p.level().getGameTime());
+            boolean recovered=valid&&machine.recover(p,selection.revision());
+            broadcastChanges();return recovered;
+        }
         // No production path until recipes, components and native placement are qualified.
         return false;
     }
@@ -124,5 +151,6 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
             if(writeInput(index,held))setCarried(stored);
         }
     }
+    @Override public void removed(Player p){confirmation.clear();super.removed(p);}
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
 }

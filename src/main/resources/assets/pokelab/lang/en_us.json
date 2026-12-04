@@ -766,5 +766,10 @@
   "pokelab.exceptional.preview_only": "Provisional catalogue: production disabled. Counts do not certify components.",
   "pokelab.exceptional.raid_shard": "Raid shard",
   "pokelab.exceptional.ingredient_detail": "%s: %s / %s (%s missing)",
-  "pokelab.exceptional.ingredient_unresolved": "%s: unresolved item ID"
+  "pokelab.exceptional.ingredient_unresolved": "%s: unresolved item ID",
+  "pokelab.exceptional.recover": "Recover cycle",
+  "pokelab.exceptional.dismiss": "Back",
+  "pokelab.exceptional.confirm_recovery": "Confirm",
+  "pokelab.exceptional.recover_warning": "Cancellation: ingredients retained, spent FE and progress lost.",
+  "pokelab.exceptional.confirm_time": "Confirm within %s s"
 }

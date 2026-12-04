@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 public final class ExceptionalChamberScreen extends AbstractContainerScreen<ExceptionalChamberMenu>{
     private final Button[] pages=new Button[2],recipes=new Button[3];
-    private Button start;
+    private Button start,recover,dismiss;
     private static final String PREFIX="pokelab.exceptional.";
     private static final int VIOLET=0xffa77be6;
     public ExceptionalChamberScreen(ExceptionalChamberMenu menu,Inventory inv,Component title){
@@ -30,10 +30,21 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
             .bounds(leftPos+180,topPos+220,160,22).build());
         start.active=false;
         LabUi.hint(start,PREFIX+"preview_only");
+        recover=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"recover"),b->send(menu.confirmationToken()==0?30:menu.confirmationToken()))
+            .bounds(leftPos+180,topPos+220,160,22).build());
+        dismiss=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"dismiss"),b->send(31))
+            .bounds(leftPos+180,topPos+220,50,22).build());
+        recover.visible=false;dismiss.visible=false;
+        LabUi.hint(recover,PREFIX+"recover_warning");
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         for(int i=0;i<2;i++)if(pages[i]!=null)pages[i].active=menu.page()!=i;
         for(int i=0;i<3;i++)if(recipes[i]!=null)recipes[i].active=menu.selection()!=i;
+        boolean recovery=menu.canRecover(),armed=menu.confirmationToken()!=0;
+        start.visible=!recovery;recover.visible=recovery;dismiss.visible=recovery&&armed;
+        recover.setX(leftPos+(armed?232:180));
+        recover.setWidth(armed?108:160);
+        recover.setMessage(Component.translatable(PREFIX+(armed?"confirm_recovery":"recover")));
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);ingredientTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
@@ -68,7 +79,9 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.text(g,font,Component.translatable(PREFIX+(summary.registryComplete()?"ids_present":"ids_missing")),262,153,75,summary.registryComplete()?UiStyle.MUTED:0xffe6c46a);
         LabUi.readout(g,font,LabUi.energy(menu.energy(),ExceptionalChamberMenu.CAPACITY),184,171,152,UiStyle.ENERGY);
         LabUi.text(g,font,Component.translatable(PREFIX+"estimate",summary.minutes(),summary.energyPerTick()),184,193,152,UiStyle.MUTED);
-        LabUi.text(g,font,Component.translatable(PREFIX+"estimate_cost",LabUi.amount(summary.energy())),184,205,152,VIOLET);
+        if(menu.confirmationToken()!=0)
+            LabUi.text(g,font,Component.translatable(PREFIX+"confirm_time",(menu.confirmationTicks()+19)/20),184,205,152,0xffe6c46a);
+        else LabUi.text(g,font,Component.translatable(PREFIX+"estimate_cost",LabUi.amount(summary.energy())),184,205,152,VIOLET);
     }
     private Component itemName(String id){
         var key=net.minecraft.resources.ResourceLocation.tryParse(id);
