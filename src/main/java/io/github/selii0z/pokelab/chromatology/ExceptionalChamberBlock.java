@@ -37,7 +37,14 @@ public final class ExceptionalChamberBlock extends ExceptionalChamberBlockBase {
     }
     @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
         super.setPlacedBy(level,pos,state,placer,stack);
-        if(!level.isClientSide&&complete(level,pos,level.getBlockState(pos)))MachineSecurity.placed(level,pos,placer);
+        if(!level.isClientSide&&complete(level,pos,level.getBlockState(pos))){
+            MachineSecurity.placed(level,pos,placer);
+            // New chambers have a receive-only energy connection enabled on placement.
+            if(level.getBlockEntity(pos) instanceof ExceptionalChamberEntity chamber){
+                chamber.security().setExternal(true);
+                chamber.setChanged();
+            }
+        }
     }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
         if(player instanceof ServerPlayer server){

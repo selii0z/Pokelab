@@ -126,3 +126,7 @@ Correctif passe 19 : la CI passe 18 s'est arrêtée sur CraftingPlanTest (ancien
 ## Passe 20 — préparation alpha et audit ciblé
 
 CI du correctif passe 19 réussie (47429976910). Version distincte 1.1.0-alpha.1, artefact CI dédié avec guide de validation. Recettes provisoires inchangées : 6 h / 25 920 000 FE / 136 fragments pour la chaîne complète. Préflight serveur évite les contrôles de stock si verrouillé ou non autorisé ; sortie SAPHXR par instance native par défaut ; état terminé reconstruit après chargement et remis au repos après extraction. Protection du contrôleur sans BE, récupération admin des cellules orphelines. Test pur de chaîne des trois recettes, fragments chargés, reprise et sortie exacte. Pas de test Minecraft effectué. Activation config false par défaut et main RC20 intact ; validation réelle de la version de PokeContracts et du renouvellement Raid Dens reste indispensable.
+
+## Alpha.2 — accès naturel en survie
+
+Les trois recettes sont autorisées par défaut sous les mêmes contrôles serveur. Nouveau fichier pokelab-crystallization-server.toml : l'ancien opt-in alpha.1 ne s'applique plus ; options administrateur facultatives. Entrée FE en réception seule ouverte à la pose, bouton ON/OFF réservé au propriétaire/admin (aussi pour chambres existantes). Recherche et recettes inchangées, aucune commande obligatoire. Les autres machines et les réglages natifs Raid Dens sont inchangés. Validation Minecraft toujours nécessaire.

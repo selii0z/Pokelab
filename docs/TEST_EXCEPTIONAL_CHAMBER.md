@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.1 — validation expérimentale
+# PokéLab 1.1.0-alpha.2 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -13,30 +13,25 @@ PokeContracts avec cristal_chromatique et noyau_perfection enregistrés.
 La version de PokeContracts installée et la config de Raid Dens n'ont pas été
 fournies ; le test en jeu doit confirmer leur comportement.
 
-## Activation volontaire
-Démarrer une fois le monde de test pour générer la configuration. Arrêter.
-Dans serverconfig/pokelab-exceptional-server.toml du monde de test :
-```toml
-[exceptionalCrystallization]
-enabled = true
-allowNativeRaidTest = true
-```
-Les deux valeurs sont false par défaut. La seconde autorise seulement le test
-du véritable cristal natif ; elle ne change pas la configuration Raid Dens.
-Vérifier que le reset natif est permis, que reset_time est positif et que
-cycle_mode correspond au renouvellement souhaité.
+## Utilisation sans commandes
+Les recettes sont autorisées par défaut, sous réserve de la compatibilité des mods,
+des recherches, de l'énergie et des ingrédients. La configuration
+pokelab-crystallization-server.toml est générée automatiquement ; aucun réglage
+manuel nécessaire. L'ancien fichier pokelab-exceptional-server.toml de l'alpha.1
+n'est plus utilisé. Les administrateurs peuvent désactiver les recettes ou la
+sortie de raid dans le nouveau fichier s'ils le souhaitent.
+Raid Dens conserve sa configuration native ; le renouvellement doit être vérifié
+sur le monde de test.
 
 ## Recherche et construction
 La recette d'établi est dans le Wiki ; production exige Cristallisation
 exceptionnelle (16000 XP, 2500 PR, Chromatologie + Biochimie + Ingénierie).
-Pour accélérer le test, un opérateur peut utiliser
-/pokelab test_award <joueur> 25000
-puis débloquer les technologies via le journal (ou /pokelab unlock <technologie>).
-La commande /give @s pokelab:exceptional_chamber permet de tester la pose.
+Débloquer la technologie dans le journal scientifique et fabriquer la chambre à l'établi.
 Volume libre 3x3x3 dans un seul chunk (F3+G), façade accessible.
 Tester les quatre orientations et les obstructions.
-Autoriser l'alimentation par /pokelab machine X Y Z pipes_on (coordonnées du
-contrôleur) puis raccorder câble ou batterie à sa façade ou sous lui.
+Raccorder un câble ou une batterie à la façade du contrôleur ou sous lui.
+L'entrée FE est ouverte dès la pose ; le bouton Entrée FE permet au propriétaire
+ou à un administrateur de l'activer ou la couper, y compris sur une ancienne chambre.
 La production nécessite 60 FE/t, réserve 5 000 000 FE, entrée 1000 FE/t maximum.
 
 ## Fabrications et coût provisoire
@@ -64,10 +59,8 @@ Maj-clic fusionne d'abord les piles compatibles, puis cases libres sur deux page
 - Tester aussi les machines RC20 existantes et les profils scientifiques.
 - Vérifier les logs serveur/client, les FPS et les TPS.
 
-Une copie jetable peut utiliser /tick sprint 144000t pour accélérer une recette,
-si le serveur supporte cette commande, que la chambre reste chargée et alimentée.
-Ne pas l'utiliser sur le monde principal ; le sprint accélère tout le serveur,
-pas seulement la chambre. Les délais réels de raid peuvent différer.
+Aucune commande de triche n'est nécessaire. Le temps de fabrication reste basé
+sur les ticks pendant lesquels la chambre est chargée et alimentée.
 
 Aucun test en jeu n'est marqué réussi avant observation. Les mods tiers ne sont
 pas embarqués dans le JAR. Le fonctionnement permanent du raid et l'équilibrage

@@ -13,9 +13,9 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     private final ExceptionalChamberEntity machine;
     private final Player viewer;
     private final SimpleContainer display;
-    private final ContainerData data=new SimpleContainerData(15);
+    private final ContainerData data=new SimpleContainerData(17);
     private final ExceptionalConfirmation confirmation=new ExceptionalConfirmation();
-    private static final int ARM_START=0,ARM_CANCEL=30,DISMISS=31;
+    private static final int ARM_START=0,ARM_CANCEL=30,DISMISS=31,POWER_ON=12,POWER_OFF=13;
     private ExceptionalConfirmation.Action armedAction=ExceptionalConfirmation.Action.CANCEL;
     private ExceptionalConfirmation.Selection currentSelection(){
         return new ExceptionalConfirmation.Selection(armedAction,selection(),machine.reservationRevision());
@@ -29,9 +29,13 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
         data.set(13,machine.cycleState());
         data.set(14,armedAction==ExceptionalConfirmation.Action.START?1:0);
         data.set(8,machine.canRecover(viewer)?1:0);
+        data.set(15,machine.powerEnabled()?1:0);
+        data.set(16,machine.canConfigurePower(viewer)?1:0);
         data.set(9,confirmation.token());
         data.set(10,confirmation.remaining(viewer.level().getGameTime()));
     }
+    public boolean powerEnabled(){return data.get(15)!=0;}
+    public boolean canConfigurePower(){return data.get(16)!=0;}
     public boolean canRecover(){return data.get(8)!=0;}
     public int confirmationToken(){return data.get(9);}
     public int confirmationTicks(){return data.get(10);}
@@ -116,6 +120,7 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(machine==null||!stillValid(p))return false;
+        if(id==POWER_ON||id==POWER_OFF){boolean ok=machine.setPower(p,id==POWER_ON);if(ok)confirmation.clear();broadcastChanges();return ok;}
         if(id==10||id==11){confirmation.clear();data.set(0,id-10);broadcastChanges();return true;}
         if(id>=20&&id<=22){confirmation.clear();data.set(1,id-20);broadcastChanges();return true;}
         if(id==DISMISS){confirmation.clear();broadcastChanges();return true;}

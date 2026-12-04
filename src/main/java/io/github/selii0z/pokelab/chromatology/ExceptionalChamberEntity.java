@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Sole controller. Provisional production requires explicit server opt-in. */
+/** Sole controller. Production uses survival defaults and server-side compatibility gates. */
 public final class ExceptionalChamberEntity extends BlockEntity implements SecuredMachine,net.minecraft.world.MenuProvider {
     private final MachineAccess access=new MachineAccess();
     private final ExceptionalChamberStorage storage=new ExceptionalChamberStorage(this::setChanged);
@@ -178,6 +178,14 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         }catch(RuntimeException ex){return false;}
         if(started)io.github.selii0z.pokelab.sound.LabSounds.start(level,worldPosition,.85f);
         return started;
+    }
+    boolean canConfigurePower(Player p){return canInspect(p)&&access.manages(p);}
+    boolean powerEnabled(){return access.external();}
+    boolean setPower(Player p,boolean enabled){
+        if(!(p instanceof ServerPlayer server)||!canConfigurePower(p))return false;
+        access.setExternal(enabled);
+        access.record(server,io.github.selii0z.pokelab.security.MachineAudit.Kind.PIPES,enabled?"1":"0");
+        setChanged();return true;
     }
     long reservationRevision(){return storage.revision();}
     boolean canRecover(Player p){

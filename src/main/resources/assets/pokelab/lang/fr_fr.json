@@ -763,7 +763,7 @@
   "pokelab.exceptional.ids_missing": "IDs absents",
   "pokelab.exceptional.estimate": "Est. %s min · %s FE/t",
   "pokelab.exceptional.estimate_cost": "Coût estimé : %s FE",
-  "pokelab.exceptional.preview_only": "Catalogue provisoire : fabrication désactivée. Les quantités ne certifient pas les composants.",
+  "pokelab.exceptional.preview_only": "Les ingrédients et la recherche sont requis.",
   "pokelab.exceptional.raid_shard": "Fragment de raid",
   "pokelab.exceptional.ingredient_detail": "%s : %s / %s (manque %s)",
   "pokelab.exceptional.ingredient_unresolved": "%s : identifiant non résolu",
@@ -789,9 +789,9 @@
   "pokelab.exceptional.decision.held": "Production suspendue",
   "pokelab.exceptional.decision.output_full": "Sortie occupée",
   "pokelab.exceptional.decision.unresearched": "Recherche requise",
-  "pokelab.exceptional.decision.unapproved": "Option serveur désactivée",
+  "pokelab.exceptional.decision.unapproved": "Désactivé par le serveur",
   "pokelab.exceptional.decision.dependencies": "Dépendances incompatibles",
-  "pokelab.exceptional.decision.raid_unverified": "Test Raid Dens désactivé",
+  "pokelab.exceptional.decision.raid_unverified": "Raids désactivés par le serveur",
   "pokelab.exceptional.decision.missing": "Ingrédients manquants",
   "pokelab.exceptional.decision.no_power": "Énergie insuffisante",
   "pokelab.exceptional.decision.ready": "Prêt à cristalliser",
@@ -800,5 +800,8 @@
   "pokelab.wiki.exceptional_chamber.0": "Cristallisation de ressources rares.",
   "pokelab.wiki.exceptional_chamber.1": "Structure 3 × 3 × 3, 108 entrées.",
   "pokelab.wiki.exceptional_chamber.2": "Recherche et énergie requises.",
-  "pokelab.wiki.exceptional_chamber.3": "Production expérimentale sur opt-in."
+  "pokelab.wiki.exceptional_chamber.3": "Entrée FE active à la pose.",
+  "pokelab.exceptional.power_on": "Entrée FE : ON",
+  "pokelab.exceptional.power_off": "Entrée FE : OFF",
+  "pokelab.exceptional.power_hint": "Le propriétaire peut autoriser ou couper l'entrée d'énergie. Façade ou dessous du contrôleur."
 }

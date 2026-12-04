@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 public final class ExceptionalChamberScreen extends AbstractContainerScreen<ExceptionalChamberMenu>{
     private final Button[] pages=new Button[2],recipes=new Button[3];
-    private Button start,recover,dismiss;
+    private Button start,recover,dismiss,power;
     private static final String PREFIX="pokelab.exceptional.";
     private static final int VIOLET=0xffa77be6;
     public ExceptionalChamberScreen(ExceptionalChamberMenu menu,Inventory inv,Component title){
@@ -29,6 +29,9 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         start=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"disabled"),b->send(menu.startArmed()?menu.confirmationToken():0))
             .bounds(leftPos+180,topPos+220,160,22).build());
         start.active=false;
+        power=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"power_on"),b->send(menu.powerEnabled()?13:12))
+            .bounds(leftPos+256,topPos+3,84,16).build());
+        LabUi.hint(power,PREFIX+"power_hint");
         for(Button page:pages)LabUi.hint(page,PREFIX+"quick_move_hint");
         LabUi.hint(start,PREFIX+"preview_only");
         recover=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"recover"),b->send(menu.confirmationToken()==0?30:menu.confirmationToken()))
@@ -41,6 +44,8 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         for(int i=0;i<2;i++)if(pages[i]!=null)pages[i].active=menu.page()!=i;
         for(int i=0;i<3;i++)if(recipes[i]!=null)recipes[i].active=menu.selection()!=i;
+        power.active=menu.canConfigurePower();
+        power.setMessage(Component.translatable(PREFIX+(menu.powerEnabled()?"power_on":"power_off")));
         boolean recovery=menu.canRecover(),armed=menu.confirmationToken()!=0;
         boolean launching=menu.startArmed();
         start.visible=!recovery;start.active=menu.productionEnabled()&&!menu.locked()&&menu.getCarried().isEmpty();
@@ -66,7 +71,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.bar(g,x+184,y+182,152,6,menu.energy(),ExceptionalChamberMenu.CAPACITY,VIOLET);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.heading(g,font,title,8,7,328,UiStyle.TEXT);
+        LabUi.heading(g,font,title,8,7,244,UiStyle.TEXT);
         LabUi.text(g,font,Component.translatable(PREFIX+"ingredients"),8,32,108,UiStyle.TEXT);
         LabUi.text(g,font,playerInventoryTitle,8,160,160,UiStyle.TEXT);
         var summary=menu.preview();
