@@ -104,3 +104,7 @@ Maj-clic explicite côté menu : fusion sur composants identiques avant cases li
 ## Passe 15 — JAR Raid Dens fourni
 
 Voir docs/RAID_DENS_0_11_7.md. Le chemin natif de génération et de reset est identifié dans 0.11.7, sans réimplémenter les raids. Sortie native conditionnée à la version et à la forme du registre. Pas d'activation de recette avant qualification des composants et validation. CI passe 14 réussie.
+
+## Passe 16 — composants et protection des ingrédients
+
+Voir qualification Raid Dens. Préflight de composants natifs et affichage des quantités admissibles, test pur de la politique. Les recettes restent provisoires ; aucun fragment chargé n'est consommable dans la politique conservatrice. Pas encore de lancement de cycle ; la vérification des versions installées et de la configuration de reset demeure nécessaire.

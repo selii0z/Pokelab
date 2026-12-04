@@ -69,8 +69,9 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.text(g,font,Component.translatable(PREFIX+"occupied",menu.occupiedInputs(),ExceptionalChamberMenu.INPUTS),8,42,108,UiStyle.MUTED);
         int y=88;
         for(var line:summary.lines()){
-            int color=!line.registered()?0xffe6c46a:line.sufficient()?0xff79d8bc:0xfff09a94;
-            String quantity=line.registered()?line.present()+"/"+line.required():"?/"+line.required();
+            int qualified=menu.qualifiedCount(line.item());
+            int color=!line.registered()?0xffe6c46a:qualified>=line.required()?0xff79d8bc:qualified<line.present()?0xffe6c46a:0xfff09a94;
+            String quantity=line.registered()?qualified+"/"+line.required():"?/"+line.required();
             int qx=336-font.width(quantity);
             LabUi.text(g,font,itemName(line.item()),184,y,Math.max(0,qx-188),UiStyle.TEXT);
             g.drawString(font,quantity,qx,y,color,false);
@@ -103,7 +104,8 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         int i=(y-88)/10;
         if(i>=lines.size())return;
         var line=lines.get(i);
-        Component info=Component.translatable(PREFIX+(line.registered()?"ingredient_detail":"ingredient_unresolved"),itemName(line.item()),line.present(),line.required(),line.missing());
+        int qualified=menu.qualifiedCount(line.item());
+        Component info=Component.translatable(PREFIX+(line.registered()?"ingredient_qualified":"ingredient_unresolved"),itemName(line.item()),qualified,line.required(),line.present()-qualified);
         g.renderTooltip(font,info,mx,my);
     }
 }

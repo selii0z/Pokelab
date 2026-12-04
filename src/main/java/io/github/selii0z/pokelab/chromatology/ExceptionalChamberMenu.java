@@ -74,6 +74,16 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
         return key!=null&&net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key)
             &&net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)!=net.minecraft.world.item.Items.AIR;
     }
+    /** Read-only client preview, never a production decision. */
+    public int qualifiedCount(String id){
+        int count=0;
+        for(int i=0;i<INPUTS;i++){
+            ItemStack stack=getSlot(i).getItem();
+            if(ExceptionalNativeIngredients.check(id,stack)==ExceptionalIngredientPolicy.Result.ELIGIBLE)
+                count+=stack.getCount();
+        }
+        return count;
+    }
     public int occupiedInputs(){
         int n=0;for(int i=0;i<INPUTS;i++)if(getSlot(i).hasItem())n++;return n;
     }

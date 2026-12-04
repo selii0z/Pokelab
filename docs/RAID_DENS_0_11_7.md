@@ -53,3 +53,7 @@ Vérifie version exacte, identité bloc-item, pile du fragment et propriétés d
 par défaut, refuse une sortie avec données de BlockEntity. L'adaptateur est branché
 sur la fabrication de sortie, mais la politique de production demeure désactivée.
 La CI de la passe 14 a réussi. Le JAR tiers n'est pas ajouté au dépôt.
+
+## Passe 16 — qualification des composants
+
+Le JAR fourni est relu localement : NeoForgeComponents enregistre raid_energy avec Codec.INT, RaidShardItem définit le défaut à 0. Le source PokeContracts main (arbre 9875723a792ad89bc2f786d8dea024aa66235093) déclare les IDs cristal_chromatique et noyau_perfection comme ExceptionalRewardItem avec piles de 1. Cela confirme le registre source, pas la version effectivement installée ni les effets des objets. LabContent déclare les deux réactifs natifs. Politique conservatrice provisoire : seules les piles correspondant exactement aux composants du défaut natif sont admissibles ; fragments chargés ou de charge inconnue protégés. Adaptateur registre sans lien de classe optionnelle, aperçu des quantités admissibles et protégées dans le menu, predicate de préflight serveur sur les piles réelles préparé mais pas encore branché au lancement. Le choix de charge zéro doit être confirmé dans l'équilibrage final. Aucun changement de PokeContracts ou de Raid Dens. Production toujours fermée.

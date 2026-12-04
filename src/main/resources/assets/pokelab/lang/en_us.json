@@ -772,5 +772,6 @@
   "pokelab.exceptional.confirm_recovery": "Confirm",
   "pokelab.exceptional.recover_warning": "Cancellation: ingredients retained, spent FE and progress lost.",
   "pokelab.exceptional.confirm_time": "Confirm within %s s",
-  "pokelab.exceptional.quick_move_hint": "Shift-click: storage across both pages. Empty cursor required."
+  "pokelab.exceptional.quick_move_hint": "Shift-click: storage across both pages. Empty cursor required.",
+  "pokelab.exceptional.ingredient_qualified": "%s: %s / %s eligible; %s protected"
 }

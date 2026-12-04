@@ -104,6 +104,18 @@ final class ExceptionalChamberStorage {
         }
         return tag.getId()+":"+tag;
     }
+    // Eligibility is evaluated from real stacks before constructing the pure plan.
+    // Components and counts are fingerprinted together, so no client count can grant approval.
+    Predicate<Stack> qualifiedInputs(HolderLookup.Provider lookup){
+        var eligible=new java.util.HashSet<Stack>();
+        var live=projection(lookup);
+        for(int i=0;i<INPUTS;i++){
+            Stack stack=live.get(i);
+            if(stack.count()>0&&ExceptionalNativeIngredients.check(stack.item(),items.get(i))==ExceptionalIngredientPolicy.Result.ELIGIBLE)
+                eligible.add(stack);
+        }
+        return eligible::contains;
+    }
     boolean start(Recipe recipe,Gate supplied,Predicate<Stack> eligible,HolderLookup.Provider lookup){
         if(locked()||recipe==null)return false;
         try{
