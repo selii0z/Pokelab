@@ -173,3 +173,6 @@ java -cp "$out" ExceptionalCrystallizationTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalCycle.java tests/ExceptionalCycleTest.java
 java -cp "$out" ExceptionalCycleTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalCheckpoint.java tests/ExceptionalCheckpointTest.java
+java -cp "$out" ExceptionalCheckpointTest
