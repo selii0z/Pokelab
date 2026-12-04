@@ -12,8 +12,8 @@ assert "level.removeBlock(other,false)" in tall
 assert "partner.getValue(SECTION)==expected" in tall
 assert "lower.getValue(SECTION)==MachineSection.LOWER" in tall
 for name,java,entity,states in [
-    ("cryostorage","incubation/CryoBlock.java","CryoEntity",3),
-    ("dna_extractor","genetics/ExtractorBlock.java","ExtractorEntity",6),
+    ("cryostorage","incubation/CryoBlock.java","CryoEntity",12),
+    ("dna_extractor","genetics/ExtractorBlock.java","ExtractorEntity",24),
 ]:
     code=(src/java).read_text()
     assert "extends io.github.selii0z.pokelab.machine.TallMachineBlock" in code

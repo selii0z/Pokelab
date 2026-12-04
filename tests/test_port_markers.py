@@ -10,6 +10,9 @@ expected["incubator_mk3_square_1_occupied"]="idle"
 expected["incubator_mk3_square_1_occupied_active"]="active"
 expected["embryo_analyzer_lower"]="idle"
 for i in range(4):expected[f"embryo_analyzer_lower_scan_{i}"]="active"
+for occupied in ['', '_occupied']:
+    for active in ['', '_active']:
+        expected['incubator_mk3_vertical_5'+occupied+active]='active' if active else 'idle'
 actual={}
 for p in (root/"models/block").glob("*.json"):
     m=json.loads(p.read_text())
@@ -28,4 +31,4 @@ for state in ["idle","active"]:
         if kind==b"IDAT":data+=body
         pos+=12+n
     assert len(zlib.decompress(data))==16*49
-print("PASS: 17 powered anchor variants and two FE marker textures")
+print("PASS: 21 powered anchor variants and two FE marker textures")

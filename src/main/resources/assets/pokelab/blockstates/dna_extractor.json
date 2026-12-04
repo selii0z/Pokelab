@@ -1,22 +1,94 @@
 {
   "variants": {
-    "active=false,section=compact": {
+    "active=false,section=compact,facing=north": {
       "model": "pokelab:block/dna_extractor"
     },
-    "active=true,section=compact": {
+    "active=false,section=compact,facing=east": {
+      "model": "pokelab:block/dna_extractor",
+      "y": 90
+    },
+    "active=false,section=compact,facing=south": {
+      "model": "pokelab:block/dna_extractor",
+      "y": 180
+    },
+    "active=false,section=compact,facing=west": {
+      "model": "pokelab:block/dna_extractor",
+      "y": 270
+    },
+    "active=true,section=compact,facing=north": {
       "model": "pokelab:block/dna_extractor_active"
     },
-    "active=false,section=lower": {
+    "active=true,section=compact,facing=east": {
+      "model": "pokelab:block/dna_extractor_active",
+      "y": 90
+    },
+    "active=true,section=compact,facing=south": {
+      "model": "pokelab:block/dna_extractor_active",
+      "y": 180
+    },
+    "active=true,section=compact,facing=west": {
+      "model": "pokelab:block/dna_extractor_active",
+      "y": 270
+    },
+    "active=false,section=lower,facing=north": {
       "model": "pokelab:block/dna_extractor_lower"
     },
-    "active=true,section=lower": {
+    "active=false,section=lower,facing=east": {
+      "model": "pokelab:block/dna_extractor_lower",
+      "y": 90
+    },
+    "active=false,section=lower,facing=south": {
+      "model": "pokelab:block/dna_extractor_lower",
+      "y": 180
+    },
+    "active=false,section=lower,facing=west": {
+      "model": "pokelab:block/dna_extractor_lower",
+      "y": 270
+    },
+    "active=true,section=lower,facing=north": {
       "model": "pokelab:block/dna_extractor_lower_active"
     },
-    "active=false,section=upper": {
+    "active=true,section=lower,facing=east": {
+      "model": "pokelab:block/dna_extractor_lower_active",
+      "y": 90
+    },
+    "active=true,section=lower,facing=south": {
+      "model": "pokelab:block/dna_extractor_lower_active",
+      "y": 180
+    },
+    "active=true,section=lower,facing=west": {
+      "model": "pokelab:block/dna_extractor_lower_active",
+      "y": 270
+    },
+    "active=false,section=upper,facing=north": {
       "model": "pokelab:block/dna_extractor_upper"
     },
-    "active=true,section=upper": {
+    "active=false,section=upper,facing=east": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 90
+    },
+    "active=false,section=upper,facing=south": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 180
+    },
+    "active=false,section=upper,facing=west": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 270
+    },
+    "active=true,section=upper,facing=north": {
       "model": "pokelab:block/dna_extractor_upper"
+    },
+    "active=true,section=upper,facing=east": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 90
+    },
+    "active=true,section=upper,facing=south": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 180
+    },
+    "active=true,section=upper,facing=west": {
+      "model": "pokelab:block/dna_extractor_upper",
+      "y": 270
     }
   }
 }

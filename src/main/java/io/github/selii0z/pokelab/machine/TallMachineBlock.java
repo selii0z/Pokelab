@@ -17,22 +17,22 @@ import net.minecraft.world.phys.shapes.CollisionContext;
  * A normal break drops the item from the broken cell; its partner is removed
  * without block loot. The lower block's existing onRemove owns content drops.
  */
-public abstract class TallMachineBlock extends BaseEntityBlock {
+public abstract class TallMachineBlock extends OrientedEntityBlock {
     public static final EnumProperty<MachineSection> SECTION=EnumProperty.create("section",MachineSection.class);
     protected TallMachineBlock(Properties properties){
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(SECTION,MachineSection.COMPACT));
+        registerDefaultState(defaultBlockState().setValue(SECTION,MachineSection.COMPACT));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){
         super.createBlockStateDefinition(builder);builder.add(SECTION);
     }
     protected final boolean upper(BlockState state){return state.getValue(SECTION)==MachineSection.UPPER;}
     /** Defaults to a vertical pair; horizontal instruments override these geometry hooks. */
-    protected BlockState placementState(BlockPlaceContext context){return defaultBlockState();}
+    protected BlockState placementState(BlockPlaceContext context){return super.getStateForPlacement(context);}
     protected BlockPos pairedPosition(BlockPos pos,BlockState state){
         return upper(state)?pos.below():pos.above();
     }
-    protected boolean sameOrientation(BlockState first,BlockState second){return true;}
+    protected boolean sameOrientation(BlockState first,BlockState second){return first.getValue(FACING)==second.getValue(FACING);}
     protected boolean footprintAllowed(BlockPos anchor,BlockPos other){return true;}
     private boolean space(Level level,BlockPos pos,BlockState upperState){
         return !level.isOutsideBuildHeight(pos)&&level.getWorldBorder().isWithinBounds(pos)

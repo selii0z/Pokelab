@@ -21,20 +21,21 @@ public final class LabUi {
     public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent,int header){
         g.fill(x,y,x+w,y+h,0xff08131a);
         g.fill(x+1,y+1,x+w-1,y+h-1,0xff334a54);
-        g.fill(x+3,y+3,x+w-3,y+h-3,0xff101f29);
-        g.fill(x+4,y+4,x+w-4,y+header,0xff1a303b);
-        g.fill(x+4,y+header-1,x+w-4,y+header,accent);
+        g.fillGradient(x+3,y+3,x+w-3,y+h-3,0xff182733,0xff101c27);
+        g.fillGradient(x+4,y+4,x+w-4,y+header,0xff28404f,0xff1b2b38);
+        g.fill(x+4,y+header-1,x+w-4,y+header,0xff354c59);
+        g.fill(x+5,y+header-1,x+33,y+header,accent);
         frame(g,x,y,w,h,accent);
     }
     public static void panel(GuiGraphics g,int x,int y,int w,int h,int accent){
-        g.fill(x,y,x+w,y+h,0xff344b56);
-        g.fill(x+1,y+1,x+w-1,y+h-1,0xff172832);
-        g.fill(x+1,y+1,x+3,y+h-1,accent);
+        g.fill(x,y,x+w,y+h,0xff344653);
+        g.fillGradient(x+1,y+1,x+w-1,y+h-1,0xff1c2d39,0xff16232e);
+        g.fill(x+1,y+2,x+2,y+Math.min(18,h-2),accent);
     }
     public static void socket(GuiGraphics g,int x,int y,int accent){
-        g.fill(x-1,y-1,x+17,y+17,0xff516976);
-        g.fill(x,y,x+16,y+16,0xff0a161f);
-        g.fill(x,y+15,x+16,y+16,accent);
+        g.fill(x-1,y-1,x+17,y+17,0xff354d5c);
+        g.fillGradient(x,y,x+16,y+16,0xff0b1722,0xff14232e);
+        g.fill(x+1,y+15,x+15,y+16,accent);
     }
     public static void text(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color,false);
@@ -55,8 +56,8 @@ public final class LabUi {
                 boolean focus=active&&isHoveredOrFocused();
                 int a=active?accent:0xff74838c;
                 g.fill(getX(),getY(),getX()+w,getY()+h,focus?a:0xff334954);
-                g.fill(getX()+1,getY()+1,getX()+w-1,getY()+h-1,focus?0xff304550:0xff192a35);
-                g.fill(getX()+4,getY()+5,getX()+24,getY()+h-5,0xff0c1821);
+                g.fillGradient(getX()+1,getY()+1,getX()+w-1,getY()+h-1,focus?0xff365363:0xff243745,focus?0xff263c49:0xff192833);
+                g.fillGradient(getX()+4,getY()+5,getX()+24,getY()+h-5,0xff13232e,0xff0c1821);
                 g.fill(getX()+4,getY()+5,getX()+24,getY()+6,a);
                 LabGlyph.draw(g,glyph,getX()+6,getY()+8,a);
                 var font=Minecraft.getInstance().font;
@@ -94,8 +95,8 @@ public final class LabUi {
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             boolean focused=active&&isHoveredOrFocused();
             g.fill(x,y,x+w,y+h,focused?style.accent:active?UiStyle.BORDER:0xff43525a);
-            g.fill(x+1,y+1,x+w-1,y+h-1,!active?UiStyle.DISABLED:focused?UiStyle.FOCUSED:UiStyle.PANEL);
-            if(active)g.fill(x+2,y+h-3,x+w-2,y+h-2,style.accent);
+            g.fillGradient(x+1,y+1,x+w-1,y+h-1,!active?0xff27343e:focused?0xff3d5665:0xff2e4352,!active?0xff1c2831:focused?0xff2b414f:0xff223541);
+            if(active)g.fill(x+3,y+h-3,x+Math.min(w-3,focused?w-3:19),y+h-2,style.accent);
             // Vanilla scrolling label preserves long translations and keyboard narration.
             renderScrollingString(g,Minecraft.getInstance().font,4,active?UiStyle.TEXT:UiStyle.MUTED);
         }

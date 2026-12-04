@@ -18,8 +18,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class LabContent {
     public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("pokelab");
     public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("pokelab");
-    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> BENCH=BLOCKS.registerSimpleBlock("scientific_bench",BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops());
-    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> TERMINAL=BLOCKS.registerSimpleBlock("research_terminal",BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops());
+    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> BENCH=BLOCKS.register("scientific_bench",()->new io.github.selii0z.pokelab.machine.OrientedPlainBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops()));
+    public static final net.neoforged.neoforge.registries.DeferredBlock<Block> TERMINAL=BLOCKS.register("research_terminal",()->new io.github.selii0z.pokelab.machine.OrientedPlainBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops()));
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> BENCH_ITEM=ITEMS.registerSimpleBlockItem(BENCH);
     public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> TERMINAL_ITEM=ITEMS.registerSimpleBlockItem(TERMINAL);
     public static final net.neoforged.neoforge.registries.DeferredItem<Item> CIRCUIT=ITEMS.registerSimpleItem("scientific_circuit");

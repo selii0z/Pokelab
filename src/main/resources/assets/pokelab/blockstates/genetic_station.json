@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "pokelab:block/genetic_station"
+    },
+    "facing=east": {
+      "model": "pokelab:block/genetic_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pokelab:block/genetic_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pokelab:block/genetic_station",
+      "y": 270
     }
   }
 }

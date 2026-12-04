@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "pokelab:block/chromatic_spectrometer"
+    },
+    "facing=east": {
+      "model": "pokelab:block/chromatic_spectrometer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pokelab:block/chromatic_spectrometer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pokelab:block/chromatic_spectrometer",
+      "y": 270
     }
   }
 }

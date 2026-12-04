@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "pokelab:block/lab_controller"
+    },
+    "facing=east": {
+      "model": "pokelab:block/lab_controller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pokelab:block/lab_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pokelab:block/lab_controller",
+      "y": 270
     }
   }
 }

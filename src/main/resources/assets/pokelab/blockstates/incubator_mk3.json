@@ -3,6 +3,12 @@
     "active=false,facing=north,occupied=false,part=0": {
       "model": "pokelab:block/incubator_mk3"
     },
+    "active=false,facing=north,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5"
+    },
+    "active=false,facing=north,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6"
+    },
     "active=false,facing=north,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1"
     },
@@ -18,6 +24,12 @@
     "active=false,facing=north,occupied=true,part=0": {
       "model": "pokelab:block/incubator_mk3_occupied"
     },
+    "active=false,facing=north,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied"
+    },
+    "active=false,facing=north,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6"
+    },
     "active=false,facing=north,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied"
     },
@@ -31,7 +43,16 @@
       "model": "pokelab:block/incubator_mk3_square_4"
     },
     "active=false,facing=east,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3"
+      "model": "pokelab:block/incubator_mk3",
+      "y": 90
+    },
+    "active=false,facing=east,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5",
+      "y": 90
+    },
+    "active=false,facing=east,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 90
     },
     "active=false,facing=east,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1",
@@ -50,7 +71,16 @@
       "y": 90
     },
     "active=false,facing=east,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied"
+      "model": "pokelab:block/incubator_mk3_occupied",
+      "y": 90
+    },
+    "active=false,facing=east,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied",
+      "y": 90
+    },
+    "active=false,facing=east,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 90
     },
     "active=false,facing=east,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied",
@@ -69,7 +99,16 @@
       "y": 90
     },
     "active=false,facing=south,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3"
+      "model": "pokelab:block/incubator_mk3",
+      "y": 180
+    },
+    "active=false,facing=south,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5",
+      "y": 180
+    },
+    "active=false,facing=south,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 180
     },
     "active=false,facing=south,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1",
@@ -88,7 +127,16 @@
       "y": 180
     },
     "active=false,facing=south,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied"
+      "model": "pokelab:block/incubator_mk3_occupied",
+      "y": 180
+    },
+    "active=false,facing=south,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied",
+      "y": 180
+    },
+    "active=false,facing=south,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 180
     },
     "active=false,facing=south,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied",
@@ -107,7 +155,16 @@
       "y": 180
     },
     "active=false,facing=west,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3"
+      "model": "pokelab:block/incubator_mk3",
+      "y": 270
+    },
+    "active=false,facing=west,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5",
+      "y": 270
+    },
+    "active=false,facing=west,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 270
     },
     "active=false,facing=west,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1",
@@ -126,7 +183,16 @@
       "y": 270
     },
     "active=false,facing=west,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied"
+      "model": "pokelab:block/incubator_mk3_occupied",
+      "y": 270
+    },
+    "active=false,facing=west,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied",
+      "y": 270
+    },
+    "active=false,facing=west,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 270
     },
     "active=false,facing=west,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied",
@@ -147,6 +213,12 @@
     "active=true,facing=north,occupied=false,part=0": {
       "model": "pokelab:block/incubator_mk3_active"
     },
+    "active=true,facing=north,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_active"
+    },
+    "active=true,facing=north,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6"
+    },
     "active=true,facing=north,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_active"
     },
@@ -162,6 +234,12 @@
     "active=true,facing=north,occupied=true,part=0": {
       "model": "pokelab:block/incubator_mk3_occupied_active"
     },
+    "active=true,facing=north,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied_active"
+    },
+    "active=true,facing=north,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6"
+    },
     "active=true,facing=north,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied_active"
     },
@@ -175,7 +253,16 @@
       "model": "pokelab:block/incubator_mk3_square_4"
     },
     "active=true,facing=east,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3_active"
+      "model": "pokelab:block/incubator_mk3_active",
+      "y": 90
+    },
+    "active=true,facing=east,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_active",
+      "y": 90
+    },
+    "active=true,facing=east,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 90
     },
     "active=true,facing=east,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_active",
@@ -194,7 +281,16 @@
       "y": 90
     },
     "active=true,facing=east,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied_active"
+      "model": "pokelab:block/incubator_mk3_occupied_active",
+      "y": 90
+    },
+    "active=true,facing=east,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied_active",
+      "y": 90
+    },
+    "active=true,facing=east,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 90
     },
     "active=true,facing=east,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied_active",
@@ -213,7 +309,16 @@
       "y": 90
     },
     "active=true,facing=south,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3_active"
+      "model": "pokelab:block/incubator_mk3_active",
+      "y": 180
+    },
+    "active=true,facing=south,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_active",
+      "y": 180
+    },
+    "active=true,facing=south,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 180
     },
     "active=true,facing=south,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_active",
@@ -232,7 +337,16 @@
       "y": 180
     },
     "active=true,facing=south,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied_active"
+      "model": "pokelab:block/incubator_mk3_occupied_active",
+      "y": 180
+    },
+    "active=true,facing=south,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied_active",
+      "y": 180
+    },
+    "active=true,facing=south,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 180
     },
     "active=true,facing=south,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied_active",
@@ -251,7 +365,16 @@
       "y": 180
     },
     "active=true,facing=west,occupied=false,part=0": {
-      "model": "pokelab:block/incubator_mk3_active"
+      "model": "pokelab:block/incubator_mk3_active",
+      "y": 270
+    },
+    "active=true,facing=west,occupied=false,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_active",
+      "y": 270
+    },
+    "active=true,facing=west,occupied=false,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 270
     },
     "active=true,facing=west,occupied=false,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_active",
@@ -270,7 +393,16 @@
       "y": 270
     },
     "active=true,facing=west,occupied=true,part=0": {
-      "model": "pokelab:block/incubator_mk3_occupied_active"
+      "model": "pokelab:block/incubator_mk3_occupied_active",
+      "y": 270
+    },
+    "active=true,facing=west,occupied=true,part=5": {
+      "model": "pokelab:block/incubator_mk3_vertical_5_occupied_active",
+      "y": 270
+    },
+    "active=true,facing=west,occupied=true,part=6": {
+      "model": "pokelab:block/incubator_mk3_vertical_6",
+      "y": 270
     },
     "active=true,facing=west,occupied=true,part=1": {
       "model": "pokelab:block/incubator_mk3_square_1_occupied_active",

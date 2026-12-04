@@ -28,85 +28,112 @@
       "model": "pokelab:block/radar_mk2"
     },
     "active=false,facing=east,part=0": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=1": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=2": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=3": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=4": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=5": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=6": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=7": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=east,part=8": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 90
     },
     "active=false,facing=south,part=0": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=1": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=2": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=3": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=4": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=5": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=6": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=7": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=south,part=8": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 180
     },
     "active=false,facing=west,part=0": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=1": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=2": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=3": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=4": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=5": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=6": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=7": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=false,facing=west,part=8": {
-      "model": "pokelab:block/radar_mk2"
+      "model": "pokelab:block/radar_mk2",
+      "y": 270
     },
     "active=true,facing=north,part=0": {
       "model": "pokelab:block/radar_mk2_active"
@@ -136,85 +163,112 @@
       "model": "pokelab:block/radar_mk2_active"
     },
     "active=true,facing=east,part=0": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=1": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=2": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=3": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=4": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=5": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=6": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=7": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=east,part=8": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 90
     },
     "active=true,facing=south,part=0": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=1": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=2": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=3": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=4": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=5": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=6": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=7": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=south,part=8": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 180
     },
     "active=true,facing=west,part=0": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=1": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=2": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=3": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=4": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=5": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=6": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=7": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     },
     "active=true,facing=west,part=8": {
-      "model": "pokelab:block/radar_mk2_active"
+      "model": "pokelab:block/radar_mk2_active",
+      "y": 270
     }
   }
 }

@@ -55,7 +55,7 @@ public abstract class CubeMachineBlock extends BaseEntityBlock {
             &&level.isUnobstructed(state,pos,CollisionContext.empty());
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
-        BlockState compact=defaultBlockState();
+        BlockState compact=defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());
         if(!expands(compact))return compact;
         BlockState main=compact.setValue(PART,1).setValue(FACING,context.getHorizontalDirection().getOpposite());
         BlockPos at=context.getClickedPos();

@@ -1,13 +1,49 @@
 {
   "variants": {
-    "section=compact": {
+    "section=compact,facing=north": {
       "model": "pokelab:block/cryostorage"
     },
-    "section=lower": {
+    "section=compact,facing=east": {
+      "model": "pokelab:block/cryostorage",
+      "y": 90
+    },
+    "section=compact,facing=south": {
+      "model": "pokelab:block/cryostorage",
+      "y": 180
+    },
+    "section=compact,facing=west": {
+      "model": "pokelab:block/cryostorage",
+      "y": 270
+    },
+    "section=lower,facing=north": {
       "model": "pokelab:block/cryostorage_lower"
     },
-    "section=upper": {
+    "section=lower,facing=east": {
+      "model": "pokelab:block/cryostorage_lower",
+      "y": 90
+    },
+    "section=lower,facing=south": {
+      "model": "pokelab:block/cryostorage_lower",
+      "y": 180
+    },
+    "section=lower,facing=west": {
+      "model": "pokelab:block/cryostorage_lower",
+      "y": 270
+    },
+    "section=upper,facing=north": {
       "model": "pokelab:block/cryostorage_upper"
+    },
+    "section=upper,facing=east": {
+      "model": "pokelab:block/cryostorage_upper",
+      "y": 90
+    },
+    "section=upper,facing=south": {
+      "model": "pokelab:block/cryostorage_upper",
+      "y": 180
+    },
+    "section=upper,facing=west": {
+      "model": "pokelab:block/cryostorage_upper",
+      "y": 270
     }
   }
 }

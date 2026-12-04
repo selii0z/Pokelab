@@ -13,7 +13,7 @@ for name in ["radar_mk1","radar_mk2","radar_mk3","chromatic_crystallizer"]:
         model=name+(f"_cube_{part}" if cube else "")
         if active=="true" and (not cube or part in [1,5]):model+="_active"
         assert v["model"]=="pokelab:block/"+model
-        assert v.get("y",0)==(rot[facing] if cube else 0)
+        assert v.get("y",0)==rot[facing]
         data=json.loads((root/"models/block"/(model+".json")).read_text())
         if cube and part<=4:assert any(e["from"]==[0,0,0] and e["to"]==[16,2,16] for e in data["elements"])
     if name in ["radar_mk3","chromatic_crystallizer"]:

@@ -14,12 +14,12 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class FossilStationBlock extends BaseEntityBlock {
+public final class FossilStationBlock extends io.github.selii0z.pokelab.machine.OrientedEntityBlock {
     public static final MapCodec<FossilStationBlock> CODEC=simpleCodec(FossilStationBlock::new);
     public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
-    public FossilStationBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false));}
+    public FossilStationBlock(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(ACTIVE,false));}
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(ACTIVE);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new FossilStationEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,LabContent.FOSSIL_STATION_ENTITY.get(),FossilStationEntity::tick);}

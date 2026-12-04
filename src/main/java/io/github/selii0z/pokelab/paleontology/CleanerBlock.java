@@ -14,12 +14,12 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class CleanerBlock extends BaseEntityBlock {
+public final class CleanerBlock extends io.github.selii0z.pokelab.machine.OrientedEntityBlock {
     public static final MapCodec<CleanerBlock> CODEC=simpleCodec(CleanerBlock::new);
     public static final BooleanProperty ACTIVE=BooleanProperty.create("active");
-    public CleanerBlock(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(ACTIVE,false));}
+    public CleanerBlock(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(ACTIVE,false));}
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(ACTIVE);}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(ACTIVE);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new CleanerEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide?null:createTickerHelper(type,LabContent.CLEANER_ENTITY.get(),CleanerEntity::tick);}

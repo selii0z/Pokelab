@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class ControllerBlock extends Block {
+public final class ControllerBlock extends io.github.selii0z.pokelab.machine.OrientedPlainBlock {
     public static final MapCodec<ControllerBlock> CODEC=simpleCodec(ControllerBlock::new);
     public ControllerBlock(Properties p){super(p);}
     @Override protected MapCodec<? extends Block> codec(){return CODEC;}

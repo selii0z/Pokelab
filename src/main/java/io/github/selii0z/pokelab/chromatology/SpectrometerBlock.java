@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class SpectrometerBlock extends Block {
+public final class SpectrometerBlock extends io.github.selii0z.pokelab.machine.OrientedPlainBlock {
     public static final MapCodec<SpectrometerBlock> CODEC=simpleCodec(SpectrometerBlock::new);
     public SpectrometerBlock(Properties p){super(p);}
     @Override protected MapCodec<? extends Block> codec(){return CODEC;}

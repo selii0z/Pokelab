@@ -12,13 +12,9 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /** One anchor and a right-hand wing, both at the same height. */
 public abstract class WideMachineBlock extends TallMachineBlock {
-    public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
     protected WideMachineBlock(Properties properties){
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH));
-    }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){
-        super.createBlockStateDefinition(builder);builder.add(FACING);
     }
     @Override protected BlockState placementState(BlockPlaceContext context){
         return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());

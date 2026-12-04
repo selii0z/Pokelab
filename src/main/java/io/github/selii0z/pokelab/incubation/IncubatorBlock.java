@@ -19,6 +19,7 @@ public final class IncubatorBlock extends io.github.selii0z.pokelab.machine.Squa
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(ACTIVE,OCCUPIED);}
     @Override protected boolean expands(BlockState state){return state.is(LabContent.INCUBATOR_3.get());}
+    @Override protected boolean verticalPlacement(BlockState state){return expands(state);}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return satellite(state)?null:new IncubatorEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){

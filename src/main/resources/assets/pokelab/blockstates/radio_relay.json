@@ -1,10 +1,34 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,facing=north": {
       "model": "pokelab:block/radio_relay"
     },
-    "active=true": {
+    "active=false,facing=east": {
+      "model": "pokelab:block/radio_relay",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "pokelab:block/radio_relay",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "pokelab:block/radio_relay",
+      "y": 270
+    },
+    "active=true,facing=north": {
       "model": "pokelab:block/radio_relay_active"
+    },
+    "active=true,facing=east": {
+      "model": "pokelab:block/radio_relay_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "pokelab:block/radio_relay_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "pokelab:block/radio_relay_active",
+      "y": 270
     }
   }
 }

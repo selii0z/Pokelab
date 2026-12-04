@@ -28,7 +28,8 @@
       "model": "pokelab:block/radar_mk3_cube_8"
     },
     "active=false,facing=east,part=0": {
-      "model": "pokelab:block/radar_mk3"
+      "model": "pokelab:block/radar_mk3",
+      "y": 90
     },
     "active=false,facing=east,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1",
@@ -63,7 +64,8 @@
       "y": 90
     },
     "active=false,facing=south,part=0": {
-      "model": "pokelab:block/radar_mk3"
+      "model": "pokelab:block/radar_mk3",
+      "y": 180
     },
     "active=false,facing=south,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1",
@@ -98,7 +100,8 @@
       "y": 180
     },
     "active=false,facing=west,part=0": {
-      "model": "pokelab:block/radar_mk3"
+      "model": "pokelab:block/radar_mk3",
+      "y": 270
     },
     "active=false,facing=west,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1",
@@ -160,7 +163,8 @@
       "model": "pokelab:block/radar_mk3_cube_8"
     },
     "active=true,facing=east,part=0": {
-      "model": "pokelab:block/radar_mk3_active"
+      "model": "pokelab:block/radar_mk3_active",
+      "y": 90
     },
     "active=true,facing=east,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1_active",
@@ -195,7 +199,8 @@
       "y": 90
     },
     "active=true,facing=south,part=0": {
-      "model": "pokelab:block/radar_mk3_active"
+      "model": "pokelab:block/radar_mk3_active",
+      "y": 180
     },
     "active=true,facing=south,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1_active",
@@ -230,7 +235,8 @@
       "y": 180
     },
     "active=true,facing=west,part=0": {
-      "model": "pokelab:block/radar_mk3_active"
+      "model": "pokelab:block/radar_mk3_active",
+      "y": 270
     },
     "active=true,facing=west,part=1": {
       "model": "pokelab:block/radar_mk3_cube_1_active",

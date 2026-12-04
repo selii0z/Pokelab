@@ -148,3 +148,6 @@ python3 tests/test_cube_machines.py
 javac -encoding UTF-8 -d "$out" src/main/java/io/github/selii0z/pokelab/client/MachineIndicator.java tests/MachineIndicatorTest.java
 java -cp "$out" MachineIndicatorTest
 python3 tests/test_port_markers.py
+
+python3 tests/test_oriented_resources.py
+python3 tests/test_custom_items.py
