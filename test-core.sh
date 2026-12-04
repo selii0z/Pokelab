@@ -159,3 +159,5 @@ python3 tests/test_glass_layers.py
 python3 tests/test_lab_visuals.py
 
 python3 tests/test_instrument_font.py
+
+python3 tests/test_precision_finishes.py
