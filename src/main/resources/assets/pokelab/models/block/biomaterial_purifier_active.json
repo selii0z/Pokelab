@@ -3,9 +3,9 @@
   "textures": {
     "particle": "pokelab:block/scientific_biochemistry",
     "atlas": "pokelab:block/scientific_biochemistry",
-    "motion": "pokelab:block/scientific_biochemistry_motion",
     "metal": "pokelab:block/lab_precision_metal",
-    "core": "pokelab:block/lab_core_biochemistry"
+    "core": "pokelab:block/lab_core_biochemistry",
+    "display": "pokelab:block/lab_facade_active"
   },
   "elements": [
     {
@@ -769,11 +769,11 @@
       ],
       "faces": {
         "north": {
-          "texture": "#motion",
+          "texture": "#display",
           "uv": [
+            8.0625,
             0.25,
-            0.25,
-            7.75,
+            11.9375,
             7.75
           ]
         },

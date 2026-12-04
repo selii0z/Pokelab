@@ -3,7 +3,8 @@
   "textures": {
     "particle": "pokelab:block/scientific_ecology",
     "atlas": "pokelab:block/scientific_ecology",
-    "port": "pokelab:block/fe_port_idle"
+    "port": "pokelab:block/fe_port_idle",
+    "display": "pokelab:block/lab_facade_idle"
   },
   "elements": [
     {
@@ -563,12 +564,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            0.125,
-            4.125,
-            3.875,
-            7.875
+            8.0625,
+            8.25,
+            11.9375,
+            15.75
           ]
         },
         "south": {

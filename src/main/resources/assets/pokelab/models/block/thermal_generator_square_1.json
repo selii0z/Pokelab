@@ -4,7 +4,8 @@
     "particle": "pokelab:block/scientific_engineering",
     "atlas": "pokelab:block/scientific_engineering",
     "port": "pokelab:block/fe_port_idle",
-    "metal": "pokelab:block/lab_precision_metal"
+    "metal": "pokelab:block/lab_precision_metal",
+    "display": "pokelab:block/lab_facade_idle"
   },
   "elements": [
     {
@@ -224,12 +225,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            4.125,
-            4.125,
-            7.875,
-            7.875
+            0.0625,
+            0.25,
+            3.9375,
+            7.75
           ]
         },
         "south": {

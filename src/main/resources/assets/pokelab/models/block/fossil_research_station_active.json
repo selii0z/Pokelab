@@ -4,7 +4,8 @@
     "particle": "pokelab:block/scientific_paleontology",
     "atlas": "pokelab:block/scientific_paleontology",
     "metal": "pokelab:block/lab_precision_metal",
-    "core": "pokelab:block/lab_core_paleontology"
+    "core": "pokelab:block/lab_core_paleontology",
+    "display": "pokelab:block/lab_facade_active"
   },
   "elements": [
     {
@@ -564,12 +565,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            4.125,
-            4.125,
-            7.875,
-            7.875
+            4.0625,
+            0.25,
+            7.9375,
+            7.75
           ]
         },
         "south": {

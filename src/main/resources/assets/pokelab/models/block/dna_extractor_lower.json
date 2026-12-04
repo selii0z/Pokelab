@@ -4,7 +4,8 @@
     "particle": "pokelab:block/scientific_genetics",
     "atlas": "pokelab:block/scientific_genetics",
     "port": "pokelab:block/fe_port_idle",
-    "metal": "pokelab:block/lab_precision_metal"
+    "metal": "pokelab:block/lab_precision_metal",
+    "display": "pokelab:block/lab_facade_idle"
   },
   "elements": [
     {
@@ -836,12 +837,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            0.125,
-            4.125,
-            3.875,
-            7.875
+            12.0625,
+            0.25,
+            15.9375,
+            7.75
           ]
         },
         "south": {

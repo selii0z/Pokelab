@@ -3,8 +3,8 @@
   "textures": {
     "particle": "pokelab:block/scientific_chromatic",
     "atlas": "pokelab:block/scientific_chromatic",
-    "motion": "pokelab:block/scientific_chromatic_motion",
-    "port": "pokelab:block/fe_port_active"
+    "port": "pokelab:block/fe_port_active",
+    "display": "pokelab:block/lab_facade_active"
   },
   "elements": [
     {
@@ -564,12 +564,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#motion",
+          "texture": "#display",
           "uv": [
-            0.25,
-            0.25,
-            7.75,
-            7.75
+            4.0625,
+            8.25,
+            7.9375,
+            15.75
           ]
         },
         "south": {

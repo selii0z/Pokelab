@@ -51,7 +51,7 @@ for style,names in families.items():
                 assert all(0<=a<b<=16 for a,b in zip(e["from"],e["to"])),file
                 assert set(e["faces"])=={"north","south","west","east","up","down"},file
                 for face in e["faces"].values():
-                    assert face["texture"] in ("#atlas","#motion","#port","#metal","#core","#gauge"),file
+                    assert face["texture"] in ("#atlas","#motion","#port","#metal","#core","#gauge","#display"),file
                     assert face["texture"][1:] in m["textures"],file
                     u,v,U,V=face["uv"]
                     assert 0<=u<U<=16 and 0<=v<V<=16,file

@@ -5,7 +5,8 @@
     "atlas": "pokelab:block/scientific_incubation",
     "port": "pokelab:block/fe_port_active",
     "metal": "pokelab:block/lab_precision_metal",
-    "core": "pokelab:block/lab_core_incubation"
+    "core": "pokelab:block/lab_core_incubation",
+    "display": "pokelab:block/lab_facade_active"
   },
   "elements": [
     {
@@ -565,12 +566,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            4.125,
-            4.125,
-            7.875,
-            7.875
+            0.0625,
+            8.25,
+            3.9375,
+            15.75
           ]
         },
         "south": {
