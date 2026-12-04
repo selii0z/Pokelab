@@ -1,9 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/gold_block",
-    "wire": "minecraft:block/gold_block",
-    "shell": "minecraft:block/purple_concrete"
+    "particle": "pokelab:block/lab_cable_materials",
+    "cable": "pokelab:block/lab_cable_materials"
   },
   "elements": [
     {
@@ -19,22 +18,262 @@
       ],
       "faces": {
         "north": {
-          "texture": "#shell"
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
         },
         "south": {
-          "texture": "#shell"
-        },
-        "east": {
-          "texture": "#shell"
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
         },
         "west": {
-          "texture": "#shell"
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
         },
         "up": {
-          "texture": "#shell"
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
         },
         "down": {
-          "texture": "#shell"
+          "texture": "#cable",
+          "uv": [
+            0.125,
+            8.125,
+            3.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        11,
+        6.5
+      ],
+      "to": [
+        9.5,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        15,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         }
       }
     },
@@ -46,59 +285,199 @@
       ],
       "to": [
         10,
-        6,
+        1,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "south": {
-          "texture": "#wire"
-        },
-        "east": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "west": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "up": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         },
         "down": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         }
       }
     },
     {
       "from": [
         6,
-        10,
+        5,
         6
       ],
       "to": [
         10,
-        16,
+        6,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "south": {
-          "texture": "#wire"
-        },
-        "east": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "west": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "up": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         },
         "down": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         }
       }
     }

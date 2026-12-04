@@ -1,9 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/gold_block",
-    "wire": "minecraft:block/gold_block",
-    "shell": "minecraft:block/purple_concrete"
+    "particle": "pokelab:block/lab_cable_materials",
+    "cable": "pokelab:block/lab_cable_materials"
   },
   "elements": [
     {
@@ -15,26 +14,198 @@
       "to": [
         10,
         10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        6.5,
+        11
+      ],
+      "to": [
+        9.5,
+        9.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "south": {
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            4.125,
+            8.125,
+            7.875,
+            15.875
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        15
+      ],
+      "to": [
+        10,
+        10,
         16
       ],
       "faces": {
         "north": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         },
         "south": {
-          "texture": "#wire"
-        },
-        "east": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            12.125,
+            8.125,
+            15.875,
+            15.875
+          ]
         },
         "west": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "up": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         },
         "down": {
-          "texture": "#wire"
+          "texture": "#cable",
+          "uv": [
+            8.125,
+            8.125,
+            11.875,
+            15.875
+          ]
         }
       }
     }

@@ -29,7 +29,19 @@ public final class BatteryEntity extends BlockEntity {
     }
     public void report(ServerPlayer player){player.sendSystemMessage(Component.translatable("pokelab.battery.status",energy.getEnergyStored(),tier.capacity,Component.translatable("pokelab.direction."+getBlockState().getValue(BatteryBlock.FACING).getName())));player.sendSystemMessage(Component.translatable("pokelab.battery.transfer",tier.transfer));}
     public static void tick(Level level,BlockPos pos,BlockState state,BatteryEntity machine){
-        if(!level.isClientSide){long now=level.getGameTime();int moved=EnergyNetwork.push(level,pos,new Direction[]{state.getValue(BatteryBlock.FACING)},machine.energy,machine.outbound.remaining(now),false);machine.outbound.spend(now,moved);}
+        if(level.isClientSide)return;
+        long now=level.getGameTime();
+        int moved=EnergyNetwork.push(level,pos,new Direction[]{state.getValue(BatteryBlock.FACING)},machine.energy,machine.outbound.remaining(now),false);
+        machine.outbound.spend(now,moved);
+        // Stagger the inexpensive visual update; do not notify neighboring networks.
+        if(Math.floorMod(now+pos.asLong(),20)==0){
+            BlockState current=level.getBlockState(pos);
+            if(current.is(state.getBlock())&&level.getBlockEntity(pos)==machine){
+                int band=ChargeDisplay.band(machine.energy.getEnergyStored(),machine.tier.capacity);
+                if(current.getValue(BatteryBlock.CHARGE)!=band)
+                    level.setBlock(pos,current.setValue(BatteryBlock.CHARGE,band),net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
     }
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.saveAdditional(tag,lookup);tag.putInt("energy",energy.getEnergyStored());}
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider lookup){super.loadAdditional(tag,lookup);energy.restore(tag.getInt("energy"));}

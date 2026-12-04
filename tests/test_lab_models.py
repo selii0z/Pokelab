@@ -51,13 +51,13 @@ for style,names in families.items():
                 assert all(0<=a<b<=16 for a,b in zip(e["from"],e["to"])),file
                 assert set(e["faces"])=={"north","south","west","east","up","down"},file
                 for face in e["faces"].values():
-                    assert face["texture"] in ("#atlas","#motion","#port","#metal","#core"),file
+                    assert face["texture"] in ("#atlas","#motion","#port","#metal","#core","#gauge"),file
                     assert face["texture"][1:] in m["textures"],file
                     u,v,U,V=face["uv"]
                     assert 0<=u<U<=16 and 0<=v<V<=16,file
             for a,b in itertools.combinations(es,2):
                 assert not all(max(x,y)<min(X,Y) for x,y,X,Y in zip(a["from"],b["from"],a["to"],b["to"])),file
-assert len(seen)==99,len(seen)
+assert len(seen)==114,len(seen)
 def model(name):
     return json.loads((models/(name+".json")).read_text())
 for tier in range(1,4):
@@ -68,4 +68,4 @@ for tier in range(1,4):
     name=f"radar_mk{tier}"
     assert model(name)!=model(name+"_active")
 assert len({json.dumps(model(f"embryo_analyzer_scan_{i}")["elements"],sort_keys=True) for i in range(4)})==4
-print("PASS: 25 instruments, 99 model variants and seven 64x64 atlases")
+print("PASS: 25 instruments, 114 model variants and seven 64x64 atlases")

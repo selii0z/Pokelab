@@ -8,6 +8,7 @@ pairs=["thermal_synthesizer","sediment_cleaner","biomaterial_purifier","thermal_
 expected.update(n+s for n in pairs for s in ["","_active"])
 expected.update(["thermal_generator_square_2","thermal_generator_square_3","thermal_generator_square_4","genetic_station","chromatic_spectrometer","research_terminal","lab_controller","scientific_bench"])
 active.update(n+"_active" for n in pairs)
+expected.update(n+(f"_charge_{i}" if i else "") for n in ["energy_battery","energy_battery_mk2","energy_battery_mk3"] for i in range(6))
 def core_style(name):
     if name.startswith("dna_"):return "genetics"
     if name.startswith("thermal_"):return "engineering"
@@ -44,4 +45,4 @@ for n,w,h in [("lab_precision_metal",64,64),("lab_core_incubation",16,128),("lab
         meta=json.loads(Path(str(p)+".mcmeta").read_text())["animation"]
         assert meta==dict(frametime=3,width=16,height=16,interpolate=True,frames=list(range(8)))
     else:assert len(set(pixels))>50
-print("PASS: 36 precision-metal variants, 13 active-only core variants, 6 custom textures")
+print("PASS: 54 precision-metal variants, 13 active-only core variants, 6 custom textures")
