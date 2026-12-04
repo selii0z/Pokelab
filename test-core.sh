@@ -184,3 +184,7 @@ python3 tests/test_exceptional_chamber_models.py
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberMotion.java tests/ExceptionalChamberMotionTest.java
 java -cp "$out" ExceptionalChamberMotionTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberEffects.java tests/ExceptionalChamberEffectsTest.java
+java -cp "$out" ExceptionalChamberEffectsTest
+python3 tests/test_exceptional_console.py

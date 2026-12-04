@@ -6,7 +6,7 @@
     "trim": "minecraft:block/polished_blackstone",
     "light": "minecraft:block/purple_concrete",
     "crystal": "minecraft:block/amethyst_block",
-    "console": "pokelab:block/lab_facade_idle",
+    "console": "pokelab:block/exceptional_console_idle",
     "fe": "pokelab:block/fe_port_idle"
   },
   "elements": [
@@ -297,55 +297,55 @@
         "north": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         },
         "south": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         },
         "west": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         },
         "east": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         },
         "up": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         },
         "down": {
           "texture": "#console",
           "uv": [
-            4.0625,
-            8.25,
-            7.9375,
-            15.75
+            0,
+            0,
+            16,
+            16
           ]
         }
       }

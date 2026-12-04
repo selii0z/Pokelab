@@ -755,5 +755,7 @@
   "pokelab.exceptional.recipe.2": "Raid stone",
   "pokelab.exceptional.output": "Output",
   "pokelab.exceptional.start": "Crystallize",
-  "pokelab.exceptional.disabled": "Recipes disabled"
+  "pokelab.exceptional.disabled": "Recipes disabled",
+  "subtitles.pokelab.machine.exceptional_hum": "Chamber resonance",
+  "subtitles.pokelab.machine.exceptional_chime": "Crystal chime"
 }

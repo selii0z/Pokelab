@@ -22,6 +22,8 @@ public final class LabSounds {
     public static final Supplier<SoundEvent> EXTRACTOR=event("machine.extractor");
     public static final Supplier<SoundEvent> CRYSTALLIZER=event("machine.crystallizer");
     public static final Supplier<SoundEvent> FOSSIL=event("machine.fossil");
+    public static final Supplier<SoundEvent> EXCEPTIONAL_HUM=event("machine.exceptional_hum");
+    public static final Supplier<SoundEvent> EXCEPTIONAL_CHIME=event("machine.exceptional_chime");
     public static final Supplier<SoundEvent> START=event("machine.start");
     public static final Supplier<SoundEvent> COMPLETE=event("machine.complete");
     public static final Supplier<SoundEvent> SIGNAL=event("machine.signal");

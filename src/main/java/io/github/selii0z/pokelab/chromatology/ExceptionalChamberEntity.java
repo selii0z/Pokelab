@@ -63,9 +63,32 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
                     &&current.getValue(ExceptionalChamberBlock.POWERED)!=powered)
                 level.setBlock(pos,current.setValue(ExceptionalChamberBlock.POWERED,powered),net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
+        BlockState visual=level.getBlockState(pos);
+        if(visual.getBlock() instanceof ExceptionalChamberBlock&&ExceptionalChamberBlockBase.controller(visual)){
+            boolean powered=visual.getValue(ExceptionalChamberBlock.POWERED);
+            long now=level.getGameTime(),key=pos.asLong();
+            if(ExceptionalChamberEffects.humTick(now,key,powered)&&machine.intact())
+                io.github.selii0z.pokelab.sound.LabSounds.play(level,pos,io.github.selii0z.pokelab.sound.LabSounds.EXCEPTIONAL_HUM,.18f,.82f);
+            if(ExceptionalChamberEffects.chimeTick(now,key,powered)&&machine.intact())
+                io.github.selii0z.pokelab.sound.LabSounds.play(level,pos,io.github.selii0z.pokelab.sound.LabSounds.EXCEPTIONAL_CHIME,.16f,1.22f);
+        }
         if(!machine.storage.locked()||!machine.intact())return;
         // Never start or resume production until an approved server policy exists.
         machine.storage.tick(null,new ExceptionalCycle.Gate(false,false,false,false,false),s->false,level.registryAccess());
+    }
+    private static final net.minecraft.core.particles.DustParticleOptions VIOLET=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.72f,.28f,.98f),.65f);
+    private static final net.minecraft.core.particles.DustParticleOptions PALE=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.93f,.68f,1f),.4f);
+    public static void clientTick(net.minecraft.world.level.Level level,BlockPos pos,BlockState state,ExceptionalChamberEntity machine){
+        if(!level.isClientSide||!ExceptionalChamberEffects.particleTick(level.getGameTime(),pos.asLong(),state.getValue(ExceptionalChamberBlock.POWERED))||!machine.intact())return;
+        var front=state.getValue(ExceptionalChamberBlockBase.FACING);
+        double x=pos.getX()+.5-front.getStepX(),z=pos.getZ()+.5-front.getStepZ();
+        double angle=Math.floorMod(level.getGameTime(),240L)*Math.PI/60;
+        for(int i=0;i<2;i++){
+            double theta=angle+i*Math.PI;
+            level.addParticle(VIOLET,x+.65*Math.cos(theta),pos.getY()+.92+i*1.16,z+.65*Math.sin(theta),0,.008,0);
+        }
+        var random=level.random;
+        level.addParticle(PALE,x+(random.nextDouble()-.5)*.8,pos.getY()+1.3+random.nextDouble()*.4,z+(random.nextDouble()-.5)*.8,0,.014,0);
     }
     public ExceptionalChamberEntity(BlockPos pos,BlockState state){
         super(LabContent.EXCEPTIONAL_CHAMBER_ENTITY.get(),pos,state);

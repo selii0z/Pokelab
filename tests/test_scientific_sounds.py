@@ -3,7 +3,7 @@ root=pathlib.Path("src/main/resources/assets/pokelab")
 java=pathlib.Path("src/main/java/io/github/selii0z/pokelab")
 events=json.loads((root/"sounds.json").read_text())
 registered=set(re.findall(r'=event\("([^"]+)"\)',(java/"sound/LabSounds.java").read_text()))
-assert set(events)==registered and len(events)==11
+assert set(events)==registered and len(events)==13
 for locale in ("fr_fr","en_us"):
     lang=json.loads((root/"lang"/(locale+".json")).read_text())
     for key, definition in events.items():
@@ -16,4 +16,4 @@ for locale in ("fr_fr","en_us"):
         assert lang["pokelab.config."+key].strip()
 assert "160L" in (java/"sound/LabSounds.java").read_text()
 assert "delegate.getVolume()*gain" in (java/"client/LabAudioClient.java").read_text()
-print("PASS: 11 registered scientific sounds, bilingual subtitles and volume labels")
+print("PASS: 13 registered scientific sounds, bilingual subtitles and volume labels")

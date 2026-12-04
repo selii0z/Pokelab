@@ -755,5 +755,7 @@
   "pokelab.exceptional.recipe.2": "Pierre de raid",
   "pokelab.exceptional.output": "Sortie",
   "pokelab.exceptional.start": "Cristalliser",
-  "pokelab.exceptional.disabled": "Recettes désactivées"
+  "pokelab.exceptional.disabled": "Recettes désactivées",
+  "subtitles.pokelab.machine.exceptional_hum": "Résonance de la chambre",
+  "subtitles.pokelab.machine.exceptional_chime": "Tintement cristallin"
 }

@@ -6,7 +6,7 @@ root=Path("src/main/resources/assets/pokelab")
 p=root/"blockstates/exceptional_chamber.json"
 raw=json.loads(p.read_text())
 base=base_variants(p)
-assert len(base)==112
+assert len(base)==116
 rot={"north":0,"east":90,"south":180,"west":270}
 def load(name):
     return json.loads((root/"models"/(name.split(":",1)[1]+".json")).read_text())
@@ -27,14 +27,14 @@ for key,v in base.items():
     f=dict(x.split("=") for x in key.split(","))
     part=int(f["part"])
     assert v.get("y",0)==rot[f["facing"]]
-    assert v["model"]=="pokelab:block/exceptional_chamber_"+("compact" if part==0 else f"part_{part}")
+    assert v["model"]=="pokelab:block/exceptional_chamber_"+("compact" if part==0 else f"part_{part}")+("_powered" if part==2 and f.get("powered")=="true" else "")
     solid=load(v["model"])
     if part==14:
         assert solid["elements"]==[] # dynamic renderer owns the crystal
     else:
         valid(solid)
     disjoint(solid["elements"])
-    matches=[e["apply"] for e in raw["multipart"] if e["when"]==f]
+    matches=[e["apply"] for e in raw["multipart"] if all(f.get(k)==val for k,val in e["when"].items())]
     assert len(matches) in (1,2) and matches[0]==v
     if len(matches)==2:
         glass_parts.add(part)
@@ -48,4 +48,4 @@ for key,v in base.items():
 assert 14 not in glass_parts and len(glass_parts)==24
 assert any(e["faces"]["north"]["texture"]=="#fe" for e in load("pokelab:block/exceptional_chamber_part_2")["elements"])
 assert load("pokelab:block/exceptional_chamber_part_14")["elements"]==[]
-print("PASS: 112 chamber orientations, 27 cells and 24 translucent perimeter layers")
+print("PASS: 116 chamber orientation/power mappings, 27 cells and 24 translucent perimeter layers")

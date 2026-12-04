@@ -97,5 +97,23 @@
         "type": "event"
       }
     ]
+  },
+  "machine.exceptional_hum": {
+    "subtitle": "subtitles.pokelab.machine.exceptional_hum",
+    "sounds": [
+      {
+        "name": "minecraft:block.conduit.ambient.short",
+        "type": "event"
+      }
+    ]
+  },
+  "machine.exceptional_chime": {
+    "subtitle": "subtitles.pokelab.machine.exceptional_chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
   }
 }
