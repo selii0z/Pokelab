@@ -45,7 +45,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         notifications=button("pokelab.notice.title",200,5,130,NotificationSummary.OPEN);
         settings=button("pokelab.os.settings",114,5,82,OsPreferences.OPEN);
         wiki=button("pokelab.wiki.title",235,224,95,WikiEntry.OPEN);
-        for(var e:WikiEntry.values())wikiEntries[e.ordinal()]=button("pokelab.wiki.short."+e.id,10,53+e.ordinal()*21,110,WikiEntry.SELECT+e.ordinal());
+        for(var e:WikiEntry.values())wikiEntries[e.ordinal()]=button("pokelab.wiki.short."+e.id,10,53+e.ordinal()*20,110,e.button());
         wikiLink=button("pokelab.wiki.link",130,207,200,WikiEntry.LINK);
         resources=button("pokelab.resource.title",200,5,130,ResourceEntry.OPEN);
         resourcePrev=button("pokelab.journal.previous",10,225,78,ResourceEntry.PREVIOUS);

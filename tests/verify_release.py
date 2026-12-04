@@ -48,7 +48,7 @@ def verify_sources():
             key = ("block" if item in blocks else "item") + ".pokelab." + item
             require(isinstance(lang.get(key), str) and lang[key].strip(), "Missing translation: " + locale + "/" + key)
     recipes = {name: data for name, data in parsed.items() if name.startswith(DATA+"recipe/")}
-    require(len(recipes) == 33, "Unexpected RC20 recipe count")
+    require(len(recipes) == 34, "Unexpected experimental recipe count")
     for name, recipe in recipes.items():
         result = recipe.get("result", {})
         require(result.get("id") == "pokelab:" + pathlib.Path(name).stem, "Recipe result mismatch: " + name)

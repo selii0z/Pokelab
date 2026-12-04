@@ -21,6 +21,11 @@ public class ResearchTreeTest {
   check(p.unlock(Technology.FIELD_SCANNER)==UNLOCKED&&p.points()==0);
   check(p.unlock(Technology.FIELD_SCANNER)==ALREADY_UNLOCKED&&p.points()==0);
   check(JournalRules.known(JournalRules.technologyMask(p),Technology.FIELD_SCANNER));
+  var unlocked=new ResearchProfile(16000,2500,EnumSet.of(Technology.FOUNDATIONS,Technology.INCUBATION,Technology.EMBRYO_SCAN,Technology.GENETICS,Technology.GENETIC_OPTIMIZATION,Technology.CHROMATOLOGY,Technology.BIOCHEMISTRY,Technology.ENGINEERING));
+  check(unlocked.unlock(Technology.EXCEPTIONAL_CRYSTALLIZATION)==UNLOCKED);
+  check(unlocked.points()==0);
+  check(ResearchProfile.restore(unlocked.xp(),unlocked.points(),unlocked.unlocked()).unlocked().equals(unlocked.unlocked()));
+  check(new ResearchProfile(16000,2500,EnumSet.of(Technology.FOUNDATIONS)).unlock(Technology.EXCEPTIONAL_CRYSTALLIZATION)==MISSING_PREREQUISITES);
   System.out.println("PASS: "+n+" checks (research tree)");
  }
 }

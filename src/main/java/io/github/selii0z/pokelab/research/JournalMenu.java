@@ -251,7 +251,7 @@ public final class JournalMenu extends AbstractContainerMenu {
             refresh();return true;
         }
         if(tab==WikiEntry.TAB&&id!=LabApplication.HOME_BUTTON){
-            WikiEntry entry=WikiEntry.at(id-WikiEntry.SELECT);
+            WikiEntry entry=WikiEntry.fromButton(id);
             if(id==WikiEntry.LINK){var current=WikiEntry.at(page);entry=current==null?null:current.linked();}
             if(entry==null)return false;
             page=entry.ordinal();refresh();return true;

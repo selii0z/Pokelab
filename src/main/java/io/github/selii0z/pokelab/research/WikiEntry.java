@@ -9,7 +9,8 @@ public enum WikiEntry {
     EXTRACTOR("dna_extractor",Technology.GENETICS,Technology.BIOCHEMISTRY,"ICIGBGIRI","I=minecraft:iron_ingot;C=pokelab:scientific_circuit;G=minecraft:glass;B=pokelab:biomaterial_purifier;R=minecraft:amethyst_block"),
     GENETIC_STATION("genetic_station",Technology.GENETICS,null,"ICIGTGIRI","I=minecraft:iron_ingot;C=pokelab:scientific_circuit;G=minecraft:glass;T=pokelab:research_terminal;R=minecraft:amethyst_block"),
     CRYSTALLIZER("chromatic_crystallizer",Technology.CHROMATOLOGY,Technology.BIOCHEMISTRY,"ICIGBGIRI","I=minecraft:iron_ingot;C=pokelab:scientific_circuit;G=minecraft:tinted_glass;B=pokelab:dna_extractor;R=minecraft:amethyst_block"),
-    CONTROLLER("lab_controller",Technology.ENGINEERING,null,"ICIGTGIRI","I=minecraft:iron_ingot;C=pokelab:scientific_circuit;G=minecraft:glass;T=pokelab:research_terminal;R=minecraft:redstone_block");
+    CONTROLLER("lab_controller",Technology.ENGINEERING,null,"ICIGTGIRI","I=minecraft:iron_ingot;C=pokelab:scientific_circuit;G=minecraft:glass;T=pokelab:research_terminal;R=minecraft:redstone_block"),
+    EXCEPTIONAL_CHAMBER("exceptional_chamber",Technology.EXCEPTIONAL_CRYSTALLIZATION,null,"NGNCBCADA","N=minecraft:netherite_block;G=minecraft:tinted_glass;C=pokelab:scientific_circuit;B=pokelab:chromatic_crystallizer;A=minecraft:amethyst_block;D=minecraft:diamond_block");
     public static final int TAB=13,OPEN=18,SELECT=100,LINK=108;
     public final String id;
     public final Technology first,second;
@@ -22,6 +23,8 @@ public enum WikiEntry {
     }
     public String ingredient(int slot){return slot<0||slot>=9?"":key.get(pattern.charAt(slot));}
     public boolean available(int mask){return (first==null||JournalRules.known(mask,first))&&(second==null||JournalRules.known(mask,second));}
-    public WikiEntry linked(){return switch(this){case EXTRACTOR->PURIFIER;case CRYSTALLIZER->EXTRACTOR;default->null;};}
+    public WikiEntry linked(){return switch(this){case EXTRACTOR->PURIFIER;case CRYSTALLIZER->EXTRACTOR;case EXCEPTIONAL_CHAMBER->CRYSTALLIZER;default->null;};}
+    public int button(){return this==EXCEPTIONAL_CHAMBER?19:SELECT+ordinal();}
+    public static WikiEntry fromButton(int id){return id==19?EXCEPTIONAL_CHAMBER:id>=SELECT&&id<LINK?at(id-SELECT):null;}
     public static WikiEntry at(int i){return i>=0&&i<values().length?values()[i]:null;}
 }

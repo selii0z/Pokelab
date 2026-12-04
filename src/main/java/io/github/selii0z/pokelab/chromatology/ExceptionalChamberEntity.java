@@ -106,7 +106,7 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         super(LabContent.EXCEPTIONAL_CHAMBER_ENTITY.get(),pos,state);
     }
     @Override public MachineAccess security(){return access;}
-    @Override public boolean productionResearch(ServerPlayer player){return CrystallizerBlock.allowed(player);}
+    @Override public boolean productionResearch(ServerPlayer player){return io.github.selii0z.pokelab.research.ResearchData.get(player.serverLevel().getServer()).read(player.getUUID()).unlocked().contains(io.github.selii0z.pokelab.research.Technology.EXCEPTIONAL_CRYSTALLIZATION);}
     public boolean intact(){
         return level!=null&&!isRemoved()&&level.hasChunkAt(worldPosition)
             &&level.getBlockEntity(worldPosition)==this

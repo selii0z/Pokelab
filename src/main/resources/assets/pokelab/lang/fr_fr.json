@@ -794,5 +794,11 @@
   "pokelab.exceptional.decision.raid_unverified": "Test Raid Dens désactivé",
   "pokelab.exceptional.decision.missing": "Ingrédients manquants",
   "pokelab.exceptional.decision.no_power": "Énergie insuffisante",
-  "pokelab.exceptional.decision.ready": "Prêt à cristalliser"
+  "pokelab.exceptional.decision.ready": "Prêt à cristalliser",
+  "pokelab.technology.exceptional_crystallization": "Cristallisation exceptionnelle",
+  "pokelab.wiki.short.exceptional_chamber": "Chambre exceptionnelle",
+  "pokelab.wiki.exceptional_chamber.0": "Cristallisation de ressources rares.",
+  "pokelab.wiki.exceptional_chamber.1": "Structure 3 × 3 × 3, 108 entrées.",
+  "pokelab.wiki.exceptional_chamber.2": "Recherche et énergie requises.",
+  "pokelab.wiki.exceptional_chamber.3": "Production expérimentale sur opt-in."
 }
