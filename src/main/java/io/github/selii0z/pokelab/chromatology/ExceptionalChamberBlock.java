@@ -24,6 +24,9 @@ public final class ExceptionalChamberBlock extends ExceptionalChamberBlockBase {
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){
         return controller(state)?new ExceptionalChamberEntity(pos,state):null;
     }
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,BlockState state,net.minecraft.world.level.block.entity.BlockEntityType<T> type){
+        return level.isClientSide||!controller(state)?null:createTickerHelper(type,io.github.selii0z.pokelab.LabContent.EXCEPTIONAL_CHAMBER_ENTITY.get(),ExceptionalChamberEntity::tick);
+    }
     @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
         super.setPlacedBy(level,pos,state,placer,stack);
         if(!level.isClientSide&&complete(level,pos,level.getBlockState(pos)))MachineSecurity.placed(level,pos,placer);

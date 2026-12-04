@@ -16,6 +16,48 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class ExceptionalChamberEntity extends BlockEntity implements SecuredMachine,net.minecraft.world.MenuProvider {
     private final MachineAccess access=new MachineAccess();
     private final ExceptionalChamberStorage storage=new ExceptionalChamberStorage(this::setChanged);
+    private final io.github.selii0z.pokelab.energy.TransferBudget inbound=new io.github.selii0z.pokelab.energy.TransferBudget(ExceptionalChamberStorage.RECEIVE);
+    private final net.neoforged.neoforge.energy.IEnergyStorage inputPort=new net.neoforged.neoforge.energy.IEnergyStorage(){
+        @Override public int receiveEnergy(int amount,boolean simulate){
+            if(amount<=0||!canReceive())return 0;
+            long now=level.getGameTime();
+            int accepted=storage.receive(inbound.offer(now,amount),simulate);
+            if(!simulate)inbound.spend(now,accepted);
+            return accepted;
+        }
+        @Override public int extractEnergy(int amount,boolean simulate){return 0;}
+        @Override public int getEnergyStored(){return portLive()?storage.energy():0;}
+        @Override public int getMaxEnergyStored(){return ExceptionalChamberStorage.CAPACITY;}
+        @Override public boolean canReceive(){return portLive();}
+        @Override public boolean canExtract(){return false;}
+    };
+    private boolean portLive(){
+        return level instanceof net.minecraft.server.level.ServerLevel server
+            &&server.getServer().isSameThread()&&intact()&&access.external();
+    }
+    /** The front and bottom of the controller are the only exposed FE inputs.
+     * Each handle rechecks the side, since cached capabilities may outlive rotation.
+     */
+    public net.neoforged.neoforge.energy.IEnergyStorage energyPort(net.minecraft.core.Direction side){
+        if(!portSide(side))return null;
+        return new net.neoforged.neoforge.energy.IEnergyStorage(){
+            @Override public int receiveEnergy(int amount,boolean simulate){return canReceive()?inputPort.receiveEnergy(amount,simulate):0;}
+            @Override public int extractEnergy(int amount,boolean simulate){return 0;}
+            @Override public int getEnergyStored(){return canReceive()?inputPort.getEnergyStored():0;}
+            @Override public int getMaxEnergyStored(){return inputPort.getMaxEnergyStored();}
+            @Override public boolean canReceive(){return inputPort.canReceive()&&portSide(side);}
+            @Override public boolean canExtract(){return false;}
+        };
+    }
+    private boolean portSide(net.minecraft.core.Direction side){
+        return side!=null&&getBlockState().getBlock() instanceof ExceptionalChamberBlock
+            &&(side==net.minecraft.core.Direction.DOWN||side==getBlockState().getValue(ExceptionalChamberBlockBase.FACING));
+    }
+    public static void tick(net.minecraft.world.level.Level level,BlockPos pos,BlockState state,ExceptionalChamberEntity machine){
+        if(level.isClientSide||!machine.intact()||!machine.storage.locked())return;
+        // Never start or resume production until an approved server policy exists.
+        machine.storage.tick(null,new ExceptionalCycle.Gate(false,false,false,false,false),s->false,level.registryAccess());
+    }
     public ExceptionalChamberEntity(BlockPos pos,BlockState state){
         super(LabContent.EXCEPTIONAL_CHAMBER_ENTITY.get(),pos,state);
     }

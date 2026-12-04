@@ -77,7 +77,8 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
         if(!stillValid(p))return;
         // No hidden-slot, drag, double-click, hotbar-swap or quick-move paths.
         if(type!=ClickType.PICKUP||button<0||button>1)return;
-        if(index<0||index>=MACHINE_SLOTS){super.clicked(index,button,type,p);return;}
+        if(index>=slots.size()||(index<0&&index!=-999))return;
+        if(index==-999||index>=MACHINE_SLOTS){super.clicked(index,button,type,p);return;}
         if(locked()||(machine!=null&&machine.locked())||!getSlot(index).isActive())return;
         ItemStack stored=getSlot(index).getItem().copy(),held=getCarried().copy();
         if(index==OUTPUT){

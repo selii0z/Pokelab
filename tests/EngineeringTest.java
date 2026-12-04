@@ -18,6 +18,12 @@ public class EngineeringTest{
   generator.spend(102,0);check(generator.remaining(102)==80);
   generator.spend(103,60);generator.spend(103,100);check(generator.remaining(103)==0);
   generator.spend(104,1);check(generator.remaining(104)==79);
+  // Two chamber faces share one 1000 FE/t allowance; simulations do not spend it.
+  var chamber=new TransferBudget(1000);
+  check(chamber.offer(30,1280)==1000);check(chamber.offer(30,1280)==1000);
+  chamber.spend(30,640);check(chamber.offer(30,1000)==360);
+  chamber.spend(30,360);check(chamber.offer(30,1)==0);
+  check(chamber.offer(31,1280)==1000);
   var rng=new java.util.Random(61);var shared=new TransferBudget(80);
   for(long tick=0;tick<200;tick++){
    int remaining=80;

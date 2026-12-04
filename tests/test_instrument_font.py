@@ -43,6 +43,6 @@ assert 'fromNamespaceAndPath("pokelab","instrument")' in typ
 assert "style.withFont(FONT)" in typ and typ.count("if(font.width(display)>max)")==2
 assert "toUpperCase(Locale.ROOT)" in typ
 screens=list(src.glob("*Screen.java"))
-assert len(screens)==15
+assert len(screens)==16 and any(p.name=="ExceptionalChamberScreen.java" for p in screens)
 assert all("LabUi.heading(g,font,title," in p.read_text() for p in screens)
-print("PASS: 64 original display glyphs, vanilla fallback, 15 screen headings and width guards")
+print("PASS: 64 original display glyphs, vanilla fallback, 16 screen headings and width guards")
