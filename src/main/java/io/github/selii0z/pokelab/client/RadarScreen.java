@@ -92,6 +92,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
             label(g,Component.translatable("cobblemon.species."+menu.species(i)+".name"),180,68,0xffe7f2ef);
             label(g,Component.translatable("pokelab.radar.distance",menu.band(i),menu.remote(i)?Math.min(menu.scale(),menu.band(i)+128):Math.min(menu.tier().range,menu.band(i)+128)),180,81,0xffa9d8c6);
             label(g,Component.translatable("pokelab.radar.direction",Component.translatable("pokelab.radar.compass."+menu.direction(i))),180,94,0xffd4c38f);
+            label(g,menu.present(i)<0?Component.translatable("pokelab.radar.population_unknown"):Component.translatable("pokelab.radar.population",menu.present(i)),180,106,0xffa9d8c6);
             label(g,Component.translatable("pokelab.radar.time",menu.seconds(i)),180,118,0xffa9d8c6);
             label(g,Component.translatable("pokelab.swarm.kind."+menu.kind(i).code),180,131,signalColor(menu.kind(i)));
         }

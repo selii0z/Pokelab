@@ -1,5 +1,8 @@
 package io.github.selii0z.pokelab.ecology;
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.core.particles.ParticleTypes;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
@@ -20,11 +23,24 @@ public final class SwarmManager {
             if(SwarmRules.expired(now,swarm.end())){
                 data.expire(swarm.id());announce(level,"pokelab.swarm.ended");continue;
             }
-            if(now>=swarm.nextWave()&&SwarmRules.waveLimit(swarm.kind(),swarm.spawned())>0&&nearPlayer(level,swarm.center(),96)){
-                int spawned=0;
-                for(int i=0;i<SwarmRules.waveLimit(swarm.kind(),swarm.spawned());i++)if(spawn(level,swarm))spawned++;
-                data.wave(swarm.id(),now,spawned);
+            // Count only nearby, loaded, wild members of this exact event.
+            // No forced chunk loading and no persistent or captive Pokemon are removed.
+            if(!level.hasChunkAt(swarm.center())||!nearPlayer(level,swarm.center(),96)){
+                data.observe(swarm.id(),-1);continue;
             }
+            var members=members(level,swarm);
+            int present=members.size();
+            if(now%40==0)for(var member:members)
+                if(nearPlayer(level,member.blockPosition(),32))
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,member.getX(),member.getY()+member.getBbHeight()+.15,member.getZ(),1,.12,.08,.12,0);
+            int limit=SwarmRules.waveLimit(swarm.kind(),swarm.spawned(),present);
+            if(now>=swarm.nextWave()&&limit>0){
+                int spawned=0;
+                for(int i=0;i<limit;i++)if(spawn(level,swarm))spawned++;
+                data.wave(swarm.id(),now,spawned);
+                present+=spawned;
+            }
+            data.observe(swarm.id(),present);
         }
         if(!data.automatic()||data.full())return;
         if(data.nextEvent()==0){data.schedule(now+SwarmRules.INTERVAL);return;}
@@ -70,9 +86,19 @@ public final class SwarmManager {
         if(!below.isFaceSturdy(level,p.below(),Direction.UP)||!level.getFluidState(p.below()).isEmpty())return null;
         return p;
     }
+    private static java.util.List<PokemonEntity> members(ServerLevel level,SwarmData.Active swarm){
+        var center=swarm.center();
+        int r=SwarmRules.OBSERVATION_RADIUS;
+        var area=new AABB(center.getX()-r,center.getY()-64,center.getZ()-r,
+            center.getX()+r+1,center.getY()+65,center.getZ()+r+1);
+        String tag=SwarmRules.eventTag(swarm.id(),swarm.end());
+        return level.getEntitiesOfClass(PokemonEntity.class,area,e->e.isAlive()&&e.getTags().contains(tag)
+            &&e.getPokemon().getOwnerUUID()==null&&SwarmRules.within(e.getBlockX(),e.getBlockZ(),center.getX(),center.getZ(),r));
+    }
     private static boolean spawn(ServerLevel level,SwarmData.Active swarm){
-        for(int i=0;i<6;i++){
-            int dx=level.random.nextInt(65)-32,dz=level.random.nextInt(65)-32;
+        for(int i=0;i<12;i++){
+            int r=SwarmRules.RADIUS;
+            int dx=level.random.nextInt(2*r+1)-r,dz=level.random.nextInt(2*r+1)-r;
             if(dx*dx+dz*dz>SwarmRules.RADIUS*SwarmRules.RADIUS)continue;
             BlockPos pos=surface(level,swarm.center().offset(dx,0,dz));
             if(pos==null||!swarm.biome().equals(biome(level,pos))||!nearPlayer(level,pos,96)||nearPlayer(level,pos,10))continue;
@@ -81,6 +107,7 @@ public final class SwarmManager {
                 entity.moveTo(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5,level.random.nextFloat()*360f,0f);
                 if(!level.noCollision(entity))continue;
                 entity.addTag("pokelab_swarm");
+                entity.addTag(SwarmRules.eventTag(swarm.id(),swarm.end()));
                 return level.addFreshEntity(entity);
             }catch(RuntimeException ex){LOG.warn("PokéLab outbreak spawn failed for {}",swarm.species(),ex);return false;}
         }

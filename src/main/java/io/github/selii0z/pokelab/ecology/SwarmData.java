@@ -9,6 +9,10 @@ public final class SwarmData extends SavedData {
     private static final Factory<SwarmData> FACTORY=new Factory<>(SwarmData::new,SwarmData::load);
     public record Active(int id,String species,String biome,BlockPos center,long end,long nextWave,int spawned,SwarmRules.Kind kind){}
     private final Map<Integer,Active> events=new LinkedHashMap<>();
+    // Ephemeral local observations: never persist an old live population count.
+    private final Map<Integer,Integer> observed=new HashMap<>();
+    public int observed(int id){return observed.getOrDefault(id,-1);}
+    public void observe(int id,int count){if(events.containsKey(id))observed.put(id,count<0?-1:Math.min(count,SwarmRules.BUDGET));}
     private long nextEvent;
     private int nextId=1;
     private boolean automatic=true;
@@ -29,11 +33,11 @@ public final class SwarmData extends SavedData {
     }
     public void wave(int id,long now,int spawned){
         Active s=events.get(id);
-        if(s!=null){events.put(id,new Active(id,s.species,s.biome,s.center,s.end,now+SwarmRules.WAVE_INTERVAL,Math.min(s.kind.budget,s.spawned+Math.max(0,spawned)),s.kind));setDirty();}
+        if(s!=null){events.put(id,new Active(id,s.species,s.biome,s.center,s.end,now+SwarmRules.waveDelay(s.kind,Math.min(s.kind.budget,s.spawned+Math.max(0,spawned))),Math.min(s.kind.budget,s.spawned+Math.max(0,spawned)),s.kind));setDirty();}
     }
-    public void expire(int id){if(events.remove(id)!=null)setDirty();}
-    public boolean stop(int id){if(events.remove(id)==null)return false;setDirty();return true;}
-    public void stop(long now){events.clear();nextEvent=now+SwarmRules.INTERVAL;setDirty();}
+    public void expire(int id){observed.remove(id);if(events.remove(id)!=null)setDirty();}
+    public boolean stop(int id){observed.remove(id);if(events.remove(id)==null)return false;setDirty();return true;}
+    public void stop(long now){events.clear();observed.clear();nextEvent=now+SwarmRules.INTERVAL;setDirty();}
     private void readEvent(CompoundTag t,int id){
         if(full()||id<1||id>SwarmRules.MAX_ID||events.containsKey(id))return;
         String species=t.getString("species");SwarmRules.Kind kind=SwarmRules.Kind.fromCode(t.getInt("kind"));

@@ -831,5 +831,7 @@
   "pokelab.radar.compass.6": "Ouest",
   "pokelab.radar.compass.7": "Nord-ouest",
   "pokelab.radar.compass.8": "Sur place",
-  "pokelab.generator.ui.lava": "Lave : %s / 8000 mB"
+  "pokelab.generator.ui.lava": "Lave : %s / 8000 mB",
+  "pokelab.radar.population": "Présents détectés : %s",
+  "pokelab.radar.population_unknown": "Population : non observée"
 }

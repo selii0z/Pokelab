@@ -17,6 +17,9 @@ public class WeatherSwarmTest {
   check(SwarmRules.Kind.fromCode(99)==COMMON);
   check(SwarmRules.waveLimit(EXCEPTIONAL,7)==1&&SwarmRules.waveLimit(EXCEPTIONAL,8)==0);
   check(SwarmRules.waveLimit(STORM,18)==0);
+  check(SwarmRules.waveLimit(STORM,0,0)==8);
+  check(SwarmRules.waveLimit(EXCEPTIONAL,0,0)==4);
+  check(SwarmRules.waveLimit(EXCEPTIONAL,4,4)==0);
   for(String biome:new String[]{p,s,"minecraft:forest","minecraft:taiga","minecraft:desert"}){
    for(int roll:new int[]{0,5,154,204,304,999}){
     var pool=SwarmRules.choose(biome,true,true,true,true,roll);

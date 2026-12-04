@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class RadarMenu extends AbstractContainerMenu {
-    public static final int BASE=8,STRIDE=9,FIELDS=BASE+STRIDE*SwarmRules.MAX_ACTIVE;
+    public static final int BASE=8,STRIDE=10,FIELDS=BASE+STRIDE*SwarmRules.MAX_ACTIVE;
     private final ContainerData data;
     private final ContainerLevelAccess access;
     private final RadarTier tier;
@@ -42,6 +42,7 @@ public final class RadarMenu extends AbstractContainerMenu {
     public int band(int i){return Math.max(0,value(i,5));}
     public SwarmRules.Kind kind(int i){return SwarmRules.Kind.fromCode(value(i,7));}
     public int direction(int i){return Math.clamp(value(i,8),0,8);}
+    public int present(int i){return Math.clamp(value(i,9),-1,SwarmRules.BUDGET);}
     public boolean remote(int i){return value(i,6)!=0;}
     @Override public boolean stillValid(Player player){
         return radar==null||io.github.selii0z.pokelab.security.PhysicalSession.valid(viewer,player,access,block(),radar)&&RadarBlock.allowed((ServerPlayer)player,tier);

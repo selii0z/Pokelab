@@ -15,7 +15,7 @@ import java.util.*;
 import io.github.selii0z.pokelab.ecology.radio.*;
 
 public final class RadarEntity extends BlockEntity implements MenuProvider {
-    private record Signal(int id,int species,int dx,int dz,int seconds,int band,boolean remote,int kind,int direction){}
+    private record Signal(int id,int species,int dx,int dz,int seconds,int band,boolean remote,int kind,int direction,int present){}
     private final RadarTier tier;
     private final LabEnergyStorage energy;
     private boolean enabled=true;
@@ -37,13 +37,14 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
                 List<Signal> found=new ArrayList<>();
                 var coverage=radar.tier==RadarTier.MK1?new RadioNetwork.Coverage(List.of(),0):RadioNetwork.collect(server,pos,radar.links);
                 radar.networkNodes=coverage.nodes();radar.networkAntennas=coverage.antennas().size();
-                for(var swarm:SwarmData.get(server).events()){
+                var swarms=SwarmData.get(server);
+                for(var swarm:swarms.events()){
                     if(SwarmRules.expired(server.getGameTime(),swarm.end()))continue;
                     long x=(long)swarm.center().getX()-pos.getX(),z=(long)swarm.center().getZ()-pos.getZ();
                     int code=RadarMath.speciesCode(swarm.species());
                     boolean direct=radar.tier.within(x,z);
                     boolean remote=!direct&&RadioRules.within(x,z,RadioRules.MAX_RANGE)&&coverage.detects(swarm.center());
-                    if(code!=0&&(direct||remote))found.add(new Signal(swarm.id(),code,RadioRules.quantize(x),RadioRules.quantize(z),RadarMath.seconds(swarm.end()-server.getGameTime()),direct?radar.tier.band(x,z):RadioRules.band(x,z),remote,swarm.kind().code,RadarGuidance.direction(x,z)));
+                    if(code!=0&&(direct||remote))found.add(new Signal(swarm.id(),code,RadioRules.quantize(x),RadioRules.quantize(z),RadarMath.seconds(swarm.end()-server.getGameTime()),direct?radar.tier.band(x,z):RadioRules.band(x,z),remote,swarm.kind().code,RadarGuidance.direction(x,z),swarms.observed(swarm.id())));
                 }
                 found.sort(Comparator.comparingInt(Signal::id));radar.signals=List.copyOf(found);
                 if(!found.isEmpty())radar.status=2;
@@ -63,7 +64,7 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
         int n=(index-RadarMenu.BASE)/RadarMenu.STRIDE;
         if(n>=signals.size())return 0;
         Signal s=signals.get(n);
-        return switch((index-RadarMenu.BASE)%RadarMenu.STRIDE){case 0->s.id;case 1->s.species;case 2->s.dx;case 3->s.dz;case 4->s.seconds;case 5->s.band;case 6->s.remote?1:0;case 7->s.kind;case 8->s.direction;default->0;};
+        return switch((index-RadarMenu.BASE)%RadarMenu.STRIDE){case 0->s.id;case 1->s.species;case 2->s.dx;case 3->s.dz;case 4->s.seconds;case 5->s.band;case 6->s.remote?1:0;case 7->s.kind;case 8->s.direction;case 9->s.present;default->0;};
     }
     @Override public Component getDisplayName(){return Component.translatable(getBlockState().getBlock().getDescriptionId());}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){
