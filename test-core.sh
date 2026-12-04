@@ -167,3 +167,6 @@ java -cp "$out" ChargeDisplayTest
 python3 tests/test_energy_visuals.py
 
 python3 tests/test_facade_panels.py
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalCrystallizationRules.java tests/ExceptionalCrystallizationTest.java
+java -cp "$out" ExceptionalCrystallizationTest
