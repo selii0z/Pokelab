@@ -182,7 +182,7 @@ java -cp "$out" ExceptionalChamberFootprintTest
 
 python3 tests/test_exceptional_chamber_models.py
 
-javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberMotion.java tests/ExceptionalChamberMotionTest.java
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberVisual.java src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberMotion.java tests/ExceptionalChamberMotionTest.java
 java -cp "$out" ExceptionalChamberMotionTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalChamberEffects.java tests/ExceptionalChamberEffectsTest.java
@@ -200,3 +200,6 @@ java -cp "$out" ExceptionalTransferTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalIngredientPolicy.java tests/ExceptionalIngredientPolicyTest.java
 java -cp "$out" ExceptionalIngredientPolicyTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" tests/ExceptionalVisualTest.java
+java -cp "$out" ExceptionalVisualTest

@@ -19,9 +19,10 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class ExceptionalChamberBlock extends ExceptionalChamberBlockBase {
     public static final MapCodec<ExceptionalChamberBlock> CODEC=simpleCodec(ExceptionalChamberBlock::new);
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty POWERED=net.minecraft.world.level.block.state.properties.BooleanProperty.create("powered");
-    public ExceptionalChamberBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(POWERED,false));}
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty VISUAL=net.minecraft.world.level.block.state.properties.IntegerProperty.create("visual",0,4);
+    public ExceptionalChamberBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(POWERED,false).setValue(VISUAL,ExceptionalChamberVisual.OFF));}
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block,BlockState> builder){
-        super.createBlockStateDefinition(builder);builder.add(POWERED);
+        super.createBlockStateDefinition(builder);builder.add(POWERED,VISUAL);
     }
     @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}

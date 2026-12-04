@@ -6,6 +6,7 @@ import io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlock;
 import io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlockBase;
 import io.github.selii0z.pokelab.chromatology.ExceptionalChamberEntity;
 import io.github.selii0z.pokelab.chromatology.ExceptionalChamberMotion;
+import io.github.selii0z.pokelab.chromatology.ExceptionalChamberVisual;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -28,11 +29,11 @@ public final class ExceptionalChamberRenderer implements BlockEntityRenderer<Exc
                 ||!ExceptionalChamberBlockBase.controller(state)
                 ||!block.complete(level,chamber.getBlockPos(),state))return;
         Direction front=state.getValue(ExceptionalChamberBlockBase.FACING);
-        boolean powered=state.getValue(ExceptionalChamberBlock.POWERED);
-        var frame=ExceptionalChamberMotion.frame(level.getGameTime(),partial,powered);
+        int mode=state.getValue(ExceptionalChamberBlock.VISUAL);
+        var frame=ExceptionalChamberMotion.frame(level.getGameTime(),partial,mode);
         pose.pushPose();
         pose.translate(.5-front.getStepX(),0,.5-front.getStepZ());
-        int lit=powered?net.minecraft.client.renderer.LightTexture.pack(15,15):light;
+        int lit=mode!=ExceptionalChamberVisual.OFF?net.minecraft.client.renderer.LightTexture.pack(15,15):light;
         pose.pushPose();
         pose.translate(0,frame.crystalY(),0);
         pose.mulPose(Axis.YP.rotationDegrees(frame.crystalDegrees()));
@@ -40,9 +41,9 @@ public final class ExceptionalChamberRenderer implements BlockEntityRenderer<Exc
         pose.mulPose(Axis.YP.rotationDegrees(45));
         crystal(pose,buffers,lit,overlay);
         pose.popPose();
-        if(powered){
-            ring(pose,buffers,.88,frame.lowerDegrees(),frame.pulse(),lit,overlay);
-            ring(pose,buffers,2.12,frame.upperDegrees(),1-frame.pulse(),lit,overlay);
+        if(mode!=ExceptionalChamberVisual.OFF){
+            ring(pose,buffers,.88,frame.lowerDegrees(),frame.pulse(),mode,lit,overlay);
+            ring(pose,buffers,2.12,frame.upperDegrees(),1-frame.pulse(),mode,lit,overlay);
         }
         pose.popPose();
     }
@@ -56,12 +57,17 @@ public final class ExceptionalChamberRenderer implements BlockEntityRenderer<Exc
             cube(amethyst,pose,buffers,-w/2,y,-w/2,w,h,w,light,overlay);y+=h;
         }
     }
-    private void ring(PoseStack pose,MultiBufferSource buffers,double y,float angle,float pulse,int light,int overlay){
+    private void ring(PoseStack pose,MultiBufferSource buffers,double y,float angle,float pulse,int mode,int light,int overlay){
         pose.pushPose();pose.translate(0,y,0);pose.mulPose(Axis.YP.rotationDegrees(angle));
         for(int i=0;i<12;i++){
             pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(i*30f));
             double width=.12+.05*pulse;
-            BlockState material=(i%3==0?Blocks.MAGENTA_CONCRETE:Blocks.PURPLE_CONCRETE).defaultBlockState();
+            BlockState material=(switch(mode){
+                case ExceptionalChamberVisual.PAUSED -> i%3==0?Blocks.ORANGE_CONCRETE:Blocks.YELLOW_CONCRETE;
+                case ExceptionalChamberVisual.READY -> i%3==0?Blocks.LIME_CONCRETE:Blocks.GREEN_CONCRETE;
+                case ExceptionalChamberVisual.WORKING -> i%3==0?Blocks.WHITE_CONCRETE:Blocks.MAGENTA_CONCRETE;
+                default -> i%3==0?Blocks.MAGENTA_CONCRETE:Blocks.PURPLE_CONCRETE;
+            }).defaultBlockState();
             cube(material,pose,buffers,-width/2,-.035,.61,width,.07,.19,light,overlay);
             pose.popPose();
         }
