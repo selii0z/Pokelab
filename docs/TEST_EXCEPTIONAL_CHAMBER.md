@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.2 — validation expérimentale
+# PokéLab 1.1.0-alpha.3 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.

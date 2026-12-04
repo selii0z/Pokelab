@@ -16,6 +16,12 @@ def valid(m):
         assert all(0<=a<b<=16 for a,b in zip(e["from"],e["to"]))
         assert set(e["faces"])=={"north","south","west","east","up","down"}
         assert all(f["texture"][1:] in m["textures"] for f in e["faces"].values())
+        # Structural faces use Minecraft geometry-proportional UVs; decals retain their explicit full mapping.
+        for f in e["faces"].values():
+            if f["texture"] in ("#console","#fe"):
+                assert f.get("uv")==[0,0,16,16]
+            else:
+                assert "uv" not in f
 def overlap(a,b):
     return all(max(x,y)<min(X,Y) for x,y,X,Y in zip(a["from"],b["from"],a["to"],b["to"]))
 def disjoint(elements):
