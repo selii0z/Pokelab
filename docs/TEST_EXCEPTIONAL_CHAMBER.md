@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.7 — validation expérimentale
+# PokéLab 1.1.0-alpha.8 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -86,3 +86,7 @@ Radar : secteur cardinal serveur (8 directions, sur place) et zoom local, aucune
 ## Alpha.7 — essaims groupés
 
 Première vague visée : 10 communs, 8 météo, 4 exceptionnels. Rayon 16 blocs, 12 essais de position par apparition, nouvelle tentative de première vague après 5 s si incomplète. Renforts communs/météo jusqu'à 4 toutes les 30 s, exceptionnels 2. Plafonds observés 12/10/4 et budgets totaux inchangés 24/18/8. Tags distincts par événement, observation en zone chargée à 48 blocs, particule verte discrète toutes les 2 s près des joueurs, compteur radar (-1 si non observé). Les anciens Pokémon non identifiés individuellement ne sont pas inclus. Aucun chunk forcé ni suppression de Pokémon ; les résultats dépendent du terrain et des despawns natifs. Pas de commandes requises.
+
+## Alpha.8 — radar animé
+
+Balayage de 6 secondes par rotation, texture RGBA filtrée, transparence plafonnée à 100/255, signaux fixes dessinés par-dessus. Animation uniquement en fonctionnement (même sans essaim). Validation visuelle Minecraft encore nécessaire.

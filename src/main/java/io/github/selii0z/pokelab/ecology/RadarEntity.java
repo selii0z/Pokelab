@@ -55,7 +55,7 @@ public final class RadarEntity extends BlockEntity implements MenuProvider {
         boolean active=radar.status!=0;
         BlockState appearance=state.setValue(RadarBlock.ACTIVE,active);
         if(!appearance.equals(state))level.setBlock(pos,appearance,3);
-        if(state.getBlock() instanceof RadarBlock block)block.updateHead(level,pos,appearance,RadarBlock.ACTIVE);
+        if(state.getBlock() instanceof RadarBlock block)block.updateShell(level,pos,appearance,RadarBlock.ACTIVE);
     }
     private int value(int index){
         if(index< RadarMenu.BASE)return switch(index){

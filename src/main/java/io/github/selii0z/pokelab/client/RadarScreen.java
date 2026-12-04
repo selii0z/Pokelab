@@ -8,6 +8,8 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     private static final int CX=87,CY=106,R=63;
+    private static final net.minecraft.resources.ResourceLocation SWEEP=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("pokelab","textures/gui/radar_sweep.png");
+    private static final long SWEEP_PERIOD=6000L;
     private Button toggle,next,zoom;
     private boolean local=true;
     private int selectedId;
@@ -46,7 +48,8 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff315243);
         line(g,cx-R,cy,cx+R,cy,0xff315243);line(g,cx,cy-R,cx,cy+R,0xff315243);
         if(menu.status()!=0){
-            // Stationary radar display; positions still update from server snapshots.
+            drawSweep(g,cx,cy);
+            // Signals stay stationary and are rendered over the soft sweep.
             if(menu.status()==2)for(int i=0;i<menu.count();i++){
                 double px=menu.dx(i)*R/(double)mapScale(),pz=menu.dz(i)*R/(double)mapScale();
                 double length=Math.hypot(px,pz);
@@ -62,6 +65,23 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         g.fill(cx-1,cy-1,cx+2,cy+2,0xff8dbca7);
         g.disableScissor();
         LabUi.bar(g,x+180,y+198,142,7,menu.energy(),menu.tier().capacity,UiStyle.ENERGY);
+    }
+    /** One bilinearly filtered textured quad, no overlapping pixel rays. */
+    private static void drawSweep(GuiGraphics g,int cx,int cy){
+        float angle=(float)((net.minecraft.Util.getMillis()%SWEEP_PERIOD)*360.0/SWEEP_PERIOD);
+        g.flush();
+        g.pose().pushPose();
+        try{
+            g.pose().translate(cx,cy,0);
+            g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+            g.blit(SWEEP,-R,-R,2*R,2*R,0f,0f,128,128,128,128);
+            g.flush();
+        }finally{
+            g.pose().popPose();
+            com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+        }
     }
     private static int signalColor(SwarmRules.Kind kind){return switch(kind){
         case COMMON->0xff6edcc2;case STORM->0xffefc75c;case LUNAR->0xffbc9bff;case POLAR->0xff9ddcff;case EXCEPTIONAL->0xffff8978;

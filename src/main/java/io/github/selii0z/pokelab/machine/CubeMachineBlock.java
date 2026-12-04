@@ -120,6 +120,17 @@ public abstract class CubeMachineBlock extends BaseEntityBlock {
             if(current.getValue(active)!=state.getValue(active))level.setBlock(head,current.setValue(active,state.getValue(active)),Block.UPDATE_ALL);
         }
     }
+    /** Synchronize the whole shell, while leaving its controller and storage unchanged. */
+    public final void updateShell(Level level,BlockPos pos,BlockState state,net.minecraft.world.level.block.state.properties.BooleanProperty active){
+        if(level.isClientSide||state.getValue(PART)!=1||!matches(level,pos,state,1))return;
+        for(int p=2;p<=8;p++){
+            BlockPos target=cell(pos,state,p);
+            if(!matches(level,target,state,p))continue;
+            BlockState current=level.getBlockState(target);
+            if(current.getValue(active)!=state.getValue(active))
+                level.setBlock(target,current.setValue(active,state.getValue(active)),Block.UPDATE_CLIENTS);
+        }
+    }
     @Override protected BlockState rotate(BlockState state,Rotation rotation){
         return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }

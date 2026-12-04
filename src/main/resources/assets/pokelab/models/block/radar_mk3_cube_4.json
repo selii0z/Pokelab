@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "pokelab:block/scientific_ecology",
-    "atlas": "pokelab:block/scientific_ecology"
+    "atlas": "pokelab:block/scientific_ecology",
+    "display": "pokelab:block/lab_facade_idle"
   },
   "elements": [
     {
@@ -571,12 +572,12 @@
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#display",
           "uv": [
-            12.125,
-            0.125,
-            15.875,
-            3.875
+            8.0625,
+            8.25,
+            11.9375,
+            15.75
           ]
         },
         "west": {
