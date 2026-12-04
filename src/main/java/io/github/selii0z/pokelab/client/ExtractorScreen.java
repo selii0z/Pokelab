@@ -53,13 +53,13 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
         for(int c=0;c<9;c++)slot(g,x+8+c*18,y+182);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.text(g,font,title,8,7,166,UiStyle.TEXT);
+        LabUi.heading(g,font,title,8,7,166,UiStyle.TEXT);
         LabUi.text(g,font,playerInventoryTitle,9,112,160,UiStyle.TEXT);
         if(configuration){
             LabUi.centered(g,font,Component.translatable("pokelab.automation.signal"),251,153,122,UiStyle.TEXT);
             LabUi.centered(g,font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),251,192,122,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
         }
-        LabUi.text(g,font,LabUi.energy(menu.energy(),ExtractionRules.CAPACITY),9,22,160,UiStyle.ENERGY);
+        LabUi.readout(g,font,LabUi.energy(menu.energy(),ExtractionRules.CAPACITY),9,22,160,UiStyle.ENERGY);
         var recipe=menu.recipe();
         if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),17+29*i,51,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks))+"%"),121,51,28,UiStyle.MUTED);

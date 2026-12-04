@@ -39,7 +39,7 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        line(g,title.getString(),10,9,0xffd6eeea,288);
+        LabUi.heading(g,font,title,10,9,288,0xffd6eeea);
         String species=menu.species(),path=species.contains(":")?species.substring(species.indexOf(':')+1):species,key="cobblemon.species."+path+".name";
         line(g,species.isEmpty()?tr("pokelab.chromatic.choose"):net.minecraft.client.resources.language.I18n.exists(key)?tr(key):species,10,50,0xffd6eeea,150);
         String form=VariantLog.STANDARD.equals(menu.form())?"":menu.form();

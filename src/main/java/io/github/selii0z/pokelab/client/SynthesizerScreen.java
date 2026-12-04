@@ -55,13 +55,13 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     }
     private void label(GuiGraphics g,String key,int x,int y,int max,int color){LabUi.text(g,font,Component.translatable(key),x,y,max,color);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.text(g,font,title,12,10,224,UiStyle.TEXT);
+        LabUi.heading(g,font,title,12,10,224,UiStyle.TEXT);
         LabUi.text(g,font,Component.literal("01 / FE"),280,10,44,ACCENT);
         label(g,"pokelab.ui.inputs",15,37,110,UiStyle.MUTED);
         label(g,"pokelab.ui.output",151,37,37,ACCENT);
         LabUi.centered(g,font,Component.literal(100*menu.progress()/ProcessingCycle.DURATION+"%"),124,70,42,UiStyle.TEXT);
         label(g,"pokelab.ui.synth_recipe",15,79,172,UiStyle.MUTED);
-        LabUi.text(g,font,Component.literal(menu.energy()+" / 20000 FE"),15,89,172,ACCENT);
+        LabUi.readout(g,font,LabUi.energy(menu.energy(),20000),15,89,172,ACCENT);
         label(g,"pokelab.synth.buffer",15,118,172,UiStyle.TEXT);
         LabUi.text(g,font,playerInventoryTitle,15,160,172,UiStyle.TEXT);
         if(configuration){

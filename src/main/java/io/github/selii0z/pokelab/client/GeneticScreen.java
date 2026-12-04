@@ -49,7 +49,7 @@ public final class GeneticScreen extends AbstractContainerScreen<GeneticMenu>{
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        line(g,title.getString(),10,9,0xffd6eeea,200);
+        LabUi.heading(g,font,title,10,9,200,0xffd6eeea);
         String species=menu.species(),path=species.contains(":")?species.substring(species.indexOf(':')+1):species,key="cobblemon.species."+path+".name";
         line(g,species.isEmpty()?tr("pokelab.genetic.choose"):net.minecraft.client.resources.language.I18n.exists(key)?tr(key):species,10,50,0xffd6eeea,155);
         line(g,tr("pokelab.genetic.used",menu.used()),172,50,0xffe6c46a,88);

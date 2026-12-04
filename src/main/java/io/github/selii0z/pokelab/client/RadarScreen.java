@@ -76,7 +76,7 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     }
     private void label(GuiGraphics g,Component text,int x,int y,int color){LabUi.text(g,font,text,x,y,x>=180?110:145,color);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        label(g,title,12,10,UiStyle.TEXT);
+        LabUi.heading(g,font,title,12,10,145,UiStyle.TEXT);
         LabUi.text(g,font,Component.literal("RF / "+menu.tier().name()),240,10,57,UiStyle.ECOLOGY.accent);
         LabUi.centered(g,font,Component.literal("N"),CX,34,10,0xff84bb9e);
         LabUi.centered(g,font,Component.literal("S"),CX,171,10,0xff84bb9e);
@@ -97,6 +97,6 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         if(menu.status()!=0)label(g,Component.translatable("pokelab.radar.weather."+menu.weather()),180,136,0xffa9d8c6);
         if(menu.status()!=2||menu.count()==0)LabUi.centered(g,font,Component.translatable(menu.status()==0?"pokelab.ui.radar_wait":"pokelab.ui.radar_search"),235,89,108,UiStyle.MUTED);
         if(menu.tier()==RadarTier.MK1)label(g,Component.translatable("pokelab.ui.radar_local"),15,190,UiStyle.MUTED);
-        label(g,LabUi.energy(menu.energy(),menu.tier().capacity),180,160,0xffdcb44f);
+        LabUi.readout(g,font,LabUi.energy(menu.energy(),menu.tier().capacity),180,160,110,0xffdcb44f);
     }
 }

@@ -71,7 +71,7 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
     private String localized(String raw,String prefix,String suffix){if(raw.isEmpty()||raw.equals("?"))return "?";String id=raw.contains(":")?raw.substring(raw.indexOf(':')+1):raw;String key=prefix+id.toLowerCase(java.util.Locale.ROOT)+suffix;return net.minecraft.client.resources.language.I18n.exists(key)?tr(key):raw;}
     private String field(int n){String value=menu.text(n);return value.isEmpty()?"?":value;}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.text(g,font,title,8,7,336,UiStyle.TEXT);
+        LabUi.heading(g,font,title,8,7,336,UiStyle.TEXT);
         g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,UiStyle.TEXT,false);
         line(g,"FE",127,27,UiStyle.ENERGY,41);
         line(g,Integer.toString(menu.energy()),127,39,UiStyle.TEXT,41);

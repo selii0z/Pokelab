@@ -40,6 +40,12 @@ public final class LabUi {
     public static void text(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color,false);
     }
+    public static void heading(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
+        LabTypography.title(g,font,value,x,y,max,color);
+    }
+    public static void readout(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
+        LabTypography.readout(g,font,value,x,y,max,color);
+    }
     public static void centered(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         String s=font.plainSubstrByWidth(value.getString(),Math.max(0,max));g.drawString(font,s,x-font.width(s)/2,y,color,false);
     }
@@ -75,7 +81,7 @@ public final class LabUi {
                 surface(g,getX()+4,getY()+5,22,h-10,0xff304554,0xff172732,0xff12202b);
                 LabSymbols.draw(g,glyph,getX()+6,getY()+7,18,a);
                 var font=Minecraft.getInstance().font;
-                LabUi.text(g,font,getMessage(),getX()+29,getY()+7,w-32,active?UiStyle.TEXT:UiStyle.MUTED);
+                LabUi.heading(g,font,getMessage(),getX()+29,getY()+7,w-32,active?UiStyle.TEXT:UiStyle.MUTED);
                 g.fill(getX()+29,getY()+21,getX()+32,getY()+24,a);
                 LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),getX()+35,getY()+19,w-38,active?UiStyle.MUTED:a);
             }

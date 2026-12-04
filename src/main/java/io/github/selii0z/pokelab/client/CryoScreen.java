@@ -22,7 +22,7 @@ public final class CryoScreen extends AbstractContainerScreen<CryoMenu>{
     }
     private static void slot(GuiGraphics g,int x,int y){LabUi.socket(g,x,y,0xff385765);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.text(g,font,title,8,7,160,UiStyle.TEXT);
+        LabUi.heading(g,font,title,8,7,160,UiStyle.TEXT);
         LabUi.text(g,font,playerInventoryTitle,8,83,160,UiStyle.TEXT);
         LabUi.centered(g,font,Component.translatable("pokelab.cryo.count",menu.occupied(),menu.ready()),88,65,154,UiStyle.TEXT);
     }

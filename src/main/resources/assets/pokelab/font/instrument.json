@@ -1,0 +1,30 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 3
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "pokelab:font/instrument.png",
+      "height": 10,
+      "ascent": 8,
+      "chars": [
+        "ABCDEFGH",
+        "IJKLMNOP",
+        "QRSTUVWX",
+        "YZ012345",
+        "6789ÀÂÄÇ",
+        "ÉÈÊËÎÏÔÖ",
+        "ÙÛÜŸŒ-+/",
+        "%:.,!?×°"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

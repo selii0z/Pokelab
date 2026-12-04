@@ -30,7 +30,7 @@ public final class CollaboratorScreen extends AbstractContainerScreen<Collaborat
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        line(g,title.getString(),10,9,0xffd6eeea,320);
+        LabUi.heading(g,font,title,10,9,320,0xffd6eeea);
         line(g,menu.machine().isEmpty()?tr("block.pokelab."+menu.type()):menu.machine(),15,27,0xffdceeea,310);
         line(g,tr("pokelab.members.owner",menu.owner()),15,38,0xffa5d6cb,310);
         line(g,tr("pokelab.members.count",menu.trusted())+" | "+tr(menu.shared()?"pokelab.control.public":"pokelab.control.private")+" | "+tr(menu.pipes()?"pokelab.control.pipes_enabled":"pokelab.control.pipes_disabled"),15,49,0xffa5d6cb,310);

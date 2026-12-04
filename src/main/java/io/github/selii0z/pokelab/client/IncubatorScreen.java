@@ -26,7 +26,7 @@ public final class IncubatorScreen extends AbstractContainerScreen<IncubatorMenu
         return ((seconds+3599)/3600)+"h";
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        LabUi.text(g,font,title,8,7,192,UiStyle.TEXT);
+        LabUi.heading(g,font,title,8,7,192,UiStyle.TEXT);
         LabUi.text(g,font,playerInventoryTitle,24,113,160,UiStyle.TEXT);
         LabUi.centered(g,font,Component.translatable("pokelab.incubator.catalyst"),166,22,68,UiStyle.ENERGY);
         for(int i=0;i<menu.tier().eggs;i++){
@@ -36,6 +36,6 @@ public final class IncubatorScreen extends AbstractContainerScreen<IncubatorMenu
         }
         LabUi.centered(g,font,Component.literal("x"+(menu.boost()>0?menu.tier().boostSpeed:menu.tier().speed)),166,52,66,UiStyle.TEXT);
         LabUi.centered(g,font,Component.literal((menu.boost()+19)/20+"s"),166,64,66,UiStyle.MUTED);
-        LabUi.text(g,font,LabUi.energy(menu.energy(),menu.tier().capacity),12,91,184,UiStyle.ENERGY);
+        LabUi.readout(g,font,LabUi.energy(menu.energy(),menu.tier().capacity),12,91,184,UiStyle.ENERGY);
     }
 }

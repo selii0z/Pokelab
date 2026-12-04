@@ -40,7 +40,7 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
     private void label(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        label(g,title.getString(),8,8,UiStyle.TEXT,320);label(g,menu.energy()+" / 20000 FE",10,22,UiStyle.ENERGY,160);
+        LabUi.heading(g,font,title,8,8,320,UiStyle.TEXT);LabUi.readout(g,font,LabUi.energy(menu.energy(),20000),10,22,160,UiStyle.ENERGY);
         label(g,menu.status()==2?tr("pokelab.fossil.paused"):menu.progress()+"%",104,54,UiStyle.TEXT,48);
         label(g,menu.allowed()?tr("pokelab.fossil.result."+menu.result()):tr("pokelab.fossil.locked"),190,30,0xffd5e8e4,134);
         if(menu.result()==FossilReport.COMPLETE){

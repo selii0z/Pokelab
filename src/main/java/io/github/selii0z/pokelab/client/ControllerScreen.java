@@ -76,7 +76,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
     private String rate(int n){return n<0?"—":String.format(java.util.Locale.ROOT,"%.1f FE/t",n/10.0);}
     private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
-        line(g,title.getString(),10,9,0xffd6eeea,158);
+        LabUi.heading(g,font,title,10,9,158,0xffd6eeea);
         line(g,tr("pokelab.controller.reserve",menu.stored(),menu.capacity()),15,28,0xffdceeea,310);
         line(g,tr("pokelab.controller.production",rate(menu.production())),15,50,0xff78d8ba,150);line(g,tr("pokelab.controller.consumption",rate(menu.consumption())),175,50,0xffe6c46a,150);
         line(g,tr("pokelab.controller.network",menu.count(),menu.cables()),10,70,0xffa5d6cb,320);

@@ -367,7 +367,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
     private String outcome(ResearchProfile.Result result){return tr("pokelab.journal.outcome."+result.name().toLowerCase(Locale.ROOT));}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         boolean desktop=menu.tab()==LabApplication.HOME_TAB;
-        line(g,title.getString(),desktop?10:80,9,0xffd5f3ec,desktop?100:140);
+        LabUi.heading(g,font,title,desktop?10:80,9,desktop?100:140,0xffd5f3ec);
         line(g,tr("pokelab.journal.level",menu.level()),14,30,0xffa5e3d4,70);
         line(g,"XP: "+menu.xp(),desktop?123:91,30,0xffd0e7e4,desktop?96:110);
         line(g,"PR: "+menu.points(),desktop?231:210,30,0xffedcc78,desktop?97:114);
