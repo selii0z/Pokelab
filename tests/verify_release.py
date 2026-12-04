@@ -12,7 +12,7 @@ ROOT = pathlib.Path("src/main/resources")
 JAVA = pathlib.Path("src/main/java/io/github/selii0z/pokelab")
 ASSETS = "assets/pokelab/"
 DATA = "data/pokelab/"
-VERSION = "1.0.0-rc.17"
+VERSION = "1.0.0-rc.18"
 
 def require(condition, message):
     if not condition:
@@ -36,7 +36,7 @@ def verify_sources():
     blocks = set(re.findall(r'BLOCKS\.register(?:SimpleBlock)?\("([^"]+)"', registry))
     standalone = set(re.findall(r'ITEMS\.registerSimpleItem\("([^"]+)"', registry))
     items = blocks | standalone
-    require(len(blocks) == 29 and len(items) == 47, "Unexpected RC17 registry count; review release baseline")
+    require(len(blocks) == 29 and len(items) == 47, "Unexpected RC18 registry count; review release baseline")
     for block in sorted(blocks):
         require(ASSETS + "blockstates/" + block + ".json" in parsed, "Missing blockstate: " + block)
         require(DATA + "loot_table/blocks/" + block + ".json" in parsed, "Missing loot table: " + block)
@@ -48,7 +48,7 @@ def verify_sources():
             key = ("block" if item in blocks else "item") + ".pokelab." + item
             require(isinstance(lang.get(key), str) and lang[key].strip(), "Missing translation: " + locale + "/" + key)
     recipes = {name: data for name, data in parsed.items() if name.startswith(DATA+"recipe/")}
-    require(len(recipes) == 33, "Unexpected RC17 recipe count")
+    require(len(recipes) == 33, "Unexpected RC18 recipe count")
     for name, recipe in recipes.items():
         result = recipe.get("result", {})
         require(result.get("id") == "pokelab:" + pathlib.Path(name).stem, "Recipe result mismatch: " + name)
@@ -82,7 +82,7 @@ def verify_sources():
 
 def verify_jar(paths, jar_dir):
     jars = list(jar_dir.glob("*.jar"))
-    require([p.name for p in jars] == [f"pokelab-{VERSION}.jar"], "Expected exactly one installable RC17 JAR: "+str(jars))
+    require([p.name for p in jars] == [f"pokelab-{VERSION}.jar"], "Expected exactly one installable RC18 JAR: "+str(jars))
     jar = jars[0]
     with zipfile.ZipFile(jar) as z:
         names = [entry.filename for entry in z.infolist() if not entry.is_dir()]

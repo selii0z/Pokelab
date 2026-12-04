@@ -4,7 +4,9 @@
     "particle": "pokelab:block/scientific_engineering",
     "atlas": "pokelab:block/scientific_engineering",
     "motion": "pokelab:block/scientific_engineering_motion",
-    "port": "pokelab:block/fe_port_active"
+    "port": "pokelab:block/fe_port_active",
+    "metal": "pokelab:block/lab_precision_metal",
+    "core": "pokelab:block/lab_core_engineering"
   },
   "elements": [
     {
@@ -156,39 +158,39 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
             0.125,
+            8.125,
             7.875,
-            3.875
+            15.875
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
             0.125,
+            8.125,
             7.875,
-            3.875
+            15.875
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
             0.125,
+            8.125,
             7.875,
-            3.875
+            15.875
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
             0.125,
+            8.125,
             7.875,
-            3.875
+            15.875
           ]
         },
         "up": {
@@ -292,39 +294,39 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "up": {
@@ -360,39 +362,39 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            4.125,
-            8.125,
+            0.125,
+            0.125,
             7.875,
-            11.875
+            7.875
           ]
         },
         "up": {
@@ -428,39 +430,39 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            12.125,
-            0.125,
+            8.125,
+            8.125,
             15.875,
-            3.875
+            15.875
           ]
         },
         "south": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            12.125,
-            0.125,
+            8.125,
+            8.125,
             15.875,
-            3.875
+            15.875
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            12.125,
-            0.125,
+            8.125,
+            8.125,
             15.875,
-            3.875
+            15.875
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#metal",
           "uv": [
-            12.125,
-            0.125,
+            8.125,
+            8.125,
             15.875,
-            3.875
+            15.875
           ]
         },
         "up": {
@@ -496,12 +498,12 @@
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#core",
           "uv": [
-            8.125,
-            4.125,
-            11.875,
-            7.875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "south": {
@@ -514,30 +516,30 @@
           ]
         },
         "west": {
-          "texture": "#atlas",
+          "texture": "#core",
           "uv": [
-            8.125,
-            4.125,
-            11.875,
-            7.875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "east": {
-          "texture": "#atlas",
+          "texture": "#core",
           "uv": [
-            8.125,
-            4.125,
-            11.875,
-            7.875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "up": {
-          "texture": "#atlas",
+          "texture": "#core",
           "uv": [
-            8.125,
-            4.125,
-            11.875,
-            7.875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "down": {
