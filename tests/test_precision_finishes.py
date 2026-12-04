@@ -44,5 +44,13 @@ for n,w,h in [("lab_precision_metal",64,64),("lab_core_incubation",16,128),("lab
         assert len({pixels[i*16*stride:(i+1)*16*stride] for i in range(8)})==8
         meta=json.loads(Path(str(p)+".mcmeta").read_text())["animation"]
         assert meta==dict(frametime=3,width=16,height=16,interpolate=True,frames=list(range(8)))
-    else:assert len(set(pixels))>50
+    else:
+        assert len(set(pixels))>50
+        # Plain panels have no baked screws, borders or high-contrast scratches.
+        for y0 in (0,32):
+            for channel in range(3):
+                samples=[pixels[y*stride+1+x*3+channel] for y in range(y0,y0+32) for x in range(32)]
+                assert max(samples)-min(samples)<=12
+        # Vent quadrants retain their contrast.
+        assert pixels[6*stride+1+40*3]<pixels[3*stride+1+40*3]-30
 print("PASS: 54 precision-metal variants, 13 active-only core variants, 6 custom textures")

@@ -19,7 +19,10 @@ def valid(m):
         # Structural faces use Minecraft geometry-proportional UVs; decals retain their explicit full mapping.
         for f in e["faces"].values():
             if f["texture"] in ("#console","#fe"):
-                assert f.get("uv")==[0,0,16,16]
+                u,v,U,V=f["uv"]
+                assert 0<=u<U<=16 and 0<=v<V<=16
+                if m["textures"][f["texture"][1:]].startswith("pokelab:block/exceptional_console") or f["texture"]=="#fe":
+                    assert f["uv"]==[0,0,16,16]
             else:
                 assert "uv" not in f
 def overlap(a,b):

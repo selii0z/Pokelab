@@ -66,3 +66,7 @@ Aucun test en jeu n'est marqué réussi avant observation. Les mods tiers ne son
 pas embarqués dans le JAR. Le fonctionnement permanent du raid et l'équilibrage
 restent à valider. En cas d'échec, conserver logs et sauvegarde ; ne pas remplacer
 le monde principal par la copie.
+
+## Alpha.3 — lisibilité et finitions
+
+Police Minecraft native uniforme. Texture métallique partagée redessinée en panneaux lisses, sans vis ni griffures intégrées, avec grilles conservées. Les 54 variantes utilisant cette texture bénéficient de la correction. Les UV de la chambre sont proportionnels aux faces, sauf marquages et consoles. Aucune géométrie ni recette modifiée. Vérifier visuellement les machines avec le pack de ressources et les shaders utilisés en jeu.
