@@ -54,7 +54,7 @@ public abstract class TallMachineBlock extends OrientedEntityBlock {
             if(level.getBlockState(pos).is(this))level.setBlock(pos,state.setValue(SECTION,MachineSection.COMPACT),Block.UPDATE_ALL);
         }
     }
-    protected final BlockPos machinePosition(Level level,BlockPos pos,BlockState state){
+    public final BlockPos machinePosition(Level level,BlockPos pos,BlockState state){
         MachineSection section=state.getValue(SECTION);
         if(section!=MachineSection.UPPER)return pos;
         BlockPos below=pairedPosition(pos,state);

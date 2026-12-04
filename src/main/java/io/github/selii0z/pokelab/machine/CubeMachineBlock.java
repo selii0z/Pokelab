@@ -89,7 +89,7 @@ public abstract class CubeMachineBlock extends BaseEntityBlock {
             }
         }
     }
-    protected final BlockPos machinePosition(Level level,BlockPos pos,BlockState state){
+    public final BlockPos machinePosition(Level level,BlockPos pos,BlockState state){
         if(state.getValue(PART)==0)return pos;
         BlockPos main=anchor(pos,state);
         return fits(main,state)&&matches(level,main,state,1)?main:null;

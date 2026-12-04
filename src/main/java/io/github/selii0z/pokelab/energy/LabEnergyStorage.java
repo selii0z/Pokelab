@@ -5,11 +5,13 @@ public final class LabEnergyStorage implements IEnergyStorage {
     private final EnergyBuffer buffer;
     private final int receiveLimit,extractLimit;
     private final Runnable dirty;
+    private final TransferBudget inbound;
+    TransferBudget inbound(){return inbound;}
     private long generated,consumed;
     public long generated(){return generated;}
     public long consumed(){return consumed;}
     public LabEnergyStorage(int capacity,int receiveLimit,int extractLimit,Runnable dirty){
-        this.buffer=new EnergyBuffer(capacity);this.receiveLimit=receiveLimit;this.extractLimit=extractLimit;this.dirty=dirty;
+        this.buffer=new EnergyBuffer(capacity);this.receiveLimit=receiveLimit;this.inbound=new TransferBudget(receiveLimit);this.extractLimit=extractLimit;this.dirty=dirty;
     }
     @Override public int receiveEnergy(int amount,boolean simulate){
         int n=buffer.receive(Math.min(amount,receiveLimit),simulate);if(n>0&&!simulate)dirty.run();return n;

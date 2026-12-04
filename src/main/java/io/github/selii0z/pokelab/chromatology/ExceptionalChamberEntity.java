@@ -35,9 +35,7 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         return level instanceof net.minecraft.server.level.ServerLevel server
             &&server.getServer().isSameThread()&&intact()&&access.external();
     }
-    /** The front and bottom of the controller are the only exposed FE inputs.
-     * Each handle rechecks the side, since cached capabilities may outlive rotation.
-     */
+    /** Every direction uses the same receive-only buffer and tick allowance. */
     public net.neoforged.neoforge.energy.IEnergyStorage energyPort(net.minecraft.core.Direction side){
         if(!portSide(side))return null;
         return new net.neoforged.neoforge.energy.IEnergyStorage(){
@@ -50,8 +48,7 @@ public final class ExceptionalChamberEntity extends BlockEntity implements Secur
         };
     }
     private boolean portSide(net.minecraft.core.Direction side){
-        return side!=null&&getBlockState().getBlock() instanceof ExceptionalChamberBlock
-            &&(side==net.minecraft.core.Direction.DOWN||side==getBlockState().getValue(ExceptionalChamberBlockBase.FACING));
+        return getBlockState().getBlock() instanceof ExceptionalChamberBlock;
     }
     public static void tick(net.minecraft.world.level.Level level,BlockPos pos,BlockState state,ExceptionalChamberEntity machine){
         if(level.isClientSide)return;

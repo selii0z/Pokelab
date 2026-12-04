@@ -10,7 +10,7 @@ public final class LiveEnergyPort implements IEnergyStorage {
     private final BooleanSupplier receive,extract;
     private final TransferBudget inbound,outbound;
     public LiveEnergyPort(BlockEntity owner,LabEnergyStorage storage){
-        this(owner,storage,()->true,()->true,null,null);
+        this(owner,storage,()->true,()->true,storage.inbound(),null);
     }
     public LiveEnergyPort(BlockEntity owner,LabEnergyStorage storage,BooleanSupplier receive,BooleanSupplier extract,TransferBudget inbound,TransferBudget outbound){
         this.owner=owner;this.storage=storage;this.receive=receive;this.extract=extract;this.inbound=inbound;this.outbound=outbound;
@@ -18,7 +18,7 @@ public final class LiveEnergyPort implements IEnergyStorage {
     LabEnergyStorage telemetry(){return storage;}
     private boolean live(){
         var level=owner.getLevel();
-        return level!=null&&!level.isClientSide&&!owner.isRemoved()&&level.hasChunkAt(owner.getBlockPos())&&level.getBlockEntity(owner.getBlockPos())==owner;
+        return level instanceof net.minecraft.server.level.ServerLevel server&&server.getServer().isSameThread()&&!owner.isRemoved()&&level.hasChunkAt(owner.getBlockPos())&&level.getBlockEntity(owner.getBlockPos())==owner;
     }
     @Override public boolean canReceive(){return live()&&receive.getAsBoolean()&&storage.canReceive();}
     @Override public boolean canExtract(){return live()&&extract.getAsBoolean()&&storage.canExtract();}

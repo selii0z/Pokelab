@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.3 — validation expérimentale
+# PokéLab 1.1.0-alpha.4 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -29,7 +29,7 @@ exceptionnelle (16000 XP, 2500 PR, Chromatologie + Biochimie + Ingénierie).
 Débloquer la technologie dans le journal scientifique et fabriquer la chambre à l'établi.
 Volume libre 3x3x3 dans un seul chunk (F3+G), façade accessible.
 Tester les quatre orientations et les obstructions.
-Raccorder un câble ou une batterie à la façade du contrôleur ou sous lui.
+Raccorder un câble ou une batterie sur n'importe quelle face extérieure de la chambre.
 L'entrée FE est ouverte dès la pose ; le bouton Entrée FE permet au propriétaire
 ou à un administrateur de l'activer ou la couper, y compris sur une ancienne chambre.
 La production nécessite 60 FE/t, réserve 5 000 000 FE, entrée 1000 FE/t maximum.
@@ -70,3 +70,7 @@ le monde principal par la copie.
 ## Alpha.3 — lisibilité et finitions
 
 Police Minecraft native uniforme. Texture métallique partagée redessinée en panneaux lisses, sans vis ni griffures intégrées, avec grilles conservées. Les 54 variantes utilisant cette texture bénéficient de la correction. Les UV de la chambre sont proportionnels aux faces, sauf marquages et consoles. Aucune géométrie ni recette modifiée. Vérifier visuellement les machines avec le pack de ressources et les shaders utilisés en jeu.
+
+## Alpha.4 — entrées FE et radar
+
+Toutes les faces des 16 blocs consommateurs exposent la réserve du contrôleur, y compris les cellules secondaires. Débit partagé par machine et tick, déduplication des contrôleurs dans le routage et la télémétrie. La batterie conserve sa sortie orientée et ses cinq entrées ; aucun changement aux générateurs. Les câbles internes restent passifs ; utiliser un câble FE tiers ou une batterie pour une source externe. Radar : grille statique moins dense, aucun balayage ou pulse clignotant. Test en jeu nécessaire, notamment après reconnexion des câbles tiers.

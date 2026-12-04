@@ -141,24 +141,14 @@ public final class LabContent {
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<io.github.selii0z.pokelab.security.CollaboratorMenu>> COLLABORATOR_MENU=MENUS.register("collaborators",()->new net.minecraft.world.inventory.MenuType<>(io.github.selii0z.pokelab.security.CollaboratorMenu::new,net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);TABS.register(bus);bus.addListener(LabContent::registerEnergy);}
     private static void registerEnergy(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,EXCEPTIONAL_CHAMBER_ENTITY.get(),(be,side)->be.energyPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,SYNTHESIZER_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
+        io.github.selii0z.pokelab.energy.MachineEnergyPorts.register(event);
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,SYNTHESIZER_ENTITY.get(),(be,side)->be.itemPort(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,GENERATOR_ENTITY.get(),(be,side)->be.port());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,BATTERY_ENTITY.get(),(be,side)->be.port(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,INCUBATOR_ENTITY.get(),(be,side)->be.energy());
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,RADAR_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,RADIO_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,FOSSIL_STATION_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,CLEANER_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CLEANER_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,PURIFIER_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,PURIFIER_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,EXTRACTOR_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,EXTRACTOR_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,CRYSTALLIZER_ENTITY.get(),(be,side)->new io.github.selii0z.pokelab.energy.LiveEnergyPort(be,be.energy()));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,CRYSTALLIZER_ENTITY.get(),(be,side)->be.itemPort(side));
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,ANALYZER_ENTITY.get(),(be,side)->be.energy());
     }
     public static void scan(PlayerInteractEvent.EntityInteract event){
         if(event.getHand()!=InteractionHand.MAIN_HAND || !event.getItemStack().is(SCANNER.get()) || !(event.getTarget() instanceof PokemonEntity target))return;

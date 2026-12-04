@@ -206,3 +206,5 @@ java -cp "$out" ExceptionalVisualTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" tests/ExceptionalChainTest.java
 java -cp "$out" ExceptionalChainTest
+
+python3 tests/test_all_face_energy.py

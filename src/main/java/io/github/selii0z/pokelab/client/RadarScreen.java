@@ -5,7 +5,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.Util;
 
 public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
     private static final int CX=87,CY=106,R=63;
@@ -31,35 +30,31 @@ public final class RadarScreen extends AbstractContainerScreen<RadarMenu> {
         LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.ECOLOGY.accent);
         LabUi.panel(g,x+8,y+30,158,150,UiStyle.ECOLOGY.accent);
         g.fill(x+12,y+32,x+163,y+179,0xff081e1a);
-        for(int gx=20;gx<163;gx+=12)g.fill(x+gx,y+34,x+gx+1,y+178,0xff102f28);
-        for(int gy=34;gy<178;gy+=12)g.fill(x+12,y+gy,x+163,y+gy+1,0xff102f28);
+        // Low-contrast static grid: avoid dense stripes and moving high-contrast trails.
+        for(int gx=27;gx<163;gx+=24)g.fill(x+gx,y+34,x+gx+1,y+178,0xff142b25);
+        for(int gy=46;gy<178;gy+=24)g.fill(x+12,y+gy,x+163,y+gy+1,0xff142b25);
         LabUi.panel(g,x+8,y+185,158,39,0xff526f7c);
         LabUi.panel(g,x+171,y+30,129,117,UiStyle.ECOLOGY.accent);
         LabUi.panel(g,x+171,y+150,129,78,UiStyle.ENERGY);
         g.fill(x+180,y+63,x+290,y+64,0xff344b56);
         g.fill(x+180,y+119,x+290,y+120,0xff344b56);
         g.enableScissor(x+12,y+32,x+163,y+179);
-        for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff326d50);
-        line(g,cx-R,cy,cx+R,cy,0xff326d50);line(g,cx,cy-R,cx,cy+R,0xff326d50);
+        for(int r:new int[]{16,32,49,65})ring(g,cx,cy,r,0xff315243);
+        line(g,cx-R,cy,cx+R,cy,0xff315243);line(g,cx,cy-R,cx,cy+R,0xff315243);
         if(menu.status()!=0){
-            double angle=(Util.getMillis()%3600)*Math.PI*2/3600.0;
-            for(int i=18;i>=0;i--){
-                double a=angle-i*.035;int alpha=12+(18-i)*7;
-                line(g,cx,cy,cx+(int)Math.round(R*Math.cos(a)),cy+(int)Math.round(R*Math.sin(a)),(alpha<<24)|0x60ef9a);
-            }
+            // Stationary radar display; positions still update from server snapshots.
             if(menu.status()==2)for(int i=0;i<menu.count();i++){
                 double px=menu.dx(i)*R/(double)menu.scale(),pz=menu.dz(i)*R/(double)menu.scale();
                 double length=Math.hypot(px,pz);
                 if(length>R){px*=R/length;pz*=R/length;}
                 int bx=cx+(int)Math.round(px),bz=cy+(int)Math.round(pz);
-                int pulse=6+(int)((Util.getMillis()%1000)*5/1000);
                 int color=signalColor(menu.kind(i));
-                ring(g,bx,bz,pulse,color);ring(g,bx,bz,i==selected()?5:3,color);
-                if(i==selected())ring(g,bx,bz,7,0xffffffff);
-                g.fill(bx-1,bz-1,bx+2,bz+2,0xffffe2a0);
+                ring(g,bx,bz,i==selected()?5:3,color);
+                if(i==selected())ring(g,bx,bz,7,0xff799b8d);
+                g.fill(bx-1,bz-1,bx+2,bz+2,0xffd4c38f);
             }
         }
-        g.fill(cx-1,cy-1,cx+2,cy+2,0xffb3f4dc);
+        g.fill(cx-1,cy-1,cx+2,cy+2,0xff8dbca7);
         g.disableScissor();
         LabUi.bar(g,x+180,y+174,109,7,menu.energy(),menu.tier().capacity,UiStyle.ENERGY);
     }

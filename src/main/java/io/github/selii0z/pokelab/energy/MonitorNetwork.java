@@ -39,11 +39,13 @@ public final class MonitorNetwork {
         Set<BlockPos> candidates=new LinkedHashSet<>(neighbors(origin));boolean unloaded=false;
         for(BlockPos p:cables)candidates.addAll(neighbors(p));
         List<Machine> machines=new ArrayList<>();boolean limited=cables.size()>=MonitorMath.CABLES;
+        Set<BlockPos> seen=new HashSet<>();
         for(BlockPos pos:candidates){
             if(pos.equals(origin))continue;
             if(!level.hasChunkAt(pos)){unloaded=true;continue;}
             if(topology.get(pos))continue;
-            var be=level.getBlockEntity(pos);if(be==null)continue;
+            var be=MachineEnergyPorts.controller(level,pos);if(be==null||!seen.add(be.getBlockPos()))continue;
+            pos=be.getBlockPos();
             SecuredMachine secure=be instanceof SecuredMachine s?s:null;
             if(viewer!=null&&secure!=null&&!secure.security().accesses(viewer))continue;
             var id=BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock());if(!id.getNamespace().equals("pokelab"))continue;

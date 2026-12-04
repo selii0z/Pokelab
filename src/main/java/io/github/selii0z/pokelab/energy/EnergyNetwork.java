@@ -53,7 +53,7 @@ public final class EnergyNetwork {
         List<Port> consumers=new ArrayList<>(),batteries=new ArrayList<>();
         for(Port port:endpoints.keySet()){
             if(port.pos.equals(origin))continue;
-            var be=level.getBlockEntity(port.pos);
+            var be=MachineEnergyPorts.controller(level,port.pos);
             if(be instanceof BatteryEntity){if(allowBatteries)batteries.add(port);}
             else if(be!=null)consumers.add(port);
         }
@@ -71,13 +71,16 @@ public final class EnergyNetwork {
         long tick=level.getGameTime();int start=(int)Math.floorMod(tick,(long)ports.size());
         for(int i=0;i<ports.size()&&remaining>0;i++){
             Port port=ports.get((start+i)%ports.size());
-            if(paths.get(port)!=fast||served.contains(port.pos)||!level.hasChunkAt(port.pos))continue;
+            if(paths.get(port)!=fast||!level.hasChunkAt(port.pos))continue;
+            var owner=MachineEnergyPorts.controller(level,port.pos);
+            BlockPos identity=owner==null?port.pos:owner.getBlockPos();
+            if(served.contains(identity))continue;
             var target=level.getCapability(Capabilities.EnergyStorage.BLOCK,port.pos,port.side);
             if(target==null||!target.canReceive())continue;
             int offered=source.extractEnergy(fast?remaining:basic.offer(tick,remaining),true);
             if(offered<=0)break;
             int accepted=Math.max(0,Math.min(offered,target.receiveEnergy(offered,false)));
-            if(accepted>0){source.extractEnergy(accepted,false);remaining-=accepted;served.add(port.pos);if(!fast)basic.spend(tick,accepted);}
+            if(accepted>0){source.extractEnergy(accepted,false);remaining-=accepted;served.add(identity);if(!fast)basic.spend(tick,accepted);}
         }
         return remaining;
     }
