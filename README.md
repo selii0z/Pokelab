@@ -455,3 +455,5 @@ Build 84 : CI réussie. Build 85 : CI à confirmer. Deux atlas de façade origin
 
 ## Développement après RC20 — SAPHXR et Raid Dens (expérimental)
 La branche dev/saphxr-raid-crystallization conserve toutes les améliorations RC20. Voir [la feuille de route de cristallisation exceptionnelle](docs/SAPHXR_RAID_ROADMAP.md). Les recettes ne sont pas activées ; l'équilibrage, la version installée de Raid Dens et la pose native doivent être validés avant intégration aux machines.
+
+Le moteur expérimental ExceptionalCycle prépare les allocations de piles, le contrôle des instantanés, les coûts FE et la synchronisation des longues progressions. Il ne modifie aucun inventaire Minecraft : intégration NBT, permissions et commit serveur restent à implémenter avant activation.
