@@ -194,3 +194,6 @@ java -cp "$out" ExceptionalRecipeGuideTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/{ExceptionalConfirmation,ExceptionalProductionPolicy}.java tests/ExceptionalConfirmationTest.java
 java -cp "$out" ExceptionalConfirmationTest
+
+javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/chromatology/ExceptionalTransfer.java tests/ExceptionalTransferTest.java
+java -cp "$out" ExceptionalTransferTest

@@ -771,5 +771,6 @@
   "pokelab.exceptional.dismiss": "Retour",
   "pokelab.exceptional.confirm_recovery": "Confirmer",
   "pokelab.exceptional.recover_warning": "Annulation : ingrédients conservés, progression et FE dépensés perdus.",
-  "pokelab.exceptional.confirm_time": "Confirmer sous %s s"
+  "pokelab.exceptional.confirm_time": "Confirmer sous %s s",
+  "pokelab.exceptional.quick_move_hint": "Maj-clic : rangement sur les deux pages. Curseur vide requis."
 }

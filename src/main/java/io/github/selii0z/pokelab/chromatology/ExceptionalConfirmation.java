@@ -2,7 +2,7 @@ package io.github.selii0z.pokelab.chromatology;
 
 /** Per-menu, short-lived, single-use confirmation. No recycled IDs within a session. */
 public final class ExceptionalConfirmation {
-    public static final int FIRST=100,LAST=30000,TTL=200;
+    public static final int FIRST=32,LAST=127,TTL=200;
     public enum Action { START, CANCEL }
     public record Selection(Action action,int recipe,long revision){}
     private int next=FIRST,token;

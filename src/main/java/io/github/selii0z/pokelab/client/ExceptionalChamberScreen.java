@@ -29,6 +29,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         start=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"disabled"),b->send(0))
             .bounds(leftPos+180,topPos+220,160,22).build());
         start.active=false;
+        for(Button page:pages)LabUi.hint(page,PREFIX+"quick_move_hint");
         LabUi.hint(start,PREFIX+"preview_only");
         recover=addRenderableWidget(LabUi.button(UiStyle.CHROMATIC,Component.translatable(PREFIX+"recover"),b->send(menu.confirmationToken()==0?30:menu.confirmationToken()))
             .bounds(leftPos+180,topPos+220,160,22).build());
@@ -65,7 +66,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.text(g,font,playerInventoryTitle,8,160,160,UiStyle.TEXT);
         var summary=menu.preview();
         // Keep the storage count in the header, below the title and above the slots.
-        LabUi.text(g,font,Component.translatable(PREFIX+"occupied",menu.occupiedInputs(),ExceptionalChamberMenu.INPUTS),8,42,160,UiStyle.MUTED);
+        LabUi.text(g,font,Component.translatable(PREFIX+"occupied",menu.occupiedInputs(),ExceptionalChamberMenu.INPUTS),8,42,108,UiStyle.MUTED);
         int y=88;
         for(var line:summary.lines()){
             int color=!line.registered()?0xffe6c46a:line.sufficient()?0xff79d8bc:0xfff09a94;

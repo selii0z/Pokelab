@@ -8,7 +8,7 @@ public final class ExceptionalConfirmationTest {
         var cancel=new ExceptionalConfirmation.Selection(CANCEL,2,10);
         var changed=new ExceptionalConfirmation.Selection(CANCEL,2,11);
         int a=c.arm(cancel,100);
-        check(a==100&&c.remaining(100)==200&&c.arm(cancel,100)==0);
+        check(a==ExceptionalConfirmation.FIRST&&c.remaining(100)==200&&c.arm(cancel,100)==0);
         check(!c.consume(a+1,cancel,101)&&c.token()==a);
         check(!c.consume(a,changed,101)&&c.token()==0);
         int b=c.arm(cancel,200);check(b!=a);

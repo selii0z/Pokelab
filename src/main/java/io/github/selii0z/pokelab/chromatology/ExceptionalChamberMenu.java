@@ -119,9 +119,11 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
     }
     @Override public void clicked(int index,int button,ClickType type,Player p){
         if(!stillValid(p))return;
-        // No hidden-slot, drag, double-click, hotbar-swap or quick-move paths.
-        if(type!=ClickType.PICKUP||button<0||button>1)return;
         if(index>=slots.size()||(index<0&&index!=-999))return;
+        // Quick move is explicit: never use vanilla moveItemStackTo on detached machine copies.
+        if(type==ClickType.QUICK_MOVE){if(index>=0&&button>=0&&button<=1)quickMoveStack(p,index);return;}
+        // Drag, double-click and hotbar swaps remain disabled until game tests.
+        if(type!=ClickType.PICKUP||button<0||button>1)return;
         if(index==-999||index>=MACHINE_SLOTS){super.clicked(index,button,type,p);return;}
         if(locked()||(machine!=null&&machine.locked())||!getSlot(index).isActive())return;
         ItemStack stored=getSlot(index).getItem().copy(),held=getCarried().copy();
@@ -152,5 +154,52 @@ public final class ExceptionalChamberMenu extends AbstractContainerMenu {
         }
     }
     @Override public void removed(Player p){confirmation.clear();super.removed(p);}
-    @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
+    private ExceptionalTransfer.Plan transferPlan(ItemStack source,int first,int end,boolean intoMachine){
+        var targets=new java.util.ArrayList<ExceptionalTransfer.Target>();
+        for(int i=first;i<end;i++){
+            Slot slot=getSlot(i);ItemStack existing=slot.getItem();
+            // The input range intentionally includes both pages; only the shift-deposit
+            // operation may fill hidden slots. No hidden-slot extraction is allowed.
+            if(!intoMachine&&!slot.mayPlace(source))continue;
+            if(!existing.isEmpty()&&!ItemStack.isSameItemSameComponents(source,existing))continue;
+            int limit=Math.min(source.getMaxStackSize(),slot.getMaxStackSize(source));
+            targets.add(new ExceptionalTransfer.Target(i,Math.max(0,limit-existing.getCount()),existing.isEmpty()));
+        }
+        return ExceptionalTransfer.plan(source.getCount(),targets);
+    }
+    private static ItemStack merged(ItemStack existing,ItemStack source,int count){
+        if(existing.isEmpty())return source.copyWithCount(count);
+        ItemStack result=existing.copy();result.grow(count);return result;
+    }
+    @Override public ItemStack quickMoveStack(Player p,int index){
+        if(!stillValid(p)||index<0||index>=slots.size()||locked()||(machine!=null&&machine.locked())
+                ||!getCarried().isEmpty())return ItemStack.EMPTY;
+        Slot origin=getSlot(index);
+        if(!origin.isActive()||!origin.mayPickup(p)||!origin.hasItem())return ItemStack.EMPTY;
+        ItemStack source=origin.getItem().copy();
+        if(index>=MACHINE_SLOTS){
+            var plan=transferPlan(source,0,INPUTS,true);
+            int moved=0;
+            for(var move:plan.moves()){
+                ItemStack next=merged(getSlot(move.slot()).getItem(),source,move.count());
+                if(!writeInput(move.slot(),next))break;
+                moved+=move.count();
+            }
+            if(moved==0)return ItemStack.EMPTY;
+            origin.set(source.copyWithCount(source.getCount()-moved));origin.setChanged();
+            return source;
+        }
+        var plan=transferPlan(source,MACHINE_SLOTS,slots.size(),false);
+        if(plan.moved()==0)return ItemStack.EMPTY;
+        // Detach from the unique source before giving the exact planned quantity to player slots.
+        if(index==OUTPUT){
+            ItemStack taken=takeOutput(plan.moved());
+            if(taken.getCount()!=plan.moved())return ItemStack.EMPTY;
+        }else if(!writeInput(index,source.copyWithCount(source.getCount()-plan.moved())))return ItemStack.EMPTY;
+        for(var move:plan.moves()){
+            Slot target=getSlot(move.slot());
+            target.set(merged(target.getItem(),source,move.count()));target.setChanged();
+        }
+        return source;
+    }
 }
