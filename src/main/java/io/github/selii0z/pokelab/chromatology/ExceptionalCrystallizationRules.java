@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 /**
  * Experimental, registry-independent recipe catalogue for cross-mod production.
@@ -39,6 +40,32 @@ public final class ExceptionalCrystallizationRules {
         public boolean available(Predicate<String> registered, boolean raidPlacementVerified) {
             return (!requiresRaidPlacement || raidPlacementVerified) && registered.test(output)
                 && ingredients.stream().allMatch(i -> registered.test(i.item()));
+        }
+        /**
+         * Minimum input slots for this recipe with empty dedicated slots and native
+         * stack limits. Component differences may require extra slots; never merge
+         * stacks by ID alone. Zero/missing stack limit is a hard compatibility failure.
+         */
+        public int minimumInputSlots(ToIntFunction<String> stackLimit) {
+            Objects.requireNonNull(stackLimit);
+            int slots = 0;
+            for (Ingredient ingredient : ingredients) {
+                int limit = stackLimit.applyAsInt(ingredient.item());
+                if (limit <= 0) throw new IllegalArgumentException("Unresolved stack limit: " + ingredient.item());
+                slots = Math.addExact(slots, (int) (((long) ingredient.count() + limit - 1) / limit));
+            }
+            return slots;
+        }
+        /**
+         * Experimental catalogue must not become craftable just because IDs exist.
+         * These gates must be satisfied by a version-qualified integration and
+         * an approved recipe definition before a future machine starts a cycle.
+         */
+        public boolean productionAvailable(Predicate<String> registered,
+                                           boolean balanceApproved,
+                                           boolean dependenciesVerified,
+                                           boolean raidPlacementVerified) {
+            return balanceApproved && dependenciesVerified && available(registered, raidPlacementVerified);
         }
         // Inventory counts must be aggregated across slots by the server.
         public boolean ready(Map<String, Integer> inventory, Predicate<String> registered,

@@ -1,0 +1,42 @@
+# Cristallisation exceptionnelle — feuille de route (après RC20)
+
+## Base et périmètre
+
+Branche dev/saphxr-raid-crystallization, issue de RC20 (main 3e214a782a3efdcf239b5aa86d5759efb50434ff). Le JAR RC20 stable reste inchangé pendant les essais. Aucun changement de SAPHXR/PokeContracts ou de Raid Dens, aucune modification de récompenses, de taux, de tables de loot, de progression existante ou d'objets déjà distribués. Le catalogue expérimental n'est pas raccordé à une machine : pas de recette active, pas de nouveau bloc ni de dépendance obligatoire dans cette étape.
+
+## Identifiants et vérification de version
+
+SAPHXR : le dépôt selii0z/PokeContracts, src/main/java/fr/pokecontracts/PokeContracts.java, enregistre pokecontracts:cristal_chromatique et pokecontracts:noyau_perfection. Vérifier également l'artefact effectivement installé et les éventuelles données/components nécessaires aux effets des récompenses ; produire les objets authentiques, ne pas créer de copies, ni simuler une réclamation de contrat.
+
+Raid Dens : les registres NeoForge de la branche master upstream (gradle.properties : 0.14.4+1.21.1, Cobblemon minimal 1.8.2) confirment cobblemonraiddens:raid_crystal_block (bloc et BlockItem) et cobblemonraiddens:raid_shard. Ce n'est pas une preuve de compatibilité avec notre Cobblemon 1.7.3. Relever le nom/version du JAR Raid Dens effectivement installé dans AllTheMons, sa metadata NeoForge et son registre ; vérifier les dépendances (notamment GeckoLib). Ne pas mettre à jour le modpack ou ajouter une dépendance obligatoire sans accord.
+
+Sources upstream :
+- https://github.com/necro50n3/cobblemon-raiddens/blob/master/gradle.properties
+- https://github.com/necro50n3/cobblemon-raiddens/blob/master/neoforge/src/main/java/com/necro/raid/dens/neoforge/blocks/NeoForgeBlocks.java
+- https://github.com/necro50n3/cobblemon-raiddens/blob/master/neoforge/src/main/java/com/necro/raid/dens/neoforge/items/NeoForgeItems.java
+- https://github.com/necro50n3/cobblemon-raiddens/wiki/The-Raid-Den-Block
+- https://github.com/necro50n3/cobblemon-raiddens/wiki/Configuration
+
+## Recette provisoire demandée : une pierre native
+
+1 cristal chromatique, 1 noyau de perfection, 8 fragments de raid, 4 blocs d'améthyste, 2 blocs de diamant. Aucun remplacement par raidite sans validation. Les coûts FE et durées du catalogue sont des valeurs de développement non approuvées. Le cristal et le noyau ont des recettes de brouillon coûteuses (Master Balls, blocs de netherite/émeraude, étoiles du Nether, fragments et réactifs PokéLab) ; équilibrage à définir ensemble avant activation. Distinguer fragment non chargé et chargé : aucune règle de consommation de composants de charge n'est décidée.
+
+## Phase 1 — Adaptateur native / qualification (prioritaire)
+
+Le wiki historique indique que la pose du bloc brut peut ne pas générer de raid. Dans la source upstream 0.14.4, RaidCrystalBlock.getStateForPlacement marque la pose survie is_natural=false ; le bloc par défaut est is_active=true, can_reset=true, cycle_mode=config. RaidCrystalBlockEntity.tick génère le boss avec le registre natif et la sélection/configuration du mod ; la sauvegarde native gère le contexte de reset. Ce comportement est version-dépendant. Ne pas écrire de NBT deviné, UUID partagé, ni changer arbitrairement is_natural : le code natif utilise cette propriété pour les drops et les clears. Si la version installée supporte la pose native correcte, sortir son BlockItem par défaut sans hook. Sinon utiliser un adaptateur ciblé et testé, limité aux pierres de PokéLab (marqueur de provenance si nécessaire), jamais aux dens naturels et aux autres objets.
+
+Critères bloquants : placement survival normal avec permissions, boss natif valide sans clic admin, poids/configuration des tiers et types natifs, règles de clés et récompenses natives, disponibilité dans base fermée, coopération native, renouvellement positif selon reset/cycle du serveur, pierre présente après victoire et échec, conservation du boss/UUID/clears/reset après redémarrage et déchargement du chunk. Ne pas promettre la reprise d'un combat en cours après redémarrage : tester le comportement natif, éviter les joueurs coincés, et garantir au minimum le retour à un état utilisable. Ne pas modifier globalement can_break, cycle_mode, reset_time, cap, règles de clés ou d'accès. Un reset désactivé ou cycle figé par config est une incompatibilité à signaler, pas une raison de contourner la configuration. Contrôler démarrage sans mods facultatifs et erreurs de version. Tester sur copie de monde et serveur dédié avec deux joueurs.
+
+## Phase 2 — Machine de haut niveau (proposition)
+
+Une chambre de cristallisation exceptionnelle distincte du cristalliseur courant est recommandée. Celui-ci n'a que 3 entrées et 1 sortie, buffer 30 000 FE et arrivée 160 FE/t ; les recettes longues à 60 FE/t dépassent 65 535 ticks et le transport vanilla des ContainerData ne doit pas servir de valeur longue non découpée. Préserver slots, filtres, recettes et saves existants. La capacité exacte de la chambre, son coût, ses dimensions et sa recherche sont à valider. Afficher grille de dépôt, liste des quantités, énergie, progression et estimation du temps, bouton de démarrage, résultat natif et avertissement de dépendance. Prévoir plusieurs pages ou un stockage adapté : RaidShardItem upstream 0.14.4 est non empilable, la pierre nécessite alors au minimum 12 slots et les brouillons de cristal/noyau au moins 69 si les autres ingrédients tiennent dans une pile chacun (davantage si d'autres sont non empilables). Vérifier limites dans le registre réel.
+
+Moteur serveur : résolution optionnelle par registre, absence d'objet = indisponible (jamais air), identité et composants des stacks, contrôle de recherche/permissions, instantané de recette approuvée, verrouillage des entrées en cours de cycle, consommation FE par tick, pause sans énergie, progression longue persistante et synchronisation sans troncature, sortie unique si réservée, consommation atomique des quantités et production au même commit d'inventaire, refus d'automatisation tant que non testée, récupération sûre après arrêt/casse/déchargement. Interdire changement de recette actif et débit partiel. Préserver la comptabilité des contrats SAPHXR. Tester insuffisance, composant changé, sortie pleine, conflit multijoueur, reprise, redémarrage, casse, transfert et absence d'items.
+
+## Phase 3 — Équilibrage et publication
+
+Valider recettes du cristal et du noyau, règles de fragments, coûts FE, temps (20 TPS nominal), place dans l'arbre de recherche, accès coopération, recettes et risque de farm avant activation. Garder la recette pierre provisoire intacte. Tester d'abord l'adaptateur de pose et cycle indépendamment des coûts ; puis bout en bout production -> pose -> victoire/échec -> renouvellement -> redémarrage. N'activer les recettes qu'après validation explicite des dépendances, de la pose native et de l'équilibrage ; aucun JAR stable expérimental annoncé comme fonctionnel avant cela.
+
+## État de cette passe
+
+Catalogue expérimental conservé. Ajout du calcul de capacité minimale selon limites d'empilement et d'une garde explicite d'approbation/version avant toute intégration future. Tests du coût exact de la pierre et des cas non empilables. Pas de machine ni adaptateur de pose livré à ce stade. Le test du moteur de jeu n'est pas effectué.
