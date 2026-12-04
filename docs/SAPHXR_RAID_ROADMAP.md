@@ -100,3 +100,7 @@ Jetons de confirmation par session, à usage unique et sans réutilisation, expi
 ## Passe 14 — transfert rapide et premier test en jeu
 
 Maj-clic explicite côté menu : fusion sur composants identiques avant cases libres, dépôt sur les 108 entrées, extraction uniquement depuis la page visible, aucun dépôt en sortie, garde d'accès/verrouillage et curseur vide. Plan pur testé sur cas déterministes et aléatoires. Le glisser-déposer, le double clic et les swaps de barre restent désactivés. Jetons de confirmation bornés à 32..127 comme EditConfirmation existant pour compatibilité transport. Guide de test expérimental ajouté ; tester d'abord le JAR de passe 12 déjà compilé si la CI récente n'a pas terminé. Pas de tri global, ni de fabrication active. Vérifier conservation, prédiction client, permissions et redémarrage en jeu avant diffusion.
+
+## Passe 15 — JAR Raid Dens fourni
+
+Voir docs/RAID_DENS_0_11_7.md. Le chemin natif de génération et de reset est identifié dans 0.11.7, sans réimplémenter les raids. Sortie native conditionnée à la version et à la forme du registre. Pas d'activation de recette avant qualification des composants et validation. CI passe 14 réussie.

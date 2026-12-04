@@ -68,6 +68,7 @@ final class ExceptionalChamberStorage {
         return key!=null&&BuiltInRegistries.ITEM.containsKey(key)&&BuiltInRegistries.ITEM.get(key)!=Items.AIR;
     }
     private static ItemStack output(String id){
+        if(ExceptionalCrystallizationRules.RAID.equals(id))return RaidDensNativeOutput.freshCrystal();
         if(!registered(id))return ItemStack.EMPTY;
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
     }
