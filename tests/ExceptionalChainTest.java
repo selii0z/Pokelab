@@ -1,6 +1,7 @@
 import io.github.selii0z.pokelab.chromatology.*;
 import io.github.selii0z.pokelab.chromatology.ExceptionalCycle.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 import static io.github.selii0z.pokelab.chromatology.ExceptionalCrystallizationRules.*;
 
 /** Integration of the pure catalogue, checkpoints and component guards; not a game test. */
