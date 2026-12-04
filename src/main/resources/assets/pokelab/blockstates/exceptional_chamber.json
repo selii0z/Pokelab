@@ -1,0 +1,88 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "pokelab:block/exceptional_chamber_controller"
+    },
+    "part=1": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=2": {
+      "model": "pokelab:block/exceptional_chamber_controller"
+    },
+    "part=3": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=4": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=5": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=6": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=7": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=8": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=9": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=10": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=11": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=12": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=13": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=14": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=15": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=16": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=17": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=18": {
+      "model": "pokelab:block/exceptional_chamber_glass"
+    },
+    "part=19": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=20": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=21": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=22": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=23": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=24": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=25": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=26": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    },
+    "part=27": {
+      "model": "pokelab:block/exceptional_chamber_shell"
+    }
+  }
+}

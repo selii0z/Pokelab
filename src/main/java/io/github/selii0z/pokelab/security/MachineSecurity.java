@@ -24,6 +24,16 @@ public final class MachineSecurity {
         else player.sendSystemMessage(Component.literal("Accès refusé / Access denied"));
     }
     public static void breakBlock(BlockEvent.BreakEvent event){
+        // Experimental chamber: dismantle from the controller, never from a shell cell.
+        var state=event.getState();
+        if(state.getBlock() instanceof io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlock block
+                &&!io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlockBase.compact(state)){
+            if(!io.github.selii0z.pokelab.chromatology.ExceptionalChamberBlockBase.controller(state)){
+                event.setCanceled(true);
+                event.getPlayer().sendSystemMessage(Component.translatable("pokelab.exceptional.break_controller"));
+                return;
+            }
+        }
         if(event.getLevel().getBlockEntity(event.getPos()) instanceof SecuredMachine secure&&!secure.security().canBreak(event.getPlayer())){
             event.setCanceled(true);event.getPlayer().sendSystemMessage(Component.literal("Accès refusé / Access denied"));
         }

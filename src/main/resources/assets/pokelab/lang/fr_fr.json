@@ -744,5 +744,9 @@
   "pokelab.ui.hint.confirm": "Confirmer la modification génétique proposée.",
   "pokelab.ui.hint.cancel": "Annuler l'opération en cours.",
   "pokelab.ui.hint.history": "Afficher ou masquer l'historique des modifications.",
-  "pokelab.ui.hint.chromatic": "Lancer l'analyse chromatique du Pokémon sélectionné."
+  "pokelab.ui.hint.chromatic": "Lancer l'analyse chromatique du Pokémon sélectionné.",
+  "block.pokelab.exceptional_chamber": "Chambre de cristallisation exceptionnelle",
+  "pokelab.exceptional.status": "Chambre expérimentale — %s FE | %s ticks. Fabrications désactivées.",
+  "pokelab.exceptional.unavailable": "Chambre incomplète ou accès refusé.",
+  "pokelab.exceptional.break_controller": "Démonte la chambre depuis le contrôleur en façade."
 }

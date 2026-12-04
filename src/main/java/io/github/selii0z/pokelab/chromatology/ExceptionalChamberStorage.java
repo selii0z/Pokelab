@@ -156,6 +156,13 @@ final class ExceptionalChamberStorage {
         // before any dirty callback or external observer can run.
         items=next;active=null;pending=null;state=State.COMPLETE;dirty.run();
     }
+    List<ItemStack> drain(){
+        var drops=new ArrayList<ItemStack>();
+        for(ItemStack item:items)if(!item.isEmpty())drops.add(item.copy());
+        items=NonNullList.withSize(INPUTS+1,ItemStack.EMPTY);
+        active=null;pending=null;invalid=false;state=State.IDLE;energy.restore(0);
+        dirty.run();return drops;
+    }
     void save(CompoundTag root,HolderLookup.Provider lookup){
         ContainerHelper.saveAllItems(root,items,lookup);
         root.putInt("exceptionalEnergy",energy.stored());

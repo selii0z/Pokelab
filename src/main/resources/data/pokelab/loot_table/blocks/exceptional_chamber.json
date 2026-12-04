@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pokelab:exceptional_chamber"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "pokelab:exceptional_chamber",
+              "properties": {
+                "part": "0"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "pokelab:exceptional_chamber",
+              "properties": {
+                "part": "2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@ def verify_sources():
     blocks = set(re.findall(r'BLOCKS\.register(?:SimpleBlock)?\("([^"]+)"', registry))
     standalone = set(re.findall(r'ITEMS\.registerSimpleItem\("([^"]+)"', registry))
     items = blocks | standalone
-    require(len(blocks) == 29 and len(items) == 47, "Unexpected RC20 registry count; review release baseline")
+    require(len(blocks) == 30 and len(items) == 48 and "exceptional_chamber" in blocks, "Unexpected experimental registry count")
     for block in sorted(blocks):
         require(ASSETS + "blockstates/" + block + ".json" in parsed, "Missing blockstate: " + block)
         require(DATA + "loot_table/blocks/" + block + ".json" in parsed, "Missing loot table: " + block)

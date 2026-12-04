@@ -1,0 +1,48 @@
+package io.github.selii0z.pokelab.chromatology;
+
+import com.mojang.serialization.MapCodec;
+import io.github.selii0z.pokelab.security.MachineSecurity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+public final class ExceptionalChamberBlock extends ExceptionalChamberBlockBase {
+    public static final MapCodec<ExceptionalChamberBlock> CODEC=simpleCodec(ExceptionalChamberBlock::new);
+    public ExceptionalChamberBlock(Properties properties){super(properties);}
+    @Override protected MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
+    @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){
+        return controller(state)?new ExceptionalChamberEntity(pos,state):null;
+    }
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
+        super.setPlacedBy(level,pos,state,placer,stack);
+        if(!level.isClientSide&&complete(level,pos,level.getBlockState(pos)))MachineSecurity.placed(level,pos,placer);
+    }
+    @Override protected InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(player instanceof ServerPlayer server){
+            BlockPos main=controllerPosition(level,pos,state);
+            if(main!=null&&level.getBlockEntity(main) instanceof ExceptionalChamberEntity chamber&&chamber.canInspect(server))
+                server.sendSystemMessage(Component.translatable("pokelab.exceptional.status",chamber.energy(),chamber.progress()));
+            else server.sendSystemMessage(Component.translatable("pokelab.exceptional.unavailable"));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
+        if(!level.isClientSide&&controller(state)&&(!state.is(next.getBlock())||!controller(next))
+                &&level.getBlockEntity(pos) instanceof ExceptionalChamberEntity chamber){
+            chamber.releaseInventory();
+            if(state.is(next.getBlock()))level.removeBlockEntity(pos);
+        }
+        super.onRemove(state,level,pos,next,moving);
+    }
+}

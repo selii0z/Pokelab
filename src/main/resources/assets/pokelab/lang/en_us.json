@@ -744,5 +744,9 @@
   "pokelab.ui.hint.confirm": "Confirm the proposed genetic modification.",
   "pokelab.ui.hint.cancel": "Cancel the current operation.",
   "pokelab.ui.hint.history": "Show or hide modification history.",
-  "pokelab.ui.hint.chromatic": "Start chromatic analysis of the selected Pokémon."
+  "pokelab.ui.hint.chromatic": "Start chromatic analysis of the selected Pokémon.",
+  "block.pokelab.exceptional_chamber": "Exceptional Crystallization Chamber",
+  "pokelab.exceptional.status": "Experimental chamber — %s FE | %s ticks. Production disabled.",
+  "pokelab.exceptional.unavailable": "Chamber incomplete or access denied.",
+  "pokelab.exceptional.break_controller": "Dismantle the chamber from its front controller."
 }
