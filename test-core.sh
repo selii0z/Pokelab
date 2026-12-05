@@ -217,3 +217,5 @@ java -cp "$out" RadarGuidanceTest
 
 javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokelab/ecology/SwarmRewards.java tests/SwarmRewardsTest.java
 java -cp "$out" SwarmRewardsTest
+
+python3 tests/test_tablet_desktop.py

@@ -833,5 +833,8 @@
   "pokelab.radar.compass.8": "Sur place",
   "pokelab.generator.ui.lava": "Lave : %s / 8000 mB",
   "pokelab.radar.population": "Présents détectés : %s",
-  "pokelab.radar.population_unknown": "Population : non observée"
+  "pokelab.radar.population_unknown": "Population : non observée",
+  "pokelab.os.observed_short": "Vus : %s",
+  "pokelab.os.fossils_short": "Fossiles : %s",
+  "pokelab.os.shiny_short": "Shiny : %s"
 }

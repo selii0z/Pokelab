@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.9 — validation expérimentale
+# PokéLab 1.1.0-alpha.10 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -94,3 +94,7 @@ Balayage de 6 secondes par rotation, texture RGBA filtrée, transparence plafonn
 ## Alpha.9 — bonus des essaims
 
 Bonus IV par apparition : commun 5 % (4 IV à 31 minimum), météo 8 % (4), exceptionnel 10 % (5). Propriétés natives Cobblemon 1.7 : min_perfect_ivs, hiddenability=true (tirage indépendant 5 %, si talent disponible), scale_modifier 1.25/0.80 (tirage indépendant 5 %, grand/petit équiprobable). Tirage shiny additionnel conditionnel uniquement si non shiny : 1/(shinyRate-1), plafonné à 1 ; double le taux natif non modifié, ne réduit jamais un shiny déjà créé. Aucune modification du taux global ni d'Astral. Aucun nouveau marqueur visuel du bonus IV. Les addons qui modifient le taux ou la génération peuvent affecter le résultat final. Tests en jeu : capture, sauvegarde, IV réels, talents, taille, compatibilité Astral.
+
+## Alpha.10 — PokéLab OS et tablette
+
+Bureau : mêmes 12 applications, mêmes permissions et favoris, quatre thèmes conservés. Cartes avec ombre discrète, icônes de 21 px, contours atténués, compteurs séparés, dégradés et jauge de progression. Tablette : modèle aminci, texture d'écran 128×112 dédiée avec aperçu statique des 12 tuiles, orientation inventaire et main revue. L'aperçu n'est pas une projection en direct des statistiques personnelles. Aucun bloc tablette supplémentaire ni changement de recette. Rendu à vérifier dans Minecraft à plusieurs échelles d'interface.

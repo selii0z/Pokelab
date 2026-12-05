@@ -76,14 +76,20 @@ public final class LabUi {
         return new Button(x,y,w,h,name,press,supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
                 boolean focus=active&&isHoveredOrFocused();
-                int a=active?accent:0xff74838c;
-                surface(g,getX(),getY(),w,h,focus?a:0xff334653,focus?0xff304655:0xff202f3b,focus?0xff263945:0xff192632);
-                surface(g,getX()+4,getY()+5,22,h-10,0xff304554,0xff172732,0xff12202b);
-                LabSymbols.draw(g,glyph,getX()+6,getY()+7,18,a);
+                int a=active?accent:0xff87949c;
+                int x=getX(),y=getY();
+                // One subtle shadow, low-contrast borders, larger color-coded symbols.
+                surface(g,x,y+1,w,h,0xff0a131a,0xff0a131a,0xff0a131a);
+                surface(g,x,y,w,h,focus?a:active?0xff344957:0xff293a45,
+                    focus?0xff344c5b:active?0xff263c49:0xff1d2c37,
+                    focus?0xff263c49:active?0xff1b2c37:0xff17232d);
+                g.fill(x+3,y+5,x+4,y+h-5,a);
+                surface(g,x+7,y+6,25,h-12,0xff293f4c,0xff172b36,0xff14212b);
+                LabSymbols.draw(g,glyph,x+9,y+7,21,a);
                 var font=Minecraft.getInstance().font;
-                LabUi.heading(g,font,getMessage(),getX()+29,getY()+7,w-32,active?UiStyle.TEXT:UiStyle.MUTED);
-                g.fill(getX()+29,getY()+21,getX()+32,getY()+24,a);
-                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),getX()+35,getY()+19,w-38,active?UiStyle.MUTED:a);
+                LabUi.heading(g,font,getMessage(),x+36,y+6,w-40,active?UiStyle.TEXT:0xffa4b1b8);
+                g.fill(x+36,y+22,x+39,y+25,a);
+                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),x+42,y+20,w-46,active?0xffa5bcc5:0xff87949c);
             }
         };
     }

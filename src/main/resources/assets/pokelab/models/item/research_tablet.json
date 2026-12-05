@@ -3,13 +3,14 @@
   "gui_light": "front",
   "textures": {
     "particle": "pokelab:item/lab_materials",
-    "atlas": "pokelab:item/lab_materials"
+    "atlas": "pokelab:item/lab_materials",
+    "screen": "pokelab:item/tablet_os"
   },
   "display": {
     "gui": {
       "rotation": [
-        25,
-        35,
+        12,
+        195,
         0
       ],
       "translation": [
@@ -18,9 +19,9 @@
         0
       ],
       "scale": [
-        1.05,
-        1.05,
-        1.05
+        1.15,
+        1.15,
+        1.15
       ]
     },
     "ground": {
@@ -43,7 +44,7 @@
     "fixed": {
       "rotation": [
         0,
-        0,
+        180,
         0
       ],
       "translation": [
@@ -59,9 +60,9 @@
     },
     "firstperson_righthand": {
       "rotation": [
-        0,
-        -35,
-        15
+        -10,
+        155,
+        8
       ],
       "translation": [
         0,
@@ -69,16 +70,16 @@
         0
       ],
       "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.8,
+        0.8,
+        0.8
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
-        0,
-        35,
-        -15
+        -10,
+        205,
+        -8
       ],
       "translation": [
         0,
@@ -86,9 +87,9 @@
         0
       ],
       "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.8,
+        0.8,
+        0.8
       ]
     },
     "thirdperson_righthand": {
@@ -131,12 +132,12 @@
       "from": [
         1,
         2,
-        6
+        7
       ],
       "to": [
         15,
         14,
-        10
+        9
       ],
       "faces": {
         "north": {
@@ -197,23 +198,23 @@
     },
     {
       "from": [
-        2,
-        3,
-        5
+        1.6,
+        2.6,
+        6.6
       ],
       "to": [
-        14,
-        13,
-        6
+        14.4,
+        13.4,
+        7
       ],
       "faces": {
         "north": {
-          "texture": "#atlas",
+          "texture": "#screen",
           "uv": [
-            12.125,
-            12.125,
-            15.875,
-            15.875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "south": {
@@ -266,13 +267,13 @@
     {
       "from": [
         6,
-        1,
-        7
+        1.5,
+        7.3
       ],
       "to": [
         10,
         2,
-        9
+        8.7
       ],
       "faces": {
         "north": {
@@ -335,12 +336,12 @@
       "from": [
         6,
         14,
-        7
+        7.3
       ],
       "to": [
         10,
-        15,
-        9
+        14.5,
+        8.7
       ],
       "faces": {
         "north": {
