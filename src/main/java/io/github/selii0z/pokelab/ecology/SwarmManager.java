@@ -103,9 +103,16 @@ public final class SwarmManager {
             BlockPos pos=surface(level,swarm.center().offset(dx,0,dz));
             if(pos==null||!swarm.biome().equals(biome(level,pos))||!nearPlayer(level,pos,96)||nearPlayer(level,pos,10))continue;
             try{
-                var entity=PokemonProperties.Companion.parse(swarm.species()+" level="+(5+level.random.nextInt(16))).createEntity(level);
+                // Native properties apply to the real Pokemon before it joins the world.
+                // No bonus markers, no modifications to global spawn rates or Astral properties.
+                var random=level.random;
+                String bonus=SwarmRewards.properties(swarm.kind(),random.nextInt(100),random.nextInt(100),random.nextInt(100),random.nextBoolean());
+                var entity=PokemonProperties.Companion.parse(swarm.species()+" level="+(5+random.nextInt(16))+bonus).createEntity(level);
                 entity.moveTo(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5,level.random.nextFloat()*360f,0f);
                 if(!level.noCollision(entity))continue;
+                var pokemon=entity.getPokemon();
+                if(!pokemon.getShiny()&&random.nextDouble()<SwarmRewards.extraShinyChance(com.cobblemon.mod.common.Cobblemon.INSTANCE.getConfig().getShinyRate()))
+                    pokemon.setShiny(true);
                 entity.addTag("pokelab_swarm");
                 entity.addTag(SwarmRules.eventTag(swarm.id(),swarm.end()));
                 return level.addFreshEntity(entity);

@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.8 — validation expérimentale
+# PokéLab 1.1.0-alpha.9 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -90,3 +90,7 @@ Première vague visée : 10 communs, 8 météo, 4 exceptionnels. Rayon 16 blocs,
 ## Alpha.8 — radar animé
 
 Balayage de 6 secondes par rotation, texture RGBA filtrée, transparence plafonnée à 100/255, signaux fixes dessinés par-dessus. Animation uniquement en fonctionnement (même sans essaim). Validation visuelle Minecraft encore nécessaire.
+
+## Alpha.9 — bonus des essaims
+
+Bonus IV par apparition : commun 5 % (4 IV à 31 minimum), météo 8 % (4), exceptionnel 10 % (5). Propriétés natives Cobblemon 1.7 : min_perfect_ivs, hiddenability=true (tirage indépendant 5 %, si talent disponible), scale_modifier 1.25/0.80 (tirage indépendant 5 %, grand/petit équiprobable). Tirage shiny additionnel conditionnel uniquement si non shiny : 1/(shinyRate-1), plafonné à 1 ; double le taux natif non modifié, ne réduit jamais un shiny déjà créé. Aucune modification du taux global ni d'Astral. Aucun nouveau marqueur visuel du bonus IV. Les addons qui modifient le taux ou la génération peuvent affecter le résultat final. Tests en jeu : capture, sauvegarde, IV réels, talents, taille, compatibilité Astral.

@@ -12,7 +12,7 @@ ROOT = pathlib.Path("src/main/resources")
 JAVA = pathlib.Path("src/main/java/io/github/selii0z/pokelab")
 ASSETS = "assets/pokelab/"
 DATA = "data/pokelab/"
-VERSION = "1.1.0-alpha.8"
+VERSION = "1.1.0-alpha.9"
 
 def require(condition, message):
     if not condition:
