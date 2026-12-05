@@ -7,13 +7,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
-    private Button analyze;
+    private Button analyze,previous,next;
     private final EmbryoPreview preview=new EmbryoPreview();
     private static final String[] STATS={"hp","attack","defence","sp_attack","sp_defence","speed"};
     public AnalyzerScreen(AnalyzerMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=352;imageHeight=252;inventoryLabelY=122;}
     @Override protected void init(){
-        super.init();analyze=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.translatable("pokelab.analyzer.start"),b->send(0)).bounds(leftPos+8,topPos+87,108,20).build());
+        super.init();analyze=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.translatable("pokelab.analyzer.start"),b->send(0)).bounds(leftPos+8,topPos+83,108,16).build());
         LabUi.hint(analyze,"pokelab.ui.hint.analyze");
+        previous=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.literal("<"),b->send(AnalysisRules.SLOTS+1)).bounds(leftPos+301,topPos+22,18,14).build());
+        next=addRenderableWidget(LabUi.button(UiStyle.SECURITY,Component.literal(">"),b->send(AnalysisRules.SLOTS+2)).bounds(leftPos+322,topPos+22,18,14).build());
+        LabUi.hint(previous,"pokelab.analyzer.previous_egg");LabUi.hint(next,"pokelab.analyzer.next_egg");
     }
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     @Override public boolean mouseClicked(double x,double y,int button){
@@ -23,7 +26,11 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         return super.mouseClicked(x,y,button);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
-        if(analyze!=null)analyze.active=menu.status()!=1&&menu.status()!=3&&menu.reportStatus()!=3;
+        if(analyze!=null){
+            boolean any=false;for(int i=0;i<AnalysisRules.SLOTS;i++)any|=menu.getSlot(i).hasItem();
+            analyze.active=any&&menu.status()!=1&&menu.status()!=3&&menu.reportStatus()!=3;
+            previous.active=next.active=any&&menu.reportStatus()!=3;
+        }
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
         if(menu.reportStatus()==1&&mx>=leftPos+242&&mx<leftPos+342&&my>=topPos+52&&my<topPos+90){
             String value=my<topPos+64?field(1)+" / "+field(4):my<topPos+76?tr("pokelab.analyzer.nature")+": "+localized(field(2),"cobblemon.nature.",""):tr("pokelab.analyzer.ability")+": "+localized(field(3),"cobblemon.ability.","");
@@ -82,12 +89,15 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         line(g,tr("pokelab.ui.samples"),127,95,UiStyle.MUTED,41);
         if(menu.status()==3)line(g,tr("pokelab.analyzer.paused"),127,60,UiStyle.ENERGY,41);
         else if(menu.status()==1)line(g,menu.progress()+"%",127,60,UiStyle.TEXT,41);
-        line(g,tr("pokelab.analyzer.report"),183,26,0xffa7e4d4,122);
+        String clock=io.github.selii0z.pokelab.incubation.IncubationMath.clock(menu.remainingScan());
+        line(g,menu.status()==2?tr("pokelab.analyzer.scan_done"):menu.status()==0?tr("pokelab.analyzer.scan_idle"):clock,8,101,menu.status()==3?UiStyle.ENERGY:UiStyle.TEXT,108);
+        line(g,menu.selected()>=0?tr("pokelab.analyzer.report")+" "+(menu.selected()+1)+"/"+AnalysisRules.SLOTS:tr("pokelab.analyzer.report"),183,26,0xffa7e4d4,115);
         int status=menu.reportStatus();
         if(status!=1){
             String key=status==3?"pokelab.analyzer.locked":status==2?"pokelab.analyzer.unavailable":"pokelab.analyzer.select";
             line(g,tr(key),183,45,UiStyle.TEXT,157);
             if(status==0){
+                if(menu.selected()>=0&&menu.selectedTimer()>=0)line(g,tr("pokelab.analyzer.timer")+": "+io.github.selii0z.pokelab.incubation.IncubationMath.clock(menu.selectedTimer()),183,218,UiStyle.TEXT,157);
                 LabUi.centered(g,font,Component.translatable(menu.status()==1?"pokelab.ui.scanning":"pokelab.ui.report_empty"),262,154,151,UiStyle.SECURITY.accent);
                 LabUi.centered(g,font,Component.translatable("pokelab.ui.report_hint1"),262,171,151,UiStyle.MUTED);
                 LabUi.centered(g,font,Component.translatable("pokelab.ui.report_hint2"),262,183,151,UiStyle.MUTED);
@@ -116,8 +126,8 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         line(g,tr("pokelab.analyzer.hidden")+": "+(menu.text(11).equals("hidden")?tr("pokelab.analyzer.yes"):menu.text(11).equals("normal")?tr("pokelab.analyzer.no"):"?"),183,232,menu.text(11).equals("hidden")?0xffe6c46a:0xffd3e6ea,157);
         int selected=menu.selected();
         if(AnalysisRules.validSlot(selected)){
-            int timer=io.github.selii0z.pokelab.incubation.EggTimer.remaining(menu.getSlot(selected).getItem());
-            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+((timer+19L)/20L)+"s",183,218,0xffd3e6ea,157);
+            int timer=menu.selectedTimer();
+            if(timer>=0)line(g,tr("pokelab.analyzer.timer")+": "+io.github.selii0z.pokelab.incubation.IncubationMath.clock(timer),183,218,0xffd3e6ea,157);
         }
     }
 }

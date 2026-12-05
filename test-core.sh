@@ -225,3 +225,5 @@ python3 tests/test_radar_redesign.py
 python3 tests/test_atm_eggs.py
 
 python3 tests/test_incubator_live.py
+
+python3 tests/test_egg_tracking.py

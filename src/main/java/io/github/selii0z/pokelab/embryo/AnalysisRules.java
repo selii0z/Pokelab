@@ -2,7 +2,9 @@ package io.github.selii0z.pokelab.embryo;
 public final class AnalysisRules {
     public static final int SLOTS=18,CAPACITY=20000,COST=20,TICKS=100;
     public static final int TEXT_LENGTH=48,FIELDS=12,BASE=13,DATA_SIZE=BASE+FIELDS*TEXT_LENGTH;
+    public static final int WIRE_SIZE=DATA_SIZE+2;
     private AnalysisRules(){}
+    public static int remaining(int progress){return TICKS-Math.clamp(progress,0,TICKS);}
     public static int advance(int progress,boolean unchanged,boolean powered){
         if(!unchanged)return 0;
         return Math.min(TICKS,Math.max(0,progress)+(powered?1:0));

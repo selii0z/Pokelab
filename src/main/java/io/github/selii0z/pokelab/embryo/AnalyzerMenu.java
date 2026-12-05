@@ -18,13 +18,25 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
     private AnalyzerMenu(int id,Inventory inventory,Container machine,AnalyzerEntity analyzer){
         super(LabContent.ANALYZER_MENU.get(),id);this.machine=machine;this.analyzer=analyzer;this.viewer=inventory.player;
         checkContainerSize(machine,AnalysisRules.SLOTS);
-        data=new SimpleContainerData(AnalysisRules.DATA_SIZE);addDataSlots(data);
+        data=new SimpleContainerData(AnalysisRules.WIRE_SIZE);addDataSlots(data);
         for(int i=0;i<AnalysisRules.SLOTS;i++)addSlot(new Slot(machine,i,8+(i%6)*18,28+(i/6)*18){
             @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
             @Override public int getMaxStackSize(){return 1;}
         });
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inventory,9+r*9+c,8+c*18,133+r*18));
         for(int c=0;c<9;c++)addSlot(new Slot(inventory,c,8+c*18,191));
+    }
+    public int selectedTimer(){
+        if(!AnalysisRules.validSlot(selected())||!getSlot(selected()).hasItem())return -1;
+        return io.github.selii0z.pokelab.incubation.IncubatorTier.joinWords(data.get(AnalysisRules.DATA_SIZE),data.get(AnalysisRules.DATA_SIZE+1));
+    }
+    public int remainingScan(){return AnalysisRules.remaining(progress());}
+    private int nextOccupied(int start,int step){
+        for(int i=1;i<=AnalysisRules.SLOTS;i++){
+            int candidate=Math.floorMod(start+step*i,AnalysisRules.SLOTS);
+            if(!machine.getItem(candidate).isEmpty())return candidate;
+        }
+        return -1;
     }
     public int energy(){return data.get(0);}
     public int progress(){return data.get(1);}
@@ -41,9 +53,14 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
     @Override public void broadcastChanges(){
         if(analyzer!=null){
             boolean allowed=viewer instanceof ServerPlayer server&&AnalyzerBlock.allowed(server)&&stillValid(viewer);
+            if(allowed&&(!AnalysisRules.validSlot(selection)||machine.getItem(selection).isEmpty()))
+                selection=nextOccupied(-1,1);
             EggReport report=allowed?analyzer.report(selection):null;
+            int timer=allowed&&AnalysisRules.validSlot(selection)?EggTimer.remaining(machine.getItem(selection)):-1;
+            data.set(AnalysisRules.DATA_SIZE,timer&65535);
+            data.set(AnalysisRules.DATA_SIZE+1,(timer>>>16)&65535);
             data.set(0,analyzer.energy().getEnergyStored());data.set(1,analyzer.progress());data.set(2,analyzer.status());
-            data.set(3,selection+1);data.set(4,!allowed?3:report==null?0:report.available()?1:2);
+            data.set(3,allowed?selection+1:0);data.set(4,!allowed?3:report==null?0:report.available()?1:2);
             for(int i=0;i<6;i++)data.set(5+i,report==null?-1:report.ivs()[i]);
             int mask=0;if(allowed)for(int i=0;i<AnalysisRules.SLOTS;i++)if(analyzer.report(i)!=null)mask|=1<<i;
             data.set(11,mask&65535);data.set(12,(mask>>>16)&65535);
@@ -55,6 +72,11 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player,int id){
         if(analyzer==null||player!=viewer||!(player instanceof ServerPlayer server)||!stillValid(player)||!AnalyzerBlock.allowed(server))return false;
         if(id==0)return analyzer.start();
+        if(id==AnalysisRules.SLOTS+1||id==AnalysisRules.SLOTS+2){
+            int step=id==AnalysisRules.SLOTS+1?-1:1;
+            selection=nextOccupied(selection<0?(step<0?0:-1):selection,step);
+            return selection>=0;
+        }
         int slot=id-1;if(!AnalysisRules.validSlot(slot)||machine.getItem(slot).isEmpty())return false;
         selection=slot;return true;
     }

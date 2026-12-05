@@ -858,5 +858,17 @@
   "pokelab.incubator.eta": "Temps estimé",
   "pokelab.incubator.natural_time": "Temps naturel",
   "pokelab.incubator.take_ready": "Reprendre l'œuf",
-  "pokelab.incubator.eta_hint": "Si alimenté · 20 TPS"
+  "pokelab.incubator.eta_hint": "Si alimenté · 20 TPS",
+  "pokelab.analyzer.previous_egg": "Œuf précédent",
+  "pokelab.analyzer.next_egg": "Œuf suivant",
+  "pokelab.analyzer.scan_done": "Analyse terminée",
+  "pokelab.analyzer.scan_idle": "Prêt à analyser",
+  "pokelab.cryo.details": "Suivi individuel",
+  "pokelab.cryo.empty": "Aucun œuf stocké",
+  "pokelab.cryo.selected": "Œuf %s / 18",
+  "pokelab.cryo.ready": "Prêt à éclore",
+  "pokelab.cryo.unknown": "Non reconnu",
+  "pokelab.cryo.frozen": "En conservation",
+  "pokelab.cryo.remaining": "Temps naturel restant",
+  "pokelab.cryo.paused": "Incubation suspendue"
 }

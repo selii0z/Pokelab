@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 public final class CryoMenu extends AbstractContainerMenu {
     private final Container machine;
+    private final DataSlot[] timerLow=new DataSlot[EmbryoReport.STORAGE_SLOTS],timerHigh=new DataSlot[EmbryoReport.STORAGE_SLOTS];
     private static final int SIZE=EmbryoReport.STORAGE_SLOTS;
     public CryoMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(SIZE));}
     public CryoMenu(int id,Inventory inventory,Container machine){
@@ -15,11 +16,32 @@ public final class CryoMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
             @Override public int getMaxStackSize(){return 1;}
         });
+        for(int i=0;i<SIZE;i++){
+            final int slot=i;
+            timerLow[i]=machine instanceof CryoEntity?new DataSlot(){
+                public int get(){return IncubatorTier.lowWord(EggTimer.remaining(machine.getItem(slot)));}
+                public void set(int value){}
+            }:DataSlot.standalone();
+            timerHigh[i]=machine instanceof CryoEntity?new DataSlot(){
+                public int get(){return IncubatorTier.highWord(EggTimer.remaining(machine.getItem(slot)));}
+                public void set(int value){}
+            }:DataSlot.standalone();
+            if(!(machine instanceof CryoEntity)){timerLow[i].set(-1);timerHigh[i].set(-1);}
+            addDataSlot(timerLow[i]);addDataSlot(timerHigh[i]);
+        }
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inventory,9+r*9+c,8+c*18,94+r*18));
         for(int c=0;c<9;c++)addSlot(new Slot(inventory,c,8+c*18,152));
     }
+    public int remaining(int index){
+        if(!EmbryoReport.validSlot(index)||!getSlot(index).hasItem())return -1;
+        return Math.max(-1,IncubatorTier.joinWords(timerLow[index].get(),timerHigh[index].get()));
+    }
+    public int nextOccupied(int start,int step){
+        for(int i=1;i<=SIZE;i++){int slot=Math.floorMod(start+step*i,SIZE);if(getSlot(slot).hasItem())return slot;}
+        return -1;
+    }
     public int occupied(){int count=0;for(int i=0;i<SIZE;i++)if(getSlot(i).hasItem())count++;return count;}
-    public int ready(){int count=0;for(int i=0;i<SIZE;i++)if(EggTimer.remaining(getSlot(i).getItem())==0)count++;return count;}
+    public int ready(){int count=0;for(int i=0;i<SIZE;i++)if(remaining(i)==0)count++;return count;}
     @Override public boolean stillValid(Player p){return machine.stillValid(p);}
     @Override public void removed(Player p){super.removed(p);machine.stopOpen(p);}
     @Override public ItemStack quickMoveStack(Player player,int index){

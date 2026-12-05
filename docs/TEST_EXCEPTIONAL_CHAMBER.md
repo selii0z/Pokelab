@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.14 — validation expérimentale
+# PokéLab 1.1.0-alpha.15 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -116,3 +116,7 @@ Adaptateur natif `allthemons:pokemon_egg`, `egg_time` entier en ticks et `specie
 ## Alpha.14 — suivi individuel des œufs
 
 Compteurs 32 bits par œuf via DataSlot (actualisation serveur à chaque étape de 10 ticks), copie de la pile avant mutation du timer natif, masque de traitement par œuf. Menu 320×226, boutons chrono sous les œufs (sélection sans extraction), panneau individuel avec état, estimation à 20 TPS avec FE continus et catalyseurs présents, temps naturel HH:MM:SS. Pas d'extrapolation côté client, pas de modification des vitesses ni du format de sauvegarde. Tester les trois tiers, plusieurs œufs de durées différentes, coupure FE, catalyseur, shift-clic et reconnexion. L'estimation est conditionnelle ; les ralentissements et la contention peuvent l'allonger.
+
+## Alpha.15 — suivi scanner et cryostockage
+
+Scanner : temps restant du cycle commun de 100 ticks, sélection et navigation entre œufs présents, compteur naturel synchronisé par deux mots de 16 bits, conservation du contrôle d'accès aux rapports génétiques. Cryostockage : panneau de suivi individuel, survol et boutons précédent/suivant, compteur synchronisé pour chaque emplacement, état prêt ou conservation. Aucun changement de durée ni de données génétiques ; conservation passive inchangée. Tests en jeu requis pour le rendu, la navigation et la reprise après coupure de courant.
