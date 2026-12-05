@@ -894,5 +894,10 @@
   "pokelab.ui.module_fossil": "MODULE PALÉONTOLOGIE",
   "pokelab.ui.fossil_samples": "Échantillons fossiles",
   "pokelab.ui.fossil_report": "Rapport d'analyse",
-  "pokelab.ui.fossil_cleaning": "Traitement des sédiments"
+  "pokelab.ui.fossil_cleaning": "Traitement des sédiments",
+  "pokelab.jei.research": "Recherche requise · recette informative",
+  "pokelab.jei.exceptional": "Cristallisation exceptionnelle",
+  "pokelab.jei.exceptional_note": "Dépendances et recherche requises",
+  "pokelab.jei.cleaning": "Nettoyage de sédiments",
+  "pokelab.jei.chance": "Probabilité : %s %%"
 }

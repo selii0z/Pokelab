@@ -12,9 +12,7 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     private static final int ACCENT=UiStyle.ENGINEERING.accent;
     private Button mode,redstone,recipeTab,configTab;
     private boolean configuration;
-    private final ProductionGuide guide=new ProductionGuide(ProductionGuide.recipe("pokelab.ui.thermal_recipe",ProcessingCycle.DURATION,20,
-        ProductionGuide.ingredient("pokelab:thermal_catalyst",1),ProductionGuide.ingredient("pokelab:sample_vial",1),
-        ProductionGuide.ingredient("minecraft:blaze_powder",1),ProductionGuide.ingredient("minecraft:redstone",1)));
+    private final ProductionGuide guide=ProductionGuide.thermal();
     private final Button[] faces=new Button[6];
     private static final String[] DIRECTIONS={"down","up","north","south","west","east"};
     public SynthesizerScreen(SynthesizerMenu menu,Inventory inventory,Component title){
@@ -29,6 +27,10 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
         for(int i=0;i<6;i++){final int face=i;faces[i]=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(10+face)).bounds(leftPos+207,topPos+87+i*18,113,17).build());}
         redstone=addRenderableWidget(LabUi.button(UiStyle.ENGINEERING,Component.empty(),b->send(16)).bounds(leftPos+207,topPos+209,113,18).build());
         LabUi.hint(mode,"pokelab.ui.hint.mode");for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
+    }
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(button==0&&!configuration&&guide.click(x,y))return true;
+        return super.mouseClicked(x,y,button);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(mode!=null){recipeTab.active=configuration;configTab.active=!configuration;mode.visible=redstone.visible=configuration;mode.active=redstone.active=configuration&&menu.canConfigure();mode.setMessage(Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"));

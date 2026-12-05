@@ -12,7 +12,7 @@ ROOT = pathlib.Path("src/main/resources")
 JAVA = pathlib.Path("src/main/java/io/github/selii0z/pokelab")
 ASSETS = "assets/pokelab/"
 DATA = "data/pokelab/"
-VERSION = "1.1.0-alpha.20"
+VERSION = "1.1.0-alpha.21"
 
 def require(condition, message):
     if not condition:
@@ -91,6 +91,13 @@ def verify_jar(paths, jar_dir):
         for name, path in paths.items():
             require(name in names, "Missing packaged resource: "+name)
             require(z.read(name) == path.read_bytes(), "Packaged resource differs: "+name)
+        for font, expected in {
+            ASSETS+"font/barlow_medium.ttf":"d546e7a376da63b119bfbf67bc3e8bdee0172316",
+            "META-INF/licenses/Barlow-OFL.txt":"2f22ba6ca4dbc12145ae40b14c3368f387cba0e2"
+        }.items():
+            require(font in names, "Missing generated typography resource: "+font)
+            data=z.read(font)
+            require(hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()==expected,"Font resource hash mismatch: "+font)
         classes = [n for n in names if n.endswith(".class")]
         require("io/github/selii0z/pokelab/Pokelab.class" in classes, "Missing mod entrypoint")
         require(all(n.startswith("io/github/selii0z/pokelab/") for n in classes), "Unexpected bundled third-party classes")

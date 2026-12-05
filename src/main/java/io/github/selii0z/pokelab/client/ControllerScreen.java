@@ -37,12 +37,12 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(prev!=null){boolean chart=menu.historyView(),detail=menu.detailView(),bulk=menu.bulkView(),pending=menu.bulkAction()!=0,profile=bulk&&menu.profileView();prev.visible=next.visible=filter.visible=!chart&&!detail&&!bulk;history.visible=!detail&&!bulk;
         for(int i=0;i<manage.length;i++){manage[i].visible=!chart&&!detail&&!bulk&&menu.rowToken(i)!=0;manage[i].active=manage[i].visible;}
         hold.visible=shared.visible=pipes.visible=detail;back.visible=back.active=detail||bulk;
-        groups.visible=groups.active=!chart&&!detail&&!bulk;assignment.visible=detail;assignment.active=detail&&menu.canOperate();assignment.setMessage(Component.literal(font.plainSubstrByWidth(tr("pokelab.control.assignment",groupTitle(menu.machineGroup(),false)),198)));
+        groups.visible=groups.active=!chart&&!detail&&!bulk;assignment.visible=detail;assignment.active=detail&&menu.canOperate();assignment.setMessage(Component.literal(LabTypography.truncate(font,tr("pokelab.control.assignment",groupTitle(menu.machineGroup(),false)),198)));
         members.visible=detail;members.active=detail&&menu.canManage();profileToggle.visible=bulk;profileToggle.active=bulk&&!pending;profileToggle.setMessage(Component.translatable(profile?"pokelab.profiles.groups":"pokelab.profiles.tab"));
         profileChoice.visible=profile;profileChoice.active=profile&&!pending;profileChoice.setMessage(Component.translatable("pokelab.profiles.name."+menu.profileIndex()));
         for(int i=0;i<5;i++){profileBits[i].visible=profile;profileBits[i].active=profile&&!pending&&ProductionProfiles.custom(menu.profileIndex());profileBits[i].setMessage(Component.translatable(ProductionProfiles.held(menu.profileMaskValue(),i)?"pokelab.profiles.bit_stop":"pokelab.profiles.bit_run",i));}
         profileApply.visible=profile&&!pending;profileApply.active=profile&&!pending&&!menu.bulkExhausted()&&menu.profileStops()+menu.profileResumes()>0;
-        scope.visible=bulk&&!profile;scope.active=bulk&&!profile&&!pending;scope.setMessage(Component.literal(font.plainSubstrByWidth(groupTitle(menu.groupScope(),true),298)));
+        scope.visible=bulk&&!profile;scope.active=bulk&&!profile&&!pending;scope.setMessage(Component.literal(LabTypography.truncate(font,groupTitle(menu.groupScope(),true),298)));
         stopAll.visible=resumeAll.visible=bulk&&!profile&&!pending;stopAll.active=bulk&&!pending&&!menu.bulkExhausted()&&menu.groupCount()>menu.groupHeld();resumeAll.active=bulk&&!pending&&!menu.bulkExhausted()&&menu.groupHeld()>0;
         confirm.visible=cancel.visible=bulk&&pending;confirm.active=cancel.active=bulk&&pending;confirm.setMessage(Component.translatable("pokelab.control.confirm",menu.bulkCount()));hold.active=detail&&menu.canOperate();shared.active=pipes.active=detail&&menu.canManage();
         hold.setMessage(Component.translatable(menu.held()?"pokelab.control.resume":"pokelab.control.hold"));shared.setMessage(Component.translatable(menu.shared()?"pokelab.control.make_private":"pokelab.control.make_public"));pipes.setMessage(Component.translatable(menu.pipes()?"pokelab.control.pipes_off":"pokelab.control.pipes_on"));prev.active=menu.page()>0;next.active=menu.page()+1<MonitorMath.pages(menu.visibleCount());filter.setMessage(Component.translatable("pokelab.controller.filter."+menu.filter()));history.setMessage(Component.translatable(chart?"pokelab.controller.machines":"pokelab.controller.history"));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
@@ -76,7 +76,7 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
     private int scale(){int max=10;for(int i=0;i<MonitorHistory.LIMIT;i++)max=Math.max(max,Math.max(menu.historyProduction(i),menu.historyConsumption(i)));return max;}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     private String rate(int n){return n<0?"—":String.format(java.util.Locale.ROOT,"%.1f FE/t",n/10.0);}
-    private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
+    private void line(GuiGraphics g,String value,int x,int y,int color,int max){LabTypography.fitLeft(g,font,Component.literal(value),x,y,max,color,1f);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         LabUi.heading(g,font,title,10,9,158,0xffd6eeea);
         line(g,tr("pokelab.controller.reserve",menu.stored(),menu.capacity()),15,28,0xffdceeea,310);

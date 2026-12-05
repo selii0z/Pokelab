@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.20 — validation expérimentale
+# PokéLab 1.1.0-alpha.21 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -140,3 +140,7 @@ Uniformisation des écrans secondaires du journal (recherche, missions, observat
 ## Alpha.20 — UI Rework, phase 5 : paléontologie et finition
 
 Station fossile et nettoyeur : fenêtres 340×252, nouveaux compartiments, jauges, rapport de l'analyse et configuration des faces. Spectromètre : 340×252, deux chambres de comparaison agrandies et sélecteurs d'équipe harmonisés. Chambre exceptionnelle : tableau des ingrédients et panneau énergétique renforcés, barre de progression réelle ; slots, pages, confirmation et autorisations conservés. Miniature statique de la tablette adaptée à la navigation latérale et aux douze applications du nouveau terminal. Aucun changement de gameplay. La validation visuelle dans Minecraft, notamment à différentes échelles GUI, reste indispensable.
+
+## Alpha.21 — Typographie et JEI
+
+Police Barlow Medium TrueType (SIL OFL, source Google Fonts épinglée, empreinte Git vérifiée, licence incluse). Police appliquée localement aux titres, panneaux, textes, boutons et valeurs des 17 écrans ; libellés complets ajustés à la largeur. Les infobulles natives Minecraft/JEI et les autres mods conservent leur police. Plugin JEI facultatif : sept recettes de production partagées avec le guide, nettoyeur de sédiments et probabilités issues des règles, trois recettes exceptionnelles si leurs objets existent, informations des ressources non fabricables. Clic gauche sur les ressources des guides, wiki et lignes d'ingrédients exceptionnels ouvre JEI lorsqu'il est disponible. Pas de transfert automatique ni de contournement des recherches. Validation Minecraft/JEI nécessaire, notamment chargement de la police, rendu des accents, recettes en serveur et démarrage sans JEI.

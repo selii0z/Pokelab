@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="pokelab"
-version="1.1.0-alpha.20"
+version="1.1.0-alpha.21"
 displayName="PokéLab"
 description="Scientific research, laboratory machines and ecology for Cobblemon. Exceptional chamber alpha; in-game validation pending."
 [[dependencies.pokelab]]

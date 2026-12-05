@@ -36,7 +36,7 @@ public final class SpectrometerScreen extends AbstractContainerScreen<Spectromet
         LabUi.bar(g,x+10,y+189,320,7,menu.progress(),ChromaticLog.TICKS,UiStyle.CHROMATIC.accent);
         if(menu.running())AnalysisDisplay.scan(g,x+181,y+99,144,75,menu.progress(),0xffcfb3ed);
     }
-    private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
+    private void line(GuiGraphics g,String value,int x,int y,int color,int max){LabTypography.fitLeft(g,font,Component.literal(value),x,y,max,color,1f);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         LabUi.heading(g,font,title,10,9,320,0xffd6eeea);

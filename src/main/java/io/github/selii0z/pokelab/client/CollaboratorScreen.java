@@ -28,7 +28,7 @@ public final class CollaboratorScreen extends AbstractContainerScreen<Collaborat
             if(!menu.name(i).isEmpty())g.fill(x+15,sy+7,x+21,sy+13,menu.tab()==2?0xff8fa9dc:menu.online(i)?0xff79d8bc:0xff899aa2);}
     }
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
-    private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
+    private void line(GuiGraphics g,String value,int x,int y,int color,int max){LabTypography.fitLeft(g,font,Component.literal(value),x,y,max,color,1f);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         LabUi.heading(g,font,title,10,9,320,0xffd6eeea);
         line(g,menu.machine().isEmpty()?tr("block.pokelab."+menu.type()):menu.machine(),15,27,0xffdceeea,310);

@@ -72,14 +72,14 @@ public final class AnalyzerScreen extends AbstractContainerScreen<AnalyzerMenu>{
         }
     }
     private static void slot(GuiGraphics g,int x,int y){LabUi.socket(g,x,y,0xff385765);}
-    private void line(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
+    private void line(GuiGraphics g,String value,int x,int y,int color,int max){LabTypography.fitLeft(g,font,Component.literal(value),x,y,max,color,1f);}
     private String tr(String key){return Component.translatable(key).getString();}
     private String localized(String raw,String prefix,String suffix){if(raw.isEmpty()||raw.equals("?"))return "?";String id=raw.contains(":")?raw.substring(raw.indexOf(':')+1):raw;String key=prefix+id.toLowerCase(java.util.Locale.ROOT)+suffix;return net.minecraft.client.resources.language.I18n.exists(key)?tr(key):raw;}
     private String field(int n){String value=menu.text(n);return value.isEmpty()?"?":value;}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         LabUi.heading(g,font,title,8,7,230,UiStyle.TEXT);
         LabUi.fitted(g,font,Component.translatable("pokelab.ui.module_analysis"),295,8,102,UiStyle.GENETICS.accent,.9f);
-        g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,UiStyle.TEXT,false);
+        LabTypography.draw(g,font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,UiStyle.TEXT,false);
         int occupied=0,scanned=0;
         for(int i=0;i<AnalysisRules.SLOTS;i++){if(menu.getSlot(i).hasItem())occupied++;if(menu.analyzed(i))scanned++;}
         LabUi.section(g,font,8,26,160,Component.translatable("pokelab.analyzer.samples_status",scanned,occupied),3,UiStyle.GENETICS.accent);

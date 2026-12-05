@@ -33,7 +33,7 @@ public final class FossilStationScreen extends AbstractContainerScreen<FossilSta
         if(menu.result()!=FossilReport.COMPLETE)LabGlyph.draw(g,5,x+259,y+104,a);
         LabUi.surface(g,x+205,y+161,122,46,0xff665c4a,0xff35332e,UiStyle.BODY);
     }
-    private void label(GuiGraphics g,String value,int x,int y,int color,int max){g.drawString(font,font.plainSubstrByWidth(value,max),x,y,color,false);}
+    private void label(GuiGraphics g,String value,int x,int y,int color,int max){LabTypography.fitLeft(g,font,Component.literal(value),x,y,max,color,1f);}
     private String tr(String key,Object... values){return Component.translatable(key,values).getString();}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         int a=UiStyle.PALEONTOLOGY.accent;

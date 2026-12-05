@@ -1,6 +1,6 @@
 plugins { id 'java'; id 'net.neoforged.moddev' version '2.0.148' }
 group = 'io.github.selii0z.pokelab'
-version = '1.1.0-alpha.20'
+version = '1.1.0-alpha.21'
 base { archivesName = 'pokelab' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 neoForge {
@@ -11,12 +11,40 @@ neoForge {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
     mavenCentral { content { includeGroup 'org.jetbrains.kotlin' } }
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 dependencies {
+    compileOnly('mezz.jei:jei-1.21.1-common-api:19.18.7.210') { transitive = false }
     // Compile against the exact optional egg provider targeted by this integration.
     compileOnly('maven.modrinth:ItmVb4zY:9bPk2DC3') { transitive = false }
     compileOnly('maven.modrinth:cobblemon:S1TrAn8c') { transitive = false }
     compileOnly('org.jetbrains.kotlin:kotlin-stdlib:2.0.21') { transitive = false }
 }
+
+/* Build a private-namespace TrueType resource from an immutable, verified OFL upstream revision.
+   The original font and its license are packaged together; no global font replacement. */
+def fontRoot = layout.buildDirectory.dir('generated/pokelabFont')
+sourceSets.main.resources.srcDir(fontRoot)
+tasks.register('prepareLabFont') {
+    outputs.dir(fontRoot)
+    doLast {
+        def revision = '89f5431ff0db41bd2fe3f7ba21a723a01622428b'
+        def files = [
+            ['Barlow-Medium.ttf','assets/pokelab/font/barlow_medium.ttf','d546e7a376da63b119bfbf67bc3e8bdee0172316'],
+            ['OFL.txt','META-INF/licenses/Barlow-OFL.txt','2f22ba6ca4dbc12145ae40b14c3368f387cba0e2']
+        ]
+        for (def entry : files) {
+            def connection = new URI("https://raw.githubusercontent.com/google/fonts/${revision}/ofl/barlow/${entry[0]}").toURL().openConnection()
+            connection.connectTimeout = 20000; connection.readTimeout = 30000
+            byte[] data = connection.inputStream.withCloseable { it.bytes }
+            def hash = java.security.MessageDigest.getInstance('SHA-1')
+            hash.update(("blob " + data.length).getBytes('UTF-8')); hash.update((byte)0); hash.update(data)
+            if (hash.digest().encodeHex().toString() != entry[2]) throw new GradleException("Font resource integrity mismatch: " + entry[0])
+            def output = fontRoot.get().file(entry[1]).asFile
+            output.parentFile.mkdirs(); output.bytes = data
+        }
+    }
+}
+tasks.named('processResources') { dependsOn tasks.named('prepareLabFont') }

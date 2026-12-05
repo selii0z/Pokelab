@@ -237,3 +237,5 @@ python3 tests/test_energy_ui_rework.py
 python3 tests/test_production_ui_rework.py
 
 python3 tests/test_final_ui_rework.py
+
+python3 tests/test_modern_typography_jei.py

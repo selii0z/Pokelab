@@ -53,7 +53,7 @@ public final class LabUi {
         g.fill(x+2,y,x+14,y+1,0xff192f3c);
     }
     public static void text(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
-        g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color,false);
+        LabTypography.fitLeft(g,font,value,x,y,max,color,1f);
     }
     public static void heading(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         LabTypography.title(g,font,value,x,y,max,color);
@@ -62,7 +62,7 @@ public final class LabUi {
         LabTypography.readout(g,font,value,x,y,max,color);
     }
     public static void centered(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
-        String s=font.plainSubstrByWidth(value.getString(),Math.max(0,max));g.drawString(font,s,x-font.width(s)/2,y,color,false);
+        fitted(g,font,value,x,y,max,color,1f);
     }
     public static String amount(long value){
         return String.format(java.util.Locale.ROOT,"%,d",value).replace(',', ' ');
@@ -96,7 +96,7 @@ public final class LabUi {
     }
     /** Centered full label; shrink only when localization needs more space. */
     public static void fitted(GuiGraphics g,net.minecraft.client.gui.Font font,Component name,int cx,int y,int max,int color,float nominal){
-        String text=name.getString();int width=Math.max(1,font.width(text));
+        Component text=LabTypography.styled(name);int width=Math.max(1,font.width(text));
         float scale=Math.min(nominal,max/(float)width);
         g.pose().pushPose();
         try{
@@ -125,7 +125,7 @@ public final class LabUi {
                 LabSymbols.draw(g,glyph,cx-icon/2,y+2,icon,a);
                 var font=Minecraft.getInstance().font;
                 fitted(g,font,getMessage(),cx,y+20,w-5,active?UiStyle.TEXT:UiStyle.MUTED,1f);
-                fitted(g,font,active?status:Component.translatable("pokelab.os.locked"),cx,y+29,w-8,active?UiStyle.READY:UiStyle.MUTED,.72f);
+                fitted(g,font,active?status:Component.translatable("pokelab.os.locked"),cx,y+29,w-8,active?UiStyle.READY:UiStyle.MUTED,.83f);
             }
         };
     }
@@ -215,13 +215,13 @@ public final class LabUi {
                 boolean selected=!active;
                 surface(g,x,y,w,h,selected?style.accent:focused?0xff64808f:0xff354956,selected?0xff304c5a:0xff202f3b,selected?0xff253b49:0xff192733);
                 if(selected)g.fill(x+3,y+h-3,x+w-3,y+h-1,style.accent);
-                renderScrollingString(g,Minecraft.getInstance().font,4,selected||focused?UiStyle.TEXT:UiStyle.MUTED);
+                fitted(g,Minecraft.getInstance().font,getMessage(),x+w/2,y+(h-9)/2,w-8,selected||focused?UiStyle.TEXT:UiStyle.MUTED,1f);
                 return;
             }
             surface(g,x,y,w,h,focused?style.accent:active?0xff4b626e:0xff384753,!active?0xff26323c:focused?0xff3a5161:0xff2d414f,!active?0xff1d2831:focused?0xff293c49:0xff23313d);
             if(active){g.fill(x+3,y+1,x+Math.min(w-3,focused?w-3:16),y+2,style.accent);g.fill(x+1,y+3,x+2,y+h-3,style.accent);}
             // Vanilla scrolling label preserves long translations and keyboard narration.
-            renderScrollingString(g,Minecraft.getInstance().font,4,active?UiStyle.TEXT:UiStyle.MUTED);
+            fitted(g,Minecraft.getInstance().font,getMessage(),x+w/2,y+(h-9)/2,w-8,active?UiStyle.TEXT:UiStyle.MUTED,1f);
         }
     }
 }

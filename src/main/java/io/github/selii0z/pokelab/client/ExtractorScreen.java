@@ -9,8 +9,7 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
     private Button start,mode,redstone,recipeFilter;
     private boolean configuration;
     private Button recipeTab,configTab;
-    private final ProductionGuide guide=new ProductionGuide(ProductionGuide.recipe("pokelab.extractor.extract",ExtractionRules.Recipe.EXTRACT.ticks,ExtractionRules.Recipe.EXTRACT.cost,ProductionGuide.ingredient("pokelab:dna_concentrate",1),ProductionGuide.ingredient("pokelab:purified_biomaterial",2),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:echo_shard",1)),
-        ProductionGuide.recipe("pokelab.extractor.stabilize",ExtractionRules.Recipe.STABILIZE.ticks,ExtractionRules.Recipe.STABILIZE.cost,ProductionGuide.ingredient("pokelab:genetic_reagent",1),ProductionGuide.ingredient("pokelab:dna_concentrate",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("pokelab:thermal_catalyst",1)));
+    private final ProductionGuide guide=ProductionGuide.extraction();
     private final Button[] faces=new Button[6];
     private static final String[] DIRECTIONS={"down","up","north","south","west","east"};
     public ExtractorScreen(ExtractorMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=340;imageHeight=252;inventoryLabelY=154;}
@@ -29,6 +28,10 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
         for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");
         LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeFilter,"pokelab.ui.hint.filter");
         LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
+    }
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(button==0&&!configuration&&guide.click(x,y))return true;
+        return super.mouseClicked(x,y,button);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){recipeTab.active=configuration;configTab.active=!configuration;
         for(Button face:faces)face.visible=configuration;
@@ -59,7 +62,7 @@ public final class ExtractorScreen extends AbstractContainerScreen<ExtractorMenu
         LabUi.fitted(g,font,Component.translatable("pokelab.ui.module_production"),280,8,106,UiStyle.GENETICS.accent,.85f);
         LabUi.section(g,font,9,26,181,Component.translatable("pokelab.ui.inputs"),7,UiStyle.GENETICS.accent);
         LabUi.centered(g,font,Component.translatable("pokelab.ui.output"),166,40,44,UiStyle.GENETICS.accent);
-        var recipe=menu.recipe();if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),20+34*i,73,UiStyle.TEXT,false);
+        var recipe=menu.recipe();if(recipe!=null)for(int i=0;i<3;i++)LabTypography.draw(g,font,Component.literal("x"+recipe.required(i)),20+34*i,73,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks))+"%"),132,70,30,UiStyle.TEXT);
         LabUi.status(g,font,11,84,178,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(3).hasItem(),menu.ready(),menu.energy(),menu.recipe()==null?0:menu.recipe().cost,menu.automatic(),menu.signalPermits()));
         LabUi.readout(g,font,LabUi.energy(menu.energy(),ExtractionRules.CAPACITY),11,96,178,UiStyle.ENERGY);

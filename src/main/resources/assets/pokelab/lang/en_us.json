@@ -894,5 +894,10 @@
   "pokelab.ui.module_fossil": "PALEONTOLOGY MODULE",
   "pokelab.ui.fossil_samples": "Fossil samples",
   "pokelab.ui.fossil_report": "Analysis report",
-  "pokelab.ui.fossil_cleaning": "Sediment processing"
+  "pokelab.ui.fossil_cleaning": "Sediment processing",
+  "pokelab.jei.research": "Research required · informational recipe",
+  "pokelab.jei.exceptional": "Exceptional crystallization",
+  "pokelab.jei.exceptional_note": "Dependencies and research required",
+  "pokelab.jei.cleaning": "Sediment cleaning",
+  "pokelab.jei.chance": "Chance: %s %%"
 }

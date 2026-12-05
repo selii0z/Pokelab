@@ -5,6 +5,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import io.github.selii0z.pokelab.machine.ProcessingCycle;
+import io.github.selii0z.pokelab.biochemistry.PurificationRules;
+import io.github.selii0z.pokelab.genetics.ExtractionRules;
+import io.github.selii0z.pokelab.chromatology.CrystallizationRules;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,6 +24,20 @@ final class ProductionGuide {
     private final Recipe[] recipes;
     private final List<Icon> hover=new ArrayList<>();
     ProductionGuide(Recipe... recipes){this.recipes=recipes;}
+    static ProductionGuide thermal(){return new ProductionGuide(ProductionGuide.recipe("pokelab.ui.thermal_recipe",ProcessingCycle.DURATION,20,
+        ProductionGuide.ingredient("pokelab:thermal_catalyst",1),ProductionGuide.ingredient("pokelab:sample_vial",1),
+        ProductionGuide.ingredient("minecraft:blaze_powder",1),ProductionGuide.ingredient("minecraft:redstone",1)));}
+    static ProductionGuide purification(){return new ProductionGuide(ProductionGuide.recipe("pokelab.ui.purification",PurificationRules.TICKS,PurificationRules.COST,ProductionGuide.ingredient("pokelab:purified_biomaterial",1),ProductionGuide.ingredient("pokelab:preserved_biomaterial",1),ProductionGuide.ingredient("pokelab:ancient_fragment",4),ProductionGuide.ingredient("pokelab:thermal_catalyst",1)));}
+    static ProductionGuide extraction(){return new ProductionGuide(ProductionGuide.recipe("pokelab.extractor.extract",ExtractionRules.Recipe.EXTRACT.ticks,ExtractionRules.Recipe.EXTRACT.cost,ProductionGuide.ingredient("pokelab:dna_concentrate",1),ProductionGuide.ingredient("pokelab:purified_biomaterial",2),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:echo_shard",1)),
+        ProductionGuide.recipe("pokelab.extractor.stabilize",ExtractionRules.Recipe.STABILIZE.ticks,ExtractionRules.Recipe.STABILIZE.cost,ProductionGuide.ingredient("pokelab:genetic_reagent",1),ProductionGuide.ingredient("pokelab:dna_concentrate",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("pokelab:thermal_catalyst",1)));}
+    static ProductionGuide crystallization(){return new ProductionGuide(ProductionGuide.recipe("pokelab.crystallizer.purify",CrystallizationRules.Recipe.PURIFY.ticks,CrystallizationRules.Recipe.PURIFY.cost,ProductionGuide.ingredient("pokelab:purified_chromatic_essence",1),ProductionGuide.ingredient("pokelab:raw_chromatic_essence",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:amethyst_shard",1)),
+        ProductionGuide.recipe("pokelab.crystallizer.crystallize",CrystallizationRules.Recipe.CRYSTALLIZE.ticks,CrystallizationRules.Recipe.CRYSTALLIZE.cost,ProductionGuide.ingredient("pokelab:chromatic_crystal",1),ProductionGuide.ingredient("pokelab:purified_chromatic_essence",2),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:echo_shard",1)),
+        ProductionGuide.recipe("pokelab.crystallizer.stabilize",CrystallizationRules.Recipe.STABILIZE.ticks,CrystallizationRules.Recipe.STABILIZE.cost,ProductionGuide.ingredient("pokelab:chromatic_reagent",1),ProductionGuide.ingredient("pokelab:chromatic_crystal",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("pokelab:genetic_reagent",1)));}
+    List<Recipe> recipes(){return List.of(recipes);}
+    boolean click(double mx,double my){
+        for(Icon icon:hover)if(mx>=icon.x&&mx<icon.x+16&&my>=icon.y&&my<icon.y+16)return RecipeLinks.open(icon.stack);
+        return false;
+    }
     void draw(GuiGraphics g,Font font,int x,int y,int accent){
         hover.clear();
         LabUi.section(g,font,x+5,y,125,Component.translatable("pokelab.ui.recipe_book"),7,accent);

@@ -9,9 +9,7 @@ public final class CrystallizerScreen extends AbstractContainerScreen<Crystalliz
     private Button start,mode,redstone,recipeFilter;
     private boolean configuration;
     private Button recipeTab,configTab;
-    private final ProductionGuide guide=new ProductionGuide(ProductionGuide.recipe("pokelab.crystallizer.purify",CrystallizationRules.Recipe.PURIFY.ticks,CrystallizationRules.Recipe.PURIFY.cost,ProductionGuide.ingredient("pokelab:purified_chromatic_essence",1),ProductionGuide.ingredient("pokelab:raw_chromatic_essence",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:amethyst_shard",1)),
-        ProductionGuide.recipe("pokelab.crystallizer.crystallize",CrystallizationRules.Recipe.CRYSTALLIZE.ticks,CrystallizationRules.Recipe.CRYSTALLIZE.cost,ProductionGuide.ingredient("pokelab:chromatic_crystal",1),ProductionGuide.ingredient("pokelab:purified_chromatic_essence",2),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("minecraft:echo_shard",1)),
-        ProductionGuide.recipe("pokelab.crystallizer.stabilize",CrystallizationRules.Recipe.STABILIZE.ticks,CrystallizationRules.Recipe.STABILIZE.cost,ProductionGuide.ingredient("pokelab:chromatic_reagent",1),ProductionGuide.ingredient("pokelab:chromatic_crystal",1),ProductionGuide.ingredient("pokelab:sample_vial",1),ProductionGuide.ingredient("pokelab:genetic_reagent",1)));
+    private final ProductionGuide guide=ProductionGuide.crystallization();
     private final Button[] faces=new Button[6];
     private static final String[] DIRECTIONS={"down","up","north","south","west","east"};
     public CrystallizerScreen(CrystallizerMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=340;imageHeight=252;inventoryLabelY=154;}
@@ -30,6 +28,10 @@ public final class CrystallizerScreen extends AbstractContainerScreen<Crystalliz
         for(Button face:faces)LabUi.hint(face,"pokelab.ui.hint.face");
         LabUi.hint(redstone,"pokelab.ui.hint.redstone");LabUi.hint(recipeFilter,"pokelab.ui.hint.filter");
         LabUi.hint(recipeTab,"pokelab.ui.hint.recipes");LabUi.hint(configTab,"pokelab.ui.hint.settings");
+    }
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(button==0&&!configuration&&guide.click(x,y))return true;
+        return super.mouseClicked(x,y,button);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){if(start!=null){recipeTab.active=configuration;configTab.active=!configuration;
         for(Button face:faces)face.visible=configuration;
@@ -60,7 +62,7 @@ public final class CrystallizerScreen extends AbstractContainerScreen<Crystalliz
         LabUi.fitted(g,font,Component.translatable("pokelab.ui.module_production"),280,8,106,UiStyle.CHROMATIC.accent,.85f);
         LabUi.section(g,font,9,26,181,Component.translatable("pokelab.ui.inputs"),7,UiStyle.CHROMATIC.accent);
         LabUi.centered(g,font,Component.translatable("pokelab.ui.output"),166,40,44,UiStyle.CHROMATIC.accent);
-        var recipe=menu.recipe();if(recipe!=null)for(int i=0;i<3;i++)g.drawString(font,Component.literal("x"+recipe.required(i)),20+34*i,73,UiStyle.TEXT,false);
+        var recipe=menu.recipe();if(recipe!=null)for(int i=0;i<3;i++)LabTypography.draw(g,font,Component.literal("x"+recipe.required(i)),20+34*i,73,UiStyle.TEXT,false);
         LabUi.centered(g,font,Component.literal(Math.min(100,100*menu.progress()/Math.max(1,menu.recipe()==null?1:menu.recipe().ticks))+"%"),132,70,30,UiStyle.TEXT);
         LabUi.status(g,font,11,84,178,MachineIndicator.production(menu.allowed(),menu.status(),menu.getSlot(3).hasItem(),menu.ready(),menu.energy(),menu.recipe()==null?0:menu.recipe().cost,menu.automatic(),menu.signalPermits()));
         LabUi.readout(g,font,LabUi.energy(menu.energy(),CrystallizationRules.CAPACITY),11,96,178,UiStyle.ENERGY);

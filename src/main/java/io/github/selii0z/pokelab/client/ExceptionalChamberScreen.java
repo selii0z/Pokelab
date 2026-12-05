@@ -86,9 +86,9 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
             int qualified=menu.qualifiedCount(line.item());
             int color=!line.registered()?0xffe6c46a:qualified>=line.required()?0xff79d8bc:qualified<line.present()?0xffe6c46a:0xfff09a94;
             String quantity=line.registered()?qualified+"/"+line.required():"?/"+line.required();
-            int qx=336-font.width(quantity);
+            int qx=336-LabTypography.width(font,quantity);
             LabUi.text(g,font,itemName(line.item()),184,y,Math.max(0,qx-188),UiStyle.TEXT);
-            g.drawString(font,quantity,qx,y,color,false);
+            LabTypography.draw(g,font,quantity,qx,y,color,false);
             y+=10;
         }
         LabUi.text(g,font,Component.translatable(PREFIX+"output"),184,153,55,UiStyle.MUTED);
@@ -115,6 +115,18 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
             case ExceptionalCrystallizationRules.SHARD -> Component.translatable(PREFIX+"raid_shard");
             default -> Component.literal(id.substring(id.indexOf(':')+1).replace('_',' '));
         };
+    }
+    @Override public boolean mouseClicked(double mx,double my,int button){
+        int x=(int)(mx-leftPos),y=(int)(my-topPos);
+        if(button==0&&x>=184&&x<=338&&y>=88&&y<148){
+            var lines=menu.preview().lines();int i=(y-88)/10;
+            if(i<lines.size()){
+                var key=net.minecraft.resources.ResourceLocation.tryParse(lines.get(i).item());
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                if(key!=null&&registry.containsKey(key)&&RecipeLinks.open(new net.minecraft.world.item.ItemStack(registry.get(key))))return true;
+            }
+        }
+        return super.mouseClicked(mx,my,button);
     }
     private void ingredientTooltip(GuiGraphics g,int mx,int my){
         int x=mx-leftPos,y=my-topPos;
