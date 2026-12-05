@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.12 — validation expérimentale
+# PokéLab 1.1.0-alpha.13 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -108,3 +108,7 @@ Radar MK3 : géométrie complète refaite en 32³ unités de modèle, socle cont
 ## Alpha.12 — finition de la tablette
 
 Miniature du bureau 4×3, quatre indicateurs, barre de collections et raccourci Wiki ; texture carrée 128×128 avec zone visible 128×108 et UV adaptées. Libellé PR raccourci. Aucun changement de gameplay. Prévisualisation statique, rendu en jeu non vérifié.
+
+## Alpha.13 — œufs AllTheMons
+
+Adaptateur natif `allthemons:pokemon_egg`, `egg_time` entier en ticks et `species` ResourceLocation, confirmé par les tables de loot publiques AllTheMons et l'intégration MoreCobblemonTweaks 1.21.1. Le timer est réduit sans modifier les autres composants ; l'éclosion reste native (retirer et poser l'œuf mûr selon le fonctionnement AllTheMons). Validation d'insertion par format, un œuf par case, y compris via entonnoir. Scanner embryonnaire : lecture espèce/nature/IV présents uniquement, aucun résultat shiny prédit, aucun talent inventé. Filtre de tooltip cosmétique, pas de chiffrement des composants ATM. Le JAR exact du coremod installé n'a pas été fourni ni inspecté ; essai en jeu nécessaire pour confirmer le décompte et l'éclosion à zéro. Aucun changement de recette ou de vitesse.

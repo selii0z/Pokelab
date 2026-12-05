@@ -11,7 +11,9 @@ public record EggReport(String[] text,int[] ivs,boolean available) {
     private static final Stats[] STATS={Stats.HP,Stats.ATTACK,Stats.DEFENCE,Stats.SPECIAL_ATTACK,Stats.SPECIAL_DEFENCE,Stats.SPEED};
     public static EggReport unavailable(){int[] iv=new int[6];Arrays.fill(iv,-1);return new EggReport(new String[AnalysisRules.FIELDS],iv,false);}
     public static EggReport read(ItemStack egg){
-        if(!EggTimer.accepts(egg)||!ModList.get().isLoaded("cobbreeding"))return unavailable();
+        if(egg.getCount()!=1||!EggTimer.accepts(egg))return unavailable();
+        if(EggTimer.isAtmEgg(egg))return readAtm(egg);
+        if(!ModList.get().isLoaded("cobbreeding"))return unavailable();
         try{
             PokemonProperties p=OptionalCobbreeding.read(egg.copy());
             if(p==null)return unavailable();
@@ -29,6 +31,23 @@ public record EggReport(String[] text,int[] ivs,boolean available) {
             text[11]=AbilityDiagnosis.classify(p);
             return new EggReport(text,ivs,true);
         }catch(RuntimeException|LinkageError ex){return unavailable();}
+    }
+    private static Object atm(ItemStack egg,String key){
+        return EggTimer.component(egg,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("allthemons",key));
+    }
+    /** Read only native components, without rolling a hatch outcome. Missing traits remain unknown. */
+    private static EggReport readAtm(ItemStack egg){
+        if(!(atm(egg,"species") instanceof net.minecraft.resources.ResourceLocation species))return unavailable();
+        String[] text=new String[AnalysisRules.FIELDS];
+        int[] ivs=new int[6];Arrays.fill(ivs,-1);
+        text[0]=AnalysisRules.text(species.toString());
+        if(atm(egg,"nature") instanceof String nature)text[2]=AnalysisRules.text(nature);
+        if(atm(egg,"ivs") instanceof java.util.Map<?,?> map)for(int i=0;i<6;i++){
+            Object value=map.get(STATS[i].getIdentifier().getPath());
+            if(value instanceof Integer iv)ivs[i]=AnalysisRules.validIv(iv);
+        }
+        // ATM stores a shiny modifier, not a guaranteed shiny outcome. Do not invent it.
+        return new EggReport(text,ivs,true);
     }
     public int character(int field,int index){
         String s=text[field];return s!=null&&index<s.length()?s.charAt(index):0;

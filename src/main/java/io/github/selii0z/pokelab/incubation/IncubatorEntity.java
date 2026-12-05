@@ -56,7 +56,7 @@ public final class IncubatorEntity extends BlockEntity implements Container,Menu
     @Override public ItemStack removeItem(int slot,int amount){var result=ContainerHelper.removeItem(items,slot,amount);if(!result.isEmpty())setChanged();return result;}
     @Override public ItemStack removeItemNoUpdate(int slot){var result=ContainerHelper.takeItem(items,slot);if(!result.isEmpty())setChanged();return result;}
     @Override public void setItem(int slot,ItemStack stack){
-        items.set(slot,stack);stack.limitSize(slot==1?Math.min(getMaxStackSize(),stack.getMaxStackSize()):1);setChanged();
+        items.set(slot,stack.copyWithCount(Math.min(stack.getCount(),slot==1?Math.min(getMaxStackSize(),stack.getMaxStackSize()):1)));setChanged();
     }
     @Override public boolean stillValid(Player player){return Container.stillValidBlockEntity(this,player);}
     @Override public void clearContent(){items.clear();setChanged();}

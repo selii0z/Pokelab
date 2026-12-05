@@ -8,13 +8,17 @@ for n in range(1,9):
     for state,m in (("idle",idle),("active",active)):
         assert m["textures"]["finish"]=="pokelab:block/radar_precision_"+state
         assert sum(f["texture"]=="#radar" for e in m["elements"] for f in e["faces"].values())==(1 if n<=4 else 0)
+        if n>4:
+            assert len(m["elements"])==23
+            assert m["textures"]["upper"]=="pokelab:block/radar_receiver_detail"
+            assert any(f["texture"]=="#upper" for e in m["elements"] for f in e["faces"].values())
         if n<=4:
             assert m["textures"]["radar"]=="pokelab:block/radar_console_"+state
             display=next(e for e in m["elements"] if any(f["texture"]=="#radar" for f in e["faces"].values()))
             assert (display["to"][0]-display["from"][0])/(display["to"][1]-display["from"][1])==2.25
         for e,f in itertools.combinations(m["elements"],2):
             assert not all(max(a,b)<min(A,B) for a,b,A,B in zip(e["from"],f["from"],e["to"],f["to"]))
-for name,w,h in [("radar_precision_idle",64,64),("radar_precision_active",64,64),("radar_console_idle",32,16),("radar_console_active",32,192)]:
+for name,w,h in [("radar_precision_idle",64,64),("radar_precision_active",64,64),("radar_console_idle",32,16),("radar_console_active",32,192),("radar_receiver_detail",64,64)]:
     data=(root/"textures/block"/(name+".png")).read_bytes()
     assert data[:8]==b"\x89PNG\r\n\x1a\n"
     pos=8;raw=b""

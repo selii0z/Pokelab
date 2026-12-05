@@ -32,7 +32,7 @@ public final class EggPrivacy {
     }
     public static void tooltip(ItemTooltipEvent event){
         ItemStack stack=event.getItemStack();
-        if(!isEgg(stack))return;
+        if(!isEgg(stack)&&!io.github.selii0z.pokelab.incubation.EggTimer.isAtmEgg(stack))return;
         // Lowest event priority removes prior added genetic lore, even advanced tooltips.
         // Another client mod can still override this or inspect unencrypted components.
         var lines=event.getToolTip();
