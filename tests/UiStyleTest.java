@@ -3,7 +3,9 @@ public class UiStyleTest{
  static int n;
  static void check(boolean b){n++;if(!b)throw new AssertionError("Check "+n);}
  public static void main(String[] args){
-  check(UiStyle.values().length==8);
+  check(UiStyle.values().length==10);
+  check(UiStyle.INCUBATION.accent==0xff64d9d4);
+  check(UiStyle.CRYOGENIC.accent==0xff81ccf4);
   for(var style:UiStyle.values())check((style.accent>>>24)==255);
   check(UiStyle.fillWidth(100,0,100)==0);
   check(UiStyle.fillWidth(100,50,100)==50);

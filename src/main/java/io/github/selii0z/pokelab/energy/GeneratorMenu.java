@@ -17,12 +17,12 @@ public final class GeneratorMenu extends AbstractContainerMenu {
         access=machine==null?ContainerLevelAccess.NULL:ContainerLevelAccess.create(machine.getLevel(),machine.getBlockPos());
         Container fuel=machine==null?new SimpleContainer(GeneratorRules.SLOTS+1):machine;
         addDataSlots(data);
-        for(int i=0;i<GeneratorRules.SLOTS;i++)addSlot(new Slot(fuel,i,16+i*18,48){
+        for(int i=0;i<GeneratorRules.SLOTS;i++)addSlot(new Slot(fuel,i,16+i*26,48){
             @Override public boolean mayPlace(ItemStack stack){return GeneratorEntity.accepts(stack);}
         });
-        addSlot(new Slot(fuel,GeneratorRules.RETURN_SLOT,144,48){@Override public boolean mayPlace(ItemStack stack){return false;}});
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,16+col*18,135+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,16+col*18,193));
+        addSlot(new Slot(fuel,GeneratorRules.RETURN_SLOT,152,48){@Override public boolean mayPlace(ItemStack stack){return false;}});
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inv,9+row*9+col,16+col*18,166+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inv,col,16+col*18,225));
         if(machine!=null)refresh();
     }
     private void refresh(){

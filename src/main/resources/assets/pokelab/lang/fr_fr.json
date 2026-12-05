@@ -881,5 +881,12 @@
   "pokelab.ui.module_cryo": "MODULE CRYOGÉNIQUE",
   "pokelab.incubator.chambers": "Chambres thermiques · %s",
   "pokelab.analyzer.samples_status": "Échantillons analysés : %s / %s",
-  "pokelab.cryo.storage_bay": "Compartiment de conservation"
+  "pokelab.cryo.storage_bay": "Compartiment de conservation",
+  "pokelab.ui.radar_scope": "Écran de détection",
+  "pokelab.ui.radar_signal": "Signal sélectionné",
+  "pokelab.ui.module_power": "MODULE ÉNERGÉTIQUE",
+  "pokelab.ui.energy_reserve": "Réserve énergétique",
+  "pokelab.ui.thermal_status": "État thermique",
+  "pokelab.ui.lava_tank": "Réservoir de lave",
+  "pokelab.generator.ui.return": "Retour seau"
 }

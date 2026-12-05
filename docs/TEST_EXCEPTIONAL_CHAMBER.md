@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.17 — validation expérimentale
+# PokéLab 1.1.0-alpha.18 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -128,3 +128,7 @@ Référence artistique validée : terminal métallique anthracite, chanfreins, l
 ## Alpha.17 — UI Rework, phase 2 : laboratoire embryonnaire
 
 Incubateurs MK-I/II/III : châssis 340×252, chambres individuelles et témoins de fonctionnement, compteurs synchronisés mis en valeur, aperçu de l'œuf, panneau catalyseur et inventaire repositionné. Scanner : 18 emplacements sur 2 rangées, progression et FE séparés, fiche génétique verte, contrôles et rendu des IV conservés. Cryoconservateur : châssis 320×210, état et aperçu agrandi, compteur de conservation, jauge de remplissage et navigation. Composants communs section, indicator, metric et itemPreview. Aucun changement de recettes, vitesses, logique d'analyse, autorisations ou format de sauvegarde. Validation du rendu Minecraft et des clics nécessaire.
+
+## Alpha.18 — UI Rework, phase 3 : détection et énergie
+
+Correction du test UiStyleTest : deux nouvelles palettes ajoutées en alpha.17, contrôle explicite de leurs couleurs. Radar : écran élargi, graduation circulaire, bandeaux et état du signal, séparation réseau/énergie, conservation du balayage et des fonctions. Générateur : châssis 340×252, combustibles espacés, retour du seau, réserve FE, deux compteurs, jauge de lave et bouton de commande. Contrôleur : réserve, panneaux production/consommation et rangées machines uniformisés. Aucune modification du fonctionnement serveur, des valeurs énergétiques ni des autorisations. Rendu et contrôles à vérifier en jeu.

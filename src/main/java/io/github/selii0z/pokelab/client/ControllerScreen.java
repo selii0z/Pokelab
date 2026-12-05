@@ -48,8 +48,10 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         hold.setMessage(Component.translatable(menu.held()?"pokelab.control.resume":"pokelab.control.hold"));shared.setMessage(Component.translatable(menu.shared()?"pokelab.control.make_private":"pokelab.control.make_public"));pipes.setMessage(Component.translatable(menu.pipes()?"pokelab.control.pipes_off":"pokelab.control.pipes_on"));prev.active=menu.page()>0;next.active=menu.page()+1<MonitorMath.pages(menu.visibleCount());filter.setMessage(Component.translatable("pokelab.controller.filter."+menu.filter()));history.setMessage(Component.translatable(chart?"pokelab.controller.machines":"pokelab.controller.history"));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.ENGINEERING.accent,23);
-        LabUi.panel(g,x+10,y+23,320,42,UiStyle.ENGINEERING.accent);g.fill(x+15,y+39,x+325,y+45,0xff405361);
-        g.fill(x+15,y+39,x+15+310*MonitorMath.percent(menu.stored(),menu.capacity())/100,y+45,0xff65c4ac);
+        LabUi.panel(g,x+10,y+23,320,42,UiStyle.ENGINEERING.accent);
+        LabUi.bar(g,x+15,y+39,310,6,MonitorMath.percent(menu.stored(),menu.capacity()),100,UiStyle.ENERGY);
+        LabUi.surface(g,x+12,y+47,156,15,0xff3d655d,0xff183c36,UiStyle.BODY);
+        LabUi.surface(g,x+171,y+47,157,15,0xff76623e,0xff3c3528,UiStyle.BODY);
         if(menu.detailView()||menu.bulkView()){LabUi.panel(g,x+10,y+91,320,118,UiStyle.ENGINEERING.accent);return;}
         if(menu.historyView()){
             int scale=scale();LabUi.panel(g,x+10,y+91,320,118,UiStyle.ENGINEERING.accent);
@@ -63,8 +65,8 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
             }
             return;
         }
-        for(int i=0;i<MonitorMath.ROWS;i++){int sy=y+91+i*20;g.fill(x+10,sy,x+330,sy+19,i%2==0?0xff203740:0xff19333b);
-            g.fill(x+155,sy+12,x+243,sy+16,0xff405361);g.fill(x+155,sy+12,x+155+88*MonitorMath.percent(menu.stored(i),menu.capacity(i))/100,sy+16,MonitorMath.low(menu.stored(i),menu.capacity(i))?0xffe6c46a:0xff65c4ac);}
+        for(int i=0;i<MonitorMath.ROWS;i++){int sy=y+91+i*20;LabUi.surface(g,x+10,sy,320,19,0xff3d535e,i%2==0?0xff213844:0xff1a303c,UiStyle.BODY);
+            LabUi.bar(g,x+155,sy+12,88,4,MonitorMath.percent(menu.stored(i),menu.capacity(i)),100,MonitorMath.low(menu.stored(i),menu.capacity(i))?UiStyle.ENERGY:UiStyle.READY);}
     }
     private String groupTitle(int group,boolean all){
         String base=tr(group==0&&all?"pokelab.control.all_groups":"pokelab.control.group."+group);
