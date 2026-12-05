@@ -40,6 +40,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
         int x=leftPos,y=topPos;
         LabUi.housing(g,x,y,imageWidth,imageHeight,ACCENT);
         LabUi.panel(g,x+8,y+31,187,78,ACCENT);
+        for(int i=0;i<3;i++)LabUi.surface(g,x+SynthesizerLayout.machineX(i)-3,y+SynthesizerLayout.machineY(i)-3,22,22,0xff496572,0xff263744,UiStyle.BODY);
+        LabUi.surface(g,x+158,y+47,24,24,ACCENT,0xff293844,UiStyle.BODY);
         LabUi.panel(g,x+8,y+113,187,38,UiStyle.RESEARCH.accent);
         LabUi.panel(g,x+8,y+155,187,91,0xff526f7c);
         LabUi.panel(g,x+201,y+31,130,212,ACCENT);
@@ -56,8 +58,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
     private void label(GuiGraphics g,String key,int x,int y,int max,int color){LabUi.text(g,font,Component.translatable(key),x,y,max,color);}
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         LabUi.heading(g,font,title,12,10,224,UiStyle.TEXT);
-        LabUi.text(g,font,Component.literal("01 / FE"),280,10,44,ACCENT);
-        label(g,"pokelab.ui.inputs",15,37,110,UiStyle.MUTED);
+        LabUi.fitted(g,font,Component.translatable("pokelab.ui.module_production"),277,10,105,ACCENT,.85f);
+        LabUi.section(g,font,12,33,136,Component.translatable("pokelab.ui.inputs"),7,ACCENT);
         label(g,"pokelab.ui.output",151,37,37,ACCENT);
         LabUi.centered(g,font,Component.literal(100*menu.progress()/ProcessingCycle.DURATION+"%"),124,70,42,UiStyle.TEXT);
         label(g,"pokelab.ui.synth_recipe",15,79,172,UiStyle.MUTED);
@@ -69,8 +71,8 @@ public final class SynthesizerScreen extends AbstractContainerScreen<Synthesizer
         label(g,"pokelab.automation.signal",207,200,113,UiStyle.MUTED);
         LabUi.centered(g,font,Component.translatable(menu.signalPermits()?"pokelab.automation.permitted":"pokelab.automation.blocked"),264,232,113,menu.signalPermits()?0xff79d8bc:0xffe6c46a);
         }else{
-            label(g,"pokelab.ui.cycle_auto",211,131,112,UiStyle.MUTED);
-            LabUi.text(g,font,Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"),211,144,112,UiStyle.TEXT);
+            LabUi.section(g,font,206,131,120,Component.translatable("pokelab.ui.cycle_auto"),7,ACCENT);
+            LabUi.text(g,font,Component.translatable(menu.automatic()?"pokelab.automation.auto":"pokelab.automation.manual"),211,150,112,UiStyle.TEXT);
         }
     }
 }

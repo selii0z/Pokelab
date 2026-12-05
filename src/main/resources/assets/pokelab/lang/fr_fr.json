@@ -888,5 +888,7 @@
   "pokelab.ui.energy_reserve": "Réserve énergétique",
   "pokelab.ui.thermal_status": "État thermique",
   "pokelab.ui.lava_tank": "Réservoir de lave",
-  "pokelab.generator.ui.return": "Retour seau"
+  "pokelab.generator.ui.return": "Retour seau",
+  "pokelab.ui.genetic_profile": "PROFIL GÉNÉTIQUE",
+  "pokelab.ui.module_production": "MODULE PRODUCTION"
 }

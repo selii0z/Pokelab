@@ -6,7 +6,7 @@ analyzer=(root/"AnalyzerScreen.java").read_text()
 assert "imageHeight=252" in analyzer
 assert "if(menu.reportStatus()==1)for(int i=0;i<6;i++)" in analyzer
 assert analyzer.index("if(status!=1){") < analyzer.index("preview.render(g,menu.text(0)")
-assert "scanned+\"/\"+occupied" in analyzer
+assert 'Component.translatable("pokelab.analyzer.samples_status",scanned,occupied)' in analyzer
 assert "AnalysisRules.total(ivs)" in analyzer and "AnalysisRules.perfect(ivs)" in analyzer
 assert "menu.reportStatus()==1&&mx" in analyzer
 for name in ["Analyzer","FossilStation","Spectrometer"]:

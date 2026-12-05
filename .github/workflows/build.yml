@@ -23,7 +23,7 @@ jobs:
       - run: python3 tests/verify_release.py --jar-dir build/libs
       - uses: actions/upload-artifact@v4
         with:
-          name: pokelab-1.1.0-alpha.18
+          name: pokelab-1.1.0-alpha.19
           path: |
             build/libs/pokelab-*.jar
             build/libs/SHA256SUMS.txt

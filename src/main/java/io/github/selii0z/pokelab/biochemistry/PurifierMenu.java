@@ -13,10 +13,10 @@ public final class PurifierMenu extends AbstractContainerMenu {
     public PurifierMenu(int id,Inventory inv){this(id,inv,null);}
     public PurifierMenu(int id,Inventory inv,PurifierEntity machine){
         super(LabContent.PURIFIER_MENU.get(),id);this.machine=machine;viewer=inv.player;inventory=machine==null?new SimpleContainer(4):machine;addDataSlots(data);
-        for(int i=0;i<3;i++){final int index=i;addSlot(new Slot(inventory,i,17+29*i,34){@Override public boolean mayPlace(ItemStack s){return PurifierEntity.accepts(index,s);}});}
-        addSlot(new Slot(inventory,3,140,34){@Override public boolean mayPlace(ItemStack s){return false;}});
-        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inv,c+r*9+9,8+c*18,124+r*18));
-        for(int c=0;c<9;c++)addSlot(new Slot(inv,c,8+c*18,182));
+        for(int i=0;i<3;i++){final int index=i;addSlot(new Slot(inventory,i,20+34*i,54){@Override public boolean mayPlace(ItemStack s){return PurifierEntity.accepts(index,s);}});}
+        addSlot(new Slot(inventory,3,158,54){@Override public boolean mayPlace(ItemStack s){return false;}});
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inv,c+r*9+9,12+c*18,167+r*18));
+        for(int c=0;c<9;c++)addSlot(new Slot(inv,c,12+c*18,225));
     }
     @Override public void broadcastChanges(){
         if(!viewer.level().isClientSide&&!stillValid(viewer))return;

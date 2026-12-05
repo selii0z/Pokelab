@@ -233,3 +233,5 @@ python3 tests/test_ui_rework.py
 python3 tests/test_embryonic_ui.py
 
 python3 tests/test_energy_ui_rework.py
+
+python3 tests/test_production_ui_rework.py

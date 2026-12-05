@@ -224,12 +224,12 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         int[] osPalette=palette();
         boolean os=menu.tab()==LabApplication.HOME_TAB||menu.tab()==NotificationSummary.TAB||menu.tab()==OsPreferences.TAB||menu.tab()==WikiEntry.TAB||menu.tab()==CraftingPlan.TAB||menu.tab()==ResourceEntry.TAB||menu.tab()==HarvestEstimate.TAB||menu.tab()==CraftingTree.TAB;
         LabUi.housing(g,x,y,imageWidth,imageHeight,os?UiStyle.frameAccent(menu.preferences().theme()):UiStyle.RESEARCH.accent,23,os?osPalette[3]:UiStyle.HEADER,os?osPalette[1]:UiStyle.BODY);
-        g.fill(x+10,y+23,x+330,y+44,os?osPalette[3]:0xff25444c);
+        LabUi.surface(g,x+10,y+23,320,21,0xff496675,os?osPalette[3]:UiStyle.HEADER,UiStyle.BODY);
         if(menu.tab()==CraftingTree.TAB){
             var rows=menu.treePlan().rows(menu.treeComponents());int start=menu.treePage()*CraftingTree.ROWS;
             for(int i=0;i<CraftingTree.ROWS&&start+i<rows.size();i++){
                 var row=rows.get(start+i);int sy=y+78+i*21;
-                g.fill(x+10,sy,x+330,sy+18,osPalette[2]);
+                LabUi.surface(g,x+10,sy,320,18,0xff3d5665,osPalette[2],UiStyle.BODY);
                 var stack=wikiStack(row.item());if(!stack.isEmpty())g.renderItem(stack,x+13,sy+1);
                 g.fill(x+32,sy+16,x+178,sy+18,0xff54646c);
                 int filled=(int)(146L*row.used()/Math.max(1,row.needed()));
@@ -237,13 +237,13 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             }return;
         }
         if(menu.tab()==ResourceEntry.TAB){
-            g.fill(x+10,y+50,x+330,y+175,osPalette[2]);
+            LabUi.panel(g,x+10,y+50,320,125,UiStyle.RESEARCH.accent);
             var stack=wikiStack("pokelab:"+ResourceEntry.at(menu.page()).id);
             if(!stack.isEmpty())g.renderItem(stack,x+17,y+56);
             return;
         }
         if(menu.tab()==HarvestEstimate.TAB){
-            g.fill(x+10,y+108,x+330,y+211,osPalette[2]);
+            LabUi.panel(g,x+10,y+108,320,103,UiStyle.RESEARCH.accent);
             g.fill(x+20,y+151,x+320,y+158,0xff54646c);
             int filled=(int)Math.floor(300*HarvestEstimate.atLeastOne(menu.harvestDeep(),menu.harvestQuantity()));
             g.fill(x+20,y+151,x+20+filled,y+158,0xff79d8bc);return;
@@ -252,7 +252,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             var rows=menu.planRequirements();
             for(int i=0;i<rows.size();i++){
                 var row=rows.get(i);int sy=y+108+i*18;
-                g.fill(x+10,sy,x+330,sy+19,osPalette[2]);
+                LabUi.surface(g,x+10,sy,320,19,0xff3d5665,osPalette[2],UiStyle.BODY);
                 var stack=wikiStack(row.item());if(!stack.isEmpty())g.renderItem(stack,x+13,sy+1);
                 g.fill(x+32,sy+16,x+178,sy+18,0xff54646c);
                 int filled=(int)(146L*Math.min(row.owned(),row.needed())/Math.max(1,row.needed()));
@@ -261,7 +261,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
             return;
         }
         if(menu.tab()==WikiEntry.TAB){
-            g.fill(x+126,y+49,x+330,y+204,osPalette[2]);
+            LabUi.panel(g,x+126,y+49,204,155,UiStyle.RESEARCH.accent);
             WikiEntry entry=WikiEntry.at(menu.page());
             if(entry!=null){
                 for(int i=0;i<9;i++){
@@ -283,7 +283,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         }
         if(menu.tab()==NotificationSummary.TAB){
             for(int i=0;i<notices.length;i++){
-                int sy=y+76+i*25;g.fill(x+10,sy,x+330,sy+23,osPalette[2]);
+                int sy=y+76+i*25;LabUi.surface(g,x+10,sy,320,23,0xff3d5665,osPalette[2],UiStyle.BODY);
                 g.fill(x+11,sy+1,x+14,sy+22,menu.scans(i)>0?0xffe6c46a:0xff54646c);
             }return;
         }
@@ -301,52 +301,50 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
         }
         if(menu.tab()==0){
             for(int i=0;i<JournalRules.ROWS;i++){
-                int sy=y+78+i*17;g.fill(x+10,sy,x+330,sy+16,i%2==0?0xff203b42:0xff19333b);
+                int sy=y+78+i*17;LabUi.surface(g,x+10,sy,320,16,0xff3d5665,i%2==0?0xff213b43:0xff19333b,UiStyle.BODY);
             }
         }else if(menu.tab()==7||menu.tab()==9){
-            for(int i=0;i<JournalRules.ROWS;i++){int sy=y+78+i*17;g.fill(x+10,sy,x+330,sy+16,i%2==0?0xff2e3449:0xff263044);}
+            for(int i=0;i<JournalRules.ROWS;i++){int sy=y+78+i*17;LabUi.surface(g,x+10,sy,320,16,0xff54536e,i%2==0?0xff2e3449:0xff263044,UiStyle.BODY);}
         }else if(menu.tab()==8){
             for(int i=0;i<chromaticClaims.length;i++){
                 int sy=y+90+i*26;var goal=ChromaticMilestone.values()[i];
-                g.fill(x+10,sy,x+330,sy+24,0xff2e3449);g.fill(x+15,sy+17,x+188,sy+21,0xff13272c);
-                g.fill(x+15,sy+17,x+15+173*Math.max(0,Math.min(goal.target,menu.scans(i)))/goal.target,sy+21,0xffbb9ce5);
+                LabUi.surface(g,x+10,sy,320,24,0xff54536e,0xff2e3449,UiStyle.BODY);
+                LabUi.bar(g,x+15,sy+17,173,4,menu.scans(i),goal.target,UiStyle.CHROMATIC.accent);
             }
         }else if(menu.tab()==5){
-            for(int i=0;i<JournalRules.ROWS;i++){int sy=y+78+i*17;g.fill(x+10,sy,x+330,sy+16,i%2==0?0xff203b42:0xff19333b);}
+            for(int i=0;i<JournalRules.ROWS;i++){int sy=y+78+i*17;LabUi.surface(g,x+10,sy,320,16,0xff3d5665,i%2==0?0xff213b43:0xff19333b,UiStyle.BODY);}
         }else if(menu.tab()==6){
             for(int i=0;i<fossilClaims.length;i++){
                 int sy=y+94+i*30;var goal=FossilMilestone.values()[i];
-                g.fill(x+10,sy,x+330,sy+27,0xff203b42);
-                g.fill(x+154,sy+17,x+238,sy+22,0xff13272c);
-                g.fill(x+154,sy+17,x+154+84*Math.max(0,Math.min(goal.target,menu.scans(i)))/goal.target,sy+22,0xffc7ad78);
+                LabUi.surface(g,x+10,sy,320,27,0xff665c4a,0xff35332e,UiStyle.BODY);
+                LabUi.bar(g,x+154,sy+17,84,5,menu.scans(i),goal.target,UiStyle.PALEONTOLOGY.accent);
             }
         }else if(menu.tab()==3){
-            g.fill(x+10,y+73,x+164,y+218,0xff203b42);g.fill(x+170,y+73,x+330,y+218,0xff203b42);
+            LabUi.panel(g,x+10,y+73,154,145,UiStyle.GENETICS.accent);LabUi.panel(g,x+170,y+73,160,145,UiStyle.GENETICS.accent);
             if(dossier!=null)for(int i=0;i<6;i++){
-                int sy=y+92+i*12;g.fill(x+224,sy+3,x+302,sy+7,0xff13272c);
-                int stat=dossier.stats()[i];if(stat>=0)g.fill(x+224,sy+3,x+224+78*Math.min(255,stat)/255,sy+7,0xff65c4ac);
+                int sy=y+92+i*12;
+                LabUi.bar(g,x+224,sy+3,78,4,dossier.stats()[i],255,UiStyle.GENETICS.accent);
             }
         }else if(menu.tab()==4){
             for(int i=0;i<studyClaims.length;i++){
                 int sy=y+94+i*23;StudyGoal goal=StudyGoal.values()[i];
-                g.fill(x+10,sy,x+330,sy+22,0xff203b42);
-                g.fill(x+154,sy+15,x+238,sy+19,0xff13272c);
-                g.fill(x+154,sy+15,x+154+84*Math.min(goal.target,Math.max(0,menu.scans(i)))/goal.target,sy+19,goal.core?0xff65c4ac:0xffe6c46a);
+                LabUi.surface(g,x+10,sy,320,22,0xff3d5665,0xff213b43,UiStyle.BODY);
+                LabUi.bar(g,x+154,sy+15,84,4,menu.scans(i),goal.target,goal.core?UiStyle.GENETICS.accent:UiStyle.ENERGY);
             }
         }else if(menu.tab()==2){
             for(int i=0;i<claims.length;i++){
                 int sy=y+75+i*20;Mission mission=Mission.values()[i];
-                g.fill(x+10,sy,x+330,sy+19,0xff203b42);
-                g.fill(x+155,sy+13,x+237,sy+17,0xff13272c);
-                g.fill(x+155,sy+13,x+155+82*Math.min(mission.target,Math.max(0,menu.scans(i)))/mission.target,sy+17,menu.state(i)==2?0xff648c86:0xff6edcb5);
+                LabUi.surface(g,x+10,sy,320,19,0xff3d5665,0xff213b43,UiStyle.BODY);
+                LabUi.bar(g,x+155,sy+13,82,4,menu.scans(i),mission.target,menu.state(i)==2?0xff648c86:UiStyle.READY);
             }
         }else{
-            g.fill(x+168,y+73,x+330,y+201,0xff203b42);
+            LabUi.panel(g,x+168,y+73,162,128,color(menu.selected()));
+            LabUi.panel(g,x+10,y+73,152,128,UiStyle.RESEARCH.accent);
             var list=branch().nodes;
             for(int i=0;i<list.size();i++){
                 Technology t=list.get(i);int cy=y+98+i*22;
                 g.fill(x+11,cy-5,x+16,cy+5,color(t));
-                if(t==menu.selected())g.fill(x+17,cy-11,x+158,cy+11,0xffc7b067);
+                if(t==menu.selected())LabUi.surface(g,x+17,cy-11,141,22,UiStyle.ENERGY,0xff35444a,UiStyle.BODY);
                 for(Technology p:t.prerequisites){
                     int j=list.indexOf(p);if(j<0||j>=i)continue;
                     int py=y+98+j*22,lane=x+5+(i%3)*2;

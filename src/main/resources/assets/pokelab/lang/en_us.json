@@ -888,5 +888,7 @@
   "pokelab.ui.energy_reserve": "Energy reserve",
   "pokelab.ui.thermal_status": "Thermal status",
   "pokelab.ui.lava_tank": "Lava tank",
-  "pokelab.generator.ui.return": "Bucket return"
+  "pokelab.generator.ui.return": "Bucket return",
+  "pokelab.ui.genetic_profile": "GENETIC PROFILE",
+  "pokelab.ui.module_production": "PRODUCTION MODULE"
 }

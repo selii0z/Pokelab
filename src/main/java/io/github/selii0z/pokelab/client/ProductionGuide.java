@@ -22,12 +22,12 @@ final class ProductionGuide {
     ProductionGuide(Recipe... recipes){this.recipes=recipes;}
     void draw(GuiGraphics g,Font font,int x,int y,int accent){
         hover.clear();
-        LabUi.text(g,font,Component.translatable("pokelab.ui.recipe_book"),x+8,y,116,UiStyle.TEXT);
+        LabUi.section(g,font,x+5,y,125,Component.translatable("pokelab.ui.recipe_book"),7,accent);
         for(int i=0;i<recipes.length;i++){
-            Recipe r=recipes[i];int sy=y+13+i*51;
-            LabUi.surface(g,x+5,sy,125,48,0xff344653,0xff1b2c38,0xff14212c);
-            g.fill(x+7,sy+4,x+8,sy+13,accent);
-            LabUi.text(g,font,Component.translatable(r.label),x+10,sy+4,116,accent);
+            Recipe r=recipes[i];int sy=y+17+i*51;
+            LabUi.surface(g,x+5,sy,125,48,0xff46616e,0xff203643,UiStyle.BODY);
+            g.fill(x+7,sy+2,x+18,sy+3,accent);
+            LabUi.fitted(g,font,Component.translatable(r.label),x+67,sy+4,115,accent,.9f);
             for(int j=0;j<r.inputs.length;j++)drawIcon(g,font,r.inputs[j],x+10+j*22,sy+16);
             g.fill(x+78,sy+23,x+91,sy+24,accent);for(int j=0;j<4;j++){g.fill(x+88+j,sy+20+j,x+89+j,sy+21+j,accent);g.fill(x+88+j,sy+26-j,x+89+j,sy+27-j,accent);}
             drawIcon(g,font,r.output,x+104,sy+16);
