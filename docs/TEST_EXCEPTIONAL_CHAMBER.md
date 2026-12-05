@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.19 — validation expérimentale
+# PokéLab 1.1.0-alpha.20 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -136,3 +136,7 @@ Correction du test UiStyleTest : deux nouvelles palettes ajoutées en alpha.17, 
 ## Alpha.19 — UI Rework, phase 4 : recherche, génétique et production
 
 Uniformisation des écrans secondaires du journal (recherche, missions, observations, dossiers, collections, planification et wiki) : châssis, cartes, états et jauges. Optimiseur génétique 340×252, six sélecteurs d'équipe, six statistiques et historique réorganisés, confirmation sécurisée conservée. Purificateur, extracteur et cristalliseur 340×252 : slots d'entrée élargis et repositionnés, résultat isolé, panneau de recettes et commandes d'automatisation préservés. Synthétiseur et guide de recettes harmonisés. Correction du contrôle de la ligne des échantillons, désormais traduite. Aucun changement de coûts, recettes, temps de fabrication, permissions ni données sauvegardées. Validation du rendu en jeu nécessaire.
+
+## Alpha.20 — UI Rework, phase 5 : paléontologie et finition
+
+Station fossile et nettoyeur : fenêtres 340×252, nouveaux compartiments, jauges, rapport de l'analyse et configuration des faces. Spectromètre : 340×252, deux chambres de comparaison agrandies et sélecteurs d'équipe harmonisés. Chambre exceptionnelle : tableau des ingrédients et panneau énergétique renforcés, barre de progression réelle ; slots, pages, confirmation et autorisations conservés. Miniature statique de la tablette adaptée à la navigation latérale et aux douze applications du nouveau terminal. Aucun changement de gameplay. La validation visuelle dans Minecraft, notamment à différentes échelles GUI, reste indispensable.

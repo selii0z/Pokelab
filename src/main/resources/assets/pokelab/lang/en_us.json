@@ -890,5 +890,9 @@
   "pokelab.ui.lava_tank": "Lava tank",
   "pokelab.generator.ui.return": "Bucket return",
   "pokelab.ui.genetic_profile": "GENETIC PROFILE",
-  "pokelab.ui.module_production": "PRODUCTION MODULE"
+  "pokelab.ui.module_production": "PRODUCTION MODULE",
+  "pokelab.ui.module_fossil": "PALEONTOLOGY MODULE",
+  "pokelab.ui.fossil_samples": "Fossil samples",
+  "pokelab.ui.fossil_report": "Analysis report",
+  "pokelab.ui.fossil_cleaning": "Sediment processing"
 }

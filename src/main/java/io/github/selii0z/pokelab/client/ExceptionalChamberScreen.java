@@ -64,7 +64,11 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         LabUi.panel(g,x+5,y+22,169,134,VIOLET);
         LabUi.panel(g,x+5,y+157,169,91,0xff526f7c);
         LabUi.panel(g,x+178,y+22,165,226,VIOLET);
+        LabUi.surface(g,x+182,y+85,157,63,0xff63527b,0xff2e243e,UiStyle.BODY);
+        for(int i=0;i<6;i++)g.fill(x+185,y+97+i*10,x+336,y+98+i*10,0xff433552);
+        LabUi.surface(g,x+183,y+169,155,22,0xff63527b,0xff291f3a,UiStyle.BODY);
         for(int i=0;i<54;i++)LabUi.socket(g,x+8+i%9*18,y+52+i/9*18,0xff58426c);
+        LabUi.surface(g,x+238,y+146,24,22,VIOLET,0xff322343,UiStyle.BODY);
         LabUi.socket(g,x+242,y+149,VIOLET);
         for(int row=0;row<3;row++)for(int col=0;col<9;col++)LabUi.socket(g,x+8+col*18,y+172+row*18,0xff526f7c);
         for(int col=0;col<9;col++)LabUi.socket(g,x+8+col*18,y+230,0xff526f7c);
@@ -89,7 +93,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
         }
         LabUi.text(g,font,Component.translatable(PREFIX+"output"),184,153,55,UiStyle.MUTED);
         LabUi.text(g,font,Component.translatable(PREFIX+(summary.registryComplete()?"ids_present":"ids_missing")),262,153,75,summary.registryComplete()?UiStyle.MUTED:0xffe6c46a);
-        LabUi.readout(g,font,LabUi.energy(menu.energy(),ExceptionalChamberMenu.CAPACITY),184,171,152,UiStyle.ENERGY);
+        LabUi.fitted(g,font,LabUi.energy(menu.energy(),ExceptionalChamberMenu.CAPACITY),260,172,146,UiStyle.ENERGY,1f);
         LabUi.text(g,font,Component.translatable(PREFIX+"estimate",summary.minutes(),summary.energyPerTick()),184,193,152,UiStyle.MUTED);
         if(menu.confirmationToken()!=0)
             LabUi.text(g,font,Component.translatable(PREFIX+"confirm_time",(menu.confirmationTicks()+19)/20),184,205,152,0xffe6c46a);
@@ -97,6 +101,7 @@ public final class ExceptionalChamberScreen extends AbstractContainerScreen<Exce
             var active=ExceptionalRecipeGuide.PREVIEW.get(menu.activeRecipeIndex());
             int percent=(int)Math.min(100,(long)menu.progress()*100/active.durationTicks());
             LabUi.text(g,font,Component.translatable(PREFIX+"cycle_progress",menu.activeRecipeIndex()+1,percent,Component.translatable(PREFIX+"state."+menu.cycleState())),184,205,152,VIOLET);
+            LabUi.bar(g,184,215,152,3,menu.progress(),active.durationTicks(),VIOLET);
         }else LabUi.text(g,font,Component.translatable(PREFIX+"estimate_cost",LabUi.amount(summary.energy())),184,205,152,VIOLET);
     }
     private Component itemName(String id){

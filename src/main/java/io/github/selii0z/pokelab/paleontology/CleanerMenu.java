@@ -13,10 +13,10 @@ public final class CleanerMenu extends AbstractContainerMenu {
     public CleanerMenu(int id,Inventory inv){this(id,inv,null);}
     public CleanerMenu(int id,Inventory inv,CleanerEntity machine){
         super(LabContent.CLEANER_MENU.get(),id);this.machine=machine;viewer=inv.player;inventory=machine==null?new SimpleContainer(2):machine;addDataSlots(data);
-        addSlot(new Slot(inventory,0,27,34){@Override public boolean mayPlace(ItemStack s){return CleanerEntity.accepts(s);}});
-        addSlot(new Slot(inventory,1,133,34){@Override public boolean mayPlace(ItemStack s){return false;}});
-        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inv,c+r*9+9,8+c*18,124+r*18));
-        for(int c=0;c<9;c++)addSlot(new Slot(inv,c,8+c*18,182));
+        addSlot(new Slot(inventory,0,28,53){@Override public boolean mayPlace(ItemStack s){return CleanerEntity.accepts(s);}});
+        addSlot(new Slot(inventory,1,153,53){@Override public boolean mayPlace(ItemStack s){return false;}});
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inv,c+r*9+9,12+c*18,167+r*18));
+        for(int c=0;c<9;c++)addSlot(new Slot(inv,c,12+c*18,225));
     }
     @Override public void broadcastChanges(){
         if(!viewer.level().isClientSide&&!stillValid(viewer))return;
