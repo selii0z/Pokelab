@@ -875,5 +875,11 @@
   "pokelab.os.navigation": "Modules",
   "pokelab.os.research_status": "Collections",
   "pokelab.os.favorites_short": "Favorites",
-  "pokelab.os.no_favorites": "No favorites"
+  "pokelab.os.no_favorites": "No favorites",
+  "pokelab.ui.module_incubation": "INCUBATION MODULE",
+  "pokelab.ui.module_analysis": "ANALYSIS MODULE",
+  "pokelab.ui.module_cryo": "CRYOGENIC MODULE",
+  "pokelab.incubator.chambers": "Thermal chambers · %s",
+  "pokelab.analyzer.samples_status": "Samples analyzed: %s / %s",
+  "pokelab.cryo.storage_bay": "Preservation compartment"
 }

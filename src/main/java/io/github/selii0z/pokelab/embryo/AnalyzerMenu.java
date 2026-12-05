@@ -19,7 +19,7 @@ public final class AnalyzerMenu extends AbstractContainerMenu {
         super(LabContent.ANALYZER_MENU.get(),id);this.machine=machine;this.analyzer=analyzer;this.viewer=inventory.player;
         checkContainerSize(machine,AnalysisRules.SLOTS);
         data=new SimpleContainerData(AnalysisRules.WIRE_SIZE);addDataSlots(data);
-        for(int i=0;i<AnalysisRules.SLOTS;i++)addSlot(new Slot(machine,i,8+(i%6)*18,28+(i/6)*18){
+        for(int i=0;i<AnalysisRules.SLOTS;i++)addSlot(new Slot(machine,i,8+(i%9)*18,43+(i/9)*18){
             @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
             @Override public int getMaxStackSize(){return 1;}
         });

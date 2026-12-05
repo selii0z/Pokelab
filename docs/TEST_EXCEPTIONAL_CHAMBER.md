@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.16 — validation expérimentale
+# PokéLab 1.1.0-alpha.17 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -124,3 +124,7 @@ Scanner : temps restant du cycle commun de 100 ticks, sélection et navigation e
 ## Alpha.16 — refonte visuelle, phase 1
 
 Référence artistique validée : terminal métallique anthracite, chanfreins, liserés cyan et ambre, panneaux en retrait, accents des disciplines et états lisibles. Tous les 17 écrans utilisent le châssis commun LabUi ; boutons, jauges et emplacements communs sont restylés. Bureau PokéLab : rail navigable, 12 applications en 3×4, profil niveau/XP/PR, collections et favoris à droite, progression et raccourcis en bas. Les quatre thèmes et les contrôles d'accès restent inchangés. Le panneau machine à distance de la maquette n'est pas implémenté : les collections affichent des données réelles. La miniature de tablette reste celle de l'ancienne disposition pour cette première phase. Police native, dimensions actuelles et logique serveur préservées. Refonte spécifique des dispositions par machine et validation du rendu en jeu à poursuivre.
+
+## Alpha.17 — UI Rework, phase 2 : laboratoire embryonnaire
+
+Incubateurs MK-I/II/III : châssis 340×252, chambres individuelles et témoins de fonctionnement, compteurs synchronisés mis en valeur, aperçu de l'œuf, panneau catalyseur et inventaire repositionné. Scanner : 18 emplacements sur 2 rangées, progression et FE séparés, fiche génétique verte, contrôles et rendu des IV conservés. Cryoconservateur : châssis 320×210, état et aperçu agrandi, compteur de conservation, jauge de remplissage et navigation. Composants communs section, indicator, metric et itemPreview. Aucun changement de recettes, vitesses, logique d'analyse, autorisations ou format de sauvegarde. Validation du rendu Minecraft et des clics nécessaire.

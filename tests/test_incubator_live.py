@@ -15,11 +15,11 @@ assert "IncubationMath.clock(menu.estimatedTicks(i))" in ui
 for count in (1,3,6):
     rects=[]
     for i in range(count):
-        x=92 if count==1 else 33+(i%3)*59
-        y=46 if count<=3 else 27+(i//3)*43
-        rects.extend([(x,y,16,16),(x-20,y+19,56,16)])
+        x=92 if count==1 else 27+(i%3)*62
+        y=60 if count<=3 else 46+(i//3)*51
+        rects.extend([(x,y,16,16),(x-19,y+19,54,15)])
     for i,(x,y,w,h) in enumerate(rects):
-        assert 5<=x and x+w<=196 and 20<=y and y+h<=112
+        assert 5<=x and x+w<=196 and 20<=y and y+h<=132
         for X,Y,W,H in rects[i+1:]:
             assert not (max(x,X)<min(x+w,X+W) and max(y,Y)<min(y+h,Y+H))
 print("PASS: synchronized 32-bit timers, egg-specific status, vanilla inventory and nonoverlapping controls")

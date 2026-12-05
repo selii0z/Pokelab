@@ -229,3 +229,5 @@ python3 tests/test_incubator_live.py
 python3 tests/test_egg_tracking.py
 
 python3 tests/test_ui_rework.py
+
+python3 tests/test_embryonic_ui.py

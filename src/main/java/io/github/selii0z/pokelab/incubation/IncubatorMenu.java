@@ -34,9 +34,9 @@ public final class IncubatorMenu extends AbstractContainerMenu {
                 @Override public int getMaxStackSize(){return 1;}
             });
         }
-        addSlot(new Slot(machine,1,250,151){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
-        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,17+col*18,148+row*18));
-        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,17+col*18,205));
+        addSlot(new Slot(machine,1,219,179){@Override public boolean mayPlace(ItemStack stack){return stack.is(LabContent.THERMAL_CATALYST.get());}});
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)addSlot(new Slot(inventory,9+row*9+col,17+col*18,171+row*18));
+        for(int col=0;col<9;col++)addSlot(new Slot(inventory,col,17+col*18,229));
         addDataSlot(energyLow);addDataSlot(energyHigh);addDataSlot(boost);addDataSlot(processing);
         // Full signed 32-bit timer for each egg, independent of ItemStack component sync.
         for(int i=0;i<tier.eggs;i++){
@@ -54,8 +54,8 @@ public final class IncubatorMenu extends AbstractContainerMenu {
         }
     }
     public IncubatorTier tier(){return tier;}
-    public int eggX(int index){return tier.eggs==1?92:33+(index%3)*59;}
-    public int eggY(int index){return tier.eggs<=3?46:27+(index/3)*43;}
+    public int eggX(int index){return tier.eggs==1?92:27+(index%3)*62;}
+    public int eggY(int index){return tier.eggs<=3?60:46+(index/3)*51;}
     public int energy(){return Math.max(0,Math.min(tier.capacity,IncubatorTier.joinWords(energyLow.get(),energyHigh.get())));}
     public int boost(){return IncubationMath.restoreBoost(boost.get());}
     public int remaining(int index){

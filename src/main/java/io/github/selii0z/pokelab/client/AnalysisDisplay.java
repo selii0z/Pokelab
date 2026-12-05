@@ -5,8 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 final class AnalysisDisplay {
     private AnalysisDisplay(){}
     static void chamber(GuiGraphics g,int x,int y,int w,int h,int accent){
-        g.fill(x,y,x+w,y+h,0xff3e5564);
-        g.fill(x+1,y+1,x+w-1,y+h-1,0xff0a1924);
+        LabUi.surface(g,x,y,w,h,0xff527180,0xff0b1a25,0xff102934);
         for(int i=8;i<w-1;i+=8)g.fill(x+i,y+1,x+i+1,y+h-1,0xff142b38);
         for(int i=8;i<h-1;i+=8)g.fill(x+1,y+i,x+w-1,y+i+1,0xff142b38);
         int cx=x+w/2,cy=y+h/2;
@@ -36,8 +35,8 @@ final class AnalysisDisplay {
     }
     static void stat(GuiGraphics g,int x,int y,int w,int value,int accent){
         int v=Math.max(0,Math.min(31,value));
-        LabUi.bar(g,x,y,w,6,v,31,v==31?0xff79d8bc:accent);
-        for(int i=1;i<4;i++){int p=x+w*i/4;g.fill(p,y,p+1,y+6,0xff13232e);}
+        LabUi.bar(g,x,y,w,6,v,31,v==31?UiStyle.READY:accent);
+        for(int i=1;i<4;i++){int p=x+w*i/4;g.fill(p,y+1,p+1,y+5,0xff13232e);}
     }
     static void budget(GuiGraphics g,int x,int y,int used,int accent){
         for(int i=0;i<3;i++){int p=x+i*11;g.fill(p,y,p+9,y+7,0xff405766);g.fill(p+1,y+1,p+8,y+6,i<used?accent:0xff0a1924);}

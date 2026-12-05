@@ -140,6 +140,44 @@ public final class LabUi {
             }
         };
     }
+    /** Consistent section stripe, small icon and fitted caption inside a 15px header. */
+    public static void section(GuiGraphics g,net.minecraft.client.gui.Font font,int x,int y,int w,Component label,int glyph,int accent){
+        surface(g,x,y,w,15,0xff3d5969,tint(accent,UiStyle.HEADER,10),UiStyle.BODY);
+        LabSymbols.draw(g,glyph,x+3,y+2,11,accent);
+        fitted(g,font,label,x+17+(w-20)/2,y+4,w-20,UiStyle.TEXT,.88f);
+    }
+    /** A compact status lozenge with a lamp. Never changes the machine state. */
+    public static void indicator(GuiGraphics g,net.minecraft.client.gui.Font font,int x,int y,int w,Component label,int color){
+        surface(g,x,y,w,13,tint(color,UiStyle.BODY,50),tint(color,UiStyle.BODY,12),UiStyle.BODY);
+        g.fill(x+4,y+4,x+8,y+8,color);
+        fitted(g,font,label,x+12+(w-15)/2,y+3,w-15,color,.85f);
+    }
+    /** Dark instrument display, with a large fitted numeric value. */
+    public static void metric(GuiGraphics g,net.minecraft.client.gui.Font font,int x,int y,int w,int h,Component label,Component value,int accent){
+        surface(g,x,y,w,h,0xff476373,0xff10212d,0xff091620);
+        g.fill(x+4,y+3,x+5,y+h-3,accent);
+        text(g,font,label,x+8,y+4,w-12,UiStyle.MUTED);
+        fitted(g,font,value,x+w/2,y+16,w-12,accent,1.35f);
+    }
+    /** Read-only item preview. The normal inventory slots keep their native input coordinates. */
+    public static void itemPreview(GuiGraphics g,net.minecraft.world.item.ItemStack stack,int x,int y,int size,int accent){
+        surface(g,x,y,size,size,0xff476373,0xff0a1823,0xff132c3b);
+        for(int i=6;i<size-1;i+=6){
+            g.fill(x+i,y+2,x+i+1,y+size-2,0xff193440);
+            g.fill(x+2,y+i,x+size-2,y+i+1,0xff193440);
+        }
+        g.fill(x+2,y+2,x+10,y+3,accent);
+        g.fill(x+size-10,y+size-3,x+size-2,y+size-2,accent);
+        if(!stack.isEmpty()){
+            float scale=Math.max(1f,(size-10)/16f);
+            g.pose().pushPose();
+            try{
+                g.pose().translate(x+(size-16*scale)/2f,y+(size-16*scale)/2f,0);
+                g.pose().scale(scale,scale,1);
+                g.renderItem(stack,0,0);
+            }finally{g.pose().popPose();}
+        }
+    }
     public static void hint(Button button,String key){
         button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable(key)));
     }

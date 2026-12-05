@@ -12,7 +12,7 @@ public final class CryoMenu extends AbstractContainerMenu {
     public CryoMenu(int id,Inventory inventory){this(id,inventory,new SimpleContainer(SIZE));}
     public CryoMenu(int id,Inventory inventory,Container machine){
         super(LabContent.CRYO_MENU.get(),id);checkContainerSize(machine,SIZE);this.machine=machine;machine.startOpen(inventory.player);
-        for(int i=0;i<SIZE;i++)addSlot(new Slot(machine,i,8+(i%9)*18,26+(i/9)*18){
+        for(int i=0;i<SIZE;i++)addSlot(new Slot(machine,i,12+(i%9)*18,45+(i/9)*18){
             @Override public boolean mayPlace(ItemStack stack){return EggTimer.accepts(stack);}
             @Override public int getMaxStackSize(){return 1;}
         });
@@ -29,8 +29,8 @@ public final class CryoMenu extends AbstractContainerMenu {
             if(!(machine instanceof CryoEntity)){timerLow[i].set(-1);timerHigh[i].set(-1);}
             addDataSlot(timerLow[i]);addDataSlot(timerHigh[i]);
         }
-        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inventory,9+r*9+c,8+c*18,94+r*18));
-        for(int c=0;c<9;c++)addSlot(new Slot(inventory,c,8+c*18,152));
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(new Slot(inventory,9+r*9+c,12+c*18,126+r*18));
+        for(int c=0;c<9;c++)addSlot(new Slot(inventory,c,12+c*18,184));
     }
     public int remaining(int index){
         if(!EmbryoReport.validSlot(index)||!getSlot(index).hasItem())return -1;

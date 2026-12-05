@@ -3,7 +3,7 @@ package io.github.selii0z.pokelab.client;
 public enum UiStyle {
     RESEARCH(0x59c9d8),GENETICS(0x65c4ac),CHROMATIC(0xba92ea),
     PALEONTOLOGY(0xd5af76),BIOCHEMISTRY(0xe295b8),ENGINEERING(0xe5c46e),
-    ECOLOGY(0x7cbe75),SECURITY(0x8fa9dc);
+    ECOLOGY(0x7cbe75),SECURITY(0x8fa9dc),INCUBATION(0x64d9d4),CRYOGENIC(0x81ccf4);
     public final int accent;
     UiStyle(int color){accent=0xff000000|color;}
     public static final int PANEL=0xff213440,DISABLED=0xff243138,FOCUSED=0xff38545f,
