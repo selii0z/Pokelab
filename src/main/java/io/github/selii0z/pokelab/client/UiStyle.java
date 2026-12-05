@@ -6,8 +6,9 @@ public enum UiStyle {
     ECOLOGY(0x7cbe75),SECURITY(0x8fa9dc);
     public final int accent;
     UiStyle(int color){accent=0xff000000|color;}
-    public static final int PANEL=0xff263f49,DISABLED=0xff243138,FOCUSED=0xff38545f,
-        BORDER=0xff59727b,TEXT=0xffe6f1ef,MUTED=0xff9aabb2,TRACK=0xff40565d,ENERGY=0xffe5c46e;
+    public static final int PANEL=0xff213440,DISABLED=0xff243138,FOCUSED=0xff38545f,
+        BORDER=0xff59727b,TEXT=0xffe6f1ef,MUTED=0xff9aabb2,TRACK=0xff182c36,ENERGY=0xffffc45c,
+        HEADER=0xff223845,BODY=0xff0f1c28,READY=0xff90dca4;
     public static int fillWidth(int width,long value,long maximum){
         if(width<=0||maximum<=0||value<=0)return 0;
         if(value>=maximum)return width;

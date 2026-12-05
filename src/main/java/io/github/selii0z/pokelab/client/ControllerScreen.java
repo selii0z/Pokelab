@@ -47,12 +47,12 @@ public final class ControllerScreen extends AbstractContainerScreen<ControllerMe
         confirm.visible=cancel.visible=bulk&&pending;confirm.active=cancel.active=bulk&&pending;confirm.setMessage(Component.translatable("pokelab.control.confirm",menu.bulkCount()));hold.active=detail&&menu.canOperate();shared.active=pipes.active=detail&&menu.canManage();
         hold.setMessage(Component.translatable(menu.held()?"pokelab.control.resume":"pokelab.control.hold"));shared.setMessage(Component.translatable(menu.shared()?"pokelab.control.make_private":"pokelab.control.make_public"));pipes.setMessage(Component.translatable(menu.pipes()?"pokelab.control.pipes_off":"pokelab.control.pipes_on"));prev.active=menu.page()>0;next.active=menu.page()+1<MonitorMath.pages(menu.visibleCount());filter.setMessage(Component.translatable("pokelab.controller.filter."+menu.filter()));history.setMessage(Component.translatable(chart?"pokelab.controller.machines":"pokelab.controller.history"));}super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.ENGINEERING.accent);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
-        g.fill(x+10,y+23,x+330,y+65,0xff203740);g.fill(x+15,y+39,x+325,y+45,0xff405361);
+        int x=leftPos,y=topPos;LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.ENGINEERING.accent,23);
+        LabUi.panel(g,x+10,y+23,320,42,UiStyle.ENGINEERING.accent);g.fill(x+15,y+39,x+325,y+45,0xff405361);
         g.fill(x+15,y+39,x+15+310*MonitorMath.percent(menu.stored(),menu.capacity())/100,y+45,0xff65c4ac);
-        if(menu.detailView()||menu.bulkView()){g.fill(x+10,y+91,x+330,y+209,0xff203740);return;}
+        if(menu.detailView()||menu.bulkView()){LabUi.panel(g,x+10,y+91,320,118,UiStyle.ENGINEERING.accent);return;}
         if(menu.historyView()){
-            int scale=scale();g.fill(x+10,y+91,x+330,y+209,0xff203740);
+            int scale=scale();LabUi.panel(g,x+10,y+91,320,118,UiStyle.ENGINEERING.accent);
             for(int j=0;j<=4;j++){int gy=y+103+j*24;g.fill(x+16,gy,x+325,gy+1,0xff405361);}
             for(int i=0;i<MonitorHistory.LIMIT;i++){
                 int p=menu.historyProduction(i),c=menu.historyConsumption(i);if(p<0||c<0)continue;

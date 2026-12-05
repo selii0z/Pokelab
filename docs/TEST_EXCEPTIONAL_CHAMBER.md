@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.15 — validation expérimentale
+# PokéLab 1.1.0-alpha.16 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -120,3 +120,7 @@ Compteurs 32 bits par œuf via DataSlot (actualisation serveur à chaque étape 
 ## Alpha.15 — suivi scanner et cryostockage
 
 Scanner : temps restant du cycle commun de 100 ticks, sélection et navigation entre œufs présents, compteur naturel synchronisé par deux mots de 16 bits, conservation du contrôle d'accès aux rapports génétiques. Cryostockage : panneau de suivi individuel, survol et boutons précédent/suivant, compteur synchronisé pour chaque emplacement, état prêt ou conservation. Aucun changement de durée ni de données génétiques ; conservation passive inchangée. Tests en jeu requis pour le rendu, la navigation et la reprise après coupure de courant.
+
+## Alpha.16 — refonte visuelle, phase 1
+
+Référence artistique validée : terminal métallique anthracite, chanfreins, liserés cyan et ambre, panneaux en retrait, accents des disciplines et états lisibles. Tous les 17 écrans utilisent le châssis commun LabUi ; boutons, jauges et emplacements communs sont restylés. Bureau PokéLab : rail navigable, 12 applications en 3×4, profil niveau/XP/PR, collections et favoris à droite, progression et raccourcis en bas. Les quatre thèmes et les contrôles d'accès restent inchangés. Le panneau machine à distance de la maquette n'est pas implémenté : les collections affichent des données réelles. La miniature de tablette reste celle de l'ancienne disposition pour cette première phase. Police native, dimensions actuelles et logique serveur préservées. Refonte spécifique des dispositions par machine et validation du rendu en jeu à poursuivre.

@@ -487,7 +487,7 @@
   "pokelab.audit.kind.13": "Recipe filter",
   "pokelab.os.title": "PokéLab OS",
   "pokelab.os.home": "Home",
-  "pokelab.os.dashboard": "Scientific applications | Technologies: %s / %s",
+  "pokelab.os.dashboard": "DASHBOARD",
   "pokelab.os.locked": "Locked",
   "pokelab.os.branch": "Research branch",
   "pokelab.os.open": "Open application",
@@ -870,5 +870,10 @@
   "pokelab.cryo.unknown": "Unsupported",
   "pokelab.cryo.frozen": "In storage",
   "pokelab.cryo.remaining": "Natural time remaining",
-  "pokelab.cryo.paused": "Incubation suspended"
+  "pokelab.cryo.paused": "Incubation suspended",
+  "pokelab.os.terminal": "SCIENCE TERMINAL",
+  "pokelab.os.navigation": "Modules",
+  "pokelab.os.research_status": "Collections",
+  "pokelab.os.favorites_short": "Favorites",
+  "pokelab.os.no_favorites": "No favorites"
 }

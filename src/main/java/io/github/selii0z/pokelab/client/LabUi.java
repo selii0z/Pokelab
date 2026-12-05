@@ -6,36 +6,51 @@ import net.minecraft.network.chat.Component;
 /** Rendering helpers only. Button input, focus, narration and callbacks remain vanilla. */
 public final class LabUi {
     private LabUi(){}
+    /** Chamfered metal chassis with inset graphite, light rails and corner hardware. */
     public static void frame(GuiGraphics g,int x,int y,int w,int h,int accent){
         if(w<24||h<24)return;
-        // Only the two-pixel outside border: never intersects inventory slots or controls.
-        g.fill(x,y,x+18,y+1,accent);g.fill(x,y,x+1,y+10,accent);
-        g.fill(x+w-18,y,x+w,y+1,accent);g.fill(x+w-1,y,x+w,y+10,accent);
-        g.fill(x,y+h-1,x+18,y+h,accent);g.fill(x,y+h-10,x+1,y+h,accent);
-        g.fill(x+w-18,y+h-1,x+w,y+h,accent);g.fill(x+w-1,y+h-10,x+w,y+h,accent);
+        g.fill(x+5,y,x+w-5,y+1,0xff8194a1);
+        g.fill(x,y+5,x+1,y+h-5,0xff738693);
+        g.fill(x+5,y+h-1,x+w-5,y+h,0xff25333f);
+        g.fill(x+w-1,y+5,x+w,y+h-5,0xff25333f);
+        for(int i=1;i<=4;i++){
+            g.fill(x+5-i,y+i,x+6-i,y+i+1,0xff8395a3);
+            g.fill(x+w-6+i,y+i,x+w-5+i,y+i+1,0xff8395a3);
+            g.fill(x+5-i,y+h-1-i,x+6-i,y+h-i,0xff4b606d);
+            g.fill(x+w-6+i,y+h-1-i,x+w-5+i,y+h-i,0xff4b606d);
+        }
+        g.fill(x+7,y+2,x+29,y+3,accent);
+        g.fill(x+w-29,y+h-3,x+w-7,y+h-2,accent);
+        g.fill(x+2,y+h-16,x+3,y+h-7,UiStyle.ENERGY);
+        g.fill(x+w-3,y+7,x+w-2,y+16,UiStyle.ENERGY);
     }
-    /** Dark instrument housing; local coordinates are translated by each screen. */
     public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent){
         housing(g,x,y,w,h,accent,26);
     }
     public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent,int header){
-        g.fill(x,y,x+w,y+h,0xff08131a);
-        g.fill(x+1,y+1,x+w-1,y+h-1,0xff334a54);
-        g.fillGradient(x+3,y+3,x+w-3,y+h-3,0xff182733,0xff101c27);
-        g.fillGradient(x+4,y+4,x+w-4,y+header,0xff28404f,0xff1b2b38);
-        g.fill(x+4,y+header-1,x+w-4,y+header,0xff354c59);
+        housing(g,x,y,w,h,accent,header,UiStyle.HEADER,UiStyle.BODY);
+    }
+    public static void housing(GuiGraphics g,int x,int y,int w,int h,int accent,int header,int top,int bottom){
+        g.fill(x,y,x+w,y+h,0xff080e15);
+        surface(g,x,y,w,h,0xff596b7a,0xff485c6b,0xff202e3a);
+        g.fillGradient(x+3,y+3,x+w-3,y+h-3,top,bottom);
+        g.fillGradient(x+4,y+4,x+w-4,y+header,tint(accent,top,12),top);
+        g.fill(x+4,y+header-1,x+w-4,y+header,0xff496575);
         g.fill(x+5,y+header-1,x+33,y+header,accent);
         frame(g,x,y,w,h,accent);
     }
     public static void panel(GuiGraphics g,int x,int y,int w,int h,int accent){
-        g.fill(x,y,x+w,y+h,0xff344653);
-        g.fillGradient(x+1,y+1,x+w-1,y+h-1,0xff1c2d39,0xff16232e);
-        g.fill(x+1,y+2,x+2,y+Math.min(18,h-2),accent);
+        surface(g,x,y,w,h,0xff496270,tint(accent,UiStyle.PANEL,7),UiStyle.BODY);
+        if(w>=12&&h>=8){
+            g.fill(x+3,y+1,x+Math.min(18,w-3),y+2,accent);
+            g.fill(x+1,y+3,x+2,y+Math.min(13,h-3),accent);
+            g.fill(x+3,y+h-2,x+w-3,y+h-1,0xff233a48);
+        }
     }
     public static void socket(GuiGraphics g,int x,int y,int accent){
-        g.fill(x-1,y-1,x+17,y+17,0xff354d5c);
-        g.fillGradient(x,y,x+16,y+16,0xff0b1722,0xff14232e);
-        g.fill(x+1,y+15,x+15,y+16,accent);
+        surface(g,x-1,y-1,18,18,0xff46616e,0xff07121c,0xff132431);
+        g.fill(x+2,y+15,x+14,y+16,accent);
+        g.fill(x+2,y,x+14,y+1,0xff192f3c);
     }
     public static void text(GuiGraphics g,net.minecraft.client.gui.Font font,Component value,int x,int y,int max,int color){
         g.drawString(font,font.plainSubstrByWidth(value.getString(),Math.max(0,max)),x,y,color,false);
@@ -58,10 +73,16 @@ public final class LabUi {
     public static void bar(GuiGraphics g,int x,int y,int w,int h,long value,long maximum,int color){
         if(w<=0||h<=0)return;
         g.fill(x,y,x+w,y+h,UiStyle.TRACK);
-        int n=UiStyle.fillWidth(w,value,maximum);
-        if(n>0){g.fill(x,y,x+n,y+h,color);if(h>=4)g.fill(x,y,x+n,y+1,0x55ffffff);}
+        if(h>=4&&w>=5){
+            surface(g,x,y,w,h,0xff59727f,0xff07131c,0xff172832);
+            int n=UiStyle.fillWidth(w-2,value,maximum);
+            if(n>0){g.fillGradient(x+1,y+1,x+1+n,y+h-1,tint(0xffffffff,color,27),color);}
+        }else{
+            int n=UiStyle.fillWidth(w,value,maximum);
+            if(n>0)g.fill(x,y,x+n,y+h,color);
+        }
     }
-    /** Chamfered corners and a single subtle outline at native GUI scale. */
+    /** Stepped bevel in native GUI pixels. Keep all drawing inside widget bounds. */
     public static void surface(GuiGraphics g,int x,int y,int w,int h,int edge,int top,int bottom){
         if(w<6||h<6){g.fill(x,y,x+w,y+h,edge);return;}
         g.fill(x+2,y,x+w-2,y+h,edge);
@@ -70,9 +91,11 @@ public final class LabUi {
         g.fillGradient(x+2,y+1,x+w-2,y+h-1,top,bottom);
         g.fillGradient(x+1,y+2,x+2,y+h-2,top,bottom);
         g.fillGradient(x+w-2,y+2,x+w-1,y+h-2,top,bottom);
+        g.fill(x+3,y+1,x+w-3,y+2,tint(0xffffffff,edge,16));
+        g.fill(x+3,y+h-2,x+w-3,y+h-1,tint(0xff000000,edge,35));
     }
     /** Centered full label; shrink only when localization needs more space. */
-    private static void fitted(GuiGraphics g,net.minecraft.client.gui.Font font,Component name,int cx,int y,int max,int color,float nominal){
+    public static void fitted(GuiGraphics g,net.minecraft.client.gui.Font font,Component name,int cx,int y,int max,int color,float nominal){
         String text=name.getString();int width=Math.max(1,font.width(text));
         float scale=Math.min(nominal,max/(float)width);
         g.pose().pushPose();
@@ -88,23 +111,32 @@ public final class LabUi {
         int b=((color&255)*amount+(base&255)*(100-amount))/100;
         return 0xff000000|(r<<16)|(g<<8)|b;
     }
-    /** Desktop launcher: large icon above its label, with the entire tile clickable. */
+    /** Lab desktop tiles: chamfer, corner light, icon and readable status. */
     public static Button application(int x,int y,int w,int h,Component name,Component status,int glyph,int accent,Button.OnPress press){
         return new Button(x,y,w,h,name,press,supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
                 boolean focus=active&&isHoveredOrFocused();
                 int a=active?accent:0xff89959e;
                 int x=getX(),y=getY(),cx=x+w/2;
-                surface(g,x,y+1,w,h,0xff070e15,0xff070e15,0xff070e15);
-                surface(g,x,y,w,h,focus?a:0xff30434e,
-                    tint(a,0xff172732,focus?24:active?10:3),0xff101c26);
-                // Icon medallion and a small upper-edge accent; no duplicate outlines.
-                surface(g,cx-12,y+2,24,23,tint(a,0xff192b36,40),tint(a,0xff172833,22),0xff14212b);
-                LabSymbols.draw(g,glyph,cx-10,y+3,20,a);
-                g.fill(x+4,y+4,x+12,y+5,a);
+                surface(g,x,y,w,h,focus?a:0xff49616e,tint(a,UiStyle.PANEL,focus?28:10),UiStyle.BODY);
+                g.fill(x+3,y+1,x+13,y+2,a);
+                g.fill(x+1,y+3,x+2,y+9,a);
+                int icon=16;
+                LabSymbols.draw(g,glyph,cx-icon/2,y+2,icon,a);
                 var font=Minecraft.getInstance().font;
-                fitted(g,font,getMessage(),cx,y+25,w-6,active?UiStyle.TEXT:0xffacb7bd,1f);
-                fitted(g,font,active?status:Component.translatable("pokelab.os.locked"),cx,y+34,w-8,active?0xffa5bac4:0xff89959e,.78f);
+                fitted(g,font,getMessage(),cx,y+20,w-5,active?UiStyle.TEXT:UiStyle.MUTED,1f);
+                fitted(g,font,active?status:Component.translatable("pokelab.os.locked"),cx,y+29,w-8,active?UiStyle.READY:UiStyle.MUTED,.72f);
+            }
+        };
+    }
+    public static Button navigation(int x,int y,int w,int h,Component name,int glyph,int accent,Button.OnPress press){
+        return new Button(x,y,w,h,name,press,supplier->supplier.get()){
+            @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
+                int a=active?accent:UiStyle.MUTED;
+                boolean focus=active&&isHoveredOrFocused();
+                surface(g,getX(),getY(),w,h,focus?a:0xff334954,focus?tint(a,UiStyle.PANEL,25):UiStyle.PANEL,UiStyle.BODY);
+                LabSymbols.draw(g,glyph,getX()+3,getY()+2,10,a);
+                fitted(g,Minecraft.getInstance().font,getMessage(),getX()+14+(w-16)/2,getY()+3,w-17,active?UiStyle.TEXT:UiStyle.MUTED,.85f);
             }
         };
     }
@@ -149,7 +181,7 @@ public final class LabUi {
                 return;
             }
             surface(g,x,y,w,h,focused?style.accent:active?0xff4b626e:0xff384753,!active?0xff26323c:focused?0xff3a5161:0xff2d414f,!active?0xff1d2831:focused?0xff293c49:0xff23313d);
-            if(active)g.fill(x+3,y+h-3,x+Math.min(w-3,focused?w-3:19),y+h-2,style.accent);
+            if(active){g.fill(x+3,y+1,x+Math.min(w-3,focused?w-3:16),y+2,style.accent);g.fill(x+1,y+3,x+2,y+h-3,style.accent);}
             // Vanilla scrolling label preserves long translations and keyboard narration.
             renderScrollingString(g,Minecraft.getInstance().font,4,active?UiStyle.TEXT:UiStyle.MUTED);
         }

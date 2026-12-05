@@ -22,8 +22,8 @@ public final class CollaboratorScreen extends AbstractContainerScreen<Collaborat
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
-        int x=leftPos,y=topPos;g.fill(x,y,x+340,y+252,0xff293a43);LabUi.frame(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent);g.fill(x+2,y+2,x+338,y+250,0xff11262d);
-        g.fill(x+10,y+23,x+330,y+56,0xff203740);
+        int x=leftPos,y=topPos;LabUi.housing(g,x,y,imageWidth,imageHeight,UiStyle.SECURITY.accent,23);
+        LabUi.panel(g,x+10,y+23,320,33,UiStyle.SECURITY.accent);
         for(int i=0;i<action.length;i++){int sy=y+86+i*21;g.fill(x+10,sy,x+330,sy+20,i%2==0?0xff203740:0xff19333b);
             if(!menu.name(i).isEmpty())g.fill(x+15,sy+7,x+21,sy+13,menu.tab()==2?0xff8fa9dc:menu.online(i)?0xff79d8bc:0xff899aa2);}
     }
