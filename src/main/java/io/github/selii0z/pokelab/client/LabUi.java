@@ -71,25 +71,40 @@ public final class LabUi {
         g.fillGradient(x+1,y+2,x+2,y+h-2,top,bottom);
         g.fillGradient(x+w-2,y+2,x+w-1,y+h-2,top,bottom);
     }
-    /** Whole-tile button: icon and status are part of the actual interactive widget. */
+    /** Centered full label; shrink only when localization needs more space. */
+    private static void fitted(GuiGraphics g,net.minecraft.client.gui.Font font,Component name,int cx,int y,int max,int color,float nominal){
+        String text=name.getString();int width=Math.max(1,font.width(text));
+        float scale=Math.min(nominal,max/(float)width);
+        g.pose().pushPose();
+        try{
+            g.pose().translate(cx,y,0);
+            g.pose().scale(scale,scale,1);
+            g.drawString(font,text,-width/2,0,color,false);
+        }finally{g.pose().popPose();}
+    }
+    private static int tint(int color,int base,int amount){
+        int r=(((color>>16)&255)*amount+((base>>16)&255)*(100-amount))/100;
+        int g=(((color>>8)&255)*amount+((base>>8)&255)*(100-amount))/100;
+        int b=((color&255)*amount+(base&255)*(100-amount))/100;
+        return 0xff000000|(r<<16)|(g<<8)|b;
+    }
+    /** Desktop launcher: large icon above its label, with the entire tile clickable. */
     public static Button application(int x,int y,int w,int h,Component name,Component status,int glyph,int accent,Button.OnPress press){
         return new Button(x,y,w,h,name,press,supplier->supplier.get()){
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
                 boolean focus=active&&isHoveredOrFocused();
-                int a=active?accent:0xff87949c;
-                int x=getX(),y=getY();
-                // One subtle shadow, low-contrast borders, larger color-coded symbols.
-                surface(g,x,y+1,w,h,0xff0a131a,0xff0a131a,0xff0a131a);
-                surface(g,x,y,w,h,focus?a:active?0xff344957:0xff293a45,
-                    focus?0xff344c5b:active?0xff263c49:0xff1d2c37,
-                    focus?0xff263c49:active?0xff1b2c37:0xff17232d);
-                g.fill(x+3,y+5,x+4,y+h-5,a);
-                surface(g,x+7,y+6,25,h-12,0xff293f4c,0xff172b36,0xff14212b);
-                LabSymbols.draw(g,glyph,x+9,y+7,21,a);
+                int a=active?accent:0xff89959e;
+                int x=getX(),y=getY(),cx=x+w/2;
+                surface(g,x,y+1,w,h,0xff070e15,0xff070e15,0xff070e15);
+                surface(g,x,y,w,h,focus?a:0xff30434e,
+                    tint(a,0xff172732,focus?24:active?10:3),0xff101c26);
+                // Icon medallion and a small upper-edge accent; no duplicate outlines.
+                surface(g,cx-12,y+2,24,23,tint(a,0xff192b36,40),tint(a,0xff172833,22),0xff14212b);
+                LabSymbols.draw(g,glyph,cx-10,y+3,20,a);
+                g.fill(x+4,y+4,x+12,y+5,a);
                 var font=Minecraft.getInstance().font;
-                LabUi.heading(g,font,getMessage(),x+36,y+6,w-40,active?UiStyle.TEXT:0xffa4b1b8);
-                g.fill(x+36,y+22,x+39,y+25,a);
-                LabUi.text(g,font,active?status:Component.translatable("pokelab.os.locked"),x+42,y+20,w-46,active?0xffa5bcc5:0xff87949c);
+                fitted(g,font,getMessage(),cx,y+25,w-6,active?UiStyle.TEXT:0xffacb7bd,1f);
+                fitted(g,font,active?status:Component.translatable("pokelab.os.locked"),cx,y+34,w-8,active?0xffa5bac4:0xff89959e,.78f);
             }
         };
     }

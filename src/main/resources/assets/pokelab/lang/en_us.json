@@ -836,5 +836,12 @@
   "pokelab.radar.population_unknown": "Population: unobserved",
   "pokelab.os.observed_short": "Seen: %s",
   "pokelab.os.fossils_short": "Fossils: %s",
-  "pokelab.os.shiny_short": "Shiny: %s"
+  "pokelab.os.shiny_short": "Shiny: %s",
+  "pokelab.os.metric.level": "Level",
+  "pokelab.os.metric.xp": "Experience",
+  "pokelab.os.metric.points": "Research points",
+  "pokelab.os.metric.science": "Technologies",
+  "pokelab.os.metric.seen": "Observed",
+  "pokelab.os.metric.fossils": "Fossils",
+  "pokelab.os.metric.shiny": "Shiny"
 }

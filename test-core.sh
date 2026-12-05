@@ -219,3 +219,5 @@ javac -encoding UTF-8 -cp "$out" -d "$out" src/main/java/io/github/selii0z/pokel
 java -cp "$out" SwarmRewardsTest
 
 python3 tests/test_tablet_desktop.py
+
+python3 tests/test_radar_redesign.py
