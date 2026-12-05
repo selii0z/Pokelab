@@ -296,7 +296,7 @@ public final class JournalScreen extends AbstractContainerScreen<JournalMenu>{
                 LabUi.surface(g,sx,y+30,w,25,0xff344653,osPalette[2],0xff14212b);
                 g.fill(sx+5,y+32,sx+17,y+33,i==2?UiStyle.ENERGY:accent);
             }
-            LabUi.bar(g,x+258,y+53,68,2,menu.known(),Technology.values().length,accent);
+            LabUi.bar(g,x+258,y+52,68,2,menu.known(),Technology.values().length,accent);
             // The desktop is an icon launcher, not a list of horizontal buttons.
             g.fill(x+10,y+77,x+330,y+78,0xff344957);
             LabUi.surface(g,x+10,y+213,216,32,0xff344653,osPalette[2],0xff14212b);

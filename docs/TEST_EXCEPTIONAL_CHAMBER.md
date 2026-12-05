@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.11 — validation expérimentale
+# PokéLab 1.1.0-alpha.12 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -104,3 +104,7 @@ Bureau : mêmes 12 applications, mêmes permissions et favoris, quatre thèmes c
 Disposition 4×3, grandes icônes centrées, libellés complets ajustés à la largeur, tableau de bord niveau/XP/PR/technologies séparé, compteurs de collections en pied. Navigation, favoris, quatre thèmes et dimensions conservés. Aucun changement de progression ni de permissions. Vérifier en jeu la lisibilité et l'échelle.
 
 Radar MK3 : géométrie complète refaite en 32³ unités de modèle, socle continu, métal dédié, antenne à gradins, panneaux 2.25:1 et texture de radar animée dédiée (12 images, 6 secondes). Les 8 cellules conservent leurs identifiants, leurs coordonnées et leurs états. Pas de changement d'énergie ou de recherche. Vérifier les quatre orientations et le rendu avec shaders en jeu.
+
+## Alpha.12 — finition de la tablette
+
+Miniature du bureau 4×3, quatre indicateurs, barre de collections et raccourci Wiki ; texture carrée 128×128 avec zone visible 128×108 et UV adaptées. Libellé PR raccourci. Aucun changement de gameplay. Prévisualisation statique, rendu en jeu non vérifié.

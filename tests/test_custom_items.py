@@ -28,17 +28,17 @@ for name in names:
 tablet=json.loads((root/"models/item/research_tablet.json").read_text())
 assert tablet["textures"]["screen"]=="pokelab:item/tablet_os"
 assert sum(f["texture"]=="#screen" for e in tablet["elements"] for f in e["faces"].values())==1
-assert tablet["elements"][1]["faces"]["north"]=={"texture":"#screen","uv":[0,0,16,16]}
+assert tablet["elements"][1]["faces"]["north"]=={"texture":"#screen","uv":[0,0,16,13.5]}
 screen=(root/"textures/item/tablet_os.png").read_bytes()
 assert screen[:8]==b"\x89PNG\r\n\x1a\n"
 pos=8;data=b""
 while pos<len(screen):
     n=struct.unpack_from(">I",screen,pos)[0];kind=screen[pos+4:pos+8];body=screen[pos+8:pos+8+n]
     assert zlib.crc32(kind+body)==struct.unpack_from(">I",screen,pos+8+n)[0]
-    if kind==b"IHDR":assert struct.unpack(">IIBBBBB",body)==(128,112,8,2,0,0,0)
+    if kind==b"IHDR":assert struct.unpack(">IIBBBBB",body)==(128,128,8,2,0,0,0)
     if kind==b"IDAT":data+=body
     pos+=n+12
-assert len(zlib.decompress(data))==112*385
+assert len(zlib.decompress(data))==128*385
 raw=(root/"textures/item/lab_materials.png").read_bytes()
 assert raw[:8]==b"\x89PNG\r\n\x1a\n"
 pos=8;data=b""
