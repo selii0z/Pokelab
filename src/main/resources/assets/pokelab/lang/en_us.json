@@ -843,5 +843,20 @@
   "pokelab.os.metric.science": "Technologies",
   "pokelab.os.metric.seen": "Observed",
   "pokelab.os.metric.fossils": "Fossils",
-  "pokelab.os.metric.shiny": "Shiny"
+  "pokelab.os.metric.shiny": "Shiny",
+  "pokelab.incubator.select_hint": "Click the timer to select the egg without taking it.",
+  "pokelab.incubator.speed": "Speed: ×%s",
+  "pokelab.incubator.boost_left": "Boost: %s",
+  "pokelab.incubator.queued": "Catalysts: %s",
+  "pokelab.incubator.details": "Individual tracking",
+  "pokelab.incubator.select_empty": "No egg",
+  "pokelab.incubator.select_hint_short": "Insert an egg",
+  "pokelab.incubator.selected": "Selected egg: %s",
+  "pokelab.incubator.unknown": "Unsupported",
+  "pokelab.incubator.running": "Incubating",
+  "pokelab.incubator.waiting": "Waiting",
+  "pokelab.incubator.eta": "Estimated time",
+  "pokelab.incubator.natural_time": "Natural time",
+  "pokelab.incubator.take_ready": "Take the egg",
+  "pokelab.incubator.eta_hint": "With power · 20 TPS"
 }

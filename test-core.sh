@@ -223,3 +223,5 @@ python3 tests/test_tablet_desktop.py
 python3 tests/test_radar_redesign.py
 
 python3 tests/test_atm_eggs.py
+
+python3 tests/test_incubator_live.py

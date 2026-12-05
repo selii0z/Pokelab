@@ -843,5 +843,20 @@
   "pokelab.os.metric.science": "Technologies",
   "pokelab.os.metric.seen": "Observés",
   "pokelab.os.metric.fossils": "Fossiles",
-  "pokelab.os.metric.shiny": "Shiny"
+  "pokelab.os.metric.shiny": "Shiny",
+  "pokelab.incubator.select_hint": "Cliquer sur le chrono pour sélectionner l'œuf, sans le retirer.",
+  "pokelab.incubator.speed": "Vitesse : ×%s",
+  "pokelab.incubator.boost_left": "Bonus : %s",
+  "pokelab.incubator.queued": "Catalyseurs : %s",
+  "pokelab.incubator.details": "Suivi individuel",
+  "pokelab.incubator.select_empty": "Aucun œuf",
+  "pokelab.incubator.select_hint_short": "Insérer un œuf",
+  "pokelab.incubator.selected": "Œuf sélectionné : %s",
+  "pokelab.incubator.unknown": "Non reconnu",
+  "pokelab.incubator.running": "Incubation",
+  "pokelab.incubator.waiting": "En attente",
+  "pokelab.incubator.eta": "Temps estimé",
+  "pokelab.incubator.natural_time": "Temps naturel",
+  "pokelab.incubator.take_ready": "Reprendre l'œuf",
+  "pokelab.incubator.eta_hint": "Si alimenté · 20 TPS"
 }

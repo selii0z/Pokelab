@@ -1,4 +1,4 @@
-# PokéLab 1.1.0-alpha.13 — validation expérimentale
+# PokéLab 1.1.0-alpha.14 — validation expérimentale
 
 Ce build contient la chambre et les trois fabrications, mais n'est pas certifié
 pour un serveur de production. Les contrôles CI ne démarrent pas Minecraft.
@@ -112,3 +112,7 @@ Miniature du bureau 4×3, quatre indicateurs, barre de collections et raccourci 
 ## Alpha.13 — œufs AllTheMons
 
 Adaptateur natif `allthemons:pokemon_egg`, `egg_time` entier en ticks et `species` ResourceLocation, confirmé par les tables de loot publiques AllTheMons et l'intégration MoreCobblemonTweaks 1.21.1. Le timer est réduit sans modifier les autres composants ; l'éclosion reste native (retirer et poser l'œuf mûr selon le fonctionnement AllTheMons). Validation d'insertion par format, un œuf par case, y compris via entonnoir. Scanner embryonnaire : lecture espèce/nature/IV présents uniquement, aucun résultat shiny prédit, aucun talent inventé. Filtre de tooltip cosmétique, pas de chiffrement des composants ATM. Le JAR exact du coremod installé n'a pas été fourni ni inspecté ; essai en jeu nécessaire pour confirmer le décompte et l'éclosion à zéro. Aucun changement de recette ou de vitesse.
+
+## Alpha.14 — suivi individuel des œufs
+
+Compteurs 32 bits par œuf via DataSlot (actualisation serveur à chaque étape de 10 ticks), copie de la pile avant mutation du timer natif, masque de traitement par œuf. Menu 320×226, boutons chrono sous les œufs (sélection sans extraction), panneau individuel avec état, estimation à 20 TPS avec FE continus et catalyseurs présents, temps naturel HH:MM:SS. Pas d'extrapolation côté client, pas de modification des vitesses ni du format de sauvegarde. Tester les trois tiers, plusieurs œufs de durées différentes, coupure FE, catalyseur, shift-clic et reconnexion. L'estimation est conditionnelle ; les ralentissements et la contention peuvent l'allonger.

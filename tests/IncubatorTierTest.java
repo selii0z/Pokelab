@@ -14,7 +14,7 @@ public class IncubatorTierTest {
         }
         check(IncubatorTier.MK2.totalCostPerTick()==90);check(IncubatorTier.MK3.totalCostPerTick()==240);
         check(IncubatorTier.MK3.step(false)==80&&IncubatorTier.MK3.step(true)==120);
-        for(int energy:new int[]{0,20000,32768,60000,65535,65536,120000}){
+        for(int energy:new int[]{-1,0,20000,32768,60000,65535,65536,120000,1000000,Integer.MAX_VALUE}){
             int low=(short)IncubatorTier.lowWord(energy),high=(short)IncubatorTier.highWord(energy);
             check(IncubatorTier.joinWords(low,high)==energy);
         }
