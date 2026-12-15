@@ -1,0 +1,25 @@
+package fr.pokelab.docs;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class DisplayConfig extends BlockEntity {
+ public static final int[] DURATIONS={10,15,30,60,120,300};
+ private int mode=0,category=0,seconds=30;
+ private long due=0;
+ public DisplayConfig(BlockPos pos,BlockState state){super(DatabaseMod.DISPLAY_CONFIG.get(),pos,state);}
+ public int mode(){return mode;} public int category(){return category;} public int seconds(){return seconds;} public long due(){return due;}
+ public static boolean validDuration(int s){for(int n:DURATIONS)if(n==s)return true;return false;}
+ public static boolean validCategory(int c){return c>=0&&c<Catalog.CATEGORIES.size()-1;}
+ public static java.util.List<Catalog.Doc> documents(int cat){return Catalog.DOCS.stream().filter(d->cat==0||d.category().equals(Catalog.CATEGORIES.get(cat))).toList();}
+ public static int next(int doc,int category,int direction){var list=documents(category);if(list.isEmpty())return doc;int index=-1;for(int i=0;i<list.size();i++)if(list.get(i).id()==doc){index=i;break;}if(index<0)return list.getFirst().id();return list.get(Math.floorMod(index+direction,list.size())).id();}
+ public void settings(int mode,int category,int seconds,long due){this.mode=mode;this.category=category;this.seconds=seconds;this.due=due;setChanged();}
+ public void due(long value){due=value;setChanged();}
+ @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
+ @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);mode=Math.max(0,Math.min(2,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
+ @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return saveWithoutMetadata(registries);}
+ @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
+}
