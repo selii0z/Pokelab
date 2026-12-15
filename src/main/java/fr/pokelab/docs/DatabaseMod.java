@@ -17,6 +17,10 @@ public final class DatabaseMod {
  public static final DeferredItem<BlockItem> DESK_ITEM=ITEMS.registerSimpleBlockItem("desk_terminal",DESK);
  public static final DeferredItem<BlockItem> KIOSK_ITEM=ITEMS.registerSimpleBlockItem("kiosk",KIOSK);
  public static final DeferredItem<Item> TABLET=ITEMS.register("tablet",()->new Item(new Item.Properties().stacksTo(1)));
- public DatabaseMod(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);bus.addListener(this::tabs);}
- private void tabs(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(DESK_ITEM.get());e.accept(KIOSK_ITEM.get());e.accept(TABLET.get());e.accept(WALL_ITEM.get());}}
+ public static final DeferredBlock<DisplayBlock> COMPACT=BLOCKS.register("display_compact",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),1));
+ public static final DeferredBlock<DisplayBlock> WIDE=BLOCKS.register("display_wide",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),2));
+ public static final DeferredItem<BlockItem> COMPACT_ITEM=ITEMS.registerSimpleBlockItem("display_compact",COMPACT);
+ public static final DeferredItem<BlockItem> WIDE_ITEM=ITEMS.registerSimpleBlockItem("display_wide",WIDE);
+ public DatabaseMod(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);bus.addListener(this::tabs);bus.addListener(DisplayPacket::register);}
+ private void tabs(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(KIOSK_ITEM.get());e.accept(COMPACT_ITEM.get());e.accept(WIDE_ITEM.get());}}
 }
