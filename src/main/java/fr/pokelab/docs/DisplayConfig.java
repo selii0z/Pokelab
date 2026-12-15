@@ -8,19 +8,24 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class DisplayConfig extends BlockEntity {
  public static final int[] DURATIONS={10,15,30,60,120,300};
- private int mode=0,category=0,seconds=30,selected=1;
+ public static final int CUSTOM=9, ALL_MASK=(1<<29)-1;
+ private int mode=0,category=0,seconds=30,selected=1,mask=ALL_MASK;
  private long due=0;
  public DisplayConfig(BlockPos pos,BlockState state){super(DatabaseMod.DISPLAY_CONFIG.get(),pos,state);}
  public int mode(){return mode;} public int category(){return category;} public int seconds(){return seconds;} public long due(){return due;}
  public static boolean validDuration(int s){for(int n:DURATIONS)if(n==s)return true;return false;}
- public static boolean validCategory(int c){return c>=0&&c<Catalog.CATEGORIES.size()-1;}
- public static java.util.List<Catalog.Doc> documents(int cat){return Catalog.DOCS.stream().filter(d->cat==0||d.category().equals(Catalog.CATEGORIES.get(cat))).toList();}
- public static int next(int doc,int category,int direction){var list=documents(category);if(list.isEmpty())return doc;int index=-1;for(int i=0;i<list.size();i++)if(list.get(i).id()==doc){index=i;break;}if(index<0)return list.getFirst().id();return list.get(Math.floorMod(index+direction,list.size())).id();}
- public void settings(int mode,int category,int seconds,long due){this.mode=mode;this.category=category;this.seconds=seconds;this.due=due;setChanged();}
+ public static boolean validCategory(int c){return c>=0&&c<=CUSTOM;}
+ public int mask(){return mask;}
+ public static boolean validMask(int mask){return mask>0&&(mask&~ALL_MASK)==0;}
+ public static String categoryName(int cat){return cat==CUSTOM?"Playlist personnalisée":Catalog.CATEGORIES.get(cat);}
+ public static java.util.List<Catalog.Doc> documents(int cat,int mask){return Catalog.DOCS.stream().filter(d->cat==CUSTOM?(mask&(1<<(d.id()-1)))!=0:cat==0||d.category().equals(Catalog.CATEGORIES.get(cat))).toList();}
+ public static java.util.List<Catalog.Doc> documents(int cat){return documents(cat,ALL_MASK);}
+ public static int next(int doc,int category,int mask,int direction){var list=documents(category,mask);if(list.isEmpty())return doc;int index=-1;for(int i=0;i<list.size();i++)if(list.get(i).id()==doc){index=i;break;}if(index<0)return list.getFirst().id();return list.get(Math.floorMod(index+direction,list.size())).id();}
+ public void settings(int mode,int category,int seconds,int mask,long due){this.mask=mask;this.mode=mode;this.category=category;this.seconds=seconds;this.due=due;setChanged();}
  public int selected(){return selected;} public void selected(int value){selected=Math.max(1,Math.min(29,value));setChanged();}
  public void due(long value){due=value;setChanged();}
- @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
- @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
+ @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putInt("Playlist",mask);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
+ @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);int m=tag.getInt("Playlist");mask=validMask(m)?m:ALL_MASK;selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
  @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return saveWithoutMetadata(registries);}
  @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

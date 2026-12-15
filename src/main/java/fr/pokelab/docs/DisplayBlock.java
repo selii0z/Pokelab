@@ -45,12 +45,12 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!p.equals(pos)&&l.hasChunkAt(p)&&owns(l.getBlockState(p),f,i))l.setBlock(p,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}
  }super.onRemove(old,l,pos,next,moving);
  }
- public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness){
- if(doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
+ public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask){
+ if(doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!l.hasChunkAt(p)||!owns(l.getBlockState(p),f,i))return false;}
- if(DisplayConfig.documents(category).stream().noneMatch(d->d.id()==doc))return false;
+ if(DisplayConfig.documents(category,mask).stream().noneMatch(d->d.id()==doc))return false;
  if(!(l.getBlockEntity(base) instanceof DisplayConfig config))return false;
- config.settings(mode,category,seconds,l.getGameTime()+seconds*20L);config.selected(doc);
+ config.settings(mode,category,seconds,mask,l.getGameTime()+seconds*20L);config.selected(doc);
  apply(l,base,f,mode==3?30:doc,mode==1,brightness);
  BlockState after=l.getBlockState(base);l.sendBlockUpdated(base,after,after,Block.UPDATE_CLIENTS);
  if(mode==1)l.scheduleTick(base,this,20);return true;
@@ -62,8 +62,8 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  if(state.getValue(PART)!=0||!state.getValue(AUTO))return;Direction f=state.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(pos,f,i);if(!l.hasChunkAt(p)){l.scheduleTick(pos,this,20);return;}if(!owns(l.getBlockState(p),f,i))return;}
  if(l.getBlockEntity(pos) instanceof DisplayConfig config){
- if(config.due()==0){config.settings(1,0,30,l.getGameTime()+600);}
- if(l.getGameTime()>=config.due()){int next=DisplayConfig.next(state.getValue(DOC),config.category(),1);apply(l,pos,f,next,true,state.getValue(BRIGHTNESS));config.selected(next);config.due(l.getGameTime()+config.seconds()*20L);}
+ if(config.due()==0){config.settings(1,0,30,DisplayConfig.ALL_MASK,l.getGameTime()+600);}
+ if(l.getGameTime()>=config.due()){int next=DisplayConfig.next(state.getValue(DOC),config.category(),config.mask(),1);apply(l,pos,f,next,true,state.getValue(BRIGHTNESS));config.selected(next);config.due(l.getGameTime()+config.seconds()*20L);}
  }else{apply(l,pos,f,state.getValue(DOC)%29+1,true,state.getValue(BRIGHTNESS));l.scheduleTick(pos,this,600);return;}
  l.scheduleTick(pos,this,20);
  }
