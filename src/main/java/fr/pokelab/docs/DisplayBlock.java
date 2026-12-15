@@ -56,10 +56,11 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  if(!l.mayInteract(player,p)||!player.mayBuild())return "zone protégée";
  BlockState existing=l.getBlockState(p);
  if(!owns(existing,f,i)){
- if(span!=1||i!=2||!existing.isAir()||l.isOutsideBuildHeight(p)||!l.getWorldBorder().isWithinBounds(p))return "partie "+i+" absente, occupée ou mal orientée";
- BlockState upper=root.setValue(PART,2);
- if(!l.isUnobstructed(upper,p,CollisionContext.empty()))return "espace supérieur obstrué";
- if(!l.setBlock(p,upper,Block.UPDATE_ALL))return "impossible de restaurer la partie supérieure";
+ if(i==0||!existing.isAir()||l.isOutsideBuildHeight(p)||!l.getWorldBorder().isWithinBounds(p))return "partie "+i+" absente, occupée ou mal orientée";
+ if(i<2&&!l.getBlockState(p.below()).isFaceSturdy(l,p.below(),Direction.UP))return "support manquant sous le deuxième pied";
+ BlockState upper=root.setValue(PART,i);
+ if(!l.isUnobstructed(upper,p,CollisionContext.empty()))return "emplacement de la partie manquante obstrué";
+ if(!l.setBlock(p,upper,Block.UPDATE_ALL))return "impossible de restaurer la partie manquante";
  }
  }
  return null;
@@ -93,6 +94,7 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  super.neighborChanged(s,level,pos,neighbor,neighborPos,moved);
  if(!level.isClientSide&&s.getValue(PART)<2&&!level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),Direction.UP))level.destroyBlock(pos,true);
  }
+ @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){return getShape(state,level,pos,ctx);}
  @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
  int part=state.getValue(PART);Direction f=state.getValue(FACING);boolean upper=part>=2;
  double x0=span==1?0.5:(part%2==0?0:0.5),x1=span==1?15.5:(part%2==0?15.5:16);
