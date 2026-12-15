@@ -5,7 +5,7 @@ public record DisplayProjection(float left,float top,float right,float bottom,fl
   if(fill){
    Crop c=(crop.enabled()?crop:Crop.CENTER).clamp(screen,source);
    float u=c.u0(screen,source),v=c.v0(screen,source);
-   return new DisplayProjection((1-c.areaW())/2,(1-c.areaH())/2,(1+c.areaW())/2,(1+c.areaH())/2,u,v,u+c.width(screen,source),v+c.height(screen,source));
+   return new DisplayProjection(c.left(),c.top(),c.left()+c.areaW(),c.top()+c.areaH(),u,v,u+c.width(screen,source),v+c.height(screen,source));
   }
   float w=Math.min(1,source/screen),h=Math.min(1,screen/source);
   return new DisplayProjection((1-w)/2,(1-h)/2,(1+w)/2,(1+h)/2,0,0,1,1);

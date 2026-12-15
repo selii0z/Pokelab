@@ -110,11 +110,11 @@ final class TerminalLayout{
    c.text(s.mode==3?"Mode veille":d==null?"Document indisponible":d.label(),px,py,TEAL,pw);
    drawDoc(s.mode==3?30:s.doc,px,py+13,pw,ph,s.fill,s.mode==0&&s.cropDoc==s.doc?s.crop:Crop.NONE,s.brightness);
    btn("playlist",0,"Playlist · "+Long.bitCount(s.mask&DisplayConfig.availableMask())+" documents",px,199,pw,21,false);
-   if(s.mode==0)btn("cropSettings",0,"Modifier le cadrage",px,224,pw,21,false);
+   if(s.mode==0)btn("cropSettings",0,"Cadrage / dimensions",px,224,pw,21,false);
    btn("apply",0,"Appliquer",px,251,pw,29,true);
   }else{
    btn("playlist",0,"Playlist · "+Long.bitCount(s.mask&DisplayConfig.availableMask())+" documents",x,y,bw,23,false);y+=27;
-   if(s.mode==0){btn("cropSettings",0,"Modifier le cadrage",x,y,bw,23,false);y+=27;}
+   if(s.mode==0){btn("cropSettings",0,"Cadrage / dimensions",x,y,bw,23,false);y+=27;}
    btn("apply",0,"Appliquer",x,y,bw,26,true);y+=31;
    int ph=h-35-y;if(ph>20)drawDoc(s.mode==3?30:s.doc,x,y,bw,ph,s.fill,s.mode==0&&s.cropDoc==s.doc?s.crop:Crop.NONE,s.brightness);
   }

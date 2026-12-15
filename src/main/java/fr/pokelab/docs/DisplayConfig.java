@@ -24,8 +24,8 @@ public final class DisplayConfig extends BlockEntity {
  private Crop frontCrop=Crop.NONE,rearCrop=Crop.NONE;
  public Crop crop(boolean rear){return rear?rearCrop:frontCrop;}
  public void crop(boolean rear,Crop crop){if(rear)rearCrop=crop;else frontCrop=crop;setChanged();}
- private static CompoundTag writeCrop(Crop c){CompoundTag t=new CompoundTag();t.putFloat("X",c.x());t.putFloat("Y",c.y());t.putFloat("Zoom",c.zoom());t.putFloat("Width",c.areaW());t.putFloat("Height",c.areaH());return t;}
- private static Crop readCrop(CompoundTag t){Crop c=new Crop(t.getFloat("X"),t.getFloat("Y"),t.getFloat("Zoom"),t.contains("Width")?t.getFloat("Width"):1f,t.contains("Height")?t.getFloat("Height"):1f);return c.valid()&&c.enabled()?c:Crop.NONE;}
+ private static CompoundTag writeCrop(Crop c){CompoundTag t=new CompoundTag();t.putFloat("X",c.x());t.putFloat("Y",c.y());t.putFloat("Zoom",c.zoom());t.putFloat("Width",c.areaW());t.putFloat("Height",c.areaH());t.putFloat("OutX",c.outX());t.putFloat("OutY",c.outY());t.putBoolean("Stretch",c.stretch());return t;}
+ private static Crop readCrop(CompoundTag t){Crop c=new Crop(t.getFloat("X"),t.getFloat("Y"),t.getFloat("Zoom"),t.contains("Width")?t.getFloat("Width"):1f,t.contains("Height")?t.getFloat("Height"):1f,t.contains("OutX")?t.getFloat("OutX"):.5f,t.contains("OutY")?t.getFloat("OutY"):.5f,t.getBoolean("Stretch"));return c.valid()&&c.enabled()?c:Crop.NONE;}
  private Face rear=new Face(1,0,0,30,2,ALL_MASK,false,0);
  public record Face(int doc,int mode,int category,int seconds,int brightness,long mask,boolean fill,long due){
   public int visibleDoc(){return mode==3?30:doc;}
