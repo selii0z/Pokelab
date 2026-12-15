@@ -11,6 +11,32 @@ public final class LibraryScreen extends Screen {
  private int brightness=2;
  private boolean rear=false,fill=false;
  public LibraryScreen(net.minecraft.core.BlockPos target,int brightness,boolean rear,boolean fill){this();this.target=target;this.brightness=brightness;this.rear=rear;this.fill=fill;}
+ private DisplayConfig.Face currentFace(){
+  if(target==null||minecraft==null||minecraft.level==null)return null;
+  var s=minecraft.level.getBlockState(target);if(!(s.getBlock() instanceof DisplayBlock))return null;
+  var base=DisplayBlock.anchor(target,s);
+  var cfg=minecraft.level.getBlockEntity(base) instanceof DisplayConfig d?d:null;
+  if(rear&&cfg!=null)return cfg.rear();
+  int doc=s.getValue(DisplayBlock.DOC),mode=doc==30?3:s.getValue(DisplayBlock.AUTO)?1:cfg!=null?cfg.mode():0;
+  return new DisplayConfig.Face(doc==30?(cfg==null?1:cfg.selected()):doc,mode,cfg!=null?cfg.category():0,cfg!=null?cfg.seconds():30,s.getValue(DisplayBlock.BRIGHTNESS),cfg!=null?cfg.mask():DisplayConfig.ALL_MASK,cfg!=null&&cfg.frontFill(),0);
+ }
+ private void openSettings(){
+  var f=currentFace();if(f==null)return;
+  var s=minecraft.level.getBlockState(target);
+  var cfg=minecraft.level.getBlockEntity(DisplayBlock.anchor(target,s)) instanceof DisplayConfig d?d:null;
+  minecraft.setScreen(new DisplaySettings(target,f.visibleDoc(),f.mode()==1,f.brightness(),cfg,rear,this));
+ }
+ private void openCurrent(){
+  var f=currentFace();if(f==null||f.visibleDoc()==30)return;
+  var list=f.mode()==2?DisplayConfig.documents(f.category(),f.mask()):Catalog.DOCS;
+  int i=0;for(int k=0;k<list.size();k++)if(list.get(k).id()==f.doc()){i=k;break;}
+  minecraft.setScreen(new PosterScreen(this,list,i,target,f.category(),f.seconds(),f.brightness(),f.mask(),f.mode()==2,rear,f.fill()));
+ }
+ private void openDocument(List<Catalog.Doc> docs,int i){
+  var f=currentFace();
+  if(target==null||f==null)minecraft.setScreen(new PosterScreen(this,docs,i));
+  else minecraft.setScreen(new PosterScreen(this,docs,i,target,0,30,f.brightness(),f.mask(),false,rear,f.fill()));
+ }
  private int category=0,offset=0,cols,cardWidth,cardHeight,gridX,gridY;
  private String query="";
  private EditBox search;
@@ -21,17 +47,21 @@ public final class LibraryScreen extends Screen {
  @Override protected void init(){
  rows.clear();tabs.clear();cat=null;previous=null;next=null;
  boolean wide=width>=460;
- gridX=wide?118:12;gridY=58;
+ gridX=wide?118:12;gridY=!wide&&target!=null?82:58;
  int area=width-gridX-12;cols=area>=520?3:area>=280?2:1;
  cardWidth=(area-(cols-1)*6)/cols;
  cardHeight=height>=300?76:49;
+ if(target!=null){
+  addRenderableWidget(Button.builder(Component.literal("Paramètres"),b->openSettings()).bounds(wide?8:12,wide?30:54,wide?104:96,20).build());
+  addRenderableWidget(Button.builder(Component.literal("Document actuel"),b->openCurrent()).bounds(wide?8:114,wide?height-25:54,wide?104:Math.min(116,width-126),20).build());
+ }
  if(wide){
   for(int i=0;i<Catalog.CATEGORIES.size();i++){final int c=i;int th=Math.min(20,Math.max(12,(height-79)/10));tabs.add(addRenderableWidget(Button.builder(Component.literal(Catalog.CATEGORIES.get(i)),b->{category=c;offset=0;refresh();}).bounds(8,55+i*th,104,th-1).build()));}
  }else{cat=addRenderableWidget(Button.builder(Component.literal(""),b->{category=(category+1)%Catalog.CATEGORIES.size();offset=0;refresh();}).bounds(12,30,96,20).build());}
  int sx=wide?gridX:114;
  search=new EditBox(font,sx,30,width-sx-12,20,Component.literal("Rechercher"));search.setMaxLength(80);search.setValue(query);search.setHint(Component.literal("Rechercher : IV, baies, EV..."));search.setResponder(s->{query=s;offset=0;refresh();});addRenderableWidget(search);
  int count=Math.max(1,(height-gridY-32)/(cardHeight+5))*cols;
- for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())minecraft.setScreen(target==null?new PosterScreen(this,d,offset+k):new PosterScreen(this,d,offset+k,target,0,30,brightness,DisplayConfig.ALL_MASK,false,rear,fill));}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
+ for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())openDocument(d,offset+k);}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
  previous=addRenderableWidget(Button.builder(Component.literal("<"),b->{offset=Math.max(0,offset-rows.size());refresh();}).bounds(gridX,height-25,30,19).build());
  next=addRenderableWidget(Button.builder(Component.literal(">"),b->{offset+=rows.size();refresh();}).bounds(width-42,height-25,30,19).build());refresh();
  }
