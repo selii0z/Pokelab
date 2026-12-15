@@ -2,9 +2,15 @@ package fr.pokelab.docs;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 public final class Catalog {
- public record Doc(int id,String category,String title) {
- public ResourceLocation texture(){return ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/posters/"+String.format(java.util.Locale.ROOT,"%02d",id)+".png");}
- public ResourceLocation hd(){return ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/hd/"+String.format(java.util.Locale.ROOT,"%02d",id)+".png");}
+ public record Doc(int id,String category,String title,int width,int height) {
+ public Doc(int id,String category,String title){this(id,category,title,3840,2560);}
+ public float ratio(){return (float)width/height;}
+ public boolean personal(){return id>=31;}
+ public ResourceLocation customTexture(){return ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"personal/"+id);}
+ public int thumbWidth(){return personal()?width:1800;}
+ public int thumbHeight(){return personal()?height:1200;}
+ public ResourceLocation texture(){if(personal())return customTexture();return ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/posters/"+String.format(java.util.Locale.ROOT,"%02d",id)+".png");}
+ public ResourceLocation hd(){if(personal())return customTexture();return ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/hd/"+String.format(java.util.Locale.ROOT,"%02d",id)+".png");}
  public String label(){return String.format(java.util.Locale.ROOT,"%02d — %s",id,title);}
  }
  public static final List<Doc> DOCS=List.of(
@@ -37,5 +43,14 @@ public final class Catalog {
  new Doc(27,"Combat","Niveaux de statistiques"),
  new Doc(28,"Combat","Comprendre les dégâts"),
  new Doc(29,"Combat","Tableau des types"));
- public static final List<String> CATEGORIES=List.of("Tout","Général","Botanique","Génétique","Pharmacie","Cuisine","Entraînement","Capture","Combat","Favoris");
+ public static final List<String> CATEGORIES=List.of("Tout","Général","Botanique","Génétique","Pharmacie","Cuisine","Entraînement","Capture","Combat","Personnalisé","Favoris");
+ public static final int FIRST=31,LAST=38;
+ private static final java.util.concurrent.ConcurrentSkipListMap<Integer,Doc> PERSONAL=new java.util.concurrent.ConcurrentSkipListMap<>();
+ public static boolean validId(int id){return (id>=1&&id<=29)||(id>=FIRST&&id<=LAST);}
+ public static Doc find(int id){return id>=1&&id<=29?DOCS.get(id-1):PERSONAL.get(id);}
+ public static Doc byId(int id){Doc d=find(id);return d!=null?d:DOCS.getFirst();}
+ public static float ratio(int id){return byId(id).ratio();}
+ public static List<Doc> docs(){var list=new java.util.ArrayList<>(DOCS);list.addAll(PERSONAL.values());return List.copyOf(list);}
+ public static void addPersonal(int id,String title,int w,int h){if(id>=FIRST&&id<=LAST)PERSONAL.put(id,new Doc(id,"Personnalisé",title,w,h));}
+ public static void clearPersonal(){PERSONAL.clear();}
 }

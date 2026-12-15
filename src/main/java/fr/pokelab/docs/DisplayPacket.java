@@ -9,17 +9,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-public record DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,int mask,boolean rear,boolean fill,Crop crop) implements CustomPacketPayload {
- public DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,int mask,boolean rear,boolean fill){this(pos,doc,mode,category,seconds,brightness,mask,rear,fill,Crop.NONE);}
+public record DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,long mask,boolean rear,boolean fill,Crop crop) implements CustomPacketPayload {
+ public DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,long mask,boolean rear,boolean fill){this(pos,doc,mode,category,seconds,brightness,mask,rear,fill,Crop.NONE);}
  public static final Type<DisplayPacket> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"configure_display"));
  public static final StreamCodec<RegistryFriendlyByteBuf,DisplayPacket> CODEC=new StreamCodec<>(){
- public DisplayPacket decode(RegistryFriendlyByteBuf b){return new DisplayPacket(b.readBlockPos(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readBoolean(),b.readBoolean(),new Crop(b.readFloat(),b.readFloat(),b.readFloat()));}
- public void encode(RegistryFriendlyByteBuf b,DisplayPacket p){b.writeBlockPos(p.pos());b.writeVarInt(p.doc());b.writeVarInt(p.mode());b.writeVarInt(p.category());b.writeVarInt(p.seconds());b.writeVarInt(p.brightness());b.writeVarInt(p.mask());b.writeBoolean(p.rear());b.writeBoolean(p.fill());b.writeFloat(p.crop().x());b.writeFloat(p.crop().y());b.writeFloat(p.crop().zoom());}
+ public DisplayPacket decode(RegistryFriendlyByteBuf b){return new DisplayPacket(b.readBlockPos(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readLong(),b.readBoolean(),b.readBoolean(),new Crop(b.readFloat(),b.readFloat(),b.readFloat()));}
+ public void encode(RegistryFriendlyByteBuf b,DisplayPacket p){b.writeBlockPos(p.pos());b.writeVarInt(p.doc());b.writeVarInt(p.mode());b.writeVarInt(p.category());b.writeVarInt(p.seconds());b.writeVarInt(p.brightness());b.writeLong(p.mask());b.writeBoolean(p.rear());b.writeBoolean(p.fill());b.writeFloat(p.crop().x());b.writeFloat(p.crop().y());b.writeFloat(p.crop().zoom());}
  };
  @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
- public static void register(RegisterPayloadHandlersEvent e){e.registrar("6").playToServer(TYPE,CODEC,DisplayPacket::handle);}
+ public static void register(RegisterPayloadHandlersEvent e){var r=e.registrar("7");r.playToServer(TYPE,CODEC,DisplayPacket::handle);r.playToServer(PersonalPacket.Import.TYPE,PersonalPacket.Import.CODEC,PersonalImages::request);r.playToClient(PersonalPacket.Chunk.TYPE,PersonalPacket.Chunk.CODEC,(p,c)->c.enqueueWork(()->PersonalClient.accept(p)));}
  private static void handle(DisplayPacket p,IPayloadContext c){c.enqueueWork(()->{
- if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||p.doc()<1||p.doc()>29)return;
+ if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||!Catalog.validId(p.doc()))return;
  ServerLevel l=player.serverLevel();BlockPos pos=p.pos();
  if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos)||!player.mayBuild()){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : écran trop éloigné ou modification non autorisée."));return;}
  BlockState s=l.getBlockState(pos);

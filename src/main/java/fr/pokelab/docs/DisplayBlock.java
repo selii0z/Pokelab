@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.*;
 public final class DisplayBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
  public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
  public static final IntegerProperty PART=IntegerProperty.create("part",0,3);
- public static final IntegerProperty DOC=IntegerProperty.create("doc",1,30);
+ public static final IntegerProperty DOC=IntegerProperty.create("doc",1,38);
  public static final BooleanProperty AUTO=BooleanProperty.create("auto");
  public static final IntegerProperty BRIGHTNESS=IntegerProperty.create("brightness",0,2);
  private final int span;
@@ -65,13 +65,13 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  }
  return null;
  }
- public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask,boolean rear,boolean fill,Crop crop){
- if(crop==null||!crop.valid()||doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
+ public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,long mask,boolean rear,boolean fill,Crop crop){
+ if(crop==null||!crop.valid()||!Catalog.validId(doc)||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!l.hasChunkAt(p)||!owns(l.getBlockState(p),f,i))return false;}
  if(DisplayConfig.documents(category,mask).stream().noneMatch(d->d.id()==doc))return false;
  if(!(l.getBlockEntity(base) instanceof DisplayConfig)){l.setBlockEntity(new DisplayConfig(base,l.getBlockState(base)));}
  if(!(l.getBlockEntity(base) instanceof DisplayConfig config))return false;
- config.crop(rear,mode==0&&fill?crop.clamp(Crop.ratio(span)):Crop.NONE);
+ config.crop(rear,mode==0&&fill?crop.clamp(Crop.ratio(span),Catalog.ratio(doc)):Crop.NONE);
  if(rear){config.rear(new DisplayConfig.Face(doc,mode,category,seconds,brightness,mask,fill,l.getGameTime()+seconds*20L));}
  else{config.settings(mode,category,seconds,mask,l.getGameTime()+seconds*20L);config.selected(doc);config.frontFill(fill);apply(l,base,f,mode==3?30:doc,mode==1,brightness);}
  BlockState after=l.getBlockState(base);l.sendBlockUpdated(base,after,after,Block.UPDATE_CLIENTS);

@@ -9,13 +9,14 @@ public final class PosterScreen extends Screen {
  private final List<Catalog.Doc> docs;
  private int index;
  private net.minecraft.core.BlockPos displayPos;
- private int displayCategory,displaySeconds,displayBrightness,displayMask;
+ private int displayCategory,displaySeconds,displayBrightness;
+ private long displayMask;
  private boolean manual=false,rear=false,fill=false;
  private double zoom=1,panX=0,panY=0;
  private Button favorite,prev,next;
  public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index){super(Component.literal("Document"));this.parent=parent;this.docs=List.copyOf(docs);this.index=index;}
- public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask,boolean rear,boolean fill){this(parent,docs,index,pos,category,seconds,brightness,mask,true,rear,fill);}
- public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask,boolean manual,boolean rear,boolean fill){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;this.manual=manual;this.rear=rear;this.fill=fill;}
+ public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,long mask,boolean rear,boolean fill){this(parent,docs,index,pos,category,seconds,brightness,mask,true,rear,fill);}
+ public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,long mask,boolean manual,boolean rear,boolean fill){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;this.manual=manual;this.rear=rear;this.fill=fill;}
  private Catalog.Doc doc(){return docs.get(index);}
  @Override protected void init(){
  int y=height-26;
@@ -44,10 +45,10 @@ public final class PosterScreen extends Screen {
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
  g.fill(0,0,width,height,0xFF0D1720);g.drawString(font,font.plainSubstrByWidth(doc().label(),width-105),10,8,0x74DED1);g.drawString(font,String.format(java.util.Locale.ROOT,"%d/%d  %d%%",index+1,docs.size(),(int)(zoom*100)),width-90,8,0xA8CFD5);
  int left=8,top=displayPos!=null?46:22,right=width-8,bottom=height-32,vw=right-left,vh=bottom-top;
- double scale=Math.min(vw/1800.0,vh/1200.0)*zoom;int w=(int)(1800*scale),h=(int)(1200*scale);
+ double scale=Math.min(vw/(double)doc().width(),vh/(double)doc().height())*zoom;int w=(int)(doc().width()*scale),h=(int)(doc().height()*scale);
  double maxX=Math.max(0,(w-vw)/2.0),maxY=Math.max(0,(h-vh)/2.0);panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
  int x=left+(vw-w)/2+(int)panX,y=top+(vh-h)/2+(int)panY;
- g.enableScissor(left,top,right,bottom);g.blit(doc().hd(),x,y,w,h,0f,0f,3840,2560,3840,2560);g.disableScissor();super.render(g,mx,my,dt);
+ g.enableScissor(left,top,right,bottom);g.blit(doc().hd(),x,y,w,h,0f,0f,doc().width(),doc().height(),doc().width(),doc().height());g.disableScissor();super.render(g,mx,my,dt);
  }
  @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){if(y>22&&y<height-32){setZoom(zoom*Math.pow(1.2,vertical));return true;}return super.mouseScrolled(x,y,horizontal,vertical);}
  @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){if(button==0&&y>22&&y<height-32&&zoom>1){panX+=dx;panY+=dy;return true;}return super.mouseDragged(x,y,button,dx,dy);}
