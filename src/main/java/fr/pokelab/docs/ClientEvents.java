@@ -20,7 +20,7 @@ public final class ClientEvents {
  var facing=s.getValue(DisplayBlock.FACING);
  var clicked=e.getHitVec().getDirection();
  boolean rear=clicked==facing.getOpposite()||(clicked!=facing&&((e.getEntity().getX()-(e.getPos().getX()+.5))*facing.getStepX()+(e.getEntity().getZ()-(e.getPos().getZ()+.5))*facing.getStepZ()<0));
- int doc=s.getValue(DisplayBlock.DOC),brightness=s.getValue(DisplayBlock.BRIGHTNESS),mode=s.getValue(DisplayBlock.AUTO)?1:cfg!=null?cfg.mode():0,category=cfg!=null?cfg.category():0,seconds=cfg!=null?cfg.seconds():30,mask=cfg!=null?cfg.mask():DisplayConfig.ALL_MASK;
+ int doc=s.getValue(DisplayBlock.DOC),brightness=s.getValue(DisplayBlock.BRIGHTNESS),mode=s.getValue(DisplayBlock.AUTO)?1:cfg!=null?cfg.mode():0,category=cfg!=null?cfg.category():0,seconds=cfg!=null?cfg.seconds():30;long mask=cfg!=null?cfg.mask():DisplayConfig.ALL_MASK;
  boolean fill=cfg!=null&&cfg.frontFill();
  if(rear&&cfg!=null){var r=cfg.rear();doc=r.visibleDoc();mode=r.mode();category=r.category();seconds=r.seconds();mask=r.mask();brightness=r.brightness();fill=r.fill();}
  mc.setScreen(new LibraryScreen(e.getPos(),brightness,rear,fill));

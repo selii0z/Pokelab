@@ -27,7 +27,7 @@ public final class DisplaySettings extends Screen {
  int w=wide?Math.min(220,width/2-12):Math.min(250,width-16),left=wide?8:(width-w)/2,cx=left+w/2;
  int step=Math.min(21,Math.max(14,(height-60)/7)),bh=step-2,y=wide?32:Math.max(26,height-7*step-31);
  modeButton=addRenderableWidget(Button.builder(Component.empty(),b->{mode=(mode+1)%4;sync();}).bounds(left,y,w,bh).build());
- categoryButton=addRenderableWidget(Button.builder(Component.empty(),b->{category=(category+1)%(DisplayConfig.CUSTOM+1);normalize();sync();}).bounds(left,y+step,w,bh).build());
+ categoryButton=addRenderableWidget(Button.builder(Component.empty(),b->{do{category=(category+1)%(DisplayConfig.CUSTOM+1);}while(DisplayConfig.documents(category,mask).isEmpty());normalize();sync();}).bounds(left,y+step,w,bh).build());
  prev=addRenderableWidget(Button.builder(Component.literal("<"),b->{doc=DisplayConfig.next(doc,category,mask,-1);}).bounds(left,y+2*step,27,bh).build());
  durationButton=addRenderableWidget(Button.builder(Component.empty(),b->{int[] d=DisplayConfig.DURATIONS;for(int i=0;i<d.length;i++)if(seconds==d[i]){seconds=d[(i+1)%d.length];break;}sync();}).bounds(left+31,y+2*step,w-62,bh).build());
  next=addRenderableWidget(Button.builder(Component.literal(">"),b->{doc=DisplayConfig.next(doc,category,mask,1);}).bounds(left+w-27,y+2*step,27,bh).build());
