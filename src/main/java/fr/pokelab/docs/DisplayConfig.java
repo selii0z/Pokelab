@@ -11,6 +11,18 @@ public final class DisplayConfig extends BlockEntity {
  public static final int CUSTOM=9, ALL_MASK=(1<<29)-1;
  private int mode=0,category=0,seconds=30,selected=1,mask=ALL_MASK;
  private long due=0;
+ private boolean frontFill=false;
+ private Face rear=new Face(1,0,0,30,2,ALL_MASK,false,0);
+ public record Face(int doc,int mode,int category,int seconds,int brightness,int mask,boolean fill,long due){
+  public int visibleDoc(){return mode==3?30:doc;}
+ }
+ public Face rear(){return rear;}
+ public boolean frontFill(){return frontFill;}
+ public void frontFill(boolean value){frontFill=value;setChanged();}
+ public void rear(Face value){rear=value;setChanged();}
+ private static int clamp(int x,int a,int b){return Math.max(a,Math.min(b,x));}
+ private static CompoundTag writeFace(Face f){CompoundTag t=new CompoundTag();t.putInt("Doc",f.doc());t.putInt("Mode",f.mode());t.putInt("Category",f.category());t.putInt("Seconds",f.seconds());t.putInt("Brightness",f.brightness());t.putInt("Playlist",f.mask());t.putBoolean("Fill",f.fill());t.putLong("Due",f.due());return t;}
+ private static Face readFace(CompoundTag t){int c=t.getInt("Category"),m=t.getInt("Playlist"),s=t.getInt("Seconds");return new Face(clamp(t.getInt("Doc"),1,29),clamp(t.getInt("Mode"),0,3),validCategory(c)?c:0,validDuration(s)?s:30,clamp(t.getInt("Brightness"),0,2),validMask(m)?m:ALL_MASK,t.getBoolean("Fill"),Math.max(0,t.getLong("Due")));}
  public DisplayConfig(BlockPos pos,BlockState state){super(DatabaseMod.DISPLAY_CONFIG.get(),pos,state);}
  public int mode(){return mode;} public int category(){return category;} public int seconds(){return seconds;} public long due(){return due;}
  public static boolean validDuration(int s){for(int n:DURATIONS)if(n==s)return true;return false;}
@@ -24,8 +36,8 @@ public final class DisplayConfig extends BlockEntity {
  public void settings(int mode,int category,int seconds,int mask,long due){this.mask=mask;this.mode=mode;this.category=category;this.seconds=seconds;this.due=due;setChanged();}
  public int selected(){return selected;} public void selected(int value){selected=Math.max(1,Math.min(29,value));setChanged();}
  public void due(long value){due=value;setChanged();}
- @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putInt("Playlist",mask);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
- @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);int m=tag.getInt("Playlist");mask=validMask(m)?m:ALL_MASK;selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
+ @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putBoolean("FrontFill",frontFill);tag.put("RearFace",writeFace(rear));tag.putInt("Playlist",mask);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
+ @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);frontFill=tag.getBoolean("FrontFill");rear=tag.contains("RearFace")?readFace(tag.getCompound("RearFace")):new Face(Math.max(1,Math.min(29,getBlockState().getValue(DisplayBlock.DOC))),0,0,30,2,ALL_MASK,false,0);int m=tag.getInt("Playlist");mask=validMask(m)?m:ALL_MASK;selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
  @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return saveWithoutMetadata(registries);}
  @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }

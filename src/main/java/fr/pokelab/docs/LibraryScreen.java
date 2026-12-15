@@ -9,7 +9,8 @@ import java.text.Normalizer;
 public final class LibraryScreen extends Screen {
  private net.minecraft.core.BlockPos target;
  private int brightness=2;
- public LibraryScreen(net.minecraft.core.BlockPos target,int brightness){this();this.target=target;this.brightness=brightness;}
+ private boolean rear=false,fill=false;
+ public LibraryScreen(net.minecraft.core.BlockPos target,int brightness,boolean rear,boolean fill){this();this.target=target;this.brightness=brightness;this.rear=rear;this.fill=fill;}
  private int category=0,offset=0,cols,cardWidth,cardHeight,gridX,gridY;
  private String query="";
  private EditBox search;
@@ -30,7 +31,7 @@ public final class LibraryScreen extends Screen {
  int sx=wide?gridX:114;
  search=new EditBox(font,sx,30,width-sx-12,20,Component.literal("Rechercher"));search.setMaxLength(80);search.setValue(query);search.setHint(Component.literal("Rechercher : IV, baies, EV..."));search.setResponder(s->{query=s;offset=0;refresh();});addRenderableWidget(search);
  int count=Math.max(1,(height-gridY-32)/(cardHeight+5))*cols;
- for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())minecraft.setScreen(target==null?new PosterScreen(this,d,offset+k):new PosterScreen(this,d,offset+k,target,0,30,brightness,DisplayConfig.ALL_MASK,false));}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
+ for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())minecraft.setScreen(target==null?new PosterScreen(this,d,offset+k):new PosterScreen(this,d,offset+k,target,0,30,brightness,DisplayConfig.ALL_MASK,false,rear,fill));}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
  previous=addRenderableWidget(Button.builder(Component.literal("<"),b->{offset=Math.max(0,offset-rows.size());refresh();}).bounds(gridX,height-25,30,19).build());
  next=addRenderableWidget(Button.builder(Component.literal(">"),b->{offset+=rows.size();refresh();}).bounds(width-42,height-25,30,19).build());refresh();
  }
@@ -39,7 +40,7 @@ public final class LibraryScreen extends Screen {
  private void refresh(){if(previous==null||rows.isEmpty())return;List<Catalog.Doc> docs=filtered();offset=Math.min(offset,Math.max(0,((docs.size()-1)/rows.size())*rows.size()));if(cat!=null)cat.setMessage(Component.literal(Catalog.CATEGORIES.get(category)));for(int i=0;i<tabs.size();i++)tabs.get(i).active=i!=category;for(int i=0;i<rows.size();i++){Button b=rows.get(i);b.visible=offset+i<docs.size();if(b.visible)b.setMessage(Component.empty());}previous.active=offset>0;next.active=offset+rows.size()<docs.size();}
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
  g.fill(0,0,width,height,0xFF0D1720);g.fill(0,0,width,26,0xFF172B38);g.fill(0,25,width,26,0xFF397E85);
- g.drawString(font,"POKÉLAB  //  DATABASE",12,9,0x75DED1);if(width>=400)g.drawString(font,"ARCHIVES SCIENTIFIQUES",width-145,9,0x90AEBB);
+ g.drawString(font,target==null?"POKÉLAB // DATABASE":rear?"POKÉLAB // FACE ARRIÈRE":"POKÉLAB // FACE AVANT",12,9,0x75DED1);if(width>=400)g.drawString(font,"ARCHIVES SCIENTIFIQUES",width-145,9,0x90AEBB);
  if(!tabs.isEmpty()){g.fill(4,52,115,height-31,0xFF132630);}
  super.render(g,mx,my,dt);
  List<Catalog.Doc> docs=filtered();

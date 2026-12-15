@@ -46,27 +46,29 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!p.equals(pos)&&l.hasChunkAt(p)&&owns(l.getBlockState(p),f,i))l.setBlock(p,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}
  }super.onRemove(old,l,pos,next,moving);
  }
- public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask){
+ public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask,boolean rear,boolean fill){
  if(doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!l.hasChunkAt(p)||!owns(l.getBlockState(p),f,i))return false;}
  if(DisplayConfig.documents(category,mask).stream().noneMatch(d->d.id()==doc))return false;
  if(!(l.getBlockEntity(base) instanceof DisplayConfig)){l.setBlockEntity(new DisplayConfig(base,l.getBlockState(base)));}
  if(!(l.getBlockEntity(base) instanceof DisplayConfig config))return false;
- config.settings(mode,category,seconds,mask,l.getGameTime()+seconds*20L);config.selected(doc);
- apply(l,base,f,mode==3?30:doc,mode==1,brightness);
+ if(rear){config.rear(new DisplayConfig.Face(doc,mode,category,seconds,brightness,mask,fill,l.getGameTime()+seconds*20L));}
+ else{config.settings(mode,category,seconds,mask,l.getGameTime()+seconds*20L);config.selected(doc);config.frontFill(fill);apply(l,base,f,mode==3?30:doc,mode==1,brightness);}
  BlockState after=l.getBlockState(base);l.sendBlockUpdated(base,after,after,Block.UPDATE_CLIENTS);
- if(mode==1)l.scheduleTick(base,this,20);return true;
+ if(mode==1||config.rear().mode()==1||l.getBlockState(base).getValue(AUTO))l.scheduleTick(base,this,20);return true;
  }
  private void apply(ServerLevel l,BlockPos base,Direction f,int doc,boolean auto,int brightness){
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);BlockState s=l.getBlockState(p);if(owns(s,f,i))l.setBlock(p,s.setValue(DOC,doc).setValue(AUTO,auto).setValue(BRIGHTNESS,brightness),Block.UPDATE_CLIENTS);}
  }
  @Override protected void tick(BlockState state,ServerLevel l,BlockPos pos,RandomSource random){
- if(state.getValue(PART)!=0||!state.getValue(AUTO))return;Direction f=state.getValue(FACING);
+ if(state.getValue(PART)!=0)return;Direction f=state.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(pos,f,i);if(!l.hasChunkAt(p)){l.scheduleTick(pos,this,20);return;}if(!owns(l.getBlockState(p),f,i))return;}
  if(l.getBlockEntity(pos) instanceof DisplayConfig config){
- if(config.due()==0){config.settings(1,0,30,DisplayConfig.ALL_MASK,l.getGameTime()+600);}
- if(l.getGameTime()>=config.due()){int next=DisplayConfig.next(state.getValue(DOC),config.category(),config.mask(),1);apply(l,pos,f,next,true,state.getValue(BRIGHTNESS));config.selected(next);config.due(l.getGameTime()+config.seconds()*20L);}
- }else{apply(l,pos,f,state.getValue(DOC)%29+1,true,state.getValue(BRIGHTNESS));l.scheduleTick(pos,this,600);return;}
+ if(state.getValue(AUTO)){if(config.due()==0){config.settings(1,0,30,DisplayConfig.ALL_MASK,l.getGameTime()+600);}
+ if(l.getGameTime()>=config.due()){int next=DisplayConfig.next(state.getValue(DOC),config.category(),config.mask(),1);apply(l,pos,f,next,true,state.getValue(BRIGHTNESS));config.selected(next);config.due(l.getGameTime()+config.seconds()*20L);}}
+ var rear=config.rear();if(rear.mode()==1&&l.getGameTime()>=rear.due()){int next=DisplayConfig.next(rear.doc(),rear.category(),rear.mask(),1);config.rear(new DisplayConfig.Face(next,1,rear.category(),rear.seconds(),rear.brightness(),rear.mask(),rear.fill(),l.getGameTime()+rear.seconds()*20L));BlockState current=l.getBlockState(pos);l.sendBlockUpdated(pos,current,current,Block.UPDATE_CLIENTS);}
+ if(!state.getValue(AUTO)&&config.rear().mode()!=1)return;
+ }else{if(!state.getValue(AUTO))return;apply(l,pos,f,state.getValue(DOC)%29+1,true,state.getValue(BRIGHTNESS));l.scheduleTick(pos,this,600);return;}
  l.scheduleTick(pos,this,20);
  }
  @Override protected void neighborChanged(BlockState s,Level level,BlockPos pos,Block neighbor,BlockPos neighborPos,boolean moved){
@@ -76,10 +78,10 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
  int part=state.getValue(PART);Direction f=state.getValue(FACING);boolean upper=part>=2;
  double x0=span==1?0.5:(part%2==0?0:0.5),x1=span==1?15.5:(part%2==0?15.5:16);
- double y0=upper?0:5,y1=upper?15.5:16;
+ double y0=upper?0:(span==2?10.3:5),y1=upper?15.5:16;
  VoxelShape panel=rotated(f,x0,y0,7,x1,y1,9);
  if(upper)return panel;
- return Shapes.or(panel,rotated(f,x0,0,4,x1,1,12),rotated(f,6,1,7,10,5,10));
+ return Shapes.or(panel,rotated(f,x0,0,4,x1,1,12),rotated(f,6,1,7,10,span==2?10.3:5,10));
  }
  private static VoxelShape rotated(Direction f,double x0,double y0,double z0,double x1,double y1,double z1){
  return switch(f){case EAST->Block.box(16-z1,y0,x0,16-z0,y1,x1);case SOUTH->Block.box(16-x1,y0,16-z1,16-x0,y1,16-z0);case WEST->Block.box(z0,y0,16-x1,z1,y1,16-x0);default->Block.box(x0,y0,z0,x1,y1,z1);};

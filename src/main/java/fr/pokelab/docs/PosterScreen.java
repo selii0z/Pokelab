@@ -10,12 +10,12 @@ public final class PosterScreen extends Screen {
  private int index;
  private net.minecraft.core.BlockPos displayPos;
  private int displayCategory,displaySeconds,displayBrightness,displayMask;
- private boolean manual=false;
+ private boolean manual=false,rear=false,fill=false;
  private double zoom=1,panX=0,panY=0;
  private Button favorite,prev,next;
  public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index){super(Component.literal("Document"));this.parent=parent;this.docs=List.copyOf(docs);this.index=index;}
- public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask){this(parent,docs,index,pos,category,seconds,brightness,mask,true);}
- public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask,boolean manual){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;this.manual=manual;}
+ public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask,boolean rear,boolean fill){this(parent,docs,index,pos,category,seconds,brightness,mask,true,rear,fill);}
+ public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask,boolean manual,boolean rear,boolean fill){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;this.manual=manual;this.rear=rear;this.fill=fill;}
  private Catalog.Doc doc(){return docs.get(index);}
  @Override protected void init(){
  int y=height-26;
@@ -25,7 +25,7 @@ public final class PosterScreen extends Screen {
  addRenderableWidget(Button.builder(Component.literal("-"),b->setZoom(zoom/1.3)).bounds(width/2-40,y,23,20).build());
  addRenderableWidget(Button.builder(Component.literal("Fit"),b->{zoom=1;panX=panY=0;}).bounds(width/2-14,y,28,20).build());
  addRenderableWidget(Button.builder(Component.literal("+"),b->setZoom(zoom*1.3)).bounds(width/2+17,y,23,20).build());
- if(displayPos!=null)addRenderableWidget(Button.builder(Component.literal("Afficher ici"),b->{net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask));minecraft.setScreen(null);}).bounds(width/2+47,y,76,20).build());
+ if(displayPos!=null)addRenderableWidget(Button.builder(Component.literal(rear?"Afficher au dos":"Afficher devant"),b->{net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask,rear,fill));minecraft.setScreen(null);}).bounds(width/2-52,22,104,20).build());
  favorite=addRenderableWidget(Button.builder(Component.empty(),b->{int id=doc().id();ClientPreferences.toggle(id);sync();}).bounds(width-78,y,72,20).build());sync();
  }
  private void sync(){favorite.setMessage(Component.literal(ClientPreferences.favorites().contains(doc().id())?"* Favori":"Favori"));prev.active=index>0;next.active=index+1<docs.size();}
@@ -33,7 +33,7 @@ public final class PosterScreen extends Screen {
  private void setZoom(double value){zoom=Math.max(1,Math.min(10,value));if(zoom==1)panX=panY=0;}
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
  g.fill(0,0,width,height,0xFF0D1720);g.drawString(font,font.plainSubstrByWidth(doc().label(),width-105),10,8,0x74DED1);g.drawString(font,String.format(java.util.Locale.ROOT,"%d/%d  %d%%",index+1,docs.size(),(int)(zoom*100)),width-90,8,0xA8CFD5);
- int left=8,top=22,right=width-8,bottom=height-32,vw=right-left,vh=bottom-top;
+ int left=8,top=displayPos!=null?46:22,right=width-8,bottom=height-32,vw=right-left,vh=bottom-top;
  double scale=Math.min(vw/1800.0,vh/1200.0)*zoom;int w=(int)(1800*scale),h=(int)(1200*scale);
  double maxX=Math.max(0,(w-vw)/2.0),maxY=Math.max(0,(h-vh)/2.0);panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
  int x=left+(vw-w)/2+(int)panX,y=top+(vh-h)/2+(int)panY;

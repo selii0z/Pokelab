@@ -14,30 +14,32 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig> {
  public DisplayRenderer(BlockEntityRendererProvider.Context context){}
  @Override public void render(DisplayConfig be,float delta,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
- BlockState s=be.getBlockState();if(!(s.getBlock() instanceof DisplayBlock block))return;
- int part=s.getValue(DisplayBlock.PART),doc=s.getValue(DisplayBlock.DOC),span=block.span();
- if(span==1&&part%2!=0)return;
- float screenW=span*16f-1.8f,screenH=25.7f;
- float w=Math.min(screenW,screenH*1.5f),h=w/1.5f;
- float u0=(span*16f-w)/2f,v0=.9f+(screenH-h)/2f;
- float u1=u0+w,v1=v0+h;
- float cellU=(part%2)*16f,cellV=part>=2?0f:16f;
- float a=Math.max(u0,cellU),b=Math.min(u1,cellU+16),c=Math.max(v0,cellV),d=Math.min(v1,cellV+16);
- if(a>=b||c>=d)return;
- float xL=1-(a-cellU)/16f,xR=1-(b-cellU)/16f,yT=1-(c-cellV)/16f,yB=1-(d-cellV)/16f,z=6.94f/16f;
- float ta=(a-u0)/w,tb=(b-u0)/w,tc=(c-v0)/h,td=(d-v0)/h;
- ResourceLocation tex=doc==30?ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/standby.png"):Catalog.DOCS.get(doc-1).hd();
- int color=new int[]{102,179,255}[s.getValue(DisplayBlock.BRIGHTNESS)];
+ BlockState s=be.getBlockState();if(!(s.getBlock() instanceof DisplayBlock block)||s.getValue(DisplayBlock.PART)!=0)return;
+ int span=block.span();
+ float left=span==2?-15f/16f:1f/16f,right=15f/16f,top=31f/16f,bottom=span==2?11f/16f:5.5f/16f;
  pose.pushPose();pose.translate(.5,0,.5);
  float angle=switch(s.getValue(DisplayBlock.FACING)){case EAST->-90;case SOUTH->180;case WEST->90;default->0;};
  pose.mulPose(Axis.YP.rotationDegrees(angle));pose.translate(-.5,0,-.5);
- VertexConsumer vc=buffers.getBuffer(RenderType.entityCutoutNoCull(tex));
- var p=pose.last();
- vertex(vc,p,xL,yT,z,ta,tc,color);vertex(vc,p,xL,yB,z,ta,td,color);vertex(vc,p,xR,yB,z,tb,td,color);vertex(vc,p,xR,yT,z,tb,tc,color);
+ face(pose,buffers,left,right,bottom,top,6.90f/16f,false,s.getValue(DisplayBlock.DOC),s.getValue(DisplayBlock.BRIGHTNESS),be.frontFill());
+ var rear=be.rear();
+ face(pose,buffers,left,right,bottom,top,9.10f/16f,true,rear.visibleDoc(),rear.brightness(),rear.fill());
  pose.popPose();
  }
- private static void vertex(VertexConsumer vc,PoseStack.Pose p,float x,float y,float z,float u,float v,int color){
- vc.addVertex(p.pose(),x,y,z).setColor(color,color,color,255).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(p,0,0,-1);
+ private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill){
+ if(doc<1||doc>30)return;
+ float w=right-left,h=top-bottom,ratio=1.5f,screenRatio=w/h;
+ float u0=0,u1=1,v0=0,v1=1;
+ if(fill){if(screenRatio<ratio){float f=screenRatio/ratio;u0=(1-f)/2;u1=1-u0;}else{float f=ratio/screenRatio;v0=(1-f)/2;v1=1-v0;}}
+ else{if(screenRatio<ratio){float nh=w/ratio;float m=(h-nh)/2;top-=m;bottom+=m;}else{float nw=h*ratio;float m=(w-nw)/2;left+=m;right-=m;}}
+ ResourceLocation tex=doc==30?ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/standby.png"):Catalog.DOCS.get(doc-1).hd();
+ int color=new int[]{102,179,255}[brightness];
+ VertexConsumer vc=buffers.getBuffer(RenderType.entityCutoutNoCull(tex));var p=pose.last();
+ float l=rear?left:right,r=rear?right:left,n=rear?1:-1;
+ vertex(vc,p,l,top,z,u0,v0,color,n);vertex(vc,p,l,bottom,z,u0,v1,color,n);vertex(vc,p,r,bottom,z,u1,v1,color,n);vertex(vc,p,r,top,z,u1,v0,color,n);
+ }
+ private static void vertex(VertexConsumer vc,PoseStack.Pose p,float x,float y,float z,float u,float v,int color,float normal){
+ vc.addVertex(p.pose(),x,y,z).setColor(color,color,color,255).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(p,0,0,normal);
  }
  @Override public int getViewDistance(){return 48;}
+ @Override public boolean shouldRenderOffScreen(DisplayConfig be){return be.getBlockState().getValue(DisplayBlock.PART)==0;}
 }
