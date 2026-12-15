@@ -102,7 +102,7 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  }
  @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){return getShape(state,level,pos,ctx);}
  @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
- int part=state.getValue(PART);Direction f=state.getValue(FACING);if(!validPart(part))return Shapes.empty();if(span==6){var cfg=level.getBlockEntity(pos) instanceof DisplayConfig d?d:null;return miniShape(f,cfg==null?0:cfg.tilt(),cfg==null?0:cfg.swivel());}if(mounted()){int col=part%stride(),row=part/stride();double x0=col==columns()-1?.5:0,x1=col==0?15.5:16,y0=row==0?.5:0,y1=row==rows()-1?15.5:16;return rotated(f,x0,y0,span==6?13:15,x1,y1,16);}
+ int part=state.getValue(PART);Direction f=state.getValue(FACING);if(!validPart(part))return Shapes.empty();if(span==6)return miniShape(f);if(mounted()){int col=part%stride(),row=part/stride();double x0=col==columns()-1?.5:0,x1=col==0?15.5:16,y0=row==0?.5:0,y1=row==rows()-1?15.5:16;return rotated(f,x0,y0,span==6?13:15,x1,y1,16);}
  boolean upper=part>=2;
  double x0=span==1?0.5:(part%2==0?0:0.5),x1=span==1?15.5:(part%2==0?15.5:16);
  double y0=upper?0:(span==2?10.3:5),y1=upper?15.5:16;
@@ -110,15 +110,14 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  if(upper)return panel;
  return Shapes.or(panel,rotated(f,x0,0,4,x1,1,12),rotated(f,6,1,7,10,span==2?10.3:5,10));
  }
- private static VoxelShape miniShape(Direction f,int pitch,int yaw){
-  VoxelShape shape=rotated(f,6,6,8,10,10,16);
-  double half=MiniGeometry.HALF,d=MiniGeometry.DEPTH;
-  for(int i=0;i<4;i++)for(int j=0;j<4;j++){
-   double x0=-half+2*half*i/4,x1=-half+2*half*(i+1)/4,y0=-half+2*half*j/4,y1=-half+2*half*(j+1)/4;
-   double[] lo={1,1,1},hi={0,0,0};
-   for(double x:new double[]{x0,x1})for(double y:new double[]{y0,y1})for(double z:new double[]{-d,d}){double[] p=MiniGeometry.point(x,y,z,pitch,yaw);for(int k=0;k<3;k++){lo[k]=Math.min(lo[k],p[k]);hi[k]=Math.max(hi[k],p[k]);}}
-   shape=Shapes.or(shape,rotated(f,16*Math.max(0,lo[0]),16*Math.max(0,lo[1]),16*Math.max(0,lo[2]),16*Math.min(1,hi[0]),16*Math.min(1,hi[1]),16*Math.min(1,hi[2])));
-  }return shape.optimize();
+ // Stable coarse envelope: no block entity lookup, trigonometry, allocation or voxel optimization in the hot path.
+ private static final VoxelShape[] MINI_SHAPES=new VoxelShape[4];
+ private static VoxelShape miniShape(Direction f){
+  int i=f.get2DDataValue();VoxelShape result=MINI_SHAPES[i];
+  if(result==null){synchronized(MINI_SHAPES){result=MINI_SHAPES[i];if(result==null){
+   result=Shapes.or(rotated(f,.25,.25,.25,15.75,15.75,15.75),rotated(f,6,6,8,10,10,16));
+   MINI_SHAPES[i]=result;
+  }}}return result;
  }
  private static VoxelShape rotated(Direction f,double x0,double y0,double z0,double x1,double y1,double z1){
  return switch(f){case EAST->Block.box(16-z1,y0,x0,16-z0,y1,x1);case SOUTH->Block.box(16-x1,y0,16-z1,16-x0,y1,16-z0);case WEST->Block.box(z0,y0,16-x1,z1,y1,16-x0);default->Block.box(x0,y0,z0,x1,y1,z1);};
