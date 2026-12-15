@@ -9,11 +9,12 @@ public final class PosterScreen extends Screen {
  private final List<Catalog.Doc> docs;
  private int index;
  private net.minecraft.core.BlockPos displayPos;
- private int displayCategory,displaySeconds,displayBrightness,displayMask;
+ private int displayCategory,displaySeconds,displayBrightness;
+ private long displayMask;
  private double zoom=1,panX=0,panY=0;
  private Button favorite,prev,next;
  public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index){super(Component.literal("Document"));this.parent=parent;this.docs=List.copyOf(docs);this.index=index;}
- public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,int mask){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;}
+ public PosterScreen(LibraryScreen parent,List<Catalog.Doc> docs,int index,net.minecraft.core.BlockPos pos,int category,int seconds,int brightness,long mask){this(parent,docs,index);displayPos=pos;displayCategory=category;displaySeconds=seconds;displayBrightness=brightness;displayMask=mask;}
  private Catalog.Doc doc(){return docs.get(index);}
  @Override protected void init(){
  int y=height-26;

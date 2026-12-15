@@ -35,6 +35,18 @@ public final class Catalog {
  new Doc(26,"Botanique","Les baies de combat"),
  new Doc(27,"Combat","Niveaux de statistiques"),
  new Doc(28,"Combat","Comprendre les dégâts"),
- new Doc(29,"Combat","Tableau des types"));
- public static final List<String> CATEGORIES=List.of("Tout","Général","Botanique","Génétique","Pharmacie","Cuisine","Entraînement","Capture","Combat","Favoris");
+ new Doc(29,"Combat","Tableau des types"),
+ new Doc(31,"Personnalisé","Image personnelle 01"),
+ new Doc(32,"Personnalisé","Image personnelle 02"),
+ new Doc(33,"Personnalisé","Image personnelle 03"),
+ new Doc(34,"Personnalisé","Image personnelle 04"),
+ new Doc(35,"Personnalisé","Image personnelle 05"),
+ new Doc(36,"Personnalisé","Image personnelle 06"),
+ new Doc(37,"Personnalisé","Image personnelle 07"),
+ new Doc(38,"Personnalisé","Image personnelle 08"));
+ public static boolean validId(int id){return (id>=1&&id<=29)||(id>=31&&id<=38);}
+ public static Doc byId(int id){return DOCS.get(id<30?id-1:id-2);}
+ public static int indexOf(int id){return id<30?id-1:id-2;}
+ public static final int COUNT=37;
+ public static final List<String> CATEGORIES=List.of("Tout","Général","Botanique","Génétique","Pharmacie","Cuisine","Entraînement","Capture","Combat","Personnalisé","Favoris");
 }

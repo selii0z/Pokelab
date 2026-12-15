@@ -22,7 +22,7 @@ public final class ClientEvents {
  else if(cfg!=null&&cfg.mode()==2&&!s.getValue(DisplayBlock.AUTO)){
  var list=DisplayConfig.documents(cfg.category(),cfg.mask());int index=0;for(int i=0;i<list.size();i++)if(list.get(i).id()==s.getValue(DisplayBlock.DOC)){index=i;break;}
  mc.setScreen(new PosterScreen(new LibraryScreen(),list,index,e.getPos(),cfg.category(),cfg.seconds(),s.getValue(DisplayBlock.BRIGHTNESS),cfg.mask()));
- }else mc.setScreen(new PosterScreen(new LibraryScreen(),Catalog.DOCS,s.getValue(DisplayBlock.DOC)-1));
+ }else mc.setScreen(new PosterScreen(new LibraryScreen(),Catalog.DOCS,Catalog.indexOf(s.getValue(DisplayBlock.DOC))));
  }else if(s.getBlock() instanceof TerminalBlock||e.getItemStack().is(DatabaseMod.TABLET.get())){
  e.setCancellationResult(InteractionResult.SUCCESS);e.setCanceled(true);open();}
  }

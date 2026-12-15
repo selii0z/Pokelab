@@ -12,7 +12,7 @@ public final class LibraryScreen extends Screen {
  private EditBox search;
  private Button cat,previous,next;
  private final List<Button> rows=new ArrayList<>(), tabs=new ArrayList<>();
- private static final int[] COLORS={0x75ded1,0x82c7d7,0x80cc8b,0xb5a0e8,0x82b9ea,0xe4b671,0xe39796,0x92cbd3,0xe4a5a1,0xf5cd78};
+ private static final int[] COLORS={0x75ded1,0x82c7d7,0x80cc8b,0xb5a0e8,0x82b9ea,0xe4b671,0xe39796,0x92cbd3,0xe4a5a1,0x8bcbd9,0xf5cd78};
  public LibraryScreen(){super(Component.literal("PokéLab Database"));}
  @Override protected void init(){
  rows.clear();tabs.clear();cat=null;previous=null;next=null;
@@ -22,7 +22,7 @@ public final class LibraryScreen extends Screen {
  cardWidth=(area-(cols-1)*6)/cols;
  cardHeight=height>=300?76:49;
  if(wide){
-  for(int i=0;i<Catalog.CATEGORIES.size();i++){final int c=i;int th=Math.min(20,Math.max(12,(height-79)/10));tabs.add(addRenderableWidget(Button.builder(Component.literal(Catalog.CATEGORIES.get(i)),b->{category=c;offset=0;refresh();}).bounds(8,55+i*th,104,th-1).build()));}
+  for(int i=0;i<Catalog.CATEGORIES.size();i++){final int c=i;int th=Math.min(20,Math.max(12,(height-79)/Catalog.CATEGORIES.size()));tabs.add(addRenderableWidget(Button.builder(Component.literal(Catalog.CATEGORIES.get(i)),b->{category=c;offset=0;refresh();}).bounds(8,55+i*th,104,th-1).build()));}
  }else{cat=addRenderableWidget(Button.builder(Component.literal(""),b->{category=(category+1)%Catalog.CATEGORIES.size();offset=0;refresh();}).bounds(12,30,96,20).build());}
  int sx=wide?gridX:114;
  search=new EditBox(font,sx,30,width-sx-12,20,Component.literal("Rechercher"));search.setMaxLength(80);search.setValue(query);search.setHint(Component.literal("Rechercher : IV, baies, EV..."));search.setResponder(s->{query=s;offset=0;refresh();});addRenderableWidget(search);
