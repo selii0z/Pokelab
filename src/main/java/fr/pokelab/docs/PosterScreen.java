@@ -18,15 +18,15 @@ public final class PosterScreen extends Screen {
  prev=addRenderableWidget(Button.builder(Component.literal("<"),b->navigate(-1)).bounds(58,y,22,20).build());
  next=addRenderableWidget(Button.builder(Component.literal(">"),b->navigate(1)).bounds(84,y,22,20).build());
  addRenderableWidget(Button.builder(Component.literal("-"),b->setZoom(zoom/1.3)).bounds(width/2-40,y,23,20).build());
- addRenderableWidget(Button.builder(Component.literal("1:1"),b->{zoom=1;panX=panY=0;}).bounds(width/2-14,y,28,20).build());
+ addRenderableWidget(Button.builder(Component.literal("Fit"),b->{zoom=1;panX=panY=0;}).bounds(width/2-14,y,28,20).build());
  addRenderableWidget(Button.builder(Component.literal("+"),b->setZoom(zoom*1.3)).bounds(width/2+17,y,23,20).build());
- favorite=addRenderableWidget(Button.builder(Component.empty(),b->{int id=doc().id();if(!LibraryScreen.FAVORITES.add(id))LibraryScreen.FAVORITES.remove(id);sync();}).bounds(width-78,y,72,20).build());sync();
+ favorite=addRenderableWidget(Button.builder(Component.empty(),b->{int id=doc().id();ClientPreferences.toggle(id);sync();}).bounds(width-78,y,72,20).build());sync();
  }
- private void sync(){favorite.setMessage(Component.literal(LibraryScreen.FAVORITES.contains(doc().id())?"* Favori":"Favori"));prev.active=index>0;next.active=index+1<docs.size();}
+ private void sync(){favorite.setMessage(Component.literal(ClientPreferences.favorites().contains(doc().id())?"* Favori":"Favori"));prev.active=index>0;next.active=index+1<docs.size();}
  private void navigate(int n){index=Math.max(0,Math.min(docs.size()-1,index+n));zoom=1;panX=panY=0;sync();}
- private void setZoom(double value){zoom=Math.max(1,Math.min(6,value));if(zoom==1)panX=panY=0;}
+ private void setZoom(double value){zoom=Math.max(1,Math.min(10,value));if(zoom==1)panX=panY=0;}
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
- g.fill(0,0,width,height,0xFF0D1720);g.drawString(font,font.plainSubstrByWidth(doc().label(),width-20),10,8,0x74DED1);
+ g.fill(0,0,width,height,0xFF0D1720);g.drawString(font,font.plainSubstrByWidth(doc().label(),width-105),10,8,0x74DED1);g.drawString(font,String.format(java.util.Locale.ROOT,"%d/%d  %d%%",index+1,docs.size(),(int)(zoom*100)),width-90,8,0xA8CFD5);
  int left=8,top=22,right=width-8,bottom=height-32,vw=right-left,vh=bottom-top;
  double scale=Math.min(vw/1800.0,vh/1200.0)*zoom;int w=(int)(1800*scale),h=(int)(1200*scale);
  double maxX=Math.max(0,(w-vw)/2.0),maxY=Math.max(0,(h-vh)/2.0);panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
