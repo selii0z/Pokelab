@@ -112,6 +112,7 @@ final class TerminalLayout{
    btn("playlist",0,"Playlist · "+Long.bitCount(s.mask&DisplayConfig.availableMask())+" documents",px,199,pw,21,false);
    if(s.mode==0)btn("cropSettings",0,"Cadrage / dimensions",px,224,pw,21,false);
    btn("apply",0,"Appliquer",px,251,pw,29,true);
+   if(v.span()==6)btn("orientation",0,"Orientation du support  ›",px,289,pw,26,false);
   }else{
    btn("playlist",0,"Playlist · "+Long.bitCount(s.mask&DisplayConfig.availableMask())+" documents",x,y,bw,23,false);y+=27;
    if(s.mode==0){btn("cropSettings",0,"Cadrage / dimensions",x,y,bw,23,false);y+=27;}

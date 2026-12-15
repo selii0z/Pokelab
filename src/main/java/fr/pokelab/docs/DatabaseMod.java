@@ -22,7 +22,7 @@ public final class DatabaseMod {
  public static final DeferredBlock<DisplayBlock> WALL_XL=BLOCKS.register("display_wall_xl",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),3));
  public static final DeferredBlock<DisplayBlock> WALL_SQUARE=BLOCKS.register("display_wall_square",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),4));
  public static final DeferredBlock<DisplayBlock> WALL_LANDSCAPE=BLOCKS.register("display_wall_landscape",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),5));
- public static final DeferredBlock<DisplayBlock> MINI=BLOCKS.register("display_mini",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),6));
+ public static final DeferredBlock<DisplayBlock> MINI=BLOCKS.register("display_mini",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),6));
  public static final DeferredItem<WallDisplayItem> WALL_DISPLAY_ITEM=ITEMS.register("display_wall",()->new WallDisplayItem(WALL_XL.get(),new Item.Properties()));
  public static final DeferredItem<BlockItem> MINI_ITEM=ITEMS.registerSimpleBlockItem("display_mini",MINI);
  public static final DeferredItem<BlockItem> COMPACT_ITEM=ITEMS.registerSimpleBlockItem("display_compact",COMPACT);

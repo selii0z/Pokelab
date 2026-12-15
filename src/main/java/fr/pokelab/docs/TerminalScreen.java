@@ -72,6 +72,7 @@ public final class TerminalScreen extends Screen{
    case "toggleDoc"->state.mask^=1L<<(n-1);
    case "playlistScroll"->state.offset=TerminalLayout.offset(state.offset+n,Catalog.docs().size(),v.span()!=1?8:16);
    case "acceptPlaylist"->{if(DisplayConfig.validMask(state.mask)&&(state.mask&DisplayConfig.availableMask())!=0){state.dept=DisplayConfig.CUSTOM;state.page=2;normalize();}}
+   case "orientation"->{if(v.span()==6)minecraft.setScreen(new OrientationScreen(this,pos,c.tilt(),c.swivel()));}
    case "apply"->apply();
    default->{}
   }
