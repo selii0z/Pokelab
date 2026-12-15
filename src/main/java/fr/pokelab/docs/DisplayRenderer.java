@@ -32,7 +32,7 @@ public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig>
  private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill,Crop crop){
  if(doc!=30&&Catalog.find(doc)==null)return;
  float w=right-left,h=top-bottom,ratio=doc==30?1.5f:Catalog.ratio(doc),screenRatio=w/h;
- var p0=DisplayProjection.of(screenRatio,ratio,fill,doc==30?Crop.NONE:crop);
+ var p0=DisplayProjection.of(screenRatio,ratio,fill,doc==30?Crop.NONE:crop);if(p0.right()<=p0.left()||p0.bottom()<=p0.top())return;
  float originalLeft=left,originalTop=top;
  left=originalLeft+w*p0.left();right=originalLeft+w*p0.right();
  top=originalTop-h*p0.top();bottom=originalTop-h*p0.bottom();

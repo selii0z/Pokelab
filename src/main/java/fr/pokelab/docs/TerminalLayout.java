@@ -71,7 +71,7 @@ final class TerminalLayout{
  private void drawDoc(int id,int x,int y,int dw,int dh,boolean fill,Crop crop,int brightness){
   c.fill(x,y,dw,dh,0xFF090C10);boolean standby=id==30;Catalog.Doc d=Catalog.find(id);if(d==null&&!standby){c.text("Image indisponible",x+5,y+5,MUTED,dw-10);return;}
   ResourceLocation tex=standby?ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/standby.png"):d.hd();int tw=standby?1800:d.width(),th=standby?1200:d.height();
-  var p=DisplayProjection.of((float)dw/dh,(float)tw/th,fill,standby?Crop.NONE:crop);
+  var p=DisplayProjection.of((float)dw/dh,(float)tw/th,fill,standby?Crop.NONE:crop);if(p.right()<=p.left()||p.bottom()<=p.top())return;
   int l=x+Math.round(dw*p.left()),t=y+Math.round(dh*p.top()),r=x+Math.round(dw*p.right()),b=y+Math.round(dh*p.bottom());
   c.image(tex,tw,th,l,t,Math.max(1,r-l),Math.max(1,b-t),p.u0(),p.v0(),p.u1(),p.v1(),new int[]{102,179,255}[Math.max(0,Math.min(2,brightness))]);
  }
