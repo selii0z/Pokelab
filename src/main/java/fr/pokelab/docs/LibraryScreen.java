@@ -26,7 +26,7 @@ public final class LibraryScreen extends Screen {
   var cfg=minecraft.level.getBlockEntity(DisplayBlock.anchor(target,s)) instanceof DisplayConfig d?d:null;
   minecraft.setScreen(new DisplaySettings(target,f.visibleDoc(),f.mode()==1,f.brightness(),cfg,rear,this));
  }
- void showDisplay(){if(target!=null)minecraft.setScreen(new DisplayViewScreen(target,rear));else minecraft.setScreen(null);}
+ void showDisplay(){var mc=net.minecraft.client.Minecraft.getInstance();if(target!=null)mc.setScreen(new DisplayViewScreen(target,rear));else mc.setScreen(null);}
  @Override public void onClose(){showDisplay();}
  private void openCurrent(){if(target!=null){showDisplay();return;}
   var f=currentFace();if(f==null||f.visibleDoc()==30)return;
