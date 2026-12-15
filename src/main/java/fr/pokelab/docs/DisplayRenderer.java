@@ -28,10 +28,11 @@ public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig>
  private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill,Crop crop){
  if(doc!=30&&Catalog.find(doc)==null)return;
  float w=right-left,h=top-bottom,ratio=doc==30?1.5f:Catalog.ratio(doc),screenRatio=w/h;
- float u0=0,u1=1,v0=0,v1=1;
- if(fill&&crop.enabled()&&doc!=30){Crop c=crop.clamp(screenRatio,ratio);u0=c.u0(screenRatio,ratio);v0=c.v0(screenRatio,ratio);u1=u0+c.width(screenRatio,ratio);v1=v0+c.height(screenRatio,ratio);}
- else if(fill){if(screenRatio<ratio){float f=screenRatio/ratio;u0=(1-f)/2;u1=1-u0;}else{float f=ratio/screenRatio;v0=(1-f)/2;v1=1-v0;}}
- else{if(screenRatio<ratio){float nh=w/ratio;float m=(h-nh)/2;top-=m;bottom+=m;}else{float nw=h*ratio;float m=(w-nw)/2;left+=m;right-=m;}}
+ var p0=DisplayProjection.of(screenRatio,ratio,fill,doc==30?Crop.NONE:crop);
+ float originalLeft=left,originalTop=top;
+ left=originalLeft+w*p0.left();right=originalLeft+w*p0.right();
+ top=originalTop-h*p0.top();bottom=originalTop-h*p0.bottom();
+ float u0=p0.u0(),u1=p0.u1(),v0=p0.v0(),v1=p0.v1();
  ResourceLocation tex=doc==30?ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/standby.png"):Catalog.byId(doc).hd();
  int color=new int[]{102,179,255}[brightness];
  VertexConsumer vc=buffers.getBuffer(RenderType.entityCutoutNoCull(tex));var p=pose.last();

@@ -36,16 +36,16 @@ public final class DisplaySettings extends Screen {
  fitButton=addRenderableWidget(Button.builder(Component.empty(),b->{fill=!fill;crop=Crop.NONE;sync();}).bounds(left,y+5*step,w,bh).build());
  cropButton=addRenderableWidget(Button.builder(Component.literal("Modifier le cadrage"),b->openCrop()).bounds(left,y+6*step,w,bh).build());
  addRenderableWidget(Button.builder(Component.literal("Annuler"),b->onClose()).bounds(left,height-25,w/2-3,20).build());
- addRenderableWidget(Button.builder(Component.literal("Appliquer"),b->{PacketDistributor.sendToServer(new DisplayPacket(pos,doc,mode,category,seconds,brightness,mask,rear,fill,mode==0&&fill&&doc==cropDoc?crop:Crop.NONE));minecraft.setScreen(null);}).bounds(cx+3,height-25,w/2-3,20).build());sync();
+ addRenderableWidget(Button.builder(Component.literal("Appliquer"),b->{PacketDistributor.sendToServer(new DisplayPacket(pos,doc,mode,category,seconds,brightness,mask,rear,fill,mode==0&&fill&&doc==cropDoc?crop:Crop.NONE));parent.showDisplay();}).bounds(cx+3,height-25,w/2-3,20).build());sync();
  }
  private void sync(){cropButton.active=mode==0;modeButton.setMessage(Component.literal("Mode : "+MODES[mode]));categoryButton.setMessage(Component.literal("Département : "+DisplayConfig.categoryName(category)));durationButton.setMessage(Component.literal(mode==1?"Durée : "+seconds+" s":"Document précédent / suivant"));brightnessButton.setMessage(Component.literal("Luminosité : "+new int[]{40,70,100}[brightness]+" %"));durationButton.active=mode==1;categoryButton.active=mode!=3;prev.active=next.active=mode!=3;playlistButton.active=mode!=3;fitButton.setMessage(Component.literal(fill?(mode==0&&crop.enabled()&&doc==cropDoc?"Format : Cadrage personnalisé":"Format : Remplir (recadrage)"):"Format : Ajuster (image entière)"));playlistButton.setMessage(Component.literal("Modifier la playlist ("+Long.bitCount(mask&DisplayConfig.availableMask())+"/"+Catalog.docs().size()+")"));}
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
  g.fill(0,0,width,height,0xFF0D1720);g.fill(0,0,width,26,0xFF172B38);g.drawCenteredString(font,rear?"POKÉLAB // FACE ARRIÈRE":"POKÉLAB // FACE AVANT",width/2,8,0x75DED1);
  Catalog.Doc d=Catalog.byId(doc);
  String title=mode==3?"Mode veille — logo PokéLab":d.label();
- boolean wide=width>=360;int step=Math.min(21,Math.max(14,(height-60)/6));
+ boolean wide=width>=360;int step=Math.min(21,Math.max(14,(height-60)/7));
  int left=wide?Math.min(220,width/2-12)+20:8,area=width-left-8;
- int bottom=wide?height-30:Math.max(26,height-6*step-31)-4;
+ int bottom=wide?height-30:Math.max(26,height-7*step-31)-4;
  int avail=bottom-45;
  if(avail>10){g.drawCenteredString(font,font.plainSubstrByWidth(title,area),left+area/2,29,0xE3F3F4);
  float ratio=mode==3?1.5f:d.ratio();int w=Math.max(1,Math.min(area,(int)(avail*ratio))),h=Math.max(1,(int)(w/ratio));

@@ -36,7 +36,7 @@ public final class PosterScreen extends Screen {
   int shown=rear&&cfg!=null?cfg.rear().visibleDoc():s.getValue(DisplayBlock.DOC);
   Crop initial=cfg!=null&&shown==doc().id()?cfg.crop(rear):Crop.NONE;
   minecraft.setScreen(new CropScreen(this,doc(),block.span(),rear,initial,(useFill,crop)->{
-   net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask,rear,useFill,crop));minecraft.setScreen(null);
+   net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask,rear,useFill,crop));parent.showDisplay();
   }));
  }
  private void sync(){favorite.setMessage(Component.literal(ClientPreferences.favorites().contains(doc().id())?"* Favori":"Favori"));prev.active=index>0;next.active=index+1<docs.size();}

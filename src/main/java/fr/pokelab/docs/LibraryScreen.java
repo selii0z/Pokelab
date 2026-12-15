@@ -20,13 +20,15 @@ public final class LibraryScreen extends Screen {
   int doc=s.getValue(DisplayBlock.DOC),mode=doc==30?3:s.getValue(DisplayBlock.AUTO)?1:cfg!=null?cfg.mode():0;
   return new DisplayConfig.Face(doc==30?(cfg==null?1:cfg.selected()):doc,mode,cfg!=null?cfg.category():0,cfg!=null?cfg.seconds():30,s.getValue(DisplayBlock.BRIGHTNESS),cfg!=null?cfg.mask():DisplayConfig.ALL_MASK,cfg!=null&&cfg.frontFill(),0);
  }
- private void openSettings(){
+ void openSettings(){
   var f=currentFace();if(f==null)return;
   var s=minecraft.level.getBlockState(target);
   var cfg=minecraft.level.getBlockEntity(DisplayBlock.anchor(target,s)) instanceof DisplayConfig d?d:null;
   minecraft.setScreen(new DisplaySettings(target,f.visibleDoc(),f.mode()==1,f.brightness(),cfg,rear,this));
  }
- private void openCurrent(){
+ void showDisplay(){if(target!=null)minecraft.setScreen(new DisplayViewScreen(target,rear));else minecraft.setScreen(null);}
+ @Override public void onClose(){showDisplay();}
+ private void openCurrent(){if(target!=null){showDisplay();return;}
   var f=currentFace();if(f==null||f.visibleDoc()==30)return;
   var list=f.mode()==2?DisplayConfig.documents(f.category(),f.mask()):Catalog.docs();
   int i=0;for(int k=0;k<list.size();k++)if(list.get(k).id()==f.doc()){i=k;break;}
