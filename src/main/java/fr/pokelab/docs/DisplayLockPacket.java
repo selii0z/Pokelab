@@ -23,7 +23,7 @@ public record DisplayLockPacket(BlockPos pos,boolean rear,boolean locked) implem
   var bs=l.getBlockState(base);
   if(bs.getBlock()!=block||bs.getValue(DisplayBlock.PART)!=0)return;
   if(!(l.getBlockEntity(base) instanceof DisplayConfig cfg))return;
-  cfg.locked(p.rear(),p.locked());
+  cfg.locked(p.rear(),p.locked());if(p.locked()){var state=cfg.terminal(p.rear()).copy();state.page=0;cfg.terminal(p.rear(),state);}
   l.sendBlockUpdated(base,bs,bs,Block.UPDATE_CLIENTS);
  });}
 }

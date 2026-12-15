@@ -20,7 +20,7 @@ public final class ClientEvents {
  var facing=s.getValue(DisplayBlock.FACING);
  var clicked=e.getHitVec().getDirection();
  boolean rear=clicked==facing.getOpposite()||(clicked!=facing&&((e.getEntity().getX()-(e.getPos().getX()+.5))*facing.getStepX()+(e.getEntity().getZ()-(e.getPos().getZ()+.5))*facing.getStepZ()<0));
- mc.setScreen(new DisplayViewScreen(e.getPos(),rear));
+ mc.setScreen(new TerminalScreen(e.getPos(),rear));
  }else if(s.getBlock() instanceof TerminalBlock||e.getItemStack().is(DatabaseMod.TABLET.get())){
  e.setCancellationResult(InteractionResult.SUCCESS);e.setCanceled(true);open();}
  }

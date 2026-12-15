@@ -1,0 +1,26 @@
+package fr.pokelab.docs;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+public record TerminalPacket(BlockPos pos,boolean rear,TerminalState state) implements CustomPacketPayload{
+ public static final Type<TerminalPacket> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"terminal_page"));
+ public static final StreamCodec<RegistryFriendlyByteBuf,TerminalPacket> CODEC=new StreamCodec<>(){
+ public TerminalPacket decode(RegistryFriendlyByteBuf b){return new TerminalPacket(b.readBlockPos(),b.readBoolean(),TerminalState.decode(b));}
+ public void encode(RegistryFriendlyByteBuf b,TerminalPacket p){b.writeBlockPos(p.pos());b.writeBoolean(p.rear());p.state().encode(b);}
+ };
+ public Type<? extends CustomPacketPayload> type(){return TYPE;}
+ public static void handle(TerminalPacket p,IPayloadContext c){c.enqueueWork(()->{
+ if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||!player.mayBuild()||!p.state().valid())return;
+ var l=player.serverLevel();var pos=p.pos();if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos))return;
+ var s=l.getBlockState(pos);if(!(s.getBlock() instanceof DisplayBlock block))return;
+ var base=DisplayBlock.anchor(pos,s);if(!l.hasChunkAt(base)||!l.mayInteract(player,base))return;
+ var bs=l.getBlockState(base);if(bs.getBlock()!=block||bs.getValue(DisplayBlock.PART)!=0)return;
+ if(!(l.getBlockEntity(base) instanceof DisplayConfig cfg)||cfg.locked(p.rear()))return;
+ cfg.terminal(p.rear(),p.state());l.sendBlockUpdated(base,bs,bs,Block.UPDATE_CLIENTS);
+ });}
+}

@@ -20,10 +20,14 @@ public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig>
  pose.pushPose();pose.translate(.5,0,.5);
  float angle=switch(s.getValue(DisplayBlock.FACING)){case EAST->-90;case SOUTH->180;case WEST->90;default->0;};
  pose.mulPose(Axis.YP.rotationDegrees(angle));pose.translate(-.5,0,-.5);
- face(pose,buffers,left,right,bottom,top,6.90f/16f,false,s.getValue(DisplayBlock.DOC),s.getValue(DisplayBlock.BRIGHTNESS),be.frontFill(),!s.getValue(DisplayBlock.AUTO)&&be.mode()==0?be.crop(false):Crop.NONE);
- var rear=be.rear();
- face(pose,buffers,left,right,bottom,top,9.10f/16f,true,rear.visibleDoc(),rear.brightness(),rear.fill(),rear.mode()==0?be.crop(true):Crop.NONE);
+ drawFace(be,pose,buffers,left,right,bottom,top,6.90f/16f,false);
+ drawFace(be,pose,buffers,left,right,bottom,top,9.10f/16f,true);
  pose.popPose();
+ }
+ private void drawFace(DisplayConfig be,PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear){
+  var v=TerminalLayout.View.of(be,rear);
+  if(!v.locked()){TerminalLayout.draw(new WorldTerminalCanvas(pose.last(),buffers,left,right,bottom,top,z,rear,v.span()),v,be.terminal(rear));return;}
+  face(pose,buffers,left,right,bottom,top,z,rear,v.doc(),v.brightness(),v.fill(),v.crop());
  }
  private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill,Crop crop){
  if(doc!=30&&Catalog.find(doc)==null)return;

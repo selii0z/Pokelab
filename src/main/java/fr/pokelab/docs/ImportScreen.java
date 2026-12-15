@@ -6,9 +6,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 public final class ImportScreen extends Screen{
- private final LibraryScreen parent;
+ private final Screen parent;
  private EditBox name,url;
- public ImportScreen(LibraryScreen parent){super(Component.literal("Importer une image"));this.parent=parent;}
+ public ImportScreen(Screen parent){super(Component.literal("Importer une image"));this.parent=parent;}
  @Override protected void init(){
  int w=Math.min(420,width-24),x=(width-w)/2,y=height/2-53;
  name=new EditBox(font,x,y,w,20,Component.literal("Nom"));name.setMaxLength(60);name.setHint(Component.literal("Nom du document"));addRenderableWidget(name);
