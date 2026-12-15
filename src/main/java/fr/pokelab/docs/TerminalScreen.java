@@ -42,11 +42,17 @@ public final class TerminalScreen extends Screen{
  private void click(TerminalLayout.Hit hit,TerminalLayout.View v,DisplayConfig c){
   if(v.locked()||!editable())return;String a=hit.action();int n=hit.value();search=a.equals("search");
   switch(a){
-   case "page"->{if(n==2&&state.page!=2&&state.page!=4)settings(v);else{state.page=n;if(n==1)state.offset=0;}}
+   case "page"->{if(n==2&&state.page!=2&&state.page!=4&&state.page!=6)settings(v);else{state.page=n;if(n==1)state.offset=0;}}
    case "lock"->toggleLock(c);
    case "manual"->{if(v.mode()==2)PacketDistributor.sendToServer(new DisplayPacket(pos,DisplayConfig.next(v.doc(),v.dept(),v.mask(),n),2,v.dept(),v.seconds(),v.brightness(),v.mask(),rear,v.fill()));}
    case "filter"->{state.filter=n;state.offset=0;}
-   case "cycleFilter"->{state.filter=(state.filter+1)%Catalog.CATEGORIES.size();state.offset=0;}
+   case "cycleFilter"->state.page=5;
+   case "chooseFilter"->{state.filter=n;state.offset=0;state.page=1;}
+   case "chooseDept"->{if(!DisplayConfig.documents(n,state.mask).isEmpty()){state.dept=n;normalize();state.page=2;}}
+   case "deptMenu"->state.page=6;
+   case "setMode"->state.mode=n;
+   case "setBrightness"->state.brightness=n;
+   case "setFit"->{if(state.fill!=(n==1)){state.fill=n==1;state.crop=Crop.NONE;}}
    case "search"->{replaceSearch=false;}
    case "clear"->{state.query="";state.offset=0;}
    case "scroll"->state.offset=TerminalLayout.offset(state.offset+n,TerminalLayout.filtered(state).size(),TerminalLayout.pageSize(v.span()));
@@ -97,16 +103,17 @@ public final class TerminalScreen extends Screen{
   var v=TerminalLayout.View.of(c,rear);
   g.pose().pushPose();g.pose().translate(ox,oy,0);g.pose().scale(scale,scale,1);
   hits=TerminalLayout.draw(new TerminalLayout.Canvas(){
+   public boolean hovered(int x,int y,int w,int h){double px=(mx-ox)/scale,py=(my-oy)/scale;return px>=x&&px<x+w&&py>=y&&py<y+h;}
    public void fill(int x,int y,int w,int h,int color){g.fill(x,y,x+w,y+h,color);}
-   public void text(String text,int x,int y,int color,int max){if(max>0)g.drawString(font,font.plainSubstrByWidth(text,max),x,y,color,false);}
+   public void text(String text,int x,int y,int color,int max){if(max>0)g.drawString(font,TerminalTypography.style(TerminalTypography.fit(text,max)),x,y,color,false);}
    public void image(ResourceLocation tex,int tw,int th,int x,int y,int w,int h,float u0,float v0,float u1,float v1,int light){float l=light/255f;g.setColor(l,l,l,1);g.blit(tex,x,y,w,h,tw*u0,th*v0,Math.max(1,Math.round(tw*(u1-u0))),Math.max(1,Math.round(th*(v1-v0))),tw,th);g.setColor(1,1,1,1);}
   },v,state);
   g.pose().popPose();
   int ly=height-18,lx=9,lc=v.locked()?0xFF96A8B1:0xFFFFA64B;
   g.fill(lx,ly+5,lx+9,ly+12,lc);g.fill(lx+2,ly+7,lx+7,ly+10,0xFF17212B);
   if(v.locked()){g.fill(lx+2,ly+1,lx+7,ly+2,lc);g.fill(lx+1,ly+2,lx+3,ly+5,lc);g.fill(lx+6,ly+2,lx+8,ly+5,lc);}else{g.fill(lx+4,ly,lx+9,ly+1,lc);g.fill(lx+3,ly+1,lx+5,ly+5,lc);g.fill(lx+8,ly+1,lx+10,ly+3,lc);}
-  g.drawString(font,v.locked()?"Déverrouiller":"Verrouiller",23,height-16,lc,false);
-  String info="Échap : quitter et conserver la page";g.drawString(font,info,Math.max(108,width-font.width(info)-8),height-16,0xFFA8CFD5,false);
+  g.drawString(font,TerminalTypography.style(v.locked()?"Déverrouiller":"Verrouiller"),23,height-16,lc,false);
+  String info="Échap : quitter et conserver la page";g.drawString(font,TerminalTypography.style(info),Math.max(108,width-TerminalTypography.width(info)-8),height-16,0xFFA8CFD5,false);
  }
  @Override public void onClose(){savePage();minecraft.setScreen(null);}
  @Override public void renderBackground(GuiGraphics g,int mx,int my,float dt){}

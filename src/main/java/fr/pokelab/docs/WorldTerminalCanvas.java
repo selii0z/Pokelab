@@ -18,7 +18,7 @@ final class WorldTerminalCanvas implements TerminalLayout.Canvas{
  }
  private float z(){return z0+normal*(++layer)*0.000035f;}
  public void fill(int x,int y,int w,int h,int color){if(w<=0||h<=0)return;quad(WHITE,x,y,w,h,0,0,1,1,color);}
- public void text(String text,int x,int y,int color,int max){if(max<=0)return;var m=new org.joml.Matrix4f(pose.pose()).translate(x0+x*sx,y0+y*sy,z()).scale(sx,sy,normal*.0001f);font.drawInBatch(font.plainSubstrByWidth(text,max),0,0,color,false,m,buffers,Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);}
+ public void text(String text,int x,int y,int color,int max){if(max<=0)return;var m=new org.joml.Matrix4f(pose.pose()).translate(x0+x*sx,y0+y*sy,z()).scale(sx,sy,normal*.0001f);font.drawInBatch(TerminalTypography.style(TerminalTypography.fit(text,max)),0,0,color,false,m,buffers,Font.DisplayMode.NORMAL,0,LightTexture.FULL_BRIGHT);}
  public void image(ResourceLocation tex,int tw,int th,int x,int y,int w,int h,float u0,float v0,float u1,float v1,int light){quad(tex,x,y,w,h,u0,v0,u1,v1,0xFF000000|(light<<16)|(light<<8)|light);}
  private void quad(ResourceLocation tex,int x,int y,int w,int h,float u0,float v0,float u1,float v1,int color){
   float l=x0+x*sx,r=x0+(x+w)*sx,t=y0+y*sy,b=y0+(y+h)*sy,z=z();var vc=buffers.getBuffer(RenderType.entityCutoutNoCull(tex));
