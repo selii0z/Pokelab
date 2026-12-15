@@ -70,7 +70,7 @@ public final class TerminalScreen extends Screen{
    case "playlist"->{state.page=4;state.offset=0;}
    case "all"->state.mask=n==0?0:DisplayConfig.availableMask();
    case "toggleDoc"->state.mask^=1L<<(n-1);
-   case "playlistScroll"->state.offset=TerminalLayout.offset(state.offset+n,Catalog.docs().size(),v.span()==2?8:16);
+   case "playlistScroll"->state.offset=TerminalLayout.offset(state.offset+n,Catalog.docs().size(),v.span()!=1?8:16);
    case "acceptPlaylist"->{if(DisplayConfig.validMask(state.mask)&&(state.mask&DisplayConfig.availableMask())!=0){state.dept=DisplayConfig.CUSTOM;state.page=2;normalize();}}
    case "apply"->apply();
    default->{}
@@ -86,7 +86,7 @@ public final class TerminalScreen extends Screen{
  @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
   var c=cfg();if(c==null||c.locked(rear)||!editable()||vertical==0)return false;var v=TerminalLayout.View.of(c,rear);
   if(state.page==1){int size=TerminalLayout.pageSize(v.span());state.offset=TerminalLayout.offset(state.offset+(vertical<0?size:-size),TerminalLayout.filtered(state).size(),size);return true;}
-  if(state.page==4){int size=v.span()==2?8:16;state.offset=TerminalLayout.offset(state.offset+(vertical<0?size:-size),Catalog.docs().size(),size);return true;}return false;
+  if(state.page==4){int size=v.span()!=1?8:16;state.offset=TerminalLayout.offset(state.offset+(vertical<0?size:-size),Catalog.docs().size(),size);return true;}return false;
  }
  @Override public boolean charTyped(char ch,int modifiers){if(search&&state.page==1&&!Character.isISOControl(ch)){if(replaceSearch){state.query="";replaceSearch=false;}if(state.query.length()<80)state.query+=ch;state.offset=0;return true;}return super.charTyped(ch,modifiers);}
  @Override public boolean keyPressed(int key,int scan,int mods){

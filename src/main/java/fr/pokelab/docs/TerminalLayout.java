@@ -22,9 +22,9 @@ final class TerminalLayout{
   void image(ResourceLocation tex,int tw,int th,int x,int y,int w,int h,float u0,float v0,float u1,float v1,int light);
  }
  record Hit(String action,int value,int x,int y,int w,int h){boolean contains(double px,double py){return px>=x&&px<x+w&&py>=y&&py<y+h;}}
- static int width(int span){return span==2?480:280;}
- static int height(int span){return span==2?320:510;}
- static int pageSize(int span){return span==2?8:7;}
+ static int width(int span){return switch(span){case 1->280;case 5->640;default->480;};}
+ static int height(int span){return switch(span){case 1->510;case 4,6->480;default->320;};}
+ static int pageSize(int span){return span==1?7:8;}
  static String norm(String s){return Normalizer.normalize(s,Normalizer.Form.NFD).replaceAll("\\p{M}","").toLowerCase(Locale.ROOT);}
  static List<Catalog.Doc> filtered(TerminalState s){String cat=Catalog.CATEGORIES.get(s.filter),q=norm(s.query);return Catalog.docs().stream().filter(d->s.filter==0||(cat.equals("Favoris")?(s.favorites&(1L<<(d.id()-1)))!=0:d.category().equals(cat))).filter(d->norm(d.title()+" "+d.category()+" "+d.id()).contains(q)).toList();}
  static int offset(int requested,int count,int size){return Math.max(0,Math.min(requested,Math.max(0,((count-1)/size)*size)));}
@@ -63,7 +63,7 @@ final class TerminalLayout{
  }
  private void footer(int page){int y=h-28,bw=(w-20)/3;c.fill(0,y,w,28,HEADER);btn("page",0,"Document",5,y+4,bw,20,page==0);btn("page",1,"Bibliothèque",10+bw,y+4,bw,20,page==1||page==5||page==3);btn("page",2,"Réglages",15+2*bw,y+4,bw,20,page==2||page==4||page==6);}
  private void choose(boolean department){
-  int count=department?DisplayConfig.CUSTOM+1:Catalog.CATEGORIES.size(),cols=v.span()==2?2:1,bw=(w-16-(cols-1)*6)/cols;
+  int count=department?DisplayConfig.CUSTOM+1:Catalog.CATEGORIES.size(),cols=v.span()!=1?2:1,bw=(w-16-(cols-1)*6)/cols;
   line(department?"Choisir un département":"Choisir une catégorie",8,33,w-16);
   for(int i=0;i<count;i++){String name=department?DisplayConfig.categoryName(i):Catalog.CATEGORIES.get(i);if(department&&DisplayConfig.documents(i,s.mask).isEmpty())continue;btn(department?"chooseDept":"chooseFilter",i,name,8+(i%cols)*(bw+6),50+(i/cols)*29,bw,25,i==(department?s.dept:s.filter));}
   btn("page",department?2:1,"Retour",8,h-56,w-16,22,false);
@@ -76,7 +76,7 @@ final class TerminalLayout{
   c.image(tex,tw,th,l,t,Math.max(1,r-l),Math.max(1,b-t),p.u0(),p.v0(),p.u1(),p.v1(),new int[]{102,179,255}[Math.max(0,Math.min(2,brightness))]);
  }
  private void library(){
-  boolean wide=v.span()==2;int x=wide?110:8,area=w-x-8;
+  boolean wide=v.span()!=1;int x=wide?110:8,area=w-x-8;
   if(wide){for(int i=0;i<Catalog.CATEGORIES.size();i++)btn("filter",i,Catalog.CATEGORIES.get(i),6,31+i*20,98,19,s.filter==i);btn("import",0,"+ Importer URL",6,h-55,98,21,false);}
   else{btn("cycleFilter",0,"Catégorie : "+Catalog.CATEGORIES.get(s.filter)+"  ›",8,30,158,21,true);btn("import",0,"+ Importer URL",171,30,w-179,21,false);}
   int searchY=wide?30:56;btn("search",0,s.query.isEmpty()?"Rechercher : IV, baies...":s.query,x,searchY,area-26,21,false);btn("clear",0,"X",x+area-22,searchY,22,21,false);
@@ -96,7 +96,7 @@ final class TerminalLayout{
   line((docs.isEmpty()?0:off+1)+"-"+Math.min(off+count,docs.size())+" / "+docs.size(),x+34,h-46,area-68);
  }
  private void settings(){
-  boolean wide=v.span()==2;int x=8,bw=wide?230:w-16,y=31;
+  boolean wide=v.span()!=1;int x=8,bw=wide?230:w-16,y=31;
   line("Mode d’affichage",x,y,bw);y+=12;
   int mw=(bw-4)/2;
   for(int i=0;i<4;i++)btn("setMode",i,MODES[i],x+(i%2)*(mw+4),y+(i/2)*22,mw,20,s.mode==i);y+=48;
@@ -125,7 +125,7 @@ final class TerminalLayout{
   int bw=(w-26)/4;btn("page",1,"Retour",8,h-58,bw,24,false);btn("favorite",d.id(),(s.favorites&(1L<<(d.id()-1)))!=0?"* Favori":"Favori",13+bw,h-58,bw,24,false);btn("cropPreview",d.id(),"Afficher / cadrer",18+2*bw,h-58,w-26-2*bw,24,true);
  }
  private void playlist(){
-  int count=v.span()==2?8:16;List<Catalog.Doc> docs=Catalog.docs();int off=offset(s.offset,docs.size(),count);
+  int count=v.span()!=1?8:16;List<Catalog.Doc> docs=Catalog.docs();int off=offset(s.offset,docs.size(),count);
   btn("all",1,"Tout",8,30,(w-20)/2,21,false);btn("all",0,"Aucun",12+(w-20)/2,30,(w-20)/2,21,false);
   for(int i=0;i<count&&off+i<docs.size();i++){var d=docs.get(off+i);boolean on=(s.mask&(1L<<(d.id()-1)))!=0;btn("toggleDoc",d.id(),(on?"[X] ":"[ ] ")+d.label(),8,56+i*25,w-16,22,on);}
   btn("playlistScroll",-count,"<",8,h-54,26,21,false);btn("playlistScroll",count,">",w-34,h-54,26,21,false);btn("acceptPlaylist",0,"Valider "+Long.bitCount(s.mask&DisplayConfig.availableMask()),40,h-54,w-80,21,true);

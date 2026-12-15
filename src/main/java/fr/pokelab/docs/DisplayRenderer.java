@@ -17,11 +17,12 @@ public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig>
  BlockState s=be.getBlockState();if(!(s.getBlock() instanceof DisplayBlock block)||s.getValue(DisplayBlock.PART)!=0)return;
  int span=block.span();
  float left=span==2?-15f/16f:1f/16f,right=15f/16f,top=31f/16f,bottom=span==2?11f/16f:5.5f/16f;
+ if(block.mounted()){left=switch(span){case 3->-30.5f/16f;case 4->-15f/16f;case 5->-14f/16f;default->1f/16f;};right=span==3?14.5f/16f:span==5?14f/16f:15f/16f;top=span<=4?31f/16f:15f/16f;bottom=1f/16f;}
  pose.pushPose();pose.translate(.5,0,.5);
  float angle=switch(s.getValue(DisplayBlock.FACING)){case EAST->-90;case SOUTH->180;case WEST->90;default->0;};
  pose.mulPose(Axis.YP.rotationDegrees(angle));pose.translate(-.5,0,-.5);
- drawFace(be,pose,buffers,left,right,bottom,top,6.90f/16f,false);
- drawFace(be,pose,buffers,left,right,bottom,top,9.10f/16f,true);
+ drawFace(be,pose,buffers,left,right,bottom,top,(block.mounted()?(span==6?12.9f:14.9f):6.90f)/16f,false);
+ if(!block.mounted())drawFace(be,pose,buffers,left,right,bottom,top,9.10f/16f,true);
  pose.popPose();
  }
  private void drawFace(DisplayConfig be,PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear){

@@ -19,10 +19,16 @@ public final class DatabaseMod {
  public static final DeferredItem<Item> TABLET=ITEMS.register("tablet",()->new Item(new Item.Properties().stacksTo(1)));
  public static final DeferredBlock<DisplayBlock> COMPACT=BLOCKS.register("display_compact",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),1));
  public static final DeferredBlock<DisplayBlock> WIDE=BLOCKS.register("display_wide",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),2));
+ public static final DeferredBlock<DisplayBlock> WALL_XL=BLOCKS.register("display_wall_xl",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),3));
+ public static final DeferredBlock<DisplayBlock> WALL_SQUARE=BLOCKS.register("display_wall_square",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),4));
+ public static final DeferredBlock<DisplayBlock> WALL_LANDSCAPE=BLOCKS.register("display_wall_landscape",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),5));
+ public static final DeferredBlock<DisplayBlock> MINI=BLOCKS.register("display_mini",()->new DisplayBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),6));
+ public static final DeferredItem<WallDisplayItem> WALL_DISPLAY_ITEM=ITEMS.register("display_wall",()->new WallDisplayItem(WALL_XL.get(),new Item.Properties()));
+ public static final DeferredItem<BlockItem> MINI_ITEM=ITEMS.registerSimpleBlockItem("display_mini",MINI);
  public static final DeferredItem<BlockItem> COMPACT_ITEM=ITEMS.registerSimpleBlockItem("display_compact",COMPACT);
  public static final DeferredItem<BlockItem> WIDE_ITEM=ITEMS.registerSimpleBlockItem("display_wide",WIDE);
  public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> ENTITIES=DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE,ID);
- public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<DisplayConfig>> DISPLAY_CONFIG=ENTITIES.register("display_config",()->net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(DisplayConfig::new,COMPACT.get(),WIDE.get()).build(null));
+ public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<DisplayConfig>> DISPLAY_CONFIG=ENTITIES.register("display_config",()->net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(DisplayConfig::new,COMPACT.get(),WIDE.get(),WALL_XL.get(),WALL_SQUARE.get(),WALL_LANDSCAPE.get(),MINI.get()).build(null));
  public DatabaseMod(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);bus.addListener(this::tabs);bus.addListener(DisplayPacket::register);}
- private void tabs(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(COMPACT_ITEM.get());e.accept(WIDE_ITEM.get());}}
+ private void tabs(BuildCreativeModeTabContentsEvent e){if(e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS){e.accept(COMPACT_ITEM.get());e.accept(WIDE_ITEM.get());e.accept(WALL_DISPLAY_ITEM.get());e.accept(MINI_ITEM.get());}}
 }

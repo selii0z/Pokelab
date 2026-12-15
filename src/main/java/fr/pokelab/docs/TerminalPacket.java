@@ -17,7 +17,7 @@ public record TerminalPacket(BlockPos pos,boolean rear,TerminalState state) impl
  public static void handle(TerminalPacket p,IPayloadContext c){c.enqueueWork(()->{
  if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||!player.mayBuild()||!p.state().valid())return;
  var l=player.serverLevel();var pos=p.pos();if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos))return;
- var s=l.getBlockState(pos);if(!(s.getBlock() instanceof DisplayBlock block))return;
+ var s=l.getBlockState(pos);if(!(s.getBlock() instanceof DisplayBlock block)||(block.mounted()&&p.rear()))return;
  var base=DisplayBlock.anchor(pos,s);if(!l.hasChunkAt(base)||!l.mayInteract(player,base))return;
  var bs=l.getBlockState(base);if(bs.getBlock()!=block||bs.getValue(DisplayBlock.PART)!=0)return;
  if(!(l.getBlockEntity(base) instanceof DisplayConfig cfg)||cfg.locked(p.rear()))return;

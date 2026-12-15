@@ -7,7 +7,7 @@ public record Crop(float x,float y,float zoom,float areaW,float areaH,float outX
  public static final Crop NONE=new Crop(.5f,.5f,0f);
  public static final Crop CENTER=new Crop(.5f,.5f,1f);
  public static final float MAX_ZOOM=10f,MIN_AREA=.15f;
- public static float ratio(int span){return span==2?30f/20f:14f/25.5f;}
+ public static float ratio(int span){return switch(span){case 1->14f/25.5f;case 2,3->1.5f;case 5->2f;default->1f;};}
  private static boolean unit(float f){return Float.isFinite(f)&&f>=MIN_AREA&&f<=1;}
  private static boolean pos(float f){return Float.isFinite(f)&&f>=0&&f<=1;}
  public boolean explicit(){return sourceW>0&&sourceH>0;}
