@@ -21,7 +21,12 @@ public record DisplayPacket(BlockPos pos,int doc,int mode,int category,int secon
  if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||p.doc()<1||p.doc()>29)return;
  ServerLevel l=player.serverLevel();BlockPos pos=p.pos();
  if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos)||!player.mayBuild()){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : écran trop éloigné ou modification non autorisée."));return;}
- BlockState s=l.getBlockState(pos);boolean ok=s.getBlock() instanceof DisplayBlock display&&display.configure(l,pos,s,p.doc(),p.mode(),p.category(),p.seconds(),p.brightness(),p.mask(),p.rear(),p.fill());
+ BlockState s=l.getBlockState(pos);
+ if(!(s.getBlock() instanceof DisplayBlock display)){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : écran introuvable."));return;}
+ if(p.mode()<0||p.mode()>3||p.brightness()<0||p.brightness()>2||!DisplayConfig.validCategory(p.category())||!DisplayConfig.validDuration(p.seconds())||!DisplayConfig.validMask(p.mask())||DisplayConfig.documents(p.category(),p.mask()).stream().noneMatch(d->d.id()==p.doc())){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : réglages invalides."));return;}
+ String issue=display.checkAndRepair(l,pos,s,player);
+ if(issue!=null){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : "+issue+"."));return;}
+ boolean ok=display.configure(l,pos,s,p.doc(),p.mode(),p.category(),p.seconds(),p.brightness(),p.mask(),p.rear(),p.fill());
  player.sendSystemMessage(net.minecraft.network.chat.Component.literal(ok?"PokéLab : face "+(p.rear()?"arrière":"avant")+" mise à jour.":"PokéLab : sélection refusée (écran incomplet ou réglages invalides)."));
  });}
 }

@@ -46,6 +46,24 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!p.equals(pos)&&l.hasChunkAt(p)&&owns(l.getBlockState(p),f,i))l.setBlock(p,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}
  }super.onRemove(old,l,pos,next,moving);
  }
+ public String checkAndRepair(ServerLevel l,BlockPos pos,BlockState current,net.minecraft.server.level.ServerPlayer player){
+ BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
+ if(!l.hasChunkAt(base)||!owns(l.getBlockState(base),f,0))return "socle absent ou mal orienté";
+ BlockState root=l.getBlockState(base);
+ for(int i=0;i<4;i++)if(validPart(i)){
+ BlockPos p=cell(base,f,i);
+ if(!l.hasChunkAt(p))return "une partie de l’écran est dans un chunk non chargé";
+ if(!l.mayInteract(player,p)||!player.mayBuild())return "zone protégée";
+ BlockState existing=l.getBlockState(p);
+ if(!owns(existing,f,i)){
+ if(span!=1||i!=2||!existing.isAir()||l.isOutsideBuildHeight(p)||!l.getWorldBorder().isWithinBounds(p))return "partie "+i+" absente, occupée ou mal orientée";
+ BlockState upper=root.setValue(PART,2);
+ if(!l.isUnobstructed(upper,p,CollisionContext.empty()))return "espace supérieur obstrué";
+ if(!l.setBlock(p,upper,Block.UPDATE_ALL))return "impossible de restaurer la partie supérieure";
+ }
+ }
+ return null;
+ }
  public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask,boolean rear,boolean fill){
  if(doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!l.hasChunkAt(p)||!owns(l.getBlockState(p),f,i))return false;}
