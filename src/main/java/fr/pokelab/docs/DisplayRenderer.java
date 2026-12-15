@@ -20,16 +20,17 @@ public final class DisplayRenderer implements BlockEntityRenderer<DisplayConfig>
  pose.pushPose();pose.translate(.5,0,.5);
  float angle=switch(s.getValue(DisplayBlock.FACING)){case EAST->-90;case SOUTH->180;case WEST->90;default->0;};
  pose.mulPose(Axis.YP.rotationDegrees(angle));pose.translate(-.5,0,-.5);
- face(pose,buffers,left,right,bottom,top,6.90f/16f,false,s.getValue(DisplayBlock.DOC),s.getValue(DisplayBlock.BRIGHTNESS),be.frontFill());
+ face(pose,buffers,left,right,bottom,top,6.90f/16f,false,s.getValue(DisplayBlock.DOC),s.getValue(DisplayBlock.BRIGHTNESS),be.frontFill(),!s.getValue(DisplayBlock.AUTO)&&be.mode()==0?be.crop(false):Crop.NONE);
  var rear=be.rear();
- face(pose,buffers,left,right,bottom,top,9.10f/16f,true,rear.visibleDoc(),rear.brightness(),rear.fill());
+ face(pose,buffers,left,right,bottom,top,9.10f/16f,true,rear.visibleDoc(),rear.brightness(),rear.fill(),rear.mode()==0?be.crop(true):Crop.NONE);
  pose.popPose();
  }
- private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill){
+ private void face(PoseStack pose,MultiBufferSource buffers,float left,float right,float bottom,float top,float z,boolean rear,int doc,int brightness,boolean fill,Crop crop){
  if(doc<1||doc>30)return;
  float w=right-left,h=top-bottom,ratio=1.5f,screenRatio=w/h;
  float u0=0,u1=1,v0=0,v1=1;
- if(fill){if(screenRatio<ratio){float f=screenRatio/ratio;u0=(1-f)/2;u1=1-u0;}else{float f=ratio/screenRatio;v0=(1-f)/2;v1=1-v0;}}
+ if(fill&&crop.enabled()&&doc!=30){Crop c=crop.clamp(screenRatio);u0=c.u0(screenRatio);v0=c.v0(screenRatio);u1=u0+c.width(screenRatio);v1=v0+c.height(screenRatio);}
+ else if(fill){if(screenRatio<ratio){float f=screenRatio/ratio;u0=(1-f)/2;u1=1-u0;}else{float f=ratio/screenRatio;v0=(1-f)/2;v1=1-v0;}}
  else{if(screenRatio<ratio){float nh=w/ratio;float m=(h-nh)/2;top-=m;bottom+=m;}else{float nw=h*ratio;float m=(w-nw)/2;left+=m;right-=m;}}
  ResourceLocation tex=doc==30?ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"textures/gui/standby.png"):Catalog.DOCS.get(doc-1).hd();
  int color=new int[]{102,179,255}[brightness];

@@ -1,6 +1,6 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.150' }
 group = 'fr.pokelab'
-version = '0.3.6-alpha'
+version = '0.3.7-alpha'
 base { archivesName = 'pokelab-database' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {

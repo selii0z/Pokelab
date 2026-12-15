@@ -25,8 +25,18 @@ public final class PosterScreen extends Screen {
  addRenderableWidget(Button.builder(Component.literal("-"),b->setZoom(zoom/1.3)).bounds(width/2-40,y,23,20).build());
  addRenderableWidget(Button.builder(Component.literal("Fit"),b->{zoom=1;panX=panY=0;}).bounds(width/2-14,y,28,20).build());
  addRenderableWidget(Button.builder(Component.literal("+"),b->setZoom(zoom*1.3)).bounds(width/2+17,y,23,20).build());
- if(displayPos!=null)addRenderableWidget(Button.builder(Component.literal(rear?"Afficher au dos":"Afficher devant"),b->{net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask,rear,fill));minecraft.setScreen(null);}).bounds(width/2-52,22,104,20).build());
+ if(displayPos!=null)addRenderableWidget(Button.builder(Component.literal(rear?"Afficher au dos":"Afficher devant"),b->openCrop()).bounds(width/2-52,22,104,20).build());
  favorite=addRenderableWidget(Button.builder(Component.empty(),b->{int id=doc().id();ClientPreferences.toggle(id);sync();}).bounds(width-78,y,72,20).build());sync();
+ }
+ private void openCrop(){
+  if(minecraft.level==null||displayPos==null)return;
+  var s=minecraft.level.getBlockState(displayPos);if(!(s.getBlock() instanceof DisplayBlock block))return;
+  var cfg=minecraft.level.getBlockEntity(DisplayBlock.anchor(displayPos,s)) instanceof DisplayConfig d?d:null;
+  int shown=rear&&cfg!=null?cfg.rear().visibleDoc():s.getValue(DisplayBlock.DOC);
+  Crop initial=cfg!=null&&shown==doc().id()?cfg.crop(rear):Crop.NONE;
+  minecraft.setScreen(new CropScreen(this,doc(),block.span(),rear,initial,(useFill,crop)->{
+   net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),0,0,30,displayBrightness,displayMask,rear,useFill,crop));minecraft.setScreen(null);
+  }));
  }
  private void sync(){favorite.setMessage(Component.literal(ClientPreferences.favorites().contains(doc().id())?"* Favori":"Favori"));prev.active=index>0;next.active=index+1<docs.size();}
  private void navigate(int n){index=Math.max(0,Math.min(docs.size()-1,index+n));zoom=1;panX=panY=0;sync();if(displayPos!=null&&manual)net.neoforged.neoforge.network.PacketDistributor.sendToServer(new DisplayPacket(displayPos,doc().id(),2,displayCategory,displaySeconds,displayBrightness,displayMask,rear,fill));}

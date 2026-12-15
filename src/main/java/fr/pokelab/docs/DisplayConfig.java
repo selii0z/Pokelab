@@ -12,6 +12,11 @@ public final class DisplayConfig extends BlockEntity {
  private int mode=0,category=0,seconds=30,selected=1,mask=ALL_MASK;
  private long due=0;
  private boolean frontFill=false;
+ private Crop frontCrop=Crop.NONE,rearCrop=Crop.NONE;
+ public Crop crop(boolean rear){return rear?rearCrop:frontCrop;}
+ public void crop(boolean rear,Crop crop){if(rear)rearCrop=crop;else frontCrop=crop;setChanged();}
+ private static CompoundTag writeCrop(Crop c){CompoundTag t=new CompoundTag();t.putFloat("X",c.x());t.putFloat("Y",c.y());t.putFloat("Zoom",c.zoom());return t;}
+ private static Crop readCrop(CompoundTag t){Crop c=new Crop(t.getFloat("X"),t.getFloat("Y"),t.getFloat("Zoom"));return c.valid()&&c.enabled()?c:Crop.NONE;}
  private Face rear=new Face(1,0,0,30,2,ALL_MASK,false,0);
  public record Face(int doc,int mode,int category,int seconds,int brightness,int mask,boolean fill,long due){
   public int visibleDoc(){return mode==3?30:doc;}
@@ -36,8 +41,8 @@ public final class DisplayConfig extends BlockEntity {
  public void settings(int mode,int category,int seconds,int mask,long due){this.mask=mask;this.mode=mode;this.category=category;this.seconds=seconds;this.due=due;setChanged();}
  public int selected(){return selected;} public void selected(int value){selected=Math.max(1,Math.min(29,value));setChanged();}
  public void due(long value){due=value;setChanged();}
- @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.putBoolean("FrontFill",frontFill);tag.put("RearFace",writeFace(rear));tag.putInt("Playlist",mask);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
- @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);frontFill=tag.getBoolean("FrontFill");rear=tag.contains("RearFace")?readFace(tag.getCompound("RearFace")):new Face(Math.max(1,Math.min(29,getBlockState().getValue(DisplayBlock.DOC))),0,0,30,2,ALL_MASK,false,0);int m=tag.getInt("Playlist");mask=validMask(m)?m:ALL_MASK;selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
+ @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.put("FrontCrop",writeCrop(frontCrop));tag.put("RearCrop",writeCrop(rearCrop));tag.putBoolean("FrontFill",frontFill);tag.put("RearFace",writeFace(rear));tag.putInt("Playlist",mask);tag.putInt("Selected",selected);tag.putInt("Mode",mode);tag.putInt("Category",category);tag.putInt("Seconds",seconds);tag.putLong("Due",due);}
+ @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);frontCrop=readCrop(tag.getCompound("FrontCrop"));rearCrop=readCrop(tag.getCompound("RearCrop"));frontFill=tag.getBoolean("FrontFill");rear=tag.contains("RearFace")?readFace(tag.getCompound("RearFace")):new Face(Math.max(1,Math.min(29,getBlockState().getValue(DisplayBlock.DOC))),0,0,30,2,ALL_MASK,false,0);int m=tag.getInt("Playlist");mask=validMask(m)?m:ALL_MASK;selected=Math.max(1,Math.min(29,tag.getInt("Selected")));mode=Math.max(0,Math.min(3,tag.getInt("Mode")));int c=tag.getInt("Category");category=validCategory(c)?c:0;int s=tag.getInt("Seconds");seconds=validDuration(s)?s:30;due=Math.max(0,tag.getLong("Due"));}
  @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries){return saveWithoutMetadata(registries);}
  @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
 }
