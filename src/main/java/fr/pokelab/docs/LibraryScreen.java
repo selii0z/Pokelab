@@ -7,12 +7,15 @@ import net.minecraft.network.chat.Component;
 import java.util.*;
 import java.text.Normalizer;
 public final class LibraryScreen extends Screen {
+ private net.minecraft.core.BlockPos target;
+ private int brightness=2;
+ public LibraryScreen(net.minecraft.core.BlockPos target,int brightness){this();this.target=target;this.brightness=brightness;}
  private int category=0,offset=0,cols,cardWidth,cardHeight,gridX,gridY;
  private String query="";
  private EditBox search;
  private Button cat,previous,next;
  private final List<Button> rows=new ArrayList<>(), tabs=new ArrayList<>();
- private static final int[] COLORS={0x75ded1,0x82c7d7,0x80cc8b,0xb5a0e8,0x82b9ea,0xe4b671,0xe39796,0x92cbd3,0xe4a5a1,0x8bcbd9,0xf5cd78};
+ private static final int[] COLORS={0x75ded1,0x82c7d7,0x80cc8b,0xb5a0e8,0x82b9ea,0xe4b671,0xe39796,0x92cbd3,0xe4a5a1,0xf5cd78};
  public LibraryScreen(){super(Component.literal("PokéLab Database"));}
  @Override protected void init(){
  rows.clear();tabs.clear();cat=null;previous=null;next=null;
@@ -22,18 +25,18 @@ public final class LibraryScreen extends Screen {
  cardWidth=(area-(cols-1)*6)/cols;
  cardHeight=height>=300?76:49;
  if(wide){
-  for(int i=0;i<Catalog.CATEGORIES.size();i++){final int c=i;int th=Math.min(20,Math.max(12,(height-79)/Catalog.CATEGORIES.size()));tabs.add(addRenderableWidget(Button.builder(Component.literal(Catalog.CATEGORIES.get(i)),b->{category=c;offset=0;refresh();}).bounds(8,55+i*th,104,th-1).build()));}
+  for(int i=0;i<Catalog.CATEGORIES.size();i++){final int c=i;int th=Math.min(20,Math.max(12,(height-79)/10));tabs.add(addRenderableWidget(Button.builder(Component.literal(Catalog.CATEGORIES.get(i)),b->{category=c;offset=0;refresh();}).bounds(8,55+i*th,104,th-1).build()));}
  }else{cat=addRenderableWidget(Button.builder(Component.literal(""),b->{category=(category+1)%Catalog.CATEGORIES.size();offset=0;refresh();}).bounds(12,30,96,20).build());}
  int sx=wide?gridX:114;
  search=new EditBox(font,sx,30,width-sx-12,20,Component.literal("Rechercher"));search.setMaxLength(80);search.setValue(query);search.setHint(Component.literal("Rechercher : IV, baies, EV..."));search.setResponder(s->{query=s;offset=0;refresh();});addRenderableWidget(search);
  int count=Math.max(1,(height-gridY-32)/(cardHeight+5))*cols;
- for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())minecraft.setScreen(new PosterScreen(this,d,offset+k));}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
+ for(int i=0;i<count;i++){final int k=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->{List<Catalog.Doc> d=filtered();if(offset+k<d.size())minecraft.setScreen(target==null?new PosterScreen(this,d,offset+k):new PosterScreen(this,d,offset+k,target,0,30,brightness,DisplayConfig.ALL_MASK,false));}).bounds(gridX+(i%cols)*(cardWidth+6),gridY+(i/cols)*(cardHeight+5),cardWidth,cardHeight).build()));}
  previous=addRenderableWidget(Button.builder(Component.literal("<"),b->{offset=Math.max(0,offset-rows.size());refresh();}).bounds(gridX,height-25,30,19).build());
  next=addRenderableWidget(Button.builder(Component.literal(">"),b->{offset+=rows.size();refresh();}).bounds(width-42,height-25,30,19).build());refresh();
  }
  private static String norm(String s){return Normalizer.normalize(s,Normalizer.Form.NFD).replaceAll("\\p{M}","").toLowerCase(Locale.ROOT);}
  private List<Catalog.Doc> filtered(){String c=Catalog.CATEGORIES.get(category);String q=norm(query);return Catalog.DOCS.stream().filter(d->category==0||(c.equals("Favoris")?ClientPreferences.favorites().contains(d.id()):d.category().equals(c))).filter(d->norm(d.title()+" "+d.category()+" "+d.id()).contains(q)).toList();}
- private void refresh(){if(previous==null||rows.isEmpty())return;List<Catalog.Doc> docs=filtered();offset=Math.min(offset,Math.max(0,((docs.size()-1)/rows.size())*rows.size()));if(cat!=null)cat.setMessage(Component.literal(Catalog.CATEGORIES.get(category)));for(int i=0;i<tabs.size();i++)tabs.get(i).active=i!=category;for(int i=0;i<rows.size();i++){Button b=rows.get(i);b.visible=offset+i<docs.size();if(b.visible)b.setMessage(Component.literal(docs.get(offset+i).label()));}previous.active=offset>0;next.active=offset+rows.size()<docs.size();}
+ private void refresh(){if(previous==null||rows.isEmpty())return;List<Catalog.Doc> docs=filtered();offset=Math.min(offset,Math.max(0,((docs.size()-1)/rows.size())*rows.size()));if(cat!=null)cat.setMessage(Component.literal(Catalog.CATEGORIES.get(category)));for(int i=0;i<tabs.size();i++)tabs.get(i).active=i!=category;for(int i=0;i<rows.size();i++){Button b=rows.get(i);b.visible=offset+i<docs.size();if(b.visible)b.setMessage(Component.empty());}previous.active=offset>0;next.active=offset+rows.size()<docs.size();}
  @Override public void render(GuiGraphics g,int mx,int my,float dt){
  g.fill(0,0,width,height,0xFF0D1720);g.fill(0,0,width,26,0xFF172B38);g.fill(0,25,width,26,0xFF397E85);
  g.drawString(font,"POKÉLAB  //  DATABASE",12,9,0x75DED1);if(width>=400)g.drawString(font,"ARCHIVES SCIENTIFIQUES",width-145,9,0x90AEBB);
@@ -56,5 +59,6 @@ public final class LibraryScreen extends Screen {
  g.drawCenteredString(font,(docs.isEmpty()?0:offset+1)+"-"+Math.min(offset+rows.size(),docs.size())+" / "+docs.size(),gridX+(width-gridX-12)/2,height-19,0xA8CFD5);
  }
  @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){if(y>=gridY&&y<height-27&&x>=gridX&&vertical!=0){if(vertical<0&&next.active)offset+=rows.size();else if(vertical>0&&previous.active)offset=Math.max(0,offset-rows.size());refresh();return true;}return super.mouseScrolled(x,y,horizontal,vertical);}
+ @Override public void renderBackground(GuiGraphics g,int mx,int my,float dt){}
  @Override public boolean isPauseScreen(){return false;}
 }

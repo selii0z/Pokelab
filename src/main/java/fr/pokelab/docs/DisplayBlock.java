@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.*;
 public final class DisplayBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
  public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
  public static final IntegerProperty PART=IntegerProperty.create("part",0,3);
- public static final IntegerProperty DOC=IntegerProperty.create("doc",1,38);
+ public static final IntegerProperty DOC=IntegerProperty.create("doc",1,30);
  public static final BooleanProperty AUTO=BooleanProperty.create("auto");
  public static final IntegerProperty BRIGHTNESS=IntegerProperty.create("brightness",0,2);
  private final int span;
@@ -25,6 +25,7 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,PART,DOC,AUTO,BRIGHTNESS);}
  @Override public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new DisplayConfig(pos,state);}
  private boolean validPart(int part){return span==2||part%2==0;}
+ public int span(){return span;}
  public static BlockPos anchor(BlockPos pos,BlockState state){int part=state.getValue(PART);return pos.relative(state.getValue(FACING).getCounterClockWise().getOpposite(),part%2).below(part/2);}
  private BlockPos cell(BlockPos base,Direction facing,int part){return base.relative(facing.getCounterClockWise(),part%2).above(part/2);}
  private boolean owns(BlockState s,Direction face,int part){return s.is(this)&&s.getValue(FACING)==face&&s.getValue(PART)==part;}
@@ -45,10 +46,11 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!p.equals(pos)&&l.hasChunkAt(p)&&owns(l.getBlockState(p),f,i))l.setBlock(p,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);}
  }super.onRemove(old,l,pos,next,moving);
  }
- public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,long mask){
- if(!Catalog.validId(doc)||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
+ public boolean configure(ServerLevel l,BlockPos pos,BlockState current,int doc,int mode,int category,int seconds,int brightness,int mask){
+ if(doc<1||doc>29||mode<0||mode>3||brightness<0||brightness>2||!DisplayConfig.validCategory(category)||!DisplayConfig.validMask(mask)||!DisplayConfig.validDuration(seconds))return false;BlockPos base=anchor(pos,current);Direction f=current.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(base,f,i);if(!l.hasChunkAt(p)||!owns(l.getBlockState(p),f,i))return false;}
  if(DisplayConfig.documents(category,mask).stream().noneMatch(d->d.id()==doc))return false;
+ if(!(l.getBlockEntity(base) instanceof DisplayConfig)){l.setBlockEntity(new DisplayConfig(base,l.getBlockState(base)));}
  if(!(l.getBlockEntity(base) instanceof DisplayConfig config))return false;
  config.settings(mode,category,seconds,mask,l.getGameTime()+seconds*20L);config.selected(doc);
  apply(l,base,f,mode==3?30:doc,mode==1,brightness);
@@ -62,7 +64,7 @@ public final class DisplayBlock extends Block implements net.minecraft.world.lev
  if(state.getValue(PART)!=0||!state.getValue(AUTO))return;Direction f=state.getValue(FACING);
  for(int i=0;i<4;i++)if(validPart(i)){BlockPos p=cell(pos,f,i);if(!l.hasChunkAt(p)){l.scheduleTick(pos,this,20);return;}if(!owns(l.getBlockState(p),f,i))return;}
  if(l.getBlockEntity(pos) instanceof DisplayConfig config){
- if(config.due()==0){config.settings(1,0,30,DisplayConfig.ORIGINAL_MASK,l.getGameTime()+600);}
+ if(config.due()==0){config.settings(1,0,30,DisplayConfig.ALL_MASK,l.getGameTime()+600);}
  if(l.getGameTime()>=config.due()){int next=DisplayConfig.next(state.getValue(DOC),config.category(),config.mask(),1);apply(l,pos,f,next,true,state.getValue(BRIGHTNESS));config.selected(next);config.due(l.getGameTime()+config.seconds()*20L);}
  }else{apply(l,pos,f,state.getValue(DOC)%29+1,true,state.getValue(BRIGHTNESS));l.scheduleTick(pos,this,600);return;}
  l.scheduleTick(pos,this,20);

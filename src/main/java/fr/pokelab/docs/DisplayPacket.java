@@ -9,18 +9,19 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-public record DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,long mask) implements CustomPacketPayload {
+public record DisplayPacket(BlockPos pos,int doc,int mode,int category,int seconds,int brightness,int mask) implements CustomPacketPayload {
  public static final Type<DisplayPacket> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(DatabaseMod.ID,"configure_display"));
  public static final StreamCodec<RegistryFriendlyByteBuf,DisplayPacket> CODEC=new StreamCodec<>(){
- public DisplayPacket decode(RegistryFriendlyByteBuf b){return new DisplayPacket(b.readBlockPos(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readLong());}
- public void encode(RegistryFriendlyByteBuf b,DisplayPacket p){b.writeBlockPos(p.pos());b.writeVarInt(p.doc());b.writeVarInt(p.mode());b.writeVarInt(p.category());b.writeVarInt(p.seconds());b.writeVarInt(p.brightness());b.writeLong(p.mask());}
+ public DisplayPacket decode(RegistryFriendlyByteBuf b){return new DisplayPacket(b.readBlockPos(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt());}
+ public void encode(RegistryFriendlyByteBuf b,DisplayPacket p){b.writeBlockPos(p.pos());b.writeVarInt(p.doc());b.writeVarInt(p.mode());b.writeVarInt(p.category());b.writeVarInt(p.seconds());b.writeVarInt(p.brightness());b.writeVarInt(p.mask());}
  };
  @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
- public static void register(RegisterPayloadHandlersEvent e){e.registrar("5").playToServer(TYPE,CODEC,DisplayPacket::handle);}
+ public static void register(RegisterPayloadHandlersEvent e){e.registrar("4").playToServer(TYPE,CODEC,DisplayPacket::handle);}
  private static void handle(DisplayPacket p,IPayloadContext c){c.enqueueWork(()->{
- if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||!Catalog.validId(p.doc()))return;
+ if(!(c.player() instanceof ServerPlayer player)||player.isSpectator()||p.doc()<1||p.doc()>29)return;
  ServerLevel l=player.serverLevel();BlockPos pos=p.pos();
- if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos)||!player.mayBuild())return;
- BlockState s=l.getBlockState(pos);if(s.getBlock() instanceof DisplayBlock display)display.configure(l,pos,s,p.doc(),p.mode(),p.category(),p.seconds(),p.brightness(),p.mask());
+ if(!l.hasChunkAt(pos)||player.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)>36||!l.mayInteract(player,pos)||!player.mayBuild()){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("PokéLab : écran trop éloigné ou modification non autorisée."));return;}
+ BlockState s=l.getBlockState(pos);boolean ok=s.getBlock() instanceof DisplayBlock display&&display.configure(l,pos,s,p.doc(),p.mode(),p.category(),p.seconds(),p.brightness(),p.mask());
+ player.sendSystemMessage(net.minecraft.network.chat.Component.literal(ok?"PokéLab : affichage mis à jour.":"PokéLab : sélection refusée (écran incomplet ou réglages invalides)."));
  });}
 }
