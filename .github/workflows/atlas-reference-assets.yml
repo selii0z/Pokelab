@@ -9,21 +9,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch native geometry files
+      - name: Fetch additional native textures
         run: |
           python - <<'PY'
-          import urllib.request as u, zipfile, io, pathlib, re
+          import urllib.request as u, zipfile, io, pathlib, re, concurrent.futures
           root=pathlib.Path('reference');root.mkdir()
-          targets={'create': 'https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar','oritech':'https://cdn.modrinth.com/data/4sYI62kA/versions/lxLMO7bV/oritech-neoforge-1.21.1-1.2.12.jar','ars-nouveau':'https://cdn.modrinth.com/data/TKB6INcv/versions/qEFs5RRw/ars_nouveau-1.21.1-5.13.1.jar'}
-          for slug,url in targets.items():
-           z=zipfile.ZipFile(io.BytesIO(u.urlopen(u.Request(url,headers={'User-Agent':'PokelabAtlasReference/1.0'}),timeout=45).read()))
-           for n in z.namelist():
-            if not (n.startswith('assets/') and (n.endswith(('.obj','.mtl','.geo.json')) or re.search(r'/(geo|geckolib|geometry)/.*\.json$',n))):continue
-            if '..' in n.split('/'):continue
-            p=root/slug/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+          targets={'ae2':'https://cdn.modrinth.com/data/XxWD5pD3/versions/kfyIqgJ6/appliedenergistics2-19.2.17.jar','productivebees':'https://mediafilez.forgecdn.net/files/8022/994/productivebees-1.21.1-13.13.5.jar','mekanism':'https://cdn.modrinth.com/data/Ce6I4WUE/versions/5KzzycBT/Mekanism-1.21.1-10.7.19.85.jar','mekanism-generators':'https://cdn.modrinth.com/data/OFVYKsAk/versions/a6gl7srE/MekanismGenerators-1.21.1-10.7.19.85.jar','oritech':'https://cdn.modrinth.com/data/4sYI62kA/versions/lxLMO7bV/oritech-neoforge-1.21.1-1.2.12.jar','create':'https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar'}
+          def run(kv):
+           slug,url=kv
+           try:
+            z=zipfile.ZipFile(io.BytesIO(u.urlopen(u.Request(url,headers={'User-Agent':'PokelabAtlasReference/1.0'}),timeout=45).read()))
+            for n in z.namelist():
+             if not n.startswith('assets/'):continue
+             if not (('/textures/' in n and n.endswith('.png') and not re.search(r'/textures/(block|blocks|item|items|entity|models)/',n)) or (slug=='productivebees' and 'upgrade' in n.lower() and n.endswith(('.png','.json'))) or ('bogey' in n and n.endswith(('.json','.png')))):continue
+             if '..' in n.split('/'):continue
+             p=root/slug/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+           except Exception as e:print(slug,e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(run,targets.items()))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: atlas-native-geometry
+          name: atlas-supplement
           path: reference
           retention-days: 1
