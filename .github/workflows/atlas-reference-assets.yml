@@ -9,24 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch Productive Bees 13.13.5 from official distribution
+      - name: Fetch native geometry files
         run: |
           python - <<'PY'
           import urllib.request as u, zipfile, io, pathlib, re
-          root=pathlib.Path('reference/productivebees');root.mkdir(parents=True)
-          urls=['https://mediafilez.forgecdn.net/files/8022/994/productivebees-1.21.1-13.13.5.jar','https://edge.forgecdn.net/files/8022/994/productivebees-1.21.1-13.13.5.jar','https://www.cursemaven.com/curse/maven/productivebees-377897/8022994/productivebees-377897-8022994.jar']
-          for url in urls:
-           try:
-            b=u.urlopen(u.Request(url,headers={'User-Agent':'PokelabAtlasReference/1.0'}),timeout=30).read();z=zipfile.ZipFile(io.BytesIO(b));break
-           except Exception as e: print(e)
-          else: raise RuntimeError('No valid archive')
-          for n in z.namelist():
-           if not (re.match(r'assets/[^/]+/(textures/.*\.png|models/.*\.json|blockstates/.*\.json|lang/(en_us|fr_fr)\.json)$',n) or re.match(r'data/[^/]+/recipes?/.*\.json$',n)):continue
-           if '..' in n.split('/'):continue
-           p=root/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+          root=pathlib.Path('reference');root.mkdir()
+          targets={'create': 'https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar','oritech':'https://cdn.modrinth.com/data/4sYI62kA/versions/lxLMO7bV/oritech-neoforge-1.21.1-1.2.12.jar','ars-nouveau':'https://cdn.modrinth.com/data/TKB6INcv/versions/qEFs5RRw/ars_nouveau-1.21.1-5.13.1.jar'}
+          for slug,url in targets.items():
+           z=zipfile.ZipFile(io.BytesIO(u.urlopen(u.Request(url,headers={'User-Agent':'PokelabAtlasReference/1.0'}),timeout=45).read()))
+           for n in z.namelist():
+            if not (n.startswith('assets/') and (n.endswith(('.obj','.mtl','.geo.json')) or re.search(r'/(geo|geckolib|geometry)/.*\.json$',n))):continue
+            if '..' in n.split('/'):continue
+            p=root/slug/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: atlas-bees-assets
+          name: atlas-native-geometry
           path: reference
           retention-days: 1
